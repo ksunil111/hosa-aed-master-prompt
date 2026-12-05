@@ -1,0 +1,20 @@
+# CLAUDE.md - shared rules for every Claude working in this repo
+
+This repo holds the master prompt for a 4-member HOSA Research Poster 2026-27 team: "The 3-Minute Map" (public AED accessibility and bystander readiness, Tampa Bay, Florida).
+
+## Rules
+- The single deliverable is MASTER-PROMPT.md. Improve it; do not split it into many files.
+- Part 2 (CURRENT VERSION) is the plan. Parts 3-5 are older, more complex background.
+- Team constraints: no advisor, no lab or equipment, no physical product, community-based, in-person and online data collection both fine.
+- Originality: follow ONLY the HOSA rule ("conduct their own research and not simply summarize someone else's"). Impact and relevance matter more than novelty.
+- Formal tone, but simple enough for all 4 members to understand.
+- Never add personal info (names, emails, phone numbers, school) to this public repo.
+
+## Working together
+- Two people work here, each with their own Claude. Always `git pull` before starting.
+- Work on your own branch (`git checkout -b <name>-<topic>`), commit small changes, push, and open a pull request. The other person reviews and merges.
+- Note who owns which section in OWNERS below to avoid conflicts.
+
+## OWNERS
+- Parts 1-2 (rules + current plan): Karthivelan
+- Survey + methods details: Dishen
