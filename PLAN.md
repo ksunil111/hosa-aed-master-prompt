@@ -1,7 +1,7 @@
 # PLAN: The 3-Minute Map
 
 **Public AED Accessibility and Bystander Readiness in Tampa Bay, Florida**
-HOSA Research Poster 2026-27 · Working plan built by two agents (see KICKOFF-PROMPT.md)
+HOSA Research Poster 2026-27 · Working plan built by three agents (see KICKOFF-PROMPT.md)
 
 | Section | Owner | Status |
 |---|---|---|
@@ -10,10 +10,10 @@ HOSA Research Poster 2026-27 · Working plan built by two agents (see KICKOFF-PR
 | 3. Community Research Design | Agent B | TODO |
 | 4. Analysis Framework | Agent B | TODO |
 | 5. Community Impact and Recommendation | Agent A | Draft |
-| 6. Timeline | Shared (drafted by A, B reviews) | Draft |
-| 7. Team Framework | Shared (drafted by A, B reviews) | Draft |
+| 6. Timeline | Agent C (drafted by A) | Draft |
+| 7. Team Framework | Agent C (drafted by A) | Draft |
 | 8. Poster Mapping | Agent A | Draft |
-| 9. Risks and Fallbacks | Shared (drafted by A, B reviews) | Draft |
+| 9. Risks and Fallbacks | Agent C (drafted by A) | Draft |
 
 ---
 
