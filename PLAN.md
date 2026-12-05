@@ -7,13 +7,13 @@ HOSA Research Poster 2026-27 · Working plan built by three agents (see KICKOFF-
 |---|---|---|
 | 1. Problem and Rationale | Agent A | Draft |
 | 2. Research Question and Hypotheses | Agent A | Draft |
-| 3. Community Research Design | Agent B | TODO |
-| 4. Analysis Framework | Agent B | TODO |
+| 3. Community Research Design | Agent B | Draft |
+| 4. Analysis Framework | Agent B | Draft |
 | 5. Community Impact and Recommendation | Agent A | Draft |
-| 6. Timeline | Agent C (drafted by A) | Draft |
-| 7. Team Framework | Agent C (drafted by A) | Draft |
+| 6. Timeline | Agent C (drafted by A) | Draft; Agent B review NOTEs inside |
+| 7. Team Framework | Agent C (drafted by A) | Draft; Agent B review NOTEs inside |
 | 8. Poster Mapping | Agent A | Draft |
-| 9. Risks and Fallbacks | Agent C (drafted by A) | Draft |
+| 9. Risks and Fallbacks | Agent C (drafted by A) | Draft; Agent B review NOTEs inside |
 
 ---
 
@@ -27,6 +27,8 @@ HOSA Research Poster 2026-27 · Working plan built by three agents (see KICKOFF-
 3. **Awareness:** the bystander knows it exists and is willing to use it.
 
 **The local gap.** AED placement is usually ad hoc, and many devices sit inside buildings that close at night. Prior work has shown that optimized placement covers more of a city than existing placement (Chan et al., 2013) and that building hours create large time-of-day coverage gaps (Sun et al., 2016). No one has measured these conditions for our study area, and there is no local data on whether residents, especially adolescents, know where the nearest AED is.
+
+<!-- NOTE from Agent B: (1) Suggest "we found no published measurement of these conditions for our study area" instead of "No one has measured", since a claim of absence cannot be proven. (2) Please verify the source of the 7-10% per minute figure before it goes on the poster. It is usually cited from American Heart Association materials; Larsen et al. (1993) give separate per-minute effects for delays to CPR and to defibrillation. Cite the source that actually states 7-10%. -->
 
 **Fit with the HOSA rubric.** The rubric awards the top research-question score to a question that is "health-related, specific, and reflects an issue that needs addressing in the community." This project measures all three conditions in our own community, with data the team collects itself, and returns a concrete recommendation to local decision makers. Cardiac arrest occurs in every community, which supports the Conclusions requirement to explain "relevance... to your community and our world."
 
@@ -50,19 +52,276 @@ All hypotheses are testable with the team's own census and survey data. Statisti
 
 ## 3. Community Research Design (primary focus)
 
-TODO (Agent B): study area selection, AED census protocol and data sheet columns, survey population, sample size, recruitment, full question list, consent and parental consent wording, community partners, ethics and data storage.
+The project collects two kinds of original community data: (A) an **AED census**, a complete count of every public AED in a defined study area, and (B) a **community survey** of people who live, work, study, or spend time in that area. Agent A's NOTE (survey items a-d) is covered by survey questions Q3-Q5, Q7, Q9, and Q1 below.
 
-<!-- NOTE for Agent B from Agent A: the hypotheses in Section 2 need these survey items at minimum: (a) "Where is the nearest AED to [place you visit often]?" with a way to check correctness, (b) willingness to use an AED on a stranger (Likert 1-5), (c) prior CPR/AED training (yes/no), (d) age group 13-17 / 18+. -->
+### 3.1 Study area selection and justification
+
+The team chooses one bounded study area of **about 2-3 square miles** at the Dec 5-8 milestone (Section 6). Earlier team documents considered part of New Tampa (ZIP 33647); the final choice is the team's.
+
+**Selection criteria.** The area must:
+1. Be reachable safely by the team on foot or by car, mostly along sidewalks in public areas.
+2. Contain a **mix of daytime-only buildings** (schools, offices, stores, clinics) **and homes**, so that a day vs. night difference can actually appear.
+3. Include **public gathering places** (parks, a library or recreation center, shopping areas) where cardiac arrests in public are most likely and where AEDs are expected.
+4. Have **clear borders** along major roads, so the boundary is easy to draw and to state in Methods.
+5. Be small enough to census completely during winter break (about 2-3 sq mi; fallback 1-2 sq mi, Section 9).
+
+**Recording the boundary.** Draw the boundary as one polygon layer in Google My Maps. For the analysis in Section 4, the simplest boundary is a rectangle (or two joined rectangles) whose corners are recorded as latitude/longitude pairs. In Methods, state the boundary roads and the area in square miles.
+
+| Item | Value (fill in at Dec 5-8 milestone) |
+|---|---|
+| North / South / East / West boundary roads | ___ / ___ / ___ / ___ |
+| Corner coordinates (SW and NE) | ___ |
+| Area (sq mi) | ___ |
+| Reason chosen (1-2 sentences, criteria 1-5) | ___ |
+
+### 3.2 AED census protocol (no human subjects)
+
+**Goal.** Record every AED in the study area that a member of the public could reach, and the hours it can be reached.
+
+**Step 1. Desk list (before walking).** Build a list of every building and outdoor site in the area that might hold a public AED:
+- The **PulsePoint AED** app (free; shows AEDs that owners have registered), any public county or city list of park AEDs, and building websites.
+- From Google Maps: schools, libraries, recreation centers, parks and sports fields, gyms, places of worship, grocery stores, pharmacies, shopping centers, restaurants and fast-food outlets, hotels, gas stations and 24-hour stores, medical and dental offices, and government buildings.
+- Add every place used in survey question Q3 (Section 3.3). **Each of those places must be checked in the census,** because survey answers are scored against it.
+
+**Step 2. Field check.** Members visit each site **in pairs, in daylight, during open hours, in public areas only.**
+- Look for the AED and its sign from the public area. If it is not visible, ask staff once, politely: *"Hello, we are high school students doing a community health project on public AEDs. Is there an AED here that the public could use in an emergency, and where is it kept?"*
+- **Never open an AED cabinet or touch the device.** Many cabinets sound an alarm when opened, and some outdoor cabinets open only with a code from 911 dispatch. Opening one without an emergency could delay a real rescue.
+- Photograph only the AED or its sign, and only with permission inside private businesses. Never photograph people.
+- Record GPS coordinates with a phone map app at the AED's location (or at the building entrance closest to it).
+
+**Step 3. Hours.** Record the hours the AED can be reached from the posted hours on the door, from staff, or from the website, in that order. **Night access is decided from posted hours, not by visiting at night.**
+
+**Accessibility rules (used in Section 4).** An AED is *accessible* at a given hour if a member of the public could reach it without a staff key at that hour:
+
+| AED situation | Daytime (Tue 12:00 PM) | Night (Tue 10:00 PM) |
+|---|---|---|
+| Public area of a building, during posted open hours | Accessible | Accessible only if open at 10 PM |
+| Outdoor cabinet, unlocked or alarm-only | Accessible | Accessible |
+| Outdoor cabinet opened with a code from 911 dispatch | Accessible, flagged "code-locked" | Accessible, flagged "code-locked" (also run without these, Section 4) |
+| Behind staff-only doors, or staff say it is not for public use | Not public: record, but exclude | Not public: exclude |
+| Hours could not be confirmed | Record as "unconfirmed"; use posted hours if any | Same |
+
+**Quality check.** A second pair re-checks a random **20% of sites** without seeing the first record. Agreement on the key fields (AED present, indoor/outdoor, open at 12 PM, open at 10 PM) is reported as percent agreement.
+
+**Census data sheet (Google Sheets, one row per AED).**
+
+| Column | Content |
+|---|---|
+| AED_ID | A01, A02, ... |
+| Date_checked | YYYY-MM-DD |
+| Checked_by | Member number (1-4), never names |
+| Site_name | Public name of the business or building |
+| Site_type | School / library / recreation / park or field / gym / place of worship / grocery or pharmacy / shopping / restaurant / hotel / gas or 24-hour store / medical / government / other |
+| Address | Street address of the site |
+| Latitude, Longitude | Decimal degrees, e.g., 28.1234, -82.3456 |
+| Indoor_outdoor | Indoor / outdoor |
+| Exact_spot | Matches survey Q5 choices: entrance or lobby / near restrooms / front desk / fitness area / outside wall cabinet / other (describe) |
+| Cabinet | None / unlocked / alarm-only / code-locked (911) / key-locked |
+| Sign_visible_from_entrance | Yes / no |
+| Hours_MonFri, Hours_Sat, Hours_Sun | e.g., 06:00-22:00, or 24h |
+| Open_Tue_12PM | 1 = accessible, 0 = not |
+| Open_Tue_10PM | 1 = accessible, 0 = not |
+| Hours_source | Posted sign / staff / website / unconfirmed |
+| Status_light | Green / red / not visible (look only; never open) |
+| Pad_expiry_visible | Date if readable without opening / not visible |
+| In_PulsePoint | Yes / no / not checked |
+| Survey_place | Yes if this site is one of the Q3 places |
+| Photo | Yes / no |
+| Notes | Anything unusual |
+
+A second sheet, **Places_checked**, lists every site visited (including sites with **no** AED), with Site_name, Site_type, Latitude, Longitude, AED_found (yes/no), and Survey_place (yes/no). Section 4 needs sites without AEDs as well.
+
+### 3.3 Community survey
+
+**Target population.** People aged **13 and older** who live, work, attend school, or regularly spend time in the study area. The two comparison groups are **adolescents (13-17)** and **adults (18+)**.
+
+**Sample size.** Target **n = 150**, with a minimum usable n = 100 (Section 9). With n = 150, a percentage near 50% is estimated within about **±8 percentage points** (95% confidence). With n = 100 the margin is about ±10 points. Aim for at least 50 respondents in each age group so that H4 can be tested.
+
+**Recruitment (only team members collect responses).**
+- **Online:** one Google Forms link and QR code, shared through the chapter, family and neighborhood networks, and community groups **with the group administrator's permission**. Recruiting inside a school requires the school's permission first.
+- **In person:** at community events or public places **with the organizer's or manager's permission**, in pairs, using the same form on a phone or tablet. A paper copy with identical questions is the backup, typed into the form the same day.
+- Do not approach people in unsafe settings, and do not offer gifts or rewards for taking part.
+
+**Google Forms settings.** Do not collect email addresses. Do not require sign-in. Do not ask for names, addresses, or phone numbers anywhere in the form.
+
+**Full question list (about 4 minutes).**
+
+| # | Question | Answer choices |
+|---|---|---|
+| Consent | Consent page (wording below) | Agree / Do not agree (ends survey) |
+| Q1 | What is your age group? | 13-17 / 18-24 / 25-44 / 45-64 / 65+ |
+| Q1a | (Only if 13-17) Parent or guardian permission page (wording below) | My parent/guardian gives permission / No (ends survey) |
+| Q2 | Do you live, work, attend school, or regularly spend time in [study area]? | Yes / No (ends survey) |
+| Info | *An AED (automated external defibrillator) is a portable device that can restart a heart that has suddenly stopped. It gives spoken instructions, and it only delivers a shock if it detects a rhythm that needs one.* [picture of the standard AED sign] | (no answer) |
+| Q3 | Which of these places in [study area] do you visit most often? | List of about 10-15 public places chosen from the desk list (each one must be checked in the census) / Other |
+| Q4 | Is there an AED at that place that the public could use? | Yes / No / Not sure |
+| Q5 | (Only if Q4 = Yes) Where exactly is it? | Entrance or lobby / near restrooms / front desk / fitness area / outside wall cabinet / other (type) / I don't know exactly |
+| Q6 | How confident are you that you could find an AED within 2 minutes if someone collapsed near you in [study area]? | 1 (not at all) to 5 (very) |
+| Q7 | If a stranger near you collapsed and was not breathing normally, and an AED was nearby, how likely is it that you would get it and use it? | 1 (very unlikely) to 5 (very likely) |
+| Q8 | What would be the main reason you might NOT use an AED? | Afraid of hurting the person / not sure how to use it / would not know where to find one / worried about legal trouble / I would use one / other |
+| Q9 | Have you ever had CPR or AED training? | Yes, in the last 2 years / Yes, more than 2 years ago / No |
+| Q10 | True or false: you need formal training to use an AED. | True / False / Not sure (correct: False) |
+| Q11 | True or false: an AED only shocks if the person's heart rhythm needs a shock. | True / False / Not sure (correct: True) |
+| End | Education screen: recognize cardiac arrest, call 911, start hands-only CPR, use the nearest AED (Section 5) | "I have read this" (counted for Section 5) |
+
+**Scoring awareness (H2, Agent A's item a).** Q4 and Q5 are scored **after the census is complete**, against the census record for the place chosen in Q3:
+- If the census found an AED at that place: **correct** = Q4 "Yes" and Q5 matches the census Exact_spot.
+- If the census found no public AED there: **correct** = Q4 "No".
+- "Not sure" or "I don't know exactly" = not correct (the person does not know).
+- Q3 "Other" cannot be checked; those respondents are left out of H2 only, and the number left out is reported.
+
+**Consent page wording (adults and teens).**
+> We are a team of high school students doing a HOSA community health research project about public AEDs (automated external defibrillators) in [study area]. If you agree, you will answer about 12 multiple-choice questions, which takes about 4 minutes. Taking part is completely voluntary. You may skip any question and stop at any time. We do not ask for your name, email, address, or any information that identifies you, so your answers are anonymous. Results will only be reported as group totals on a research poster and in a summary shared with local public-safety agencies. There are no known risks. At the end you will see a short guide on how to help someone whose heart has stopped. Questions? Contact the research team at [team contact address, added on the live form only, never in this repository].
+> - I am 13 or older, I have read this information, and I agree to take part.
+> - I do not agree. (ends the survey)
+
+**Parent or guardian permission wording (ages 13-17).**
+> Your teen has been invited to take an anonymous 4-minute survey for a high school HOSA research project about public AEDs. It asks about AED awareness, willingness to use an AED, and CPR training. It does not ask for names or any identifying information, and your teen may stop at any time. Results are reported only as group totals.
+> - I am the parent or guardian of this participant, and I give permission for them to take part.
+> - I do not give permission. (ends the survey)
+
+For in-person recruitment of 13-17 year olds, the parent or guardian completes this page in person, or the teen brings a signed paper permission slip with the same wording. Slips are stored separately from answers and are never linked to them.
+
+### 3.4 Optional community partners
+
+The study does **not** depend on any partner (Section 9). Partners can add data and receive the results.
+
+| Partner (public offices) | What to ask for | How to contact |
+|---|---|---|
+| Local fire rescue (city and/or county) | Any public AED registry for the study area; typical EMS response time; whether outdoor AED cabinets use 911 codes; interest in the results | Official public contact form or main office email on the agency website |
+| City or county parks and recreation | List of park AEDs and cabinet type | Same |
+| Public library system / recreation centers | Confirm AED location and hours; permission to post the survey QR code | Branch or center manager, in person or by phone |
+| Community and neighborhood associations | Permission to share the survey link | Group administrator |
+| Local CPR training providers (e.g., American Heart Association, Red Cross chapters) | Free CPR/AED class information to include on the education screen | Website contact form |
+
+**Email template (one member sends; formal tone).**
+> Subject: High school HOSA research project on public AED access in [study area]
+> Hello, we are a team of high school HOSA students studying how easily residents of [study area] could reach a public AED during the day and at night. We would be grateful for [the specific request]. We will share our final map and findings with your office in January 2027. Thank you for your time. [Team contact address; sender's first name only]
+
+Florida's public records law also allows anyone to request public records from government agencies. This is an option for registry or response-time data, but replies may arrive after the deadline.
+
+### 3.5 Ethics: consent, anonymity, data storage, and fieldwork safety
+
+- **Consent.** Every participant sees the consent page first. Ages 13-17 also need parent or guardian permission (Section 3.3). This follows the HOSA requirement that the team obtain informed consent from any participants and follow ethical research practices.
+- **Anonymity.** No names, emails, addresses, phone numbers, or exact home locations are collected. Results are reported only as group totals. No individual answer is quoted in a way that could identify a person.
+- **Data storage.** Survey responses stay in the Google Form's response sheet inside a Google Drive folder shared **only with the four team members**. **Raw survey data and consent records are never committed to this public repository.** Only aggregated results (percentages, counts, maps) may be added here. Paper permission slips are kept by the Survey Lead in a sealed envelope, separate from answers. Raw responses and slips are deleted or shredded after the competition season ends.
+- **Census data.** The census records buildings and devices, not people, so it involves no human subjects. Business names and addresses are public information.
+- **Fieldwork safety.** Work in pairs, in daylight, in public areas, and tell a parent or guardian the route beforehand. Never enter staff-only areas, never open AED cabinets, and leave politely if asked.
+
+<!-- NOTE for the team (from Agent B): the team constraint says "no advisor." Our earlier reading of the 2026-27 Research Poster guidelines and the HOSA FAQ suggested that the chapter advisor reviews the research design and consent process. Please check the official guidelines PDF. If that is required, a quick advisor look at Sections 3.3 and 3.5 is enough and changes nothing else. -->
 
 ## 4. Analysis Framework
 
-TODO (Agent B): day vs. night coverage calculation in Google My Maps / Sheets; survey statistics (e.g., proportions with 95% confidence intervals, chi-square tests for H3 and H4); tool for each step.
+All analysis uses free tools: **Google Sheets** for the numbers and **Google My Maps** for the maps. No coding is required.
+
+### 4.1 Coverage: day vs. night (RQ1, H1)
+
+**Why a grid of points.** Google My Maps cannot draw exact 100 m circles or measure the overlap between them. Instead, the team covers the study area with evenly spaced points and checks, for each point, whether an accessible AED is within 100 m. Coverage is the share of points that pass. This works the same way as measuring the area inside the circles, and it can be done entirely in Sheets.
+
+**Step 1. Make the grid (sheet "Grid").** Use one point every **100 m**. Each point stands for 1 hectare (100 m x 100 m, about 0.0039 sq mi), so a 2-3 sq mi area has about 520-780 points.
+- Latitude step = 100 / 111,000 = **0.000901** degrees.
+- Longitude step = 100 / (111,000 x cos(latitude)) = about **0.00102** degrees in Tampa (latitude about 28 degrees N).
+- In one cell, with the SW corner in cells K1 (latitude) and K2 (longitude) and the number of rows/columns of points in K3 and K4:
+  `=ARRAYFORMULA(SPLIT(FLATTEN(SEQUENCE(K3,1,K1,0.000901)&","&SEQUENCE(1,K4,K2,0.00102)),","))`
+  This lists every latitude/longitude pair. Copy it and paste as values. K3 = ROUNDUP((NE latitude - SW latitude) / 0.000901) + 1, and K4 is calculated the same way using longitude.
+- Columns: A Point_ID, B Lat, C Lon, D Inside (1 = inside the study area and on land, 0 = outside the boundary or in a lake or pond). With a rectangular boundary, every point is inside. Otherwise, import the grid into My Maps, see which points fall outside or in water, and set those to 0.
+
+**Step 2. Distance to the nearest accessible AED.** In the census sheet, create named ranges (Data > Named ranges) for the latitude column (`AED_LAT`), longitude column (`AED_LON`), Open_Tue_12PM (`AED_DAY`) and Open_Tue_10PM (`AED_NIGHT`). Then, in Grid row 2:
+- E2 (distance in meters, daytime):
+  `=ARRAYFORMULA(IFERROR(MIN(FILTER(SQRT(((AED_LON-C2)*111000*COS(RADIANS(B2)))^2+((AED_LAT-B2)*111000)^2),AED_DAY=1)),99999))`
+- F2 (covered in the day): `=IF(E2<=100,1,0)`
+- G2 and H2: the same two formulas with `AED_NIGHT` in place of `AED_DAY`.
+- Fill down to the last point. The formula uses a flat-map distance, which is accurate to within about 1% at these short distances.
+
+**Step 3. Coverage numbers.**
+- Daytime coverage (%) = `=AVERAGEIFS(F2:F,D2:D,1)`. Nighttime coverage (%) = `=AVERAGEIFS(H2:H,D2:D,1)`.
+- Covered area (sq mi) = number of covered inside points x 0.003861.
+- **H1 result** = daytime coverage minus nighttime coverage, in percentage points. The census is a complete count of the study area, not a sample, so no significance test is needed. The difference is the measured difference under the stated rules (100 m, posted hours).
+
+**Step 4. Second measure: public places covered.** Apply the same distance formula to the Places_checked sheet (Section 3.2). Report how many public places have an accessible AED within 100 m during the day vs. at night (for example, "18 of 40 places by day, 6 of 40 at night"). This shows who is affected, not only land area, which matters because much of a suburban area is homes, roads, and water.
+
+**Step 5. Sensitivity checks (report alongside the main result).**
+- S1: Night coverage **without** code-locked (911) cabinets.
+- S2: Coverage at **200 m** (about a 5.5-minute round trip at walking pace), a looser standard.
+- S3: Coverage **without** AEDs whose hours were "unconfirmed".
+
+**Step 6. Maps (Google My Maps).** Import the Grid sheet twice (layer "Day" and layer "Night"), styling points by the covered column (green = covered, red = not covered). Add the AED layer from the census sheet and the boundary polygon. My Maps imports up to about 2,000 rows per layer, which is enough for this grid.
+
+**Step 7. Top-5 placement map (Section 5).** Make a Candidates sheet listing public sites where a 24/7 outdoor AED could reasonably go, for example parks, fire stations, 24-hour stores, gas stations, transit stops, and library or recreation-center exteriors. Work in a copy of the census sheet (sheet "Scenario"), so the real census data never changes. For each candidate:
+- Gain = the number of inside grid points that are **not covered at night** and lie within 100 m of the candidate:
+  `=SUMPRODUCT((Grid!D2:D=1)*(Grid!H2:H=0)*(SQRT(((Grid!C2:C-C2)*111000*COS(RADIANS(B2)))^2+((Grid!B2:B-B2)*111000)^2)<=100))` (candidate latitude in B2, longitude in C2).
+- Choose the candidate with the largest gain. Add it to the Scenario sheet as a 24/7 AED, recompute night coverage, recompute every candidate's gain, and choose again. Repeat until 5 are chosen.
+
+  Recomputing after each choice stops two picks from covering the same gap twice. This is the step-by-step ("greedy") version of the ranking rule in Section 5.
+- Report night coverage before the new AEDs and after each one (1, 2, ... 5).
+
+### 4.2 Survey statistics (RQ2-RQ4, H2-H4)
+
+**Cleaning (report each count).** Remove responses that did not consent, answered "No" to Q2, or are ages 13-17 without parent permission. Remove exact duplicates submitted within the same minute. Final n = the number left.
+
+**Derived yes/no variables (new columns).**
+- Adolescent = Q1 is 13-17; Adult = any other age group.
+- Correct_location = scored against the census as defined in Section 3.3 (blank if Q3 = "Other").
+- Willing = Q7 is 4 or 5; Not willing = 1-3.
+- Trained = Q9 is either "Yes" answer; Untrained = "No".
+
+**H2 (awareness).** p = share with Correct_location = yes, among scorable respondents.
+- 95% confidence interval: `p ± 1.96*SQRT(p*(1-p)/n)`.
+- H2 is supported if the **upper** end of the interval is below 50%.
+
+**H3 (training and willingness)** and **H4 (age and awareness).** Build a 2 x 2 table with `COUNTIFS`:
+- H3: Trained/Untrained x Willing/Not willing.
+- H4: Adolescent/Adult x Correct/Not correct.
+- Expected count for each cell = (row total x column total) / grand total.
+- p-value = `=CHISQ.TEST(observed_range, expected_range)`. Use alpha = 0.05.
+- A hypothesis is supported only if p < 0.05 **and** the percentages differ in the predicted direction (trained more willing; adolescents less aware).
+- If any expected count is below 5, use Fisher's exact test with a free online 2 x 2 calculator instead, and say so in Methods.
+- Also report the plain percentages for each group. Judges read percentages faster than p-values.
+
+**Descriptive results (no test needed).**
+- Q6: average confidence.
+- Q8: the most common barriers to using an AED.
+- Q10-Q11: the percent answering correctly.
+- How many respondents viewed the education screen (for Section 5).
+
+**Optional combined number (simple, clearly labeled).**
+- Bystander-ready night coverage ≈ night coverage x share Correct_location x share Willing.
+- This is a rough estimate that assumes the three parts are independent. It turns the whole study into one headline number, for example: *"At night, only about X% of the area is both covered and likely to be served by a bystander who knows where the AED is and would use it."*
+
+**Optional registry check.** Report the share of AEDs found in the census that appear in the PulsePoint AED app, and any registered AEDs that could not be found.
+
+### 4.3 Errors and biases to report in Methods
+
+1. The census may miss AEDs kept out of public view.
+2. Posted hours may differ from real access.
+3. Straight-line distance understates real walking distance (walls, fences, doors, stairs). The 100 m rule is therefore generous, and true coverage is likely lower.
+4. Online and in-person recruitment reaches people who choose to answer (self-selection). Health-minded people may be over-represented.
+5. Survey answers are self-reported. Willingness to act may be higher than real behavior.
+6. Results describe one study area and may not apply elsewhere.
+
+### 4.4 Tools and owners
+
+| Step | Tool | Output | Owner (Section 7) |
+|---|---|---|---|
+| Grid, distances, coverage, sensitivity checks | Google Sheets | Day/night coverage %, covered sq mi, places covered | Mapping Lead |
+| Day/night maps, top-5 map | Google My Maps | Map images for the poster | Mapping Lead |
+| Top-5 greedy selection | Google Sheets (Scenario and Candidates sheets) | 5 sites + coverage gain table | Mapping Lead with Analysis Lead |
+| Survey cleaning and scoring | Google Sheets | Clean dataset, Correct_location column | Survey Lead |
+| Confidence intervals, chi-square tests | Google Sheets (`CHISQ.TEST`); online Fisher calculator if needed | Statistics table | Analysis and Poster Lead |
+| Charts | Google Sheets charts | Bar charts for H2-H4 | Analysis and Poster Lead |
+
+**Planned figures (2-5 images in total; see the NOTE in Section 8):**
+1. Day vs. night coverage map (side by side, as one image).
+2. Survey bar chart: awareness and willingness by age group and by training.
+3. Top-5 placement map with the coverage-gain table.
 
 ## 5. Community Impact and Recommendation
 
 **Product returned to the community.**
 1. **Coverage map:** every public AED in the study area, with 100 m retrieval circles, shown for daytime and nighttime.
 2. **Top-5 placement map:** the five locations where a new 24/7 accessible AED (for example, an outdoor cabinet) would cover the most currently uncovered area at night. Chosen by a transparent rule: rank candidate public sites by the uncovered nighttime area within 100 m.
+
+<!-- NOTE from Agent B: Section 4.1 Step 7 implements this rule step by step (pick the best site, count its area as covered, then re-rank). A one-time ranking could pick two neighboring sites that cover the same gap. Please confirm you agree with the step-by-step version. -->
 3. **One-page brief:** key findings, the two maps, and three plain-language recommendations.
 
 **Who receives it.** The local fire department, the city or county emergency management office, and any participating community organizations. Delivery by email with the brief attached, and an offer to present in person.
@@ -86,6 +345,15 @@ Hard deadline: the finished poster PDF is complete by **January 23, 2027**.
 | Jan 15-20 | Poster drafting (48" x 36" landscape); abstract and conclusions | Full draft reviewed by all 4 members |
 | Jan 21-23 | Final revisions; export single PDF; presentation practice | Final PDF approved by Jan 23 |
 
+<!-- NOTE from Agent B for Agent C (Section 6 review):
+1. Upload date: please confirm whether Jan 23 is the date the poster PDF must be uploaded or the date of the competition itself. If the competition is Jan 23, the PDF upload is probably earlier (the team previously assumed about Jan 8). In that case, move analysis to Jan 4-6 and poster drafting to Jan 6-8.
+2. Dependency: survey question Q3 uses the list of public places from the census desk list (Section 3.2 Step 1). The desk list must be finished Dec 9-13, before the survey launches.
+3. Partner emails (Section 3.4) should go out Dec 9-13, not Jan 4-9, so replies can arrive before analysis. Jan 4-9 can be the follow-up with interim findings.
+4. Survey scoring (Section 3.3) needs the finished census, so "census complete by Jan 3" is a hard milestone.
+5. Night access is taken from posted hours (Section 3.2 Step 3). No night fieldwork is needed.
+6. Add at least two full run-throughs of the 5-minute Round Two talk before the event, with every member speaking.
+-->
+
 ## 7. Team Framework
 
 | Role | Main responsibilities |
@@ -98,6 +366,17 @@ Hard deadline: the finished poster PDF is complete by **January 23, 2027**.
 **Shared duties.** All members walk census routes in pairs and help recruit survey respondents.
 **Check-ins.** A short weekly check-in (in person or online). Each lead reports progress against Section 6.
 **Decisions.** Changes to the research question or methods require agreement of all four members and are recorded in this file through a pull request.
+
+<!-- NOTE from Agent B for Agent C (Section 7 review):
+1. Add owners for the following:
+   - Partner emails (Section 3.4): suggest the Census Lead.
+   - Consent and permission records: Survey Lead.
+   - Raw survey data security (Section 3.5): Survey Lead.
+   - Census 20% re-check: a pair that did not do the first check.
+2. Section 4.4 lists an owner for each analysis step; please keep the two tables consistent.
+3. During Dec 14 - Jan 20, suggest two short check-ins per week instead of one.
+4. Every member should have a speaking part in the Round Two presentation, and practice it.
+-->
 
 ## 8. Poster Mapping
 
@@ -115,6 +394,13 @@ Hard deadline: the finished poster PDF is complete by **January 23, 2027**.
 
 **Layout.** Three columns, landscape, 48" x 36". The day vs. night coverage map is the central visual. Text in bullet points, readable from about 3 feet.
 
+<!-- NOTE from Agent B (please verify each point against the official 2026-27 guidelines PDF):
+1. Images: our earlier reading of the rubric was that the Images item needs 2-5 images; posters with 0-1 or 6 or more score 0 for that item, and logos count as images. Section 4.4 plans 3 figures, which leaves room for at most 2 logos.
+2. Minimum text sizes from the same reading: title about 65 pt, headings about 48 pt, body about 24 pt; avoid a dark background.
+3. The Methods section should include all five parts: target population, how data were collected, how they were analyzed, how results are shared (Section 5), and errors/biases (Section 4.3).
+4. Check the HOSA General Rules and Regulations on AI use. If AI assistance must be cited, add it to References or Acknowledgements.
+-->
+
 ## 9. Risks and Fallbacks
 
 | Risk | Fallback |
@@ -125,6 +411,17 @@ Hard deadline: the finished poster PDF is complete by **January 23, 2027**.
 | Study area too large to walk in time | Reduce to a smaller, clearly bounded area (about 1-2 sq mi) and state the boundary in Methods. |
 | Minors without parental consent | Exclude those responses; consent page requires parental confirmation for ages 13-17. |
 | Schedule slip | Winter break carries most fieldwork; the Jan 21-23 window is buffer for final fixes. Official HOSA upload deadline remains May 15, 2027. |
+
+<!-- NOTE from Agent B for Agent C (Section 9 review). Suggested additional rows:
+| Fieldwork safety | Pairs, daylight, public areas only; tell a parent the route; never open AED cabinets (Section 3.5). |
+| Recruiting at school or at events without permission | Get the school's or organizer's permission first; otherwise use online recruitment only. |
+| Very few AEDs found | Still a valid result (low coverage is a finding). Report the count and the places checked. |
+| Many respondents choose "Other" in Q3 | Expand the Q3 list after the first 30 responses; report how many answers could not be scored. |
+| Unclear access (code-locked cabinets, unconfirmed hours) | Use the accessibility rules in Section 3.2 and report sensitivity checks S1 and S3 (Section 4.1). |
+| Small groups make chi-square unreliable | Use Fisher's exact test (Section 4.2). |
+Also, the "Extend collection to Jan 12" fallback overlaps the Jan 10-14 analysis window. Suggest Jan 10 at the latest, with analysis starting the same day.
+The May 15, 2027 deadline is for the international level; the Jan 23 team deadline is what this plan is built around.
+-->
 
 ---
 
