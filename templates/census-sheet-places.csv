@@ -1,0 +1,3 @@
+Site_name,Site_type,Latitude,Longitude,AED_found,Survey_place
+EXAMPLE Community Center (not real),recreation,28.1045,-82.3949,yes,yes
+EXAMPLE Gas Station (not real),gas or 24-hour store,28.1060,-82.3935,no,no
