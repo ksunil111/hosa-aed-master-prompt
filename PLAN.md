@@ -447,7 +447,7 @@ Every member also prepares to answer judges' questions on any part, because judg
 | Small groups make chi-square unreliable | Use Fisher's exact test (Section 4.2). | Analysis and Poster Lead |
 | Data loss or accidental edits | Keep everything in the shared Drive folder. Make a dated copy of each sheet at every check-in. Type paper surveys into the form the same day. | Survey Lead and Census Lead |
 | Poster PDF problems (wrong size, file too large, missing fonts) | Export a test PDF on January 18 and check its page size, file size, and text. Upload on January 22, not on the deadline day. | Analysis and Poster Lead |
-| Rules on using AI | Check the HOSA General Rules and Regulations. If AI assistance must be disclosed, add it to References or Acknowledgements. | Analysis and Poster Lead |
+| Rules on using AI | Check the HOSA General Rules and Regulations. If AI assistance must be disclosed, add it to Acknowledgements (Section 8). | Analysis and Poster Lead |
 | Schedule slip | Use the buffer days (Jan 2-3 and Jan 23). The Introduction and Methods are drafted early (December 14-20). If time is short, drop the optional parts first: the combined number, the registry check, and check S2. | All |
 
 The May 15, 2027 date in MASTER-PROMPT.md Part 1 is the international-level (ILC) upload deadline. This plan is built around the January 23, 2027 regional deadline.
