@@ -18,7 +18,7 @@ A single file, PLAN.md, containing these sections in order:
    - Ethics: consent, anonymity, data storage.
 4. **Analysis Framework.** Coverage calculations (day vs. night), survey statistics, and the tool for each (Google Sheets, Google My Maps).
 5. **Community Impact and Recommendation.** How results are returned to the community (top-5 AED placement map, presentation to fire department or city).
-6. **Timeline.** Week-by-week from December 2026 to the May 15, 2027 upload deadline, with milestones.
+6. **Timeline.** Week-by-week from December 5, 2026 to January 23, 2027 (team deadline for the finished poster), with milestones.
 7. **Team Framework.** Roles for all 4 members, ownership of each task, and check-in points.
 8. **Poster Mapping.** How each plan section becomes a poster section (Title, Abstract, Introduction, Methods, Results, Conclusions, References), to the 48" x 36" format.
 9. **Risks and Fallbacks.** Including no response from county EMS, low survey response, and restricted building access.

@@ -71,20 +71,20 @@ TODO (Agent B): day vs. night coverage calculation in Google My Maps / Sheets; s
 
 **What counts as impact on the poster.** Number of AEDs mapped, coverage gap identified, number of residents surveyed and educated, and the recommendation delivered (with any response from the agency acknowledged on the poster, as the guidelines allow).
 
-## 6. Timeline (December 2026 - May 15, 2027)
+## 6. Timeline (December 5, 2026 - January 23, 2027)
+
+Hard deadline: the finished poster PDF is complete by **January 23, 2027**.
 
 | Dates | Milestone | Done when |
 |---|---|---|
-| Dec 7-13 | Finalize PLAN.md; choose study area | Both agents' pull requests merged; area boundary drawn |
-| Dec 14-20 | Build census data sheet and My Maps layer; draft survey and consent | Sheet and survey ready for team review |
-| Dec 21 - Jan 3 | Winter break: AED census begins (walk area in pairs) | At least 50% of area walked |
-| Jan 4-17 | Finish census; launch survey | All AEDs logged with hours; survey live |
-| Jan 18 - Feb 14 | Survey collection (in person + online) | About 150 responses |
-| Feb 15-28 | Contact fire department / city with interim findings | Email sent; response logged |
-| Mar 1-21 | Analysis: day/night coverage, survey statistics, top-5 map | All figures and tables final |
-| Mar 22 - Apr 11 | Poster drafting (48" x 36" landscape) | Full draft reviewed by all 4 members |
-| Apr 12 - May 2 | Revisions; abstract and conclusions polished; presentation practice | Final PDF approved |
-| By May 8 | Upload single PDF to HOSA Digital Upload System | Confirmation received (one week before the May 15 deadline) |
+| Dec 5-8 | Finalize PLAN.md (Sections 3-4 by Agent B); choose study area | All sections merged; area boundary drawn |
+| Dec 9-13 | Build census data sheet and My Maps layer; finalize survey and consent | Survey link tested by all 4 members |
+| Dec 14-20 | Launch survey; AED census begins (walk area in pairs) | Survey live; at least 50% of area walked |
+| Dec 21 - Jan 3 | Winter break: finish census; heavy survey collection (in person + online) | All AEDs logged with hours; 100+ responses |
+| Jan 4-9 | Close survey; contact fire department / city with interim findings | About 150 responses; email sent |
+| Jan 10-14 | Analysis: day/night coverage, survey statistics, top-5 map | All figures and tables final |
+| Jan 15-20 | Poster drafting (48" x 36" landscape); abstract and conclusions | Full draft reviewed by all 4 members |
+| Jan 21-23 | Final revisions; export single PDF; presentation practice | Final PDF approved by Jan 23 |
 
 ## 7. Team Framework
 
@@ -120,11 +120,11 @@ TODO (Agent B): day vs. night coverage calculation in Google My Maps / Sheets; s
 | Risk | Fallback |
 |---|---|
 | County EMS does not share cardiac arrest or response-time data | Not required. The core study uses only census and survey data. Cite published survival figures instead. |
-| Low survey response | Extend collection by two weeks; add in-person collection at community events (with organizer permission); minimum usable n = 100. |
+| Low survey response | Extend collection to Jan 12 and shorten analysis; add in-person collection at community events (with organizer permission); minimum usable n = 100. |
 | Building staff refuse to confirm AED location or hours | Record as "unconfirmed"; use posted hours; report the count of unconfirmed AEDs as a finding about access. |
 | Study area too large to walk in time | Reduce to a smaller, clearly bounded area (about 1-2 sq mi) and state the boundary in Methods. |
 | Minors without parental consent | Exclude those responses; consent page requires parental confirmation for ages 13-17. |
-| Schedule slip | Upload target is May 8, leaving one week of buffer before the May 15 deadline. |
+| Schedule slip | Winter break carries most fieldwork; the Jan 21-23 window is buffer for final fixes. Official HOSA upload deadline remains May 15, 2027. |
 
 ---
 
