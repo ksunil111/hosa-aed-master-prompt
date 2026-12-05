@@ -3,7 +3,7 @@
 This repo holds the master prompt for a 4-member HOSA Research Poster 2026-27 team: "The 3-Minute Map" (public AED accessibility and bystander readiness, Tampa Bay, Florida).
 
 ## Rules
-- The single deliverable is MASTER-PROMPT.md. Improve it; do not split it into many files.
+- MASTER-PROMPT.md is the source of all context. The working deliverable is PLAN.md, built by following KICKOFF-PROMPT.md.
 - Part 2 (CURRENT VERSION) is the plan. Parts 3-5 are older, more complex background.
 - Team constraints: no advisor, no lab or equipment, no physical product, community-based, in-person and online data collection both fine.
 - Originality: follow ONLY the HOSA rule ("conduct their own research and not simply summarize someone else's"). Impact and relevance matter more than novelty.
@@ -16,5 +16,4 @@ This repo holds the master prompt for a 4-member HOSA Research Poster 2026-27 te
 - Note who owns which section in OWNERS below to avoid conflicts.
 
 ## OWNERS
-- Parts 1-2 (rules + current plan): Karthivelan
-- Survey + methods details: Dishen
+- See the section ownership in KICKOFF-PROMPT.md (Agent A and Agent B).

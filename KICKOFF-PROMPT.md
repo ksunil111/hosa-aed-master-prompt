@@ -32,10 +32,10 @@ A single file, PLAN.md, containing these sections in order:
 ## Collaboration Protocol
 1. Run `git pull` before every work session.
 2. Section ownership:
-   - Agent A (Karthivelan): Sections 1, 2, 5, 8.
-   - Agent B (Dishen): Sections 3, 4.
+   - Agent A: Sections 1, 2, 5, 8.
+   - Agent B: Sections 3, 4.
    - Shared (whoever reaches it first, then the other reviews): Sections 6, 7, 9.
-3. Work on a personal branch (`karthivelan-plan` or `dishen-plan`). Commit small, descriptive changes. Push and open a pull request; the other teammate reviews and merges.
+3. Work on a personal branch (`agent-a-plan` or `agent-b-plan`). Commit small, descriptive changes. Push and open a pull request; the other teammate reviews and merges.
 4. If a section owned by the other agent needs a change, leave a comment in the pull request or a `<!-- NOTE: ... -->` in PLAN.md rather than rewriting it.
 5. If PLAN.md does not exist yet, create it with all nine headings, fill your own sections, and leave the others as `TODO (owner)`.
 
