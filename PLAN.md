@@ -10,10 +10,10 @@ HOSA Research Poster 2026-27 · Working plan built by three agents (see KICKOFF-
 | 3. Community Research Design | Agent B | Approved |
 | 4. Analysis Framework | Agent B | Approved |
 | 5. Community Impact and Recommendation | Agent A | Final |
-| 6. Timeline | Agent C (drafted by A) | Draft; Agent B review NOTEs inside |
-| 7. Team Framework | Agent C (drafted by A) | Draft; Agent B review NOTEs inside |
+| 6. Timeline | Agent C | Draft for review (Agent B NOTEs resolved) |
+| 7. Team Framework | Agent C | Draft for review (Agent B NOTEs resolved) |
 | 8. Poster Mapping | Agent A | Final |
-| 9. Risks and Fallbacks | Agent C (drafted by A) | Draft; Agent B review NOTEs inside |
+| 9. Risks and Fallbacks | Agent C | Draft for review (Agent B NOTEs resolved) |
 
 ---
 
@@ -329,51 +329,77 @@ All analysis uses free tools: **Google Sheets** for the numbers and **Google My 
 
 ## 6. Timeline (December 5, 2026 - January 23, 2027)
 
-Hard deadline: the finished poster PDF is complete by **January 23, 2027**.
+**Deadline.** The team's records list **Saturday, January 23, 2027** as the regional deadline for uploading the poster PDF. This plan uploads one day early, on **Friday, January 22**, and keeps January 23 as a buffer. The exact date, upload portal, and file rules must be confirmed with the chapter advisor by December 8 (milestone M1; see Section 3.5). If the real upload date is earlier, use Plan B below.
 
-| Dates | Milestone | Done when |
-|---|---|---|
-| Dec 5-8 | Finalize PLAN.md (Sections 3-4 by Agent B); choose study area | All sections merged; area boundary drawn |
-| Dec 9-13 | Build census data sheet and My Maps layer; finalize survey and consent | Survey link tested by all 4 members |
-| Dec 14-20 | Launch survey; AED census begins (walk area in pairs) | Survey live; at least 50% of area walked |
-| Dec 21 - Jan 3 | Winter break: finish census; heavy survey collection (in person + online) | All AEDs logged with hours; 100+ responses |
-| Jan 4-9 | Close survey; contact fire department / city with interim findings | About 150 responses; email sent |
-| Jan 10-14 | Analysis: day/night coverage, survey statistics, top-5 map | All figures and tables final |
-| Jan 15-20 | Poster drafting (48" x 36" landscape); abstract and conclusions | Full draft reviewed by all 4 members |
-| Jan 21-23 | Final revisions; export single PDF; presentation practice | Final PDF approved by Jan 23 |
+**Working assumptions** (each member confirms or corrects these at the first check-in):
+- Winter break runs about **December 21 - January 1**, and school resumes about January 4. Check the school calendar.
+- No team work on **December 24, 25, 31, or January 1**. Each member lists any travel or unavailable dates by December 8.
+- Time per member: about 1 hour on school days, 3-4 hours on weekend days, and about 3 hours on break workdays.
+- **Holiday hours.** Many places change their hours between December 24 and January 1. The census records each site's **regular** posted hours, not holiday hours (Section 3.2, Step 3).
+- **Schools and government offices close over the break.** Their AEDs are checked during December 14-20, by front office visit after classes, by phone, or from the website.
 
-<!-- NOTE from Agent B for Agent C (Section 6 review):
-1. Upload date: please confirm whether Jan 23 is the date the poster PDF must be uploaded or the date of the competition itself. If the competition is Jan 23, the PDF upload is probably earlier (the team previously assumed about Jan 8). In that case, move analysis to Jan 4-6 and poster drafting to Jan 6-8.
-2. Dependency: survey question Q3 uses the list of public places from the census desk list (Section 3.2 Step 1). The desk list must be finished Dec 9-13, before the survey launches.
-3. Partner emails (Section 3.4) should go out Dec 9-13, not Jan 4-9, so replies can arrive before analysis. Jan 4-9 can be the follow-up with interim findings.
-4. Survey scoring (Section 3.3) needs the finished census, so "census complete by Jan 3" is a hard milestone.
-5. Night access is taken from posted hours (Section 3.2 Step 3). No night fieldwork is needed.
-6. Add at least two full run-throughs of the 5-minute Round Two talk before the event, with every member speaking.
--->
+| Dates | Main work | Lead(s) | Milestone (done when) |
+|---|---|---|---|
+| Sat Dec 5 - Tue Dec 8 | Merge Sections 3-4 and this section. Choose the study area (Section 3.1). Assign the four roles (in the team chat, not in this repo). Confirm the upload date and rules with the chapter advisor (Section 3.5). Create the shared Drive folder and task tracker. | All | **M1 (Dec 8):** boundary drawn in My Maps; deadline confirmed; roles assigned |
+| Wed Dec 9 - Sun Dec 13 | Finish the census desk list and pick the 10-15 Q3 places. Build the census sheet and Places_checked sheet. Build the survey in Google Forms; pilot it with 3-5 people and delete the pilot answers. Send partner emails (Section 3.4). Build the grid and distance formulas on 3 made-up AEDs. | Census, Survey, Mapping | **M2 (Dec 13):** survey link tested by all 4 members; partner emails sent; formulas work on test data |
+| Mon Dec 14 - Sun Dec 20 | Survey goes live online (Mon Dec 14). Check schools and government buildings first (they close over the break). Census weekend on Dec 19-20. Draft the poster Introduction and Methods text, which do not depend on results. | All; Analysis/Poster for drafts | **M3 (Dec 20):** at least 50% of desk-list sites checked, including every school and government building; 30+ responses |
+| Mon Dec 21 - Wed Dec 23 | Census of the remaining sites. In-person survey at public places with the manager's or organizer's permission. Start the 20% re-check. | Census, Survey | **M4 (Dec 23):** 80%+ of sites checked; 60+ responses |
+| Thu Dec 24 - Sun Dec 27 | Holiday. Optional: share the survey link online only. | - | - |
+| Mon Dec 28 - Wed Dec 30 | Finish the census and the 20% re-check. Enter real AEDs into the coverage sheet as they come in. Set up the 48" x 36" poster template. | Census, Mapping, Analysis/Poster | **M5 (Dec 30):** census complete (hard milestone; survey scoring depends on it) |
+| Thu Dec 31 - Fri Jan 1 | Holiday. | - | - |
+| Sat Jan 2 - Sun Jan 3 | Buffer: fill census gaps and make a survey push. | All | **M6 (Jan 3):** census locked; 100+ responses |
+| Mon Jan 4 - Fri Jan 8 | Survey closes Fri Jan 8 at 11:59 PM (extension only to Sun Jan 10 if n < 100). Day/night coverage, places covered and sensitivity checks S1-S3. Follow-up email to partners with interim coverage numbers (Tue Jan 5). | Mapping, Survey, Census | **M7 (Jan 8):** survey closed (target 150); coverage numbers final |
+| Sat Jan 9 - Wed Jan 13 | Clean and score the survey. Run confidence intervals, chi-square or Fisher tests, and charts. Run the step-by-step top-5 selection. | Survey, Analysis/Poster, Mapping | **M8 (Jan 13):** all figures and tables final |
+| Thu Jan 14 - Sun Jan 17 | Full poster draft: Results, Conclusions, Abstract (written last), References, Acknowledgements. | All; assembled by Analysis/Poster | **M9 (Jan 17):** full draft in the shared folder |
+| Mon Jan 18 - Thu Jan 21 | All 4 members review the draft (comments by Jan 18). Revise and proofread. Check it against the rubric and format rules (one PDF, 48" x 36" landscape, image count, text size). Export a test PDF on Jan 18. Presentation run-throughs on **Tue Jan 19** and **Thu Jan 21**, with every member speaking. | All | **M10 (Jan 21):** final PDF approved by all 4 |
+| Fri Jan 22 | Upload the PDF and save a screenshot of the confirmation. | Analysis/Poster (backup: Survey) | **M11 (Jan 22):** uploaded |
+| Sat Jan 23 | Deadline. Buffer only. | - | - |
+
+**Plan B: the upload is due earlier (for example, about January 8).** Decide by December 8.
+- Shrink the study area to 1-2 sq mi now and set the survey target to n = 100.
+- Census complete Dec 30 (unchanged). Survey closes Sun Jan 3.
+- Coverage numbers and survey statistics Jan 3-5; poster draft Jan 5-6; upload one day before the deadline.
+- Drop the optional parts first (the combined number and the registry check in Section 4.2, and check S2).
 
 ## 7. Team Framework
 
-| Role | Main responsibilities |
-|---|---|
-| Member 1: Census Lead | Plans walking routes, keeps the AED data sheet, verifies building hours |
-| Member 2: Mapping Lead | Builds coverage maps (day/night) and the top-5 placement map |
-| Member 3: Survey Lead | Writes the survey and consent pages, runs recruitment, tracks responses |
-| Member 4: Analysis and Poster Lead | Runs statistics, writes references (APA), designs the poster |
+Roles are numbered here. Names are assigned in the team chat, never in this public repository.
 
-**Shared duties.** All members walk census routes in pairs and help recruit survey respondents.
-**Check-ins.** A short weekly check-in (in person or online). Each lead reports progress against Section 6.
-**Decisions.** Changes to the research question or methods require agreement of all four members and are recorded in this file through a pull request.
+| Role | Main responsibilities | Also owns | Backup |
+|---|---|---|---|
+| Member 1: Census Lead | Desk list, walking routes, census data sheet and Places_checked sheet, building hours, Q3 place list (with the Survey Lead) | Partner emails and the January follow-up (Section 3.4) | Mapping Lead |
+| Member 2: Mapping Lead | Grid, distance formulas, day/night coverage, sensitivity checks, maps, top-5 selection (with the Analysis and Poster Lead) | Scheduling the 20% census re-check with a pair that did not do the first check | Census Lead |
+| Member 3: Survey Lead | Google Form, consent and parent permission pages, pilot, recruitment, response tracking, survey cleaning and scoring | Consent and permission records; security of raw survey data (Section 3.5) | Analysis and Poster Lead |
+| Member 4: Analysis and Poster Lead | Confidence intervals, chi-square and Fisher tests, charts, poster layout, references (APA), assembling the abstract | Final PDF check and upload (M11) | Survey Lead |
 
-<!-- NOTE from Agent B for Agent C (Section 7 review):
-1. Add owners for the following:
-   - Partner emails (Section 3.4): suggest the Census Lead.
-   - Consent and permission records: Survey Lead.
-   - Raw survey data security (Section 3.5): Survey Lead.
-   - Census 20% re-check: a pair that did not do the first check.
-2. Section 4.4 lists an owner for each analysis step; please keep the two tables consistent.
-3. During Dec 14 - Jan 20, suggest two short check-ins per week instead of one.
-4. Every member should have a speaking part in the Round Two presentation, and practice it.
--->
+These owners match the tools and owners table in Section 4.4.
+
+**Shared duties.** Everyone walks census routes in pairs and helps recruit survey respondents.
+
+**Poster writing split.**
+- Introduction: Analysis and Poster Lead.
+- Methods: Census Lead (census) and Survey Lead (survey).
+- Results: Mapping Lead (maps) and Analysis and Poster Lead (statistics).
+- Conclusions: drafted together, edited by the Analysis and Poster Lead.
+
+**Round Two speaking parts (5 minutes).**
+- Member 1: the problem and the study area.
+- Member 2: the coverage results and the maps.
+- Member 3: survey methods and results.
+- Member 4: conclusions and the recommendation.
+
+Every member also prepares to answer judges' questions on any part, because judges may ask anyone.
+
+**Check-ins.**
+- Kickoff on December 5-8.
+- From December 14 to January 21: two 15-minute check-ins a week (for example, Sunday and Wednesday evenings), online or in person.
+- Each lead reports what is done, what is next, and what is blocked, compared with the milestones in Section 6.
+
+**Task tracker.** A shared sheet in the team's Drive folder (task, owner, due date, status), updated before each check-in.
+
+**When something slips.** A missed milestone is raised at the next check-in, and the team agrees on a new date. If a lead is unavailable for more than 2 days, their backup takes over their tasks.
+
+**Decisions.** Changes to the research question or methods need agreement from all four members and are recorded in this file through a pull request.
 
 ## 8. Poster Mapping
 
@@ -399,32 +425,44 @@ Hard deadline: the finished poster PDF is complete by **January 23, 2027**.
 
 ## 9. Risks and Fallbacks
 
-| Risk | Fallback |
-|---|---|
-| County EMS does not share cardiac arrest or response-time data | Not required. The core study uses only census and survey data. Cite published survival figures instead. |
-| Low survey response | Extend collection to Jan 12 and shorten analysis; add in-person collection at community events (with organizer permission); minimum usable n = 100. |
-| Building staff refuse to confirm AED location or hours | Record as "unconfirmed"; use posted hours; report the count of unconfirmed AEDs as a finding about access. |
-| Study area too large to walk in time | Reduce to a smaller, clearly bounded area (about 1-2 sq mi) and state the boundary in Methods. |
-| Minors without parental consent | Exclude those responses; consent page requires parental confirmation for ages 13-17. |
-| Schedule slip | Winter break carries most fieldwork; the Jan 21-23 window is buffer for final fixes. Official HOSA upload deadline remains May 15, 2027. |
+| Risk | Fallback | Owner |
+|---|---|---|
+| The upload deadline is earlier than January 23 | Switch to Plan B (Section 6). Decide by December 8. | All |
+| Upload rules or the deadline for January 23 are unclear (Section 3.5: the guidelines point teams to their advisor for upload rules and deadlines) | Ask the chapter advisor by December 8 for the exact upload date, portal, and file rules. Advisor review of the research design is not required. | Analysis and Poster Lead |
+| County EMS does not share cardiac arrest or response-time data | Not required. The core study uses only census and survey data; cite published survival figures instead. | Census Lead |
+| Partners do not reply | Not required (Section 3.4). Send one follow-up on January 5. Acknowledge only organizations that took part. | Census Lead |
+| A member is away or sick during the break | Collect unavailable dates by December 8. The backup in Section 7 takes over. Census pairs are rescheduled into the Jan 2-3 buffer. | All |
+| Holiday hours and closures distort the census | Record regular posted hours, not holiday hours. Check schools and government buildings before December 21. | Census Lead |
+| Rain or bad weather on census days | Move to the next workday or the Jan 2-3 buffer. Never walk in unsafe weather. | Census Lead |
+| Fieldwork safety | Pairs, daylight, public areas only. Tell a parent or guardian the route. Never open AED cabinets (Section 3.5). | All |
+| Building staff refuse to confirm AED location or hours | Record "unconfirmed" and use posted hours. Report the count of unconfirmed AEDs as a finding about access, and run check S3 (Section 4.1). | Census Lead |
+| Unclear access (code-locked cabinets, unconfirmed hours) | Apply the accessibility rules in Section 3.2. Report sensitivity checks S1 and S3 (Section 4.1). | Mapping Lead |
+| Very few AEDs found | Still a valid result, because low coverage is a finding. Report the count and the number of places checked. | Mapping Lead |
+| Study area too large to finish by December 30 | At M3 (December 20), if fewer than 50% of sites are checked, shrink to a smaller, clearly bounded area (about 1-2 sq mi) and state the boundary in Methods. | Census Lead |
+| Low survey response | Check at M4 (December 23): below 60 responses means adding in-person sessions with permission. The close date can be extended to Sun Jan 10 at the latest; coverage analysis continues in parallel. Minimum usable n = 100. | Survey Lead |
+| Recruiting at school or at events without permission | Get permission from the school or organizer first; otherwise recruit online only. | Survey Lead |
+| Spam, duplicate, or out-of-area online responses | Share the link only through groups that gave permission. Q2 screens out people outside the study area. Apply the cleaning rules in Section 4.2 and report how many responses were removed. | Survey Lead |
+| Minors without parent or guardian permission | Exclude those responses. The consent page requires parent or guardian permission for ages 13-17. | Survey Lead |
+| Many respondents choose "Other" in Q3 | Review after the first 30 responses and add the common answers to the Q3 list (each new place must also be checked in the census). Report how many answers could not be scored. | Survey Lead |
+| Small groups make chi-square unreliable | Use Fisher's exact test (Section 4.2). | Analysis and Poster Lead |
+| Data loss or accidental edits | Keep everything in the shared Drive folder. Make a dated copy of each sheet at every check-in. Type paper surveys into the form the same day. | Survey Lead and Census Lead |
+| Poster PDF problems (wrong size, file too large, missing fonts) | Export a test PDF on January 18 and check its page size, file size, and text. Upload on January 22, not on the deadline day. | Analysis and Poster Lead |
+| Rules on using AI | Check the HOSA General Rules and Regulations. If AI assistance must be disclosed, add it to References or Acknowledgements. | Analysis and Poster Lead |
+| Schedule slip | Use the buffer days (Jan 2-3 and Jan 23). The Introduction and Methods are drafted early (December 14-20). If time is short, drop the optional parts first: the combined number, the registry check, and check S2. | All |
 
-<!-- NOTE from Agent B for Agent C (Section 9 review). Suggested additional rows:
-| Fieldwork safety | Pairs, daylight, public areas only; tell a parent the route; never open AED cabinets (Section 3.5). |
-| Recruiting at school or at events without permission | Get the school's or organizer's permission first; otherwise use online recruitment only. |
-| Very few AEDs found | Still a valid result (low coverage is a finding). Report the count and the places checked. |
-| Many respondents choose "Other" in Q3 | Expand the Q3 list after the first 30 responses; report how many answers could not be scored. |
-| Unclear access (code-locked cabinets, unconfirmed hours) | Use the accessibility rules in Section 3.2 and report sensitivity checks S1 and S3 (Section 4.1). |
-| Small groups make chi-square unreliable | Use Fisher's exact test (Section 4.2). |
-Also, the "Extend collection to Jan 12" fallback overlaps the Jan 10-14 analysis window. Suggest Jan 10 at the latest, with analysis starting the same day.
-The May 15, 2027 deadline is for the international level; the Jan 23 team deadline is what this plan is built around.
--->
+The May 15, 2027 date in MASTER-PROMPT.md Part 1 is the international-level (ILC) upload deadline. This plan is built around the January 23, 2027 regional deadline.
 
 ---
 
 ## References (APA)
 
-Chan, T. C. Y., Li, H., Lebovic, G., Tang, S. K., Chan, J. Y. T., Cheng, H. C. K., Morrison, L. J., & Brooks, S. C. (2013). Identifying locations for public access defibrillators using mathematical optimization. *Circulation, 127*(17), 1801-1809.
+Chan, T. C. Y., Li, H., Lebovic, G., Tang, S. K., Chan, J. Y. T., Cheng, H. C. K., Morrison, L. J., & Brooks, S. C. (2013). Identifying locations for public access defibrillators using mathematical optimization. *Circulation, 127*(17), 1801–1809. https://doi.org/10.1161/CIRCULATIONAHA.113.001953
 
-Larsen, M. P., Eisenberg, M. S., Cummins, R. O., & Hallstrom, A. P. (1993). Predicting survival from out-of-hospital cardiac arrest: A graphic model. *Annals of Emergency Medicine, 22*(11), 1652-1658.
+Larsen, M. P., Eisenberg, M. S., Cummins, R. O., & Hallstrom, A. P. (1993). Predicting survival from out-of-hospital cardiac arrest: A graphic model. *Annals of Emergency Medicine, 22*(11), 1652–1658. https://doi.org/10.1016/S0196-0644(05)81302-2
 
-Sun, C. L. F., Demirtas, D., Brooks, S. C., Morrison, L. J., & Chan, T. C. Y. (2016). Overcoming spatial and temporal barriers to public access defibrillators via optimization. *Journal of the American College of Cardiology, 68*(8), 836-845.
+Sun, C. L. F., Demirtas, D., Brooks, S. C., Morrison, L. J., & Chan, T. C. Y. (2016). Overcoming spatial and temporal barriers to public access defibrillators via optimization. *Journal of the American College of Cardiology, 68*(8), 836–845. https://doi.org/10.1016/j.jacc.2016.03.609
+
+<!-- NOTE from Agent C (References):
+1. All three references were checked against Crossref on December 5, 2026. Authors, titles, journals, volumes, issues, pages, and years are correct. DOIs were added, and page ranges now use en dashes, as APA 7 requires.
+2. Before the poster: add any source that ends up on the poster, such as PulsePoint AED (if the registry check is used) or the Florida public records law (Chapter 119, Florida Statutes, if a records request is made). Every reference must also be cited in the poster text.
+-->
