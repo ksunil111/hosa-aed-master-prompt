@@ -1,7 +1,7 @@
 # PLAN: The 3-Minute Map
 
 **Public AED Accessibility and Bystander Readiness in Tampa Bay, Florida**
-HOSA Research Poster 2026-27 · Working plan built by two agents (see KICKOFF-PROMPT.md)
+HOSA Research Poster 2026-27 · Working plan built by three agents (see KICKOFF-PROMPT.md)
 
 | Section | Owner | Status |
 |---|---|---|
@@ -10,10 +10,10 @@ HOSA Research Poster 2026-27 · Working plan built by two agents (see KICKOFF-PR
 | 3. Community Research Design | Agent B | Draft |
 | 4. Analysis Framework | Agent B | Draft |
 | 5. Community Impact and Recommendation | Agent A | Draft |
-| 6. Timeline | Shared (drafted by A, reviewed by B) | Draft, see NOTEs |
-| 7. Team Framework | Shared (drafted by A, reviewed by B) | Draft, see NOTEs |
+| 6. Timeline | Agent C (drafted by A) | Draft; Agent B review NOTEs inside |
+| 7. Team Framework | Agent C (drafted by A) | Draft; Agent B review NOTEs inside |
 | 8. Poster Mapping | Agent A | Draft |
-| 9. Risks and Fallbacks | Shared (drafted by A, reviewed by B) | Draft, see NOTEs |
+| 9. Risks and Fallbacks | Agent C (drafted by A) | Draft; Agent B review NOTEs inside |
 
 ---
 
@@ -345,7 +345,7 @@ Hard deadline: the finished poster PDF is complete by **January 23, 2027**.
 | Jan 15-20 | Poster drafting (48" x 36" landscape); abstract and conclusions | Full draft reviewed by all 4 members |
 | Jan 21-23 | Final revisions; export single PDF; presentation practice | Final PDF approved by Jan 23 |
 
-<!-- NOTE from Agent B (Section 6 review):
+<!-- NOTE from Agent B for Agent C (Section 6 review):
 1. Upload date: please confirm whether Jan 23 is the date the poster PDF must be uploaded or the date of the competition itself. If the competition is Jan 23, the PDF upload is probably earlier (the team previously assumed about Jan 8). In that case, move analysis to Jan 4-6 and poster drafting to Jan 6-8.
 2. Dependency: survey question Q3 uses the list of public places from the census desk list (Section 3.2 Step 1). The desk list must be finished Dec 9-13, before the survey launches.
 3. Partner emails (Section 3.4) should go out Dec 9-13, not Jan 4-9, so replies can arrive before analysis. Jan 4-9 can be the follow-up with interim findings.
@@ -367,7 +367,7 @@ Hard deadline: the finished poster PDF is complete by **January 23, 2027**.
 **Check-ins.** A short weekly check-in (in person or online). Each lead reports progress against Section 6.
 **Decisions.** Changes to the research question or methods require agreement of all four members and are recorded in this file through a pull request.
 
-<!-- NOTE from Agent B (Section 7 review):
+<!-- NOTE from Agent B for Agent C (Section 7 review):
 1. Add owners for the following:
    - Partner emails (Section 3.4): suggest the Census Lead.
    - Consent and permission records: Survey Lead.
@@ -412,7 +412,7 @@ Hard deadline: the finished poster PDF is complete by **January 23, 2027**.
 | Minors without parental consent | Exclude those responses; consent page requires parental confirmation for ages 13-17. |
 | Schedule slip | Winter break carries most fieldwork; the Jan 21-23 window is buffer for final fixes. Official HOSA upload deadline remains May 15, 2027. |
 
-<!-- NOTE from Agent B (Section 9 review). Suggested additional rows:
+<!-- NOTE from Agent B for Agent C (Section 9 review). Suggested additional rows:
 | Fieldwork safety | Pairs, daylight, public areas only; tell a parent the route; never open AED cabinets (Section 3.5). |
 | Recruiting at school or at events without permission | Get the school's or organizer's permission first; otherwise use online recruitment only. |
 | Very few AEDs found | Still a valid result (low coverage is a finding). Report the count and the places checked. |
