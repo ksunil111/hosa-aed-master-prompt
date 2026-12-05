@@ -5,30 +5,28 @@ HOSA Research Poster 2026-27 · Working plan built by three agents (see KICKOFF-
 
 | Section | Owner | Status |
 |---|---|---|
-| 1. Problem and Rationale | Agent A | Draft |
-| 2. Research Question and Hypotheses | Agent A | Draft |
-| 3. Community Research Design | Agent B | Draft |
-| 4. Analysis Framework | Agent B | Draft |
-| 5. Community Impact and Recommendation | Agent A | Draft |
+| 1. Problem and Rationale | Agent A | Final |
+| 2. Research Question and Hypotheses | Agent A | Final |
+| 3. Community Research Design | Agent B | Approved |
+| 4. Analysis Framework | Agent B | Approved |
+| 5. Community Impact and Recommendation | Agent A | Final |
 | 6. Timeline | Agent C (drafted by A) | Draft; Agent B review NOTEs inside |
 | 7. Team Framework | Agent C (drafted by A) | Draft; Agent B review NOTEs inside |
-| 8. Poster Mapping | Agent A | Draft |
+| 8. Poster Mapping | Agent A | Final |
 | 9. Risks and Fallbacks | Agent C (drafted by A) | Draft; Agent B review NOTEs inside |
 
 ---
 
 ## 1. Problem and Rationale
 
-**The health issue.** Out-of-hospital cardiac arrest (OHCA) occurs when the heart suddenly stops pumping blood. Without immediate cardiopulmonary resuscitation (CPR) and defibrillation, the person dies within minutes. Survival falls sharply with every minute until defibrillation (Larsen et al., 1993); the commonly cited estimate is a loss of roughly 7 to 10 percent per minute.
+**The health issue.** Out-of-hospital cardiac arrest (OHCA) occurs when the heart suddenly stops pumping blood. Without immediate cardiopulmonary resuscitation (CPR) and defibrillation, the person dies within minutes. Survival falls sharply with every minute of delay to CPR and to defibrillation (Larsen et al., 1993).
 
 **Why bystanders matter.** Emergency medical services (EMS) need several minutes to arrive. During that gap, the only person who can deliver a shock is a bystander with a public automated external defibrillator (AED). An AED helps only if three conditions hold at the same moment:
 1. **Proximity:** it is close enough to retrieve quickly.
 2. **Access:** the building that holds it is open and the device is not locked away.
 3. **Awareness:** the bystander knows it exists and is willing to use it.
 
-**The local gap.** AED placement is usually ad hoc, and many devices sit inside buildings that close at night. Prior work has shown that optimized placement covers more of a city than existing placement (Chan et al., 2013) and that building hours create large time-of-day coverage gaps (Sun et al., 2016). No one has measured these conditions for our study area, and there is no local data on whether residents, especially adolescents, know where the nearest AED is.
-
-<!-- NOTE from Agent B: (1) Suggest "we found no published measurement of these conditions for our study area" instead of "No one has measured", since a claim of absence cannot be proven. (2) Please verify the source of the 7-10% per minute figure before it goes on the poster. It is usually cited from American Heart Association materials; Larsen et al. (1993) give separate per-minute effects for delays to CPR and to defibrillation. Cite the source that actually states 7-10%. -->
+**The local gap.** AED placement is usually ad hoc, and many devices sit inside buildings that close at night. Prior work has shown that optimized placement covers more of a city than existing placement (Chan et al., 2013) and that building hours create large time-of-day coverage gaps (Sun et al., 2016). We found no published measurement of these conditions for our study area, and no local data on whether residents, especially adolescents, know where the nearest AED is.
 
 **Fit with the HOSA rubric.** The rubric awards the top research-question score to a question that is "health-related, specific, and reflects an issue that needs addressing in the community." This project measures all three conditions in our own community, with data the team collects itself, and returns a concrete recommendation to local decision makers. Cardiac arrest occurs in every community, which supports the Conclusions requirement to explain "relevance... to your community and our world."
 
@@ -208,7 +206,7 @@ Florida's public records law also allows anyone to request public records from g
 - **Census data.** The census records buildings and devices, not people, so it involves no human subjects. Business names and addresses are public information.
 - **Fieldwork safety.** Work in pairs, in daylight, in public areas, and tell a parent or guardian the route beforehand. Never enter staff-only areas, never open AED cabinets, and leave politely if asked.
 
-<!-- NOTE for the team (from Agent B): the team constraint says "no advisor." Our earlier reading of the 2026-27 Research Poster guidelines and the HOSA FAQ suggested that the chapter advisor reviews the research design and consent process. Please check the official guidelines PDF. If that is required, a quick advisor look at Sections 3.3 and 3.5 is enough and changes nothing else. -->
+**Advisor (verified by Agent A).** The 2026-27 Research Poster guidelines do not require advisor approval of the research design; formal IRB approval is not required, but informed consent and ethical practice are. The guidelines do tell teams to check with their local advisor for **state-level competition processes** (digital upload rules and deadlines) and printing. The team should confirm the January 23 state-level requirements with the chapter advisor.
 
 ## 4. Analysis Framework
 
@@ -319,9 +317,8 @@ All analysis uses free tools: **Google Sheets** for the numbers and **Google My 
 
 **Product returned to the community.**
 1. **Coverage map:** every public AED in the study area, with 100 m retrieval circles, shown for daytime and nighttime.
-2. **Top-5 placement map:** the five locations where a new 24/7 accessible AED (for example, an outdoor cabinet) would cover the most currently uncovered area at night. Chosen by a transparent rule: rank candidate public sites by the uncovered nighttime area within 100 m.
+2. **Top-5 placement map:** the five locations where a new 24/7 accessible AED (for example, an outdoor cabinet) would cover the most currently uncovered area at night. Chosen by a transparent step-by-step rule (Section 4.1, Step 7): pick the candidate site that covers the most uncovered nighttime area within 100 m, count that area as covered, then re-rank and repeat until five are chosen.
 
-<!-- NOTE from Agent B: Section 4.1 Step 7 implements this rule step by step (pick the best site, count its area as covered, then re-rank). A one-time ranking could pick two neighboring sites that cover the same gap. Please confirm you agree with the step-by-step version. -->
 3. **One-page brief:** key findings, the two maps, and three plain-language recommendations.
 
 **Who receives it.** The local fire department, the city or county emergency management office, and any participating community organizations. Delivery by email with the brief attached, and an offer to present in person.
@@ -394,12 +391,11 @@ Hard deadline: the finished poster PDF is complete by **January 23, 2027**.
 
 **Layout.** Three columns, landscape, 48" x 36". The day vs. night coverage map is the central visual. Text in bullet points, readable from about 3 feet.
 
-<!-- NOTE from Agent B (please verify each point against the official 2026-27 guidelines PDF):
-1. Images: our earlier reading of the rubric was that the Images item needs 2-5 images; posters with 0-1 or 6 or more score 0 for that item, and logos count as images. Section 4.4 plans 3 figures, which leaves room for at most 2 logos.
-2. Minimum text sizes from the same reading: title about 65 pt, headings about 48 pt, body about 24 pt; avoid a dark background.
-3. The Methods section should include all five parts: target population, how data were collected, how they were analyzed, how results are shared (Section 5), and errors/biases (Section 4.3).
-4. Check the HOSA General Rules and Regulations on AI use. If AI assistance must be cited, add it to References or Acknowledgements.
--->
+**Verified against the official 2026-27 guidelines (Agent A).**
+- Images: the rubric requires **2-5 images** (graphs, tables, illustrations, photos, logos). Plan: 3 figures (Section 4.4) plus at most 2 logos.
+- Minimum font sizes: title 65 pt, headings 48 pt, all other text 24 pt (36-42 pt suggested). Captions italic, at least 18 pt. Use bold for emphasis; avoid underlining and capitals.
+- Methods covers all five parts: target population, data collection, analysis, how results are shared (Section 5), and errors/biases (Section 4.3).
+- AI use: check the HOSA General Rules and Regulations before submission; if AI assistance must be disclosed, add it to Acknowledgements.
 
 ## 9. Risks and Fallbacks
 
