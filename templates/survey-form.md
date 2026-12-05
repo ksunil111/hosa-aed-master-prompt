@@ -21,7 +21,7 @@ Google Forms branching works by **section**. In each branching question, open it
 | 7. Your views | Q6-Q11 | After section 7 → continue to Section 8 |
 | 8. How to help | Education screen, "I have read this" | Submit |
 
-**Required questions.** Only the items the form needs to route people are required: Code, Consent, Q1, Q1a, Q2 and Q4. Everything else is optional, matching the consent wording ("You may skip any question").
+**Required questions.** Only the items the form needs to route people are required: Code, Consent, Q1, Q1a, Q2 and Q4. Everything else is optional, matching the consent wording ("You may skip any question except the few that guide you through the survey").
 
 ---
 
@@ -35,7 +35,7 @@ Google Forms branching works by **section**. In each branching question, open it
 
 **Consent** — Multiple choice. Required. Put this text in the question's description:
 
-> We are a team of high school students doing a HOSA community health research project about public AEDs (automated external defibrillators) in [study area]. If you agree, you will answer about 12 multiple-choice questions, which takes about 4 minutes. Taking part is completely voluntary. You may skip any question and stop at any time. We do not ask for your name, email, address, or any information that identifies you, so your answers are anonymous. Results will only be reported as group totals on a research poster and in a summary shared with local public-safety agencies. There are no known risks. At the end you will see a short guide on how to help someone whose heart has stopped. Questions? Contact the research team at [team contact address, added on the live form only].
+> We are a team of high school students doing a HOSA community health research project about public AEDs (automated external defibrillators) in [study area]. If you agree, you will answer about 12 multiple-choice questions, which takes about 4 minutes. Taking part is completely voluntary. You may skip any question except the few that guide you through the survey, and you may stop at any time. We do not ask for your name, email, address, or any information that identifies you, so your answers are anonymous. Results will only be reported as group totals on a research poster and in a summary shared with local public-safety agencies. There are no known risks. At the end you will see a short guide on how to help someone whose heart has stopped. Questions? Contact the research team at [team contact address, added on the live form only].
 
 - Title: `Do you agree to take part?`
 - Options:
