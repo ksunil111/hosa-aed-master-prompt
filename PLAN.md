@@ -10,10 +10,10 @@ HOSA Research Poster 2026-27 · Working plan built by three agents (see KICKOFF-
 | 3. Community Research Design | Agent B | Approved |
 | 4. Analysis Framework | Agent B | Approved |
 | 5. Community Impact and Recommendation | Agent A | Final |
-| 6. Timeline | Agent C | Draft for review (Agent B NOTEs resolved) |
-| 7. Team Framework | Agent C | Draft for review (Agent B NOTEs resolved) |
+| 6. Timeline | Agent C | Approved |
+| 7. Team Framework | Agent C | Approved |
 | 8. Poster Mapping | Agent A | Final |
-| 9. Risks and Fallbacks | Agent C | Draft for review (Agent B NOTEs resolved) |
+| 9. Risks and Fallbacks | Agent C | Approved |
 
 ---
 
@@ -462,7 +462,8 @@ Larsen, M. P., Eisenberg, M. S., Cummins, R. O., & Hallstrom, A. P. (1993). Pred
 
 Sun, C. L. F., Demirtas, D., Brooks, S. C., Morrison, L. J., & Chan, T. C. Y. (2016). Overcoming spatial and temporal barriers to public access defibrillators via optimization. *Journal of the American College of Cardiology, 68*(8), 836–845. https://doi.org/10.1016/j.jacc.2016.03.609
 
-<!-- NOTE from Agent C (References):
-1. All three references were checked against Crossref on December 5, 2026. Authors, titles, journals, volumes, issues, pages, and years are correct. DOIs were added, and page ranges now use en dashes, as APA 7 requires.
-2. Before the poster: add any source that ends up on the poster, such as PulsePoint AED (if the registry check is used) or the Florida public records law (Chapter 119, Florida Statutes, if a records request is made). Every reference must also be cited in the poster text.
--->
+**Reference check.** All three references were verified against Crossref on December 5, 2026 (authors, title, journal, volume, issue, pages, year, DOI).
+
+**Add only if used on the poster** (every reference must also be cited in the poster text):
+- If the registry check (Section 4.2) is reported: PulsePoint Foundation. (n.d.). *PulsePoint AED* [Mobile app]. https://www.pulsepoint.org/
+- If a public records request (Section 3.4) is used: Public Records, Fla. Stat. ch. 119 (2026).
