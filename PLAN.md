@@ -96,8 +96,11 @@ The team chooses one bounded study area of **about 2-3 square miles** at the Dec
 | Public area of a building, during posted open hours | Accessible | Accessible only if open at 10 PM |
 | Outdoor cabinet, unlocked or alarm-only | Accessible | Accessible |
 | Outdoor cabinet opened with a code from 911 dispatch | Accessible, flagged "code-locked" | Accessible, flagged "code-locked" (also run without these, Section 4) |
+| Restricted entry: schools, members-only gyms, gated-community clubhouses, or any site where visitors must be buzzed in or check in at a desk | Record with Restricted_entry = yes and Open = 0; counted only in sensitivity check S4 (Section 4.1) | Same |
 | Behind staff-only doors, or staff say it is not for public use | Not public: record, but exclude | Not public: exclude |
 | Hours could not be confirmed | Record as "unconfirmed"; use posted hours if any | Same |
+
+If one site has **more than one** AED, record each AED as its own row with the same Site_name.
 
 **Quality check.** A second pair re-checks a random **20% of sites** without seeing the first record. Agreement on the key fields (AED present, indoor/outdoor, open at 12 PM, open at 10 PM) is reported as percent agreement.
 
@@ -126,6 +129,7 @@ The team chooses one bounded study area of **about 2-3 square miles** at the Dec
 | Survey_place | Yes if this site is one of the Q3 places |
 | Photo | Yes / no |
 | Notes | Anything unusual |
+| Restricted_entry | Yes / no (see the restricted-entry rule above). Last column, so the column letters used in `templates/grid-formulas.md` do not change |
 
 A second sheet, **Places_checked**, lists every site visited (including sites with **no** AED), with Site_name, Site_type, Latitude, Longitude, AED_found (yes/no), and Survey_place (yes/no). Section 4 needs sites without AEDs as well.
 
@@ -152,7 +156,7 @@ A second sheet, **Places_checked**, lists every site visited (including sites wi
 | Consent | Consent page (wording below) | Agree / Do not agree (ends survey) |
 | Q1 | What is your age group? | 13-17 / 18-24 / 25-44 / 45-64 / 65+ |
 | Q1a | (Only if 13-17) Parent or guardian permission page (wording below) | My parent/guardian gives permission / No (ends survey) |
-| Q2 | Do you live, work, attend school, or regularly spend time in [study area]? | Yes / No (ends survey) |
+| Q2 | Do you live, work, attend school, or regularly spend time in [study area, described by its neighborhood names and boundary roads, with a small map image]? | Yes / No (ends survey) |
 | Info | *An AED (automated external defibrillator) is a portable device that can restart a heart that has suddenly stopped. It gives spoken instructions, and it only delivers a shock if it detects a rhythm that needs one.* [picture of the standard AED sign] | (no answer) |
 | Q3 | Which of these places in [study area] do you visit most often? | List of about 10-15 public places chosen from the desk list (each one must be checked in the census) / Other |
 | Q4 | Is there an AED at that place that the public could use? | Yes / No / Not sure |
@@ -165,11 +169,17 @@ A second sheet, **Places_checked**, lists every site visited (including sites wi
 | Q11 | True or false: an AED only shocks if the person's heart rhythm needs a shock. | True / False / Not sure (correct: True) |
 | End | Education screen: recognize cardiac arrest, call 911, start hands-only CPR, use the nearest AED (Section 5) | "I have read this" (counted for Section 5) |
 
-**Scoring awareness (H2, Agent A's item a).** Q4 and Q5 are scored **after the census is complete**, against the census record for the place chosen in Q3:
+**Scoring awareness (H2).** Q4 and Q5 are scored **after the census is complete**, against the census record for the place chosen in Q3:
 - If the census found an AED at that place: **correct** = Q4 "Yes" and Q5 matches the census Exact_spot.
 - If the census found no public AED there: **correct** = Q4 "No".
 - "Not sure" or "I don't know exactly" = not correct (the person does not know).
 - Q3 "Other" cannot be checked; those respondents are left out of H2 only, and the number left out is reported.
+- If the place has **more than one** AED, a Q5 answer matching any of them is correct.
+- A typed "other" answer in Q5 is judged separately by two team members against the census Exact_spot and Notes. It counts as correct only if both agree.
+
+**Choosing the Q3 places.** Pick 10-15 places from the desk list that many people visit, for example grocery stores, the library, recreation centers, parks, gyms, pharmacies and shopping centers.
+- Spread them across the study area and across site types.
+- Do not pick only places already known to have an AED. A fair awareness test includes places where the right answer turns out to be "No".
 
 **Consent page wording (adults and teens).**
 > We are a team of high school students doing a HOSA community health research project about public AEDs (automated external defibrillators) in [study area]. If you agree, you will answer about 12 multiple-choice questions, which takes about 4 minutes. Taking part is completely voluntary. You may skip any question except the few that guide you through the survey, and you may stop at any time. We do not ask for your name, email, address, or any information that identifies you, so your answers are anonymous. Results will only be reported as group totals on a research poster and in a summary shared with local public-safety agencies. There are no known risks. At the end you will see a short guide on how to help someone whose heart has stopped. Questions? Contact the research team at [team contact address, added on the live form only, never in this repository].
@@ -245,13 +255,14 @@ All analysis uses free tools: **Google Sheets** for the numbers and **Google My 
 - S1: Night coverage **without** code-locked (911) cabinets.
 - S2: Coverage at **200 m** (about a 5.5-minute round trip at walking pace), a looser standard.
 - S3: Coverage **without** AEDs whose hours were "unconfirmed".
+- S4: Coverage **with** restricted-entry AEDs counted (Restricted_entry = yes) during their site's open hours. This shows how much coverage depends on places most people cannot simply walk into.
 
 **Step 6. Maps (Google My Maps).** Import the Grid sheet twice (layer "Day" and layer "Night"), styling points by the covered column (green = covered, red = not covered). Add the AED layer from the census sheet and the boundary polygon. My Maps imports up to about 2,000 rows per layer, which is enough for this grid.
 
-**Step 7. Top-5 placement map (Section 5).** Make a Candidates sheet listing public sites where a 24/7 outdoor AED could reasonably go, for example parks, fire stations, 24-hour stores, gas stations, transit stops, and library or recreation-center exteriors. Work in a copy of the census sheet (sheet "Scenario"), so the real census data never changes. For each candidate:
+**Step 7. Top-5 placement map (Section 5).** Make a Candidates sheet listing public sites where a 24/7 outdoor AED could reasonably go, for example parks, fire stations, 24-hour stores, gas stations, transit stops, and library or recreation-center exteriors. Work in a **copy of the whole Sheets file** (named "Scenario"), so the real census data never changes; the candidate list goes in a Candidates sheet inside that copy. For each candidate:
 - Gain = the number of inside grid points that are **not covered at night** and lie within 100 m of the candidate:
   `=SUMPRODUCT((Grid!D2:D=1)*(Grid!H2:H=0)*(SQRT(((Grid!C2:C-C2)*111000*COS(RADIANS(B2)))^2+((Grid!B2:B-B2)*111000)^2)<=100))` (candidate latitude in B2, longitude in C2).
-- Choose the candidate with the largest gain. Add it to the Scenario sheet as a 24/7 AED, recompute night coverage, recompute every candidate's gain, and choose again. Repeat until 5 are chosen.
+- Choose the candidate with the largest gain. Add it as a new row in the **AEDs sheet of the copy** with Open_Tue_12PM = 1 and Open_Tue_10PM = 1, and delete it from Candidates. The Grid columns and every candidate's gain then recalculate on their own. Choose again, and repeat until 5 are chosen. (Adding the pick to the AEDs sheet matters: the Grid formulas read only that sheet, so a pick placed anywhere else would never change the gains.) Step-by-step instructions and a test case: `templates/grid-formulas.md`, Step 8.
 
   Recomputing after each choice stops two picks from covering the same gap twice. This is the step-by-step ("greedy") version of the ranking rule in Section 5.
 - Ties: if two candidates have the same gain, choose the one with more public places (Places_checked) within 100 m, and report the tie in Methods.
