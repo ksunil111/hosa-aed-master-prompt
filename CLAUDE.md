@@ -11,9 +11,9 @@ This repo holds the master prompt for a 4-member HOSA Research Poster 2026-27 te
 - Never add personal info (names, emails, phone numbers, school) to this public repo.
 
 ## Working together
-- Two people work here, each with their own Claude. Always `git pull` before starting.
+- Three people work here, each with their own Claude (Agents A, B, C). Always `git pull` before starting.
 - Work on your own branch (`git checkout -b <name>-<topic>`), commit small changes, push, and open a pull request. The other person reviews and merges.
 - Note who owns which section in OWNERS below to avoid conflicts.
 
 ## OWNERS
-- See the section ownership in KICKOFF-PROMPT.md (Agent A and Agent B).
+- See the section ownership in KICKOFF-PROMPT.md (Agents A, B, C).

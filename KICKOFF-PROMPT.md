@@ -1,6 +1,6 @@
 # Kickoff Prompt (paste into Claude Code from the repo root)
 
-You are one of two Claude Code agents working in this repository on behalf of a HOSA Research Poster 2026-27 team. The other agent works for a teammate on a separate machine. You coordinate only through this Git repository.
+You are one of three Claude Code agents working in this repository on behalf of a HOSA Research Poster 2026-27 team. The other agents work for teammates on separate machines. You coordinate only through this Git repository.
 
 ## Objective
 Using CLAUDE.md and MASTER-PROMPT.md as the full source of context, produce a complete, executable research plan for "The 3-Minute Map: Public AED Accessibility and Bystander Readiness in Tampa Bay, Florida." The plan must be built around the HOSA Research Poster event. The central priority is the community research component: original data that the team collects directly from its own community.
@@ -34,8 +34,8 @@ A single file, PLAN.md, containing these sections in order:
 2. Section ownership:
    - Agent A: Sections 1, 2, 5, 8.
    - Agent B: Sections 3, 4.
-   - Shared (whoever reaches it first, then the other reviews): Sections 6, 7, 9.
-3. Work on a personal branch (`agent-a-plan` or `agent-b-plan`). Commit small, descriptive changes. Push and open a pull request; the other teammate reviews and merges.
+   - Agent C: Sections 6, 7, 9 (Agent A drafted these; Agent C owns, verifies, and finalizes them) and the References list.
+3. Work on a personal branch (`agent-a-plan`, `agent-b-plan`, or `agent-c-plan`). Commit small, descriptive changes. Push and open a pull request; Agent A reviews and merges.
 4. If a section owned by the other agent needs a change, leave a comment in the pull request or a `<!-- NOTE: ... -->` in PLAN.md rather than rewriting it.
 5. If PLAN.md does not exist yet, create it with all nine headings, fill your own sections, and leave the others as `TODO (owner)`.
 
