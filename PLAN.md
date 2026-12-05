@@ -50,7 +50,7 @@ All hypotheses are testable with the team's own census and survey data. Statisti
 
 ## 3. Community Research Design (primary focus)
 
-The project collects two kinds of original community data: (A) an **AED census**, a complete count of every public AED in a defined study area, and (B) a **community survey** of people who live, work, study, or spend time in that area. Agent A's NOTE (survey items a-d) is covered by survey questions Q3-Q5, Q7, Q9, and Q1 below.
+The project collects two kinds of original community data: (A) an **AED census**, a complete count of every public AED in a defined study area, and (B) a **community survey** of people who live, work, study, or spend time in that area. The survey covers every item the hypotheses need: awareness (Q3-Q5), willingness (Q7), training (Q9), and age group (Q1).
 
 ### 3.1 Study area selection and justification
 
@@ -137,15 +137,18 @@ A second sheet, **Places_checked**, lists every site visited (including sites wi
 
 **Recruitment (only team members collect responses).**
 - **Online:** one Google Forms link and QR code, shared through the chapter, family and neighborhood networks, and community groups **with the group administrator's permission**. Recruiting inside a school requires the school's permission first.
-- **In person:** at community events or public places **with the organizer's or manager's permission**, in pairs, using the same form on a phone or tablet. A paper copy with identical questions is the backup, typed into the form the same day.
+- **In person:** at community events or public places **with the organizer's or manager's permission**, in pairs, using the same form on a phone or tablet. A paper copy with identical questions is the backup, typed into the form the same day with that session's collection code.
 - Do not approach people in unsafe settings, and do not offer gifts or rewards for taking part.
 
 **Google Forms settings.** Do not collect email addresses. Do not require sign-in. Do not ask for names, addresses, or phone numbers anywhere in the form.
+
+**Collection code.** The first item is a short-answer field, "Collection code (filled in by the research team; do not change)." It identifies the collection session, never the person. The online link is a Google Forms pre-filled link with the code `ONLINE`. Each in-person session (one pair, one place, one day) gets its own code (`P01`, `P02`, ...), entered by the collector before handing over the device and also written on that session's paper copies. The Survey Lead keeps a session log (code, date, place type) in the team Drive folder, not in this repository.
 
 **Full question list (about 4 minutes).**
 
 | # | Question | Answer choices |
 |---|---|---|
+| Code | Collection code (filled in by the research team) | `ONLINE` (pre-filled link) or in-person session code `P01`, `P02`, ... |
 | Consent | Consent page (wording below) | Agree / Do not agree (ends survey) |
 | Q1 | What is your age group? | 13-17 / 18-24 / 25-44 / 45-64 / 65+ |
 | Q1a | (Only if 13-17) Parent or guardian permission page (wording below) | My parent/guardian gives permission / No (ends survey) |
@@ -255,7 +258,7 @@ All analysis uses free tools: **Google Sheets** for the numbers and **Google My 
 
 ### 4.2 Survey statistics (RQ2-RQ4, H2-H4)
 
-**Cleaning (report each count).** Remove responses that did not consent, answered "No" to Q2, or are ages 13-17 without parent permission. Remove exact duplicates submitted within the same minute. Final n = the number left.
+**Cleaning (report each count).** Remove responses that did not consent, answered "No" to Q2, or are ages 13-17 without parent permission. Among online responses (code `ONLINE`), remove exact duplicates (identical answers to every question) submitted within the same minute, keeping the first. Responses with an in-person code (`P01`, `P02`, ...) are never removed as duplicates, because different people at the same session may share a device and give the same answers. Report the number removed and the final n by source (online vs. in person). Final n = the number left.
 
 **Derived yes/no variables (new columns).**
 - Adolescent = Q1 is 13-17; Adult = any other age group.
@@ -308,7 +311,7 @@ All analysis uses free tools: **Google Sheets** for the numbers and **Google My 
 | Confidence intervals, chi-square tests | Google Sheets (`CHISQ.TEST`); online Fisher calculator if needed | Statistics table | Analysis and Poster Lead |
 | Charts | Google Sheets charts | Bar charts for H2-H4 | Analysis and Poster Lead |
 
-**Planned figures (2-5 images in total; see the NOTE in Section 8):**
+**Planned figures (2-5 images in total; see the image rule in Section 8):**
 1. Day vs. night coverage map (side by side, as one image).
 2. Survey bar chart: awareness and willingness by age group and by training.
 3. Top-5 placement map with the coverage-gain table.
