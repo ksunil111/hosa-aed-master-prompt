@@ -39,7 +39,7 @@ Plain-language explanation (for judges)
 
 Method (textbook physics, low-frequency limit)
     1. Saline conductivity from NaCl molar conductivity at 25 C (Kohlrausch table,
-       interpolated). 0.45% NaCl comes out near 0.86 S/m.
+       interpolated). 0.45% NaCl comes out near 0.84 S/m.
     2. Skin depth delta = 1/sqrt(pi f mu0 sigma). For saline at 10 MHz delta is
        about 17 cm, much larger than the vessel, so the "weak coupling" formula
        applies: eddy-current power is proportional to sigma * omega^2 * B^2.

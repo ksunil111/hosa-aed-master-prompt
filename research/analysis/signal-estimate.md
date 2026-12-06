@@ -14,6 +14,7 @@ Outputs: `signal-estimate-SIMULATED.csv` (this folder), `research/figures/signal
 ## Method (math)
 1. **Saline conductivity** at 25 C from NaCl molar conductivity (Kohlrausch table, interpolated): sigma = c x Lambda(c).
    - 0.10% = 0.20 S/m, 0.35% = 0.66 S/m, 0.45% = 0.84 S/m, 0.9% = 1.64 S/m.
+   - The 0.9% value (0.154 M) is above the table's top point (0.1 M), so Lambda is held at 106.7 and sigma is slightly overstated (real value about 1.6 S/m). The 0.45% and 0.35% values are inside the table.
    - Check: Gabriel et al. 1996 (doi:10.1088/0031-9155/41/11/002) give blood about 1 S/m near 10 MHz, so 0.45% saline is a fair "blood" stand-in.
 2. **Skin depth** delta = 1 / sqrt(pi f mu0 sigma). For 0.45% saline: 39 cm at 2 MHz, 25 cm at 5 MHz, 17 cm at 10 MHz. Much larger than the vessel, so the **weak-coupling** limit holds: eddy power P ~ sigma omega^2 B^2 (Griffiths 2001, doi:10.1088/0957-0233/12/8/319).
 3. **Coil field**: exact single-loop formula (elliptic integrals), radius R = 2.5 cm.
@@ -25,6 +26,8 @@ Outputs: `signal-estimate-SIMULATED.csv` (this folder), `research/figures/signal
 6. **Inductance (LHR) part** of the eddy effect: smaller than the resistive part by about (a/delta)^2/10. Printed in the CSV; it is 10^-4 counts or less (negligible).
 7. **Embedded case**: if the vessel sits inside 0.35% "muscle" saline, only the conductivity contrast (0.84 - 0.66 = 0.18 S/m) counts (first-order approximation).
 8. **Noise floor** (PROJECT.md section 6, onboard coil): Rp 380 / 55,650 counts = 6,828 ppm; LHR 9 / 382,549 = 23.5 ppm. Averaging N beats lowers random noise by sqrt(N). Beats for SNR 3 = (3 x noise / signal)^2.
+   - Caution: the 380-count Rp figure is the spread between baselines (drift), not random noise within one reading. Drift does not average down as sqrt(N). The beats-for-SNR column assumes random noise; drift must first be removed by detrending or beat-synced differencing (see issue #22).
+9. **Distance** means coil face to balloon/tube **center** in this model. If the bench measures to the balloon **surface**, a 3 cm surface distance puts the 3 cm balloon's center at 4.5 cm, and the 3 cm best case drops about 5x (about 5 ppm, not 25). The bench team must record which one they measure.
 
 ## Results (10 MHz, Q = 30, 5 cm coil; full table for 2/5/10 MHz in the CSV)
 
@@ -45,6 +48,12 @@ Signal scales as f^2: 5 MHz gives 1/4 and 2 MHz gives 1/25 of these values.
 - **Solid metal sheet** (e.g. 35 um copper) is 1.7 skin depths thick at 10 MHz (copper delta = 21 um). It cuts the eddy signal to about 3.5% or less (9% at 5 MHz, 22% at 2 MHz). A solid shield between coil and phantom would kill the inductive signal.
 - **Slotted or thin electrostatic shield** (grounded, with slits so eddy currents cannot circle): passes the magnetic field (~1x) but blocks capacitive coupling.
 - So **shield on vs off is a useful control**: if the pulse signal disappears with a slotted grounded shield, the signal was capacitive, not inductive.
+- A solid shield close to the coil also loads the coil itself (large Rp/Q drop), not just blocks the field. Expect the baseline to shift when a solid shield is added.
+
+### Sign of the LHR change (mechanism check)
+- On the LDC1101, LHR counts rise with sensor frequency. Eddy currents in a conductor **lower** L, so they **raise** frequency and LHR. Added capacitance **lowers** both.
+- The hand test showed LHR going **down** (-50 counts at 2 cm, -91 at 1 cm). That matches capacitive coupling, not eddy currents.
+- For judges: "a conductor pushes LHR up; capacitance pulls it down." Bench rule: a true eddy signal from saline should push LHR **up**.
 
 ## What this means for the bench tests
 1. Measure the external coil's real noise per sample and after averaging. The 6,828 ppm Rp floor came from step-to-step drift with the onboard coil, so the external coil may be much better. This is the most important unknown.
