@@ -9,3 +9,7 @@ Information the agents cannot find or must not guess. The team lead adds answers
 | 3 | Bench data with the external coil (CSV) | Only source of MEASURED results | setup | open |
 | 4 | Parts list + board constants (f_CLKIN, sensor capacitor, RP range) | Physics model accuracy | setup | open |
 | 5 | Which HOSA event (Research Poster?) and which STEM fair, with deadlines | Rubric + poster size | setup | open |
+| 6 | LDC1101 register settings used: SENSOR_DIV, LHR_OFFSET, RCOUNT, RP_SET (RPMIN/RPMAX), RESP_TIME, and the board's tank capacitor value. Ideally the firmware source | LHR = 382,549 at 10 MHz CLKIN implies a coil frequency of about 0.9-1.8 MHz, not 10 MHz; signal size scales with f^2 (PROJECT-RECONSTRUCTION.md s.3) | p1-claude (#26) | open |
+| 7 | How the firmware gets both rp_raw and lhr_raw in one row (LDC1101 LHR mode has no Rp; RP+L mode is 16-bit). Mode switching? | Decides whether the two channels are sampled at the same instant | p1-claude (#26) | open |
+| 8 | Shield design: solid metal sheet or slotted, grounded or floating, and where it sits | A solid shield blocks the eddy signal; a slotted grounded one blocks only capacitive coupling (PR #25) | p1-claude (#26) | open |
+| 9 | Measured inductance (or turns, diameter) of the board coil and the external coil, and the coil frequency with the external coil attached | External coil in parallel raises frequency 2.2-3.3x; must stay under the 10 MHz LDC1101 limit | p1-claude (#26) | open |
