@@ -36,7 +36,7 @@ This matrix paraphrases every scored criterion; it does not replace the official
 ## Event-level checks outside the scored criteria
 
 - **Digital submission:** Round One requires one PDF. The ILC guideline states May 15, 2027, at midnight Eastern Time; Florida SLC upload requirements and deadlines must be confirmed with the local advisor.
-- **Research period and participants:** research must be conducted during July 1, 2026-May 15, 2027. The HOSA guide describes community-based research; this project is bench/phantom-only and does not involve human or animal testing.
+- **Research period and participants:** research must be conducted during July 1, 2026-May 15, 2027. HOSA expects research on a health-related issue relevant to the competitors' community; this project is bench/phantom-only and does not involve human or animal testing.
 - **Display and oral timing:** qualifying teams attend the required display time and deliver a prepared five-minute presentation; all members must participate.
 - **Privacy:** HOSA's title fields include names and school information, while repository policy prohibits publishing personal identifiers. Keep those fields out of public tracked files and resolve how to supply required information in the private final submission.
 - **Reassessment:** update this matrix when verified sources, protocol details, bench data, analysis, final figures, and the presentation are available. The project deadline of January 1, 2027, is the team's internal target, not the HOSA ILC upload deadline.

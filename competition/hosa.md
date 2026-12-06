@@ -14,7 +14,7 @@
 - Round Two is for qualifying teams: attend the required display time and give a prepared five-minute presentation. All team members must take an active role.
 - Competitors must provide photo ID at competition.
 - The poster template and printed poster must be 48 x 36 inches, landscape. A PDF export must preserve this final size.
-- Poster content includes a title, abstract, methods, results, conclusions, references, acknowledgements, and 2-5 research-related images. The guideline gives suggested word limits: title 100, abstract 250, methods 200, results 200, conclusions 200, and references 100.
+- Poster content includes a title, abstract, methods, results, conclusions, references, acknowledgements, and 2-5 research-related images. The guideline sets a 100-word maximum for the title and suggests maximums of 250 words for the abstract, 200 each for methods, results, and conclusions, and 100 for references.
 - Design guidance: readable from three feet; title at least 65 pt, headings at least 48 pt, other text at least 24 pt, and image captions at least 18 pt. Suggested reading order is left-to-right and top-to-bottom. These are design criteria in addition to the scored rating-sheet items.
 - The event expects research on a health-related issue relevant to the competitors' community and work conducted during the 2026-27 HOSA membership year (July 1, 2026-May 15, 2027).
 - Florida SLC upload requirements, local deadlines, and the team's division must be confirmed with the advisor; the ILC date is not a substitute for state requirements. The project team's internal HOSA completion deadline is January 1, 2027 (PROJECT.md, section 2).
