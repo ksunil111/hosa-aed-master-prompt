@@ -1,0 +1,13 @@
+metric,value
+tract_count,10
+population_sum,41291
+income_unweighted_mean,46986.000000
+income_unweighted_median,44412.500000
+income_population_weighted_mean,46035.660217
+income_population_weighted_median,44255.000000
+income_weighted_median_bootstrap_ci_95,31429.000 to 54859.000
+pearson_r,-0.238159
+pearson_p,0.507585
+pearson_bootstrap_ci_95,-0.918 to 0.386
+spearman_rho,-0.345455
+spearman_p,0.328227

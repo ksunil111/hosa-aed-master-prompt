@@ -30,3 +30,7 @@ No relationship is upgraded to Class 1 or 2 solely because a data source is down
 - Conductivity and blood-composition sources are candidates for confounder analysis, not evidence of a direct clinical model.
 - The Hillsborough census source can support demographics, but only after verified margins of error and a separate healthcare-access dataset are included.
 - MIMIC-IV should remain a formal unobtained source until credentialed access is available.
+
+## Phase 5 update
+
+The reproducible script `research/analysis/analyze_census_hillsborough.py` provides descriptive and associative statistics for the acquired Hillsborough tract records. Its output is labeled REAL-WORLD BASELINE. It does not upgrade the census-to-MagPerf relationship: the data describe community population and income, not sensor output or clinical access.
