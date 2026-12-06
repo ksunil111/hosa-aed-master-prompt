@@ -1,7 +1,9 @@
 """Solid grounded shield: does it also block the magnetic (eddy-current) signal? (MODELED)
 
 Question (issue #52, team lead directive 2026-12-06)
-    The team lead chose a SOLID, GROUNDED shield between the coil and the phantom.
+    The team lead chose a SOLID, GROUNDED shield. Its placement is UNDOCUMENTED;
+    this model takes the worst case, a sheet in the signal path (between the coil
+    and the phantom). A sheet BEHIND the coil is not modeled here.
     At the coil's real frequency, compare the sheet thickness with the skin depth
     of its metal, and estimate how much of the eddy-current signal gets through.
 
@@ -199,9 +201,9 @@ def run():
                         "shield": s["name"],
                         "sheet_resistance_ohm_sq": round(1.0 / (sigma * t), 6),
                         "t_over_skin_depth": round(t / skin_depth(f, sigma), 4),
-                        "coil_radius_cm": a * 100,
+                        "coil_radius_cm": round(a * 100, 2),
                         "freq_mhz": f / 1e6,
-                        "depth_cm": d * 100,
+                        "depth_cm": round(d * 100, 2),
                         "field_ratio": f"{fr:.3e}",
                         "signal_ratio": f"{fr**2:.3e}",
                         "signal_loss_db": round(-20 * math.log10(fr), 1),
