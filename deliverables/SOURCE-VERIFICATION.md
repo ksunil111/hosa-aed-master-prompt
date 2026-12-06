@@ -2,6 +2,8 @@
 
 All verified sources below passed `python scripts/research.py pmid <PMID>`.
 
+**Complete check (all files):** `python scripts/verify_bibliography.py` re-verifies every PMID and DOI cited anywhere in the deliverables and writes `bibliography/CITATION-CHECK.md` (2026-12-06: 40 of 40 found). The numbered, claim-checked list is `bibliography/BIBLIOGRAPHY.md`. The tables below are the Phase 3 subset from PR #38.
+
 | PMID | Title | Journal | Verification |
 |---|---|---|---|
 | 28569924 | Is a normal computed tomography pulmonary angiography safe to rule out acute pulmonary embolism in patients with a likely clinical probability? A patient-level meta-analysis | Thrombosis and Haemostasis, 2017 | Verified |
