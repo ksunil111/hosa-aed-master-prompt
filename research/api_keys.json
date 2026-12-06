@@ -1,0 +1,6 @@
+{
+  "_note": "Shared free API keys for scripts/research.py. Public repo: keys here are visible to anyone. Env vars override these.",
+  "CENSUS_API_KEY": "a6a9a2694ffa42bd1bbc94f5c26afc19e207cf3e",
+  "S2_API_KEY": "",
+  "DATAGOV_API_KEY": ""
+}

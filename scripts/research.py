@@ -34,6 +34,11 @@ try:
     CTX = ssl.create_default_context(cafile=certifi.where())
 except ImportError:
     CTX = ssl.create_default_context()
+_keys_file = ROOT / "research" / "api_keys.json"
+_keys = json.loads(_keys_file.read_text(encoding="utf-8")) if _keys_file.exists() else {}
+for _k, _v in _keys.items():
+    if _v and not _k.startswith("_") and not os.environ.get(_k):
+        os.environ[_k] = _v
 UA = "hosa-aed-research-agents/1.0 (student research; github.com/ksunil111/hosa-aed-master-prompt)"
 
 

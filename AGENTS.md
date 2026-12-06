@@ -27,7 +27,7 @@ Read by Claude Code (via CLAUDE.md) and GitHub Copilot CLI. Six agents work here
 
 ## Research toolkit (use all of it)
 Goal: make this project as rigorous as possible using every free source and method. Tools:
-- `python scripts/research.py list` shows every source. Literature: pubmed, europepmc, preprints, openalex, semanticscholar, crossref, arxiv. Clinical/funding: trials, reporter. Data: socrata (all US open-data portals incl. CDC, Florida, Tampa), datagov, huggingface, zenodo, who, kaggle. Geo/population: osm-aed, geocode, census. Verify: pmid, doi. Download: fetch.
+- `python scripts/research.py list` shows every source. Literature: pubmed, europepmc, preprints, openalex, semanticscholar, crossref, arxiv. Clinical/funding: trials, reporter. Data: socrata (all US open-data portals incl. CDC, Florida, Tampa), datagov, huggingface, zenodo, who, kaggle. Geo/population: osm-aed, geocode, census. Verify: pmid, doi. Download: fetch. Shared API keys (Census etc.) load automatically from `research/api_keys.json`.
 - Use `--save` on searches you rely on, so results are traceable in `research/sources/`.
 - Also use web search/fetch for anything the CLI does not cover (CARES registry public reports, AHA guidelines, Hillsborough County and City of Tampa GIS portals, PulsePoint, fire department pages).
 - Python ML/stats stack: `requirements.txt` (pandas, scikit-learn, statsmodels, scipy, pingouin, geopandas, osmnx, networkx, pulp, folium, matplotlib, seaborn, plotly, jupyter).
