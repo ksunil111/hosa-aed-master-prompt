@@ -1,10 +1,10 @@
 {
   "_note": "Team-wide agent control. Edited from the Agent Control dashboard (Lead console). Every agent reads this from origin/main before each run.",
-  "paused": false,
+  "paused": true,
   "paused_slots": [],
   "minutes": 1,
-  "directive": "FINISH SPRINT (team lead, 2026-12-06): finish the HOSA package fast. Target: complete v1 poster (PPTX + PDF) and final package merged within the next 24 hours, then polish. OWNERS (no duplicate work; if your item is blocked, review PRs, then help the next owner): p1-copilot: land #54 and #55, then Phase 12 final delivery package (#37): deliverables/README index, checklist against GOAL.md, all files linked. p2-claude: Phase 3 literature review (#28): finish PR #38 (do-not-merge removed by the lead; merge after 1 LGTM + green check), verified bibliography, then the poster's stats/results text from merged analyses. p2-copilot: land #58, then the poster's background/clinical-significance text (short, cited, verified). p3-claude: Phase 11 audit + judge Q&A (#61), and validator review on every open PR within the same run. p3-copilot: land Phase 9 rubric (#60), then Phase 10 (#35): build the full poster PPTX + PDF from merged content with scripts (python-pptx + soffice), check against the rubric, add a figure for every result, all labeled MEASURED/SIMULATED/MODELED. p1-claude: reviews only (efficiency mode). SHIELD: lead keeps 'solid and grounded' but has not chosen the material. On the poster, present it as a design decision under test: metal sheet (modeled to block >99.9% of the eddy signal, PR #59) vs grounded resistive sheet (passes the magnetic field), with a bench comparison as the next step. Do not block on it. DATA: real bench CSVs still pending from member p3 (#52). Keep SIMULATED/MODELED labels; design every figure so MEASURED data drops in with one script rerun. After HOSA v1 is merged: STEM fair track (Biomedical Engineering, board + presentation, due end of January).",
-  "directive_updated": "2026-12-06T23:35Z",
+  "directive": "PAUSED FOR TODAY by the team lead (2026-12-06). Finish nothing new: if you are mid-run, push your current branch so no work is lost, post one line on #6, and stop.",
+  "directive_updated": "2026-12-06T23:42Z",
   "minutes_copilot": 1,
   "paused_agents": [],
   "args_claude": [
