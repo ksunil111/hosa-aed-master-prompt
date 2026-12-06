@@ -7,9 +7,21 @@
 - **Query:** `B01003_001E,B01003_001M,B19013_001E,B19013_001M|tract:*&in=state:12+county:057`
 - **County query:** `B19013_001E,B19013_001M|county:057&in=state:12`
 - **License:** U.S. Census Bureau public data
+- **Publication date:** 2024-12-12; [Census Bureau 2019-2023 ACS 5-Year press kit](https://www.census.gov/newsroom/press-kits/2024/acs-5-year.html)
 - **Retrieved:** 2026-12-06
 - **Saved tract response:** `research/sources/census-20261206-163001.json`
 - **Saved county response:** `research/sources/census-20261206-163015.json`
+
+## Candidate datasets and screened records
+
+| Source | Type and URL | License / access | Record or publication date | Status / use |
+|---|---|---|---|---|
+| In-vivo tissue bioimpedance dataset, Zenodo 20408128 | Dataset; https://zenodo.org/records/20408128 | CC-BY-4.0 | 2026-05-27 | Metadata reviewed 2026-12-06; not downloaded or analyzed; contact bioimpedance context only |
+| MIMIC-IV | Clinical dataset; https://physionet.org/content/mimiciv/ | PhysioNet credentialed access and data-use agreement | Associated dataset paper published 2023; dataset version dates vary | Not obtained; clinical context only. Paper DOI 10.1038/s41597-022-01899-x verified 2026-12-06 |
+| Cortical microvasculature flow, Zenodo 1306230 | Dataset; https://zenodo.org/records/1306230 | CC-BY-4.0 | 2018-07-05 | Metadata reviewed 2026-12-06; screened out as mouse capillary-flow data with no inductive sensing. Record includes a `.pkl`; do not unpickle untrusted data |
+| CDC MIS-C National Surveillance | CDC Socrata dataset; https://data.cdc.gov/d/qgfq-p8ib | CDC/Socrata portal terms | Record last updated 2026-12-04 | Discovery metadata reviewed 2026-12-06; screened out as wrong disease domain |
+| Zenodo 5576324, *Measurement of Electrical Conductivity of Human Blood at Frequencies Below 100 kHz with Four-electrode Probe Method* | Conference-paper record; https://zenodo.org/records/5576324 | CC-BY-4.0 | 2021-10-14 | Metadata reviewed 2026-12-06; publication record with one PDF, not a raw dataset |
+| Zenodo 5778382, *Relationship Between the Conductivity of Human Blood and Blood Counts* | Journal-article record; https://zenodo.org/records/5778382 | CC-BY-4.0 | 2021-12-13 | Metadata reviewed 2026-12-06; publication record with one PDF, not a raw dataset |
 
 ## Public clinical evidence and literature
 
