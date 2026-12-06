@@ -8,6 +8,8 @@
   "minutes_copilot": 1,
   "paused_agents": [],
   "args_claude": [
+    "--model",
+    "opus",
     "--effort",
     "max"
   ],
