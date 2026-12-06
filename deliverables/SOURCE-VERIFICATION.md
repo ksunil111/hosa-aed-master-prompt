@@ -4,6 +4,8 @@ All verified sources below passed `python scripts/research.py pmid <PMID>`.
 
 | PMID | Title | Journal | Verification |
 |---|---|---|---|
+| 28569924 | Is a normal computed tomography pulmonary angiography safe to rule out acute pulmonary embolism in patients with a likely clinical probability? A patient-level meta-analysis | Thrombosis and Haemostasis, 2017 | Verified |
+| 30198551 | Lower prevalence of subsegmental pulmonary embolism after application of the YEARS diagnostic algorithm | British Journal of Haematology, 2018 | Verified |
 | 39065936 | Technical Principles and Clinical Applications of Electrical Impedance Tomography in Pulmonary Monitoring | Sensors (Basel), 2024 | Verified |
 | 38322858 | Bedside electrical impedance tomography to assist the management of pulmonary embolism: A case report | Heliyon, 2024 | Verified |
 | 39780173 | Dynamic EIT technology for real-time non-invasive monitoring of acute pulmonary embolism: a porcine model experiment | Respiratory Research, 2025 | Verified |

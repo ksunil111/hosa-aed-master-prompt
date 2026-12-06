@@ -16,14 +16,14 @@ This review is a starting evidence map for MagPerf's bench-phantom phase. It cov
 
 | Study | Design | n | Sensing modality | Key quantitative result | Relevance to MagPerf |
 |---|---|---:|---|---|---|
-| Porcine acute-PE EIT model (2025) | Preclinical animal model; pulsatile, before/after acute-PE self-control design | 12 anesthetized pigs | Dynamic electrical impedance tomography | Reports real-time perfusion monitoring with pulsatile impedance and without contrast in the reported pulsatility method | Closest perfusion analog to beat-synced sensing; does not validate a single coil |
+| Porcine acute-PE EIT model (2025) | Preclinical animal model; pulsatile, before/after acute-PE self-control design | 12 pigs (20.75 ± 2.56 kg) | Dynamic electrical impedance tomography | Pulsatility method vs hypertonic-saline reference: Kappa = 0.75 (P < 0.05); amplitude and SARC, both P < 0.001 | Closest perfusion analog to beat-synced sensing; does not validate a single coil |
 | Bedside PE EIT review (2025) | Narrative review of bedside applications | Review; no new patient n | Electrical impedance tomography | Summarizes bedside PE detection and monitoring evidence | Shows clinical interest, but uses imaging arrays or multiple measurements |
 | Bedside PE EIT case report (2024) | Case report | 1 | Electrical impedance tomography | Reports monitoring in a patient | Low generalizability; analogy only |
-| PE simulation (2022) | Computational simulation | Not applicable | Multi-band bioimpedance + EIT reconstruction | Compares massive and segmental blockage | Shows reconstruction approach; not measured bench data |
-| Abdominal hemorrhage MIT (2024) | Computational simulation | Not applicable | Magnetic induction tomography | Estimates hemorrhage-related reconstruction | Related sensing physics; not pulmonary flow |
-| Portable stroke eddy-current study (2025) | Experimental/model-development study; target is transcranial stroke | Verify full text before numeric use | Eddy-current damping sensor | Abstract reports noninvasive stroke detection but does not provide a numeric accuracy value | Hardware analog for eddy-current damping; no PE evidence or demonstrated human/clinical performance |
+| PE simulation (2022) | Computational simulation | Not applicable | Multi-band bioimpedance + EIT reconstruction | Estimator vs perfusion: R = 0.91, errors < 6% (simulation); 3-5% errors under varied respiration | Shows reconstruction approach; not measured bench data |
+| Abdominal hemorrhage MIT (2024) | Simulation + phantom experiment | Not applicable | Magnetic induction tomography | Phase-difference sensitivity rises roughly linearly as bleed radius grows from 10 to 30 mm | Related sensing physics; includes phantom work, but not pulmonary flow |
+| Portable stroke eddy-current study (2025) | Experimental/model-development study; target is transcranial stroke | Human testing reported; n and numeric metrics need full text | Eddy-current damping sensor | Abstract reports testing hemorrhagic-stroke patients vs healthy individuals with "high accuracy and specificity" but gives no numbers | Hardware analog for eddy-current damping; target is a static bleed, not blocked flow; no PE evidence. Abstract reports a provisional patent (COI) |
 
-The n and effect-size cells are intentionally limited when the verified PMID metadata does not provide a reliable numerical value.
+Numbers are from the abstracts. Rows without numbers have none in the abstract.
 
 ## Clinical relevance and current pathway
 
@@ -42,7 +42,7 @@ Oxy- and deoxyhemoglobin differ in bulk magnetic susceptibility, so blood oxygen
 - It does not justify the physiological concentrations or phantom geometry in PROJECT.md as measured from the literature.
 - It does not establish a diagnostic cutoff, sensitivity, specificity, or clinical accuracy.
 - It does not establish that EIT success transfers to inductive eddy-current sensing, because the source papers use different sensing physics and imaging arrangements.
-- It does not establish that MagPerf can measure flow passively. Some EIT perfusion strategies use an injected hypertonic-saline bolus as contrast (PMID 39780173), whereas MagPerf is not described as injecting contrast; a signal observed with a bolus or imaging array does not prove that a passive single coil detects flow.
+- It does not establish that MagPerf can measure flow passively. An EIT perfusion strategy using an injected hypertonic-saline bolus as contrast is described in PMID 41684371. PMID 39780173 reports a passive, beat-synced pulsatility method and uses saline as an invasive reference. Both rely on electrode-array EIT; neither proves that a passive single coil detects flow.
 
 ## Implications for the bench work
 
