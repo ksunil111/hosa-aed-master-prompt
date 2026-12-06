@@ -24,7 +24,11 @@ except Exception:
     pass
 
 paused = bool(cfg.get("paused")) or slot in (cfg.get("paused_slots") or [])
-minutes = cfg.get("minutes") if isinstance(cfg.get("minutes"), int) and cfg.get("minutes") > 0 else None
+def _mins(v):
+    return v if isinstance(v, int) and v > 0 else None
+
+
+minutes = _mins(cfg.get(f"minutes_{tool}")) or _mins(cfg.get("minutes"))  # per-tool interval wins
 prompt = f"Your AGENT_ID is {agent}. Read AGENTS.md and do exactly one run as it describes, then stop."
 directive = (cfg.get("directive") or "").strip()
 if directive:

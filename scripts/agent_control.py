@@ -189,7 +189,9 @@ def write_control(changes):
         if "paused_slots" in changes:
             cfg["paused_slots"] = [x for x in changes["paused_slots"] if x in ("p1", "p2", "p3")]; what.append("slots")
         if str(changes.get("minutes", "")).isdigit():
-            cfg["minutes"] = max(1, min(240, int(changes["minutes"]))); what.append(f"every {cfg['minutes']} min")
+            cfg["minutes"] = max(1, min(240, int(changes["minutes"]))); what.append(f"claude every {cfg['minutes']} min")
+        if str(changes.get("minutes_copilot", "")).isdigit():
+            cfg["minutes_copilot"] = max(1, min(480, int(changes["minutes_copilot"]))); what.append(f"copilot every {cfg['minutes_copilot']} min")
         if "directive" in changes:
             cfg["directive"] = (changes["directive"] or "").strip()
             cfg["directive_updated"] = dt.datetime.now().strftime("%Y-%m-%d %H:%M") if cfg["directive"] else ""
@@ -366,8 +368,8 @@ a{color:var(--fg);text-decoration:none}a:hover{color:var(--acc)}
    <label><input type="checkbox" class="ps" value="p2" style="width:auto"> p2</label>
    <label><input type="checkbox" class="ps" value="p3" style="width:auto"> p3</label>
    <button onclick="team({paused_slots:[...document.querySelectorAll('.ps:checked')].map(x=>x.value)})">Apply</button>
-   <span class="dim">Team runs every</span><input id="tmin" type="number" min="1" max="240"><span class="dim">min</span>
-   <button onclick="team({minutes:tmin.value})">Set</button>
+   <span class="dim">Claude every</span><input id="tmin" type="number" min="1" max="240"><span class="dim">min · Copilot every</span><input id="tminc" type="number" min="1" max="480"><span class="dim">min</span>
+   <button onclick="team({minutes:tmin.value,minutes_copilot:tminc.value})">Set</button>
   </div>
   <div id="agents6" class="row" style="margin-top:10px"></div>
   <h2 style="margin-top:14px">Directive to every agent (overrides everything until cleared)</h2>
@@ -414,9 +416,10 @@ function showTeam(c){
  if(c.error){teamstate.innerHTML='<span class=err>'+esc(c.error)+'</span>';return}
  const ps=c.paused_slots||[];
  teamstate.innerHTML=(c.paused?'<span class=err>TEAM PAUSED</span>':ps.length?'<span style="color:var(--warn)">paused: '+esc(ps.join(', '))+'</span>':'<span style="color:var(--acc)">team running</span>')
-  +' · every '+esc(c.minutes)+' min'+(c.directive?' · <span style="color:var(--warn)">directive active</span>':'');
+  +' · claude '+esc(c.minutes)+'m / copilot '+esc(c.minutes_copilot||c.minutes)+'m'+(c.directive?' · <span style="color:var(--warn)">directive active</span>':'');
  document.querySelectorAll('.ps').forEach(x=>x.checked=ps.includes(x.value));
  if(document.activeElement!==tmin)tmin.value=c.minutes;
+ if(document.activeElement!==tminc)tminc.value=c.minutes_copilot||c.minutes;
  if(document.activeElement!==dir&&!dir.dataset.dirty)dir.value=c.directive||'';
 }
 function team(ch){dirmsg.textContent='pushing to repo...';post('/api/team',ch).then(c=>{

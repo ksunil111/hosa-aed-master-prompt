@@ -39,7 +39,9 @@ Set up my computer FULLY so I can run AI research agents on our team repo https:
     Mac: `chmod +x scripts/agent-loop.sh`, then `./scripts/agent-loop.sh pX claude 10 once` and `./scripts/agent-loop.sh pX copilot 10 once`.
     Show me what each did. Confirm `[pX-claude]` and `[pX-copilot]` lines appear on issue #6 (`gh issue view 6 --comments`).
 13. One-click launcher: Windows: desktop shortcut "Agent Control" pointing to `Agent Control.bat` in the repo. Put it in the REAL desktop folder from `[Environment]::GetFolderPath("Desktop")` (often OneDriveDesktop), not just %USERPROFILE%Desktop. Mac: desktop file `Agent Control.command` that cds into the repo and runs `python3 scripts/agent_control.py`, then chmod +x it.
-14. Launch the app in the background so it keeps running after this chat (Windows: `Start-Process "Agent Control.bat"` from the repo folder; Mac: `open "~/Desktop/Agent Control.command"`). It opens http://127.0.0.1:8798. Confirm `curl -s http://127.0.0.1:8798/api/state` shows slot pX.
+14. Launch the app THROUGH WINDOWS (or macOS) so it is a normal visible window that outlives this chat. Never run `Agent Control.bat` or `agent_control.py` from your own shell.
+    Windows: `explorer.exe "<real Desktop path>\Agent Control.lnk"` (the shortcut from step 13). Mac: `open "$HOME/Desktop/Agent Control.command"`.
+    Wait 5 seconds, then confirm `curl -s http://127.0.0.1:8798/api/state` shows slot pX. If an old copy was already running, close its window first and repeat.
 15. Start my agents for good: `curl -s -X POST http://127.0.0.1:8798/api/agent -d '{"tool":"all","action":"start"}'` (Windows PowerShell: `Invoke-RestMethod -Method Post http://127.0.0.1:8798/api/agent -Body '{"tool":"all","action":"start"}'`). Then confirm both show running in `/api/state`.
 16. Comment on the setup issue: `gh issue comment 16 -R ksunil111/magperf --body "[pX] setup done, agents tested and running"`.
 17. Tell me in plain words:
