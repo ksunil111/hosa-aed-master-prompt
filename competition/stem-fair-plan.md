@@ -63,7 +63,7 @@ The team's Tests A-D are UNDOCUMENTED (NEEDS #2). Until the research plan arrive
 | Test 1: static saline at 3/5/7 cm | DC response and depth curve | No (no beat) |
 | Test 2: pulsing vs non-pulsing | H1, H2, **H5 main data** | Yes |
 | Test 3a: distilled water, 3b: air-pulsed balloon | H3 mechanism; each control has its own inference (section 3.4) | Yes: transfer tests (C6) |
-| Test 4: shield on/off at 3 cm | H4 | Yes: shield as a split |
+| Test 4: shield characterization on/off at 3 cm | H4; not a capacitive-only control | Yes: shield as a logged split |
 
 ### 3.2 Run matrix and sample size for Test 2 (DERIVED)
 - **Cells (8):** 3 cm x 2 states (pulsing, non-pulsing) x 2 shield states (on, off) = 4 cells; plus 5 cm and 7 cm x 2 states x shield **off** = 4 cells. Shield-on runs at 5/7 cm are provisionally dropped to limit the budget, not because their signal attenuation is known: the selected solid shield's material and thickness are undocumented, and its magnetic attenuation is being checked (NEEDS #8, issue #52). The 3 cm shield comparison is also not a capacitive-only test.
@@ -108,7 +108,7 @@ Feature for all: run-level Rp beat amplitude (primary) and LHR beat amplitude (s
 | **3b Air-pulsed balloon** | Removes conductive fluid and most permittivity; keeps the moving balloon wall and servo motion | Near 0 | Near 0 (small) | Beat present at a size similar to saline | **Motion artefact present** if the air beat is detectable (SNR >= 3) and not much smaller than saline; **motion small** if not detectable; **inconclusive** otherwise |
 
 - Conductivity of the team's distilled water is UNDOCUMENTED; measure it with a conductivity meter if one is available, and record it.
-- Only the combination "saline >> distilled **and** air near 0 **and** the shield result is consistent with its characterized magnetic attenuation (H4)" supports induction (`RESEARCH-QUESTION.md` H3: necessary, not sufficient). The selected solid shield is not a capacitive-only control. Each control alone supports only its own row.
+- Saline >> distilled with the air control near noise supports a conductivity-dependent, motion-limited signal, which is consistent with induction but does not prove it. Report Test 4 separately as shield characterization: if a conductive metal shield is in the signal path, it can attenuate both magnetic and capacitive responses, so a signal falling toward noise does not identify which path changed. Apply the modeled attenuation only after recording the shield's material, thickness, placement, and grounding. Each control alone supports only its own row.
 
 ## 4. ML pipeline (built on #39)
 
@@ -179,7 +179,7 @@ Follow-up code changes for the analysis owner (Agent 3 / p2-claude), to be track
 ## 8. Judge questions this plan prepares for
 - *"Isn't the model just memorizing each run?"* No: whole runs (and whole sessions) are held out.
 - *"How do you know it isn't the motor?"* The pump runs in both states; Test 0 and the air-balloon control measure motor and motion effects.
-- *"Is it really magnetic?"* Only if the signal tracks conductivity (saline vs distilled), the air balloon shows little signal, and the measured shield effect is consistent with the characterized magnetic attenuation (H3, H4). Each control is reported on its own; a solid shield is not a capacitive-only test.
+- *"Is it really magnetic?"* Saline responding more than distilled water while the air balloon remains near noise is consistent with a conductivity-dependent, motion-limited signal, but does not prove induction. Test 4 reports the shield effect separately: a conductive metal shield in the signal path can attenuate both magnetic and capacitive responses, so it is not a capacitive-only test.
 - *"Why use ML if a threshold works?"* We test that directly (H5b) and expected beforehand that, at our sample size, we could not show a difference.
 - *"Did you pick the best of many models?"* No: one primary model was fixed in advance; the others are labelled exploratory.
 - *"Does it detect clots?"* No. It detects whether a segment is pulsing. It does not measure flow or see clot material.
