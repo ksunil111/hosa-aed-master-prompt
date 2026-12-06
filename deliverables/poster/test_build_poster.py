@@ -5,7 +5,7 @@ from pathlib import Path
 from pptx import Presentation
 from pptx.util import Inches, Pt
 
-from build_poster import SECTIONS, build_poster
+from build_poster import SECTION_PROMPTS, SECTIONS, build_poster
 
 
 class BuildPosterTests(unittest.TestCase):
@@ -45,7 +45,8 @@ class BuildPosterTests(unittest.TestCase):
                 if shape.has_text_frame
             )
             self.assertIn("DRAFT TEMPLATE", slide_text)
-            self.assertIn("[CONTENT PENDING VERIFIED EVIDENCE]", slide_text)
+            for prompt in SECTION_PROMPTS.values():
+                self.assertIn(prompt, slide_text)
 
     def test_section_heading_boxes_fit_their_text(self):
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -68,6 +69,26 @@ class BuildPosterTests(unittest.TestCase):
                 ) / Pt(1)
                 with self.subTest(heading=shape.text):
                     self.assertGreaterEqual(text_height_pt, font_size_pt * 1.2)
+
+    def test_all_shapes_fit_inside_requested_canvas(self):
+        for width, height in ((36, 24), (24, 36), (12, 12)):
+            with self.subTest(width=width, height=height):
+                with tempfile.TemporaryDirectory() as temp_dir:
+                    output = Path(temp_dir) / "poster.pptx"
+                    build_poster(width, height, output)
+                    presentation = Presentation(output)
+                    slide = presentation.slides[0]
+
+                    for shape in slide.shapes:
+                        with self.subTest(shape=shape.name):
+                            self.assertGreaterEqual(shape.left, 0)
+                            self.assertGreaterEqual(shape.top, 0)
+                            self.assertLessEqual(
+                                shape.left + shape.width, presentation.slide_width
+                            )
+                            self.assertLessEqual(
+                                shape.top + shape.height, presentation.slide_height
+                            )
 
 
 if __name__ == "__main__":

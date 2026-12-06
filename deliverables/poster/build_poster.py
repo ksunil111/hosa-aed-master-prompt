@@ -33,6 +33,41 @@ SECTIONS = (
     "References",
 )
 
+SECTION_PROMPTS = {
+    "Background and significance": (
+        "Explain the motivation with verified sources; distinguish the prototype's "
+        "research scope from clinical diagnosis."
+    ),
+    "Research question and hypothesis": (
+        "Insert the final reviewed question and hypothesis; identify the endpoint "
+        "and any prespecified predictions."
+    ),
+    "Methods": (
+        "Describe the phantom, sensor setup, test conditions, controls, and "
+        "replication using the verified protocol."
+    ),
+    "Results": (
+        "Add only traceable evidence; label measured, public-data, modeled, "
+        "projected, and simulated results."
+    ),
+    "Discussion": (
+        "Interpret evidence against the question and literature; separate "
+        "observations from proposed explanations."
+    ),
+    "Limitations": (
+        "State what the current setup and evidence cannot establish; identify "
+        "missing data and validation needs."
+    ),
+    "Conclusions and next steps": (
+        "Answer only what the evidence supports; name the next validation steps "
+        "without diagnostic claims."
+    ),
+    "References": (
+        "List verified literature, datasets, and source records; include citations "
+        "for figures and tables."
+    ),
+}
+
 
 def add_text(slide, text, x, y, width, height, size, color, bold=False):
     box = slide.shapes.add_textbox(x, y, width, height)
@@ -74,12 +109,12 @@ def add_section(slide, title, x, y, width, height, scale):
     )
     add_text(
         slide,
-        "[CONTENT PENDING VERIFIED EVIDENCE]",
+        SECTION_PROMPTS[title],
         x + Inches(0.12),
         y + Inches(0.74),
         width - Inches(0.24),
-        min(Inches(0.5), height - Inches(0.8)),
-        round(20 * scale),
+        height - Inches(0.86),
+        round(18 * scale),
         MUTED,
     )
 
