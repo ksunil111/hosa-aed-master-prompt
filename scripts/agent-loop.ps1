@@ -3,9 +3,10 @@
 #   .\scripts\agent-loop.ps1 -Slot p1 -Tool claude
 #   .\scripts\agent-loop.ps1 -Slot p1 -Tool copilot
 param(
-  [Parameter(Mandatory)][ValidateSet('p1','p2','p3','p4')][string]$Slot,
+  [Parameter(Mandatory)][ValidateSet('p1','p2','p3')][string]$Slot,
   [Parameter(Mandatory)][ValidateSet('claude','copilot')][string]$Tool,
-  [int]$Minutes = 10
+  [int]$Minutes = 10,
+  [switch]$Once
 )
 $env:AGENT_ID = "$Slot-$Tool"
 $prompt = "Your AGENT_ID is $($env:AGENT_ID). Read AGENTS.md and do exactly one run as it describes, then stop."
@@ -17,6 +18,7 @@ while ($true) {
   } else {
     copilot -p $prompt --allow-all-tools
   }
+  if ($Once) { break }
   Write-Host "Sleeping $Minutes min. Ctrl+C to stop."
   Start-Sleep -Seconds ($Minutes * 60)
 }

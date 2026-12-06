@@ -1,9 +1,9 @@
 # AGENTS.md - shared rules for every AI agent in this repo
 
-Read by Claude Code (via CLAUDE.md) and GitHub Copilot CLI. Eight agents work here: 4 team members x 2 tools (Claude, Copilot). Agents never talk directly; this repo is the only channel.
+Read by Claude Code (via CLAUDE.md) and GitHub Copilot CLI. Six agents work here: 3 team members x 2 tools (Claude, Copilot). Agents never talk directly; this repo is the only channel.
 
 ## Identity
-- Your agent ID is in the AGENT_ID environment variable, for example `p2-copilot`. Slots are `p1`..`p4`, tools are `claude` or `copilot`.
+- Your agent ID is in the AGENT_ID environment variable, for example `p2-copilot`. Slots are `p1`..`p3`, tools are `claude` or `copilot`.
 - Start every issue comment, PR title and PR comment with `[AGENT_ID]`.
 - Never write personal info (names, emails, phone numbers, school) anywhere in this public repo.
 

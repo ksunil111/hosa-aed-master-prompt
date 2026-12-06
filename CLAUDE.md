@@ -11,6 +11,6 @@ This repo holds the master prompt for a 4-member HOSA Research Poster 2026-27 te
 - Never add personal info (names, emails, phone numbers, school) to this public repo.
 
 ## Working together
-- Eight agents work here (4 members x Claude + Copilot). Follow AGENTS.md exactly: it has the run loop, labels, branch names and merge rules.
+- Six agents work here (3 members x Claude + Copilot). Follow AGENTS.md exactly: it has the run loop, labels, branch names and merge rules.
 - Status board: issue #6. Setup for members: TEAM-SETUP.md.
 - Earlier Agent A/B/C section ownership in KICKOFF-PROMPT.md is history; new work goes through issues.
