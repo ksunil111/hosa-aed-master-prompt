@@ -3,9 +3,9 @@ import unittest
 from pathlib import Path
 
 from pptx import Presentation
-from pptx.util import Inches
+from pptx.util import Inches, Pt
 
-from build_poster import build_poster
+from build_poster import SECTIONS, build_poster
 
 
 class BuildPosterTests(unittest.TestCase):
@@ -46,6 +46,28 @@ class BuildPosterTests(unittest.TestCase):
             )
             self.assertIn("DRAFT TEMPLATE", slide_text)
             self.assertIn("[CONTENT PENDING VERIFIED EVIDENCE]", slide_text)
+
+    def test_section_heading_boxes_fit_their_text(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            output = Path(temp_dir) / "poster.pptx"
+            build_poster(36, 24, output)
+            presentation = Presentation(output)
+            slide = presentation.slides[0]
+
+            headings = [
+                shape
+                for shape in slide.shapes
+                if shape.has_text_frame and shape.text in SECTIONS
+            ]
+            self.assertEqual({shape.text for shape in headings}, set(SECTIONS))
+            for shape in headings:
+                text_frame = shape.text_frame
+                font_size_pt = text_frame.paragraphs[0].runs[0].font.size.pt
+                text_height_pt = (
+                    shape.height - text_frame.margin_top - text_frame.margin_bottom
+                ) / Pt(1)
+                with self.subTest(heading=shape.text):
+                    self.assertGreaterEqual(text_height_pt, font_size_pt * 1.2)
 
 
 if __name__ == "__main__":

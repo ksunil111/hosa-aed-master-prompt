@@ -67,8 +67,8 @@ def add_section(slide, title, x, y, width, height, scale):
         x + Inches(0.12),
         y + Inches(0.08),
         width - Inches(0.24),
-        Inches(0.36),
-        round(30 * scale),
+        Inches(0.56),
+        round(24 * scale),
         NAVY,
         bold=True,
     )
@@ -76,9 +76,9 @@ def add_section(slide, title, x, y, width, height, scale):
         slide,
         "[CONTENT PENDING VERIFIED EVIDENCE]",
         x + Inches(0.12),
-        y + Inches(0.52),
+        y + Inches(0.74),
         width - Inches(0.24),
-        min(Inches(0.5), height - Inches(0.58)),
+        min(Inches(0.5), height - Inches(0.8)),
         round(20 * scale),
         MUTED,
     )
