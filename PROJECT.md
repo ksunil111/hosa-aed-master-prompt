@@ -22,7 +22,7 @@ Team lead's words (2026-12-06): "HOSA is more data focused, can be more as in da
 Schedule (team lead, 2026-12-06): most of the work for both happens over **winter break**. HOSA comes first because it is due first.
 
 ## 3. Hardware (as of 2026-12-04)
-- Shield (team lead, 2026-12-06): **solid, grounded**. Note for agents: the logbook (2026-11-11) records a grounded *comb* (slotted) shield being built; check with the team which one is used for which test, and explain the physics difference (a solid sheet can block eddy currents as well as capacitive coupling).
+- Shield (team lead decision, 2026-12-06): **SOLID, GROUNDED.** This replaces the comb (slotted) shield in the 2026-11-11 logbook entry. p3 agents are confirming with Member A which shield each existing test used (issue #52). Agents: model and report what a solid grounded sheet does to the eddy-current signal at the real coil frequency (sheet material and thickness vs skin depth), and flag it clearly if it would block the signal.
 - Firmware: `inputs/2026-10-17-firmware-MagPerfStep2.ino` (Step 2 logger: RP_SET 0x07, DIG_CONFIG 0x07 = MIN_FREQ 500 kHz + RESP_TIME 6144 cycles, reads RP_DATA and L_DATA (16-bit), 100 Hz, DS18B20 temperature, 60 bpm servo beat). Later firmware may differ.
 - Sensor: **TI LDC1101** inductance-to-digital converter on a MikroE LDC1101 Click board. Outputs **Rp** (parallel resistance) and **LHR** (high-resolution inductance) counts.
 - Coil: a **large external coil** soldered to the Click's C4 pads, in **parallel** with the onboard coil (the board coil is not cut). The external coil is sized to 1/4 - 1/10 of the board coil's inductance.
