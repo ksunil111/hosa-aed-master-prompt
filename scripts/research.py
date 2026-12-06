@@ -39,7 +39,7 @@ _keys = json.loads(_keys_file.read_text(encoding="utf-8")) if _keys_file.exists(
 for _k, _v in _keys.items():
     if _v and not _k.startswith("_") and not os.environ.get(_k):
         os.environ[_k] = _v
-UA = "magperf-research-agents/1.0 (student research; github.com/ksunil111/hosa-aed-master-prompt)"
+UA = "magperf-research-agents/1.0 (student research; github.com/ksunil111/magperf)"
 
 
 def get(url, params=None, data=None, headers=None, raw=False):

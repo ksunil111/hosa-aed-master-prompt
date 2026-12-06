@@ -20,7 +20,7 @@ REPO_DIR = Path(__file__).resolve().parent.parent
 STATE_DIR = REPO_DIR / ".agent-control"          # local only, gitignored
 LOG_DIR = STATE_DIR / "logs"
 CONFIG = STATE_DIR / "config.json"
-REPO = "ksunil111/hosa-aed-master-prompt"
+REPO = "ksunil111/magperf"
 TOOLS = ("claude", "copilot")
 EXTRA_LABELS = ("research", "data", "ml", "poster", "bench", "competition")
 WIN = os.name == "nt"
