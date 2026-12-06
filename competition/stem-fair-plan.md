@@ -49,7 +49,7 @@ H1-H4 (detection, depth, mechanism, shield) are defined in `RESEARCH-QUESTION.md
 - **Unit of analysis:** the **run** (each run gets one score: the mean of its window scores). Windows inside a run are not independent.
 - **Report per distance:** 3, 5 and 7 cm separately. Pooling distances would let a strong 3 cm result hide failure at 7 cm.
 
-**Prediction, stated before data (from #25, SIMULATED; DERIVED comparison).** Best case about 25 ppm Rp per beat at 3 cm and under 3 ppm at 5-7 cm. The only measured noise is the **onboard** coil: about 6,800 ppm between single readings (MEASURED, onboard coil, not comparable to the external coil). The fair comparison for a 5-beat window is not that raw number but the lock-in noise over the window, about sigma x sqrt(2 / N_samples). Illustration (DERIVED, assumes white noise and an assumed 50 samples/s at 1 beat/s, so 250 samples; the real rate is UNDOCUMENTED): 6,800 x sqrt(2/250), about 600 ppm, still more than 20x the 25 ppm signal. So we predict H5a will be near chance at 5 and 7 cm, and possibly at 3 cm, **unless** the external coil is far quieter or the signal is capacitive. A "no" at a measured depth, with the positive control passing, is a valid result.
+**Prediction, stated before data (SIMULATED).** The current fixed-Q model estimates about 5-15 ppm Rp per beat at 3 cm and under 2 ppm at 5-7 cm across the 2-6 MHz scenarios. The only measured comparison is the **onboard** coil's roughly 6,800 ppm between-baseline spread, which includes drift; it is not a within-run noise estimate and cannot predict classifier performance or a beat-level detection threshold. External-coil time-series noise is UNDOCUMENTED. Test 0 must measure that noise before H5a performance can be predicted. The model predicts a decreasing signal with distance, but not whether a signal is detectable at any tested depth. A "no" at a measured depth, with the positive control passing, remains a valid result.
 
 ## 3. Experimental design
 
@@ -66,7 +66,7 @@ The team's Tests A-D are UNDOCUMENTED (NEEDS #2). Until the research plan arrive
 | Test 4: shield on/off at 3 cm | H4 | Yes: shield as a split |
 
 ### 3.2 Run matrix and sample size for Test 2 (DERIVED)
-- **Cells (8):** 3 cm x 2 states (pulsing, non-pulsing) x 2 shield states (on, off) = 4 cells; plus 5 cm and 7 cm x 2 states x shield **off** = 4 cells. Shield-on runs at 5/7 cm are dropped: `signal-estimate.md` says a solid shield between coil and phantom cuts the eddy signal to about 3.5% at 10 MHz (SIMULATED), so shield-on at 5/7 cm would be a near-certain null and doubles the budget. This matches the shield test at 3 cm only in `RESEARCH-QUESTION.md` (Test 4).
+- **Cells (8):** 3 cm x 2 states (pulsing, non-pulsing) x 2 shield states (on, off) = 4 cells; plus 5 cm and 7 cm x 2 states x shield **off** = 4 cells. Shield-on runs at 5/7 cm are provisionally dropped to limit the budget, not because their signal attenuation is known: the selected solid shield's material and thickness are undocumented, and its magnetic attenuation is being checked (NEEDS #8, issue #52). The 3 cm shield comparison is also not a capacitive-only test.
 - **Pilot:** 4 runs per cell at 3 cm only (2 states x 2 shield x 4 = 16 runs). **Pilot runs are excluded from the confirmatory analysis.**
 - **Sizing n from the pilot (conservative).** Hedges g from 4 vs 4 runs is very noisy: at g = 1.2 the 95% CI is about -0.3 to 2.7 (SE about 0.77, from p2-claude review). Sizing from the point estimate would leave the main study underpowered more than half the time. Rule: compute g from the shield-off pilot cells, take the **lower bound of its 80% CI**, and read n per group from the power table in `research/analysis/results/SIMULATED-bench-power.csv` (two-sided, alpha 0.05, power 0.8: g 0.8 needs 26, g 1.2 needs 12, g 2.0 needs 6), capped by the bench budget (UNDOCUMENTED; ask the team). If the lower bound is at or below 0, run the budget cap and report 3 cm as **underpowered / descriptive**.
 - **5 and 7 cm are not powered tests.** A 3 cm pilot cannot size 5/7 cm, where #25 predicts a signal about 10x smaller. They are run with the same n as 3 cm and reported as a **depth curve**, with a null result expected.
@@ -108,7 +108,7 @@ Feature for all: run-level Rp beat amplitude (primary) and LHR beat amplitude (s
 | **3b Air-pulsed balloon** | Removes conductive fluid and most permittivity; keeps the moving balloon wall and servo motion | Near 0 | Near 0 (small) | Beat present at a size similar to saline | **Motion artefact present** if the air beat is detectable (SNR >= 3) and not much smaller than saline; **motion small** if not detectable; **inconclusive** otherwise |
 
 - Conductivity of the team's distilled water is UNDOCUMENTED; measure it with a conductivity meter if one is available, and record it.
-- Only the combination "saline >> distilled **and** air near 0 **and** survives the slotted shield (H4)" supports induction (`RESEARCH-QUESTION.md` H3: necessary, not sufficient). Each control alone supports only its own row.
+- Only the combination "saline >> distilled **and** air near 0 **and** the shield result is consistent with its characterized magnetic attenuation (H4)" supports induction (`RESEARCH-QUESTION.md` H3: necessary, not sufficient). The selected solid shield is not a capacitive-only control. Each control alone supports only its own row.
 
 ## 4. ML pipeline (built on #39)
 
@@ -170,7 +170,7 @@ Follow-up code changes for the analysis owner (Agent 3 / p2-claude), to be track
 | Team's Tests A-D and research plan | NEEDS #2 |
 | External coil noise floor (Test 0) | NEEDS #3 |
 | Board constants (f_CLKIN, tank cap, RP range), register settings, tank frequency, sample rate | NEEDS #4, #6, #7, #9 |
-| Shield design (solid vs slotted, grounded) | NEEDS #8 |
+| Shield design (lead-selected solid, grounded; material, thickness, and placement unknown) | NEEDS #8 |
 | Phantom geometry: which segment is under the coil, clamp position | NEEDS #10 |
 | Bench-time budget (caps n per cell) | UNDOCUMENTED; ask the team |
 | Which STEM fair, rules, deadlines | NEEDS #5, issue #23 |
@@ -179,7 +179,7 @@ Follow-up code changes for the analysis owner (Agent 3 / p2-claude), to be track
 ## 8. Judge questions this plan prepares for
 - *"Isn't the model just memorizing each run?"* No: whole runs (and whole sessions) are held out.
 - *"How do you know it isn't the motor?"* The pump runs in both states; Test 0 and the air-balloon control measure motor and motion effects.
-- *"Is it really magnetic?"* Only if the signal tracks conductivity (saline vs distilled), the air balloon shows little signal, and it survives the slotted shield (H3, H4). Each control is reported on its own.
+- *"Is it really magnetic?"* Only if the signal tracks conductivity (saline vs distilled), the air balloon shows little signal, and the measured shield effect is consistent with the characterized magnetic attenuation (H3, H4). Each control is reported on its own; a solid shield is not a capacitive-only test.
 - *"Why use ML if a threshold works?"* We test that directly (H5b) and expected beforehand that, at our sample size, we could not show a difference.
 - *"Did you pick the best of many models?"* No: one primary model was fixed in advance; the others are labelled exploratory.
 - *"Does it detect clots?"* No. It detects whether a segment is pulsing. It does not measure flow or see clot material.

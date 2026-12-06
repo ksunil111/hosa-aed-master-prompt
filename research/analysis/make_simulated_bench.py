@@ -25,12 +25,12 @@ Plain-language explanation
       and a "clot" makes the bump 70% smaller because the bypass sends flow
       around the vessel under the coil.
     - A metal shield is ASSUMED to cut random noise and remove 60 Hz mains hum.
-    All of these are placeholders. Issue #24 (physics estimate, PR #25) gives
-    a per-beat eddy signal of only about 25 ppm of Rp at 3 cm and under 3 ppm
-    at 5-7 cm. The planted Rp bump here (24 counts of ~55,650, about 430 ppm)
-    is far larger, so these files are OPTIMISTIC on purpose: they test that the
-    pipeline can find a signal, not whether MagPerf can. Do not read the
-    simulated SNR or classifier scores as a prediction.
+    All of these are placeholders. The updated physics estimate gives a
+    per-beat eddy signal of about 5-15 ppm of Rp at 3 cm and under 2 ppm at
+    5-7 cm across 2-6 MHz scenarios. The planted Rp bump here (24 counts of ~55,650, about
+    430 ppm) is far larger, so these files are OPTIMISTIC on purpose: they test
+    that the pipeline can find a signal, not whether MagPerf can. Do not read
+    the simulated SNR or classifier scores as a prediction.
 
 Run
     python research/analysis/make_simulated_bench.py
