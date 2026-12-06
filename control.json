@@ -1,6 +1,6 @@
 {
   "_note": "Team-wide agent control. Edited from the Agent Control dashboard (Lead console). Every agent reads this from origin/main before each run.",
-  "paused": false,
+  "paused": true,
   "paused_slots": [],
   "minutes": 15,
   "directive": "",
