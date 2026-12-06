@@ -53,7 +53,7 @@ def add_text(slide, text, x, y, width, height, size, color, bold=False):
     return box
 
 
-def add_section(slide, title, x, y, width, height):
+def add_section(slide, title, x, y, width, height, scale):
     card = slide.shapes.add_shape(
         MSO_SHAPE.ROUNDED_RECTANGLE, x, y, width, height
     )
@@ -67,7 +67,7 @@ def add_section(slide, title, x, y, width, height):
         y + Inches(0.08),
         width - Inches(0.24),
         Inches(0.36),
-        18,
+        round(30 * scale),
         NAVY,
         bold=True,
     )
@@ -78,7 +78,7 @@ def add_section(slide, title, x, y, width, height):
         y + Inches(0.52),
         width - Inches(0.24),
         min(Inches(0.5), height - Inches(0.58)),
-        12,
+        round(20 * scale),
         MUTED,
     )
 
@@ -96,6 +96,7 @@ def build_poster(width_in: float, height_in: float, output: Path) -> None:
 
     width = presentation.slide_width
     height = presentation.slide_height
+    scale = min(width_in, height_in) / 24
     margin = Inches(0.45)
     gap = Inches(0.18)
     header_height = int(height * 0.17)
@@ -115,7 +116,7 @@ def build_poster(width_in: float, height_in: float, output: Path) -> None:
         Inches(0.2),
         width - 2 * margin,
         int(header_height * 0.48),
-        36,
+        round(72 * scale),
         WHITE,
         bold=True,
     )
@@ -126,7 +127,7 @@ def build_poster(width_in: float, height_in: float, output: Path) -> None:
         int(header_height * 0.52),
         width - 2 * margin,
         int(header_height * 0.28),
-        15,
+        round(24 * scale),
         RGBColor(220, 237, 240),
     )
 
@@ -147,12 +148,14 @@ def build_poster(width_in: float, height_in: float, output: Path) -> None:
         ) // len(section_titles)
         for row_index, title in enumerate(section_titles):
             y = body_top + row_index * (row_height + gap)
-            add_section(slide, title, x, y, column_width, row_height)
+            add_section(
+                slide, title, x, y, column_width, row_height, scale
+            )
 
     footer_text = (
         "Scaffold only; no results included. Every number and figure must be "
         "traceable to verified sources or reproducible scripts and labeled "
-        "REAL-WORLD BASELINE, PROJECTED, SIMULATED, or MEASURED (MagPerf bench)."
+        "PUBLIC DATA, MODELED, PROJECTED, SIMULATED, or MEASURED (bench)."
     )
     add_text(
         slide,
@@ -161,7 +164,7 @@ def build_poster(width_in: float, height_in: float, output: Path) -> None:
         height - footer_height,
         width - 2 * margin,
         footer_height,
-        10,
+        round(16 * scale),
         TEAL,
         bold=True,
     )
