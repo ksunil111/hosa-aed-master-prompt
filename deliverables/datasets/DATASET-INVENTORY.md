@@ -23,7 +23,7 @@ This inventory distinguishes sources that were downloaded or queried from source
 | 13. Relevance to MagPerf | Supports future demographic and healthcare-access context only; it does not contain MagPerf or physiology measurements |
 | 14. Limitations | ACS estimates have margins of error not requested in this first pass; the data do not establish CT access or diagnosis delay |
 | 15. License / usage | U.S. Census public data API; Census terms and API policy apply |
-| 16. Download / analysis status | **Obtained and queried**; raw API response saved in `research/sources/census-20261206-161420.json` |
+| 16. Download / analysis status | **Obtained and queried**; full tract response saved in `research/sources/census-20261206-163001.json` and direct county response saved in `research/sources/census-20261206-163015.json` |
 
 ## 2. Measurement of Electrical Conductivity of Human Blood at Frequencies Below 100 kHz
 

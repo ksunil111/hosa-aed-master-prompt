@@ -1,31 +1,32 @@
-# REAL-WORLD BASELINE: Hillsborough County ACS Tract Statistics
+# REAL-WORLD BASELINE: Hillsborough County ACS Statistics
 
 Status date: 2026-12-06
 
 ## Scope
 
-This report analyzes the 10 tract records in `research/sources/census-20261206-161420.json`. It is a demographic baseline from the 2023 ACS 5-Year API. It is **not** an analysis of MagPerf accuracy, PE prevalence, CT access, diagnosis delay, or a comparison with measured bench data.
+This report analyzes the 335-record 2023 ACS 5-Year tract pull in `research/sources/census-20261206-163001.json` and the direct county estimate in `research/sources/census-20261206-163015.json`. It is a demographic baseline. It is **not** an analysis of MagPerf accuracy, PE prevalence, CT access, diagnosis delay, or a comparison with measured bench data.
 
 ## Methods
 
 The script `research/analysis/analyze_census_hillsborough.py` calculates:
 
 - unweighted mean and median tract-level median-household-income estimates;
-- population-weighted mean and median income;
-- Pearson correlation and bootstrap 95% confidence interval for population versus income;
-- Spearman rank correlation;
-- bootstrap 95% confidence interval for the population-weighted median.
+- population-weighted mean and median tract income;
+- a bootstrap 95% resampling interval for the population-weighted median.
 
-The tract-level ACS values are estimates and are used without their margins of error because the saved acquisition did not request or save them. Bootstrap resampling treats this 10-tract result as a small descriptive sample and does not correct ACS measurement error or tract selection uncertainty.
+The tract-level ACS values include margins of error. Values below zero are ACS negative sentinels and are treated as missing. The 335-record pull contained 10 records with negative median-income sentinels; 325 tract records were used.
+
+The county-level median household income is reported with the Census ACS margin of error. The tract bootstrap treats the acquired tract list as a descriptive resampling population and does not correct ACS measurement error or establish county sampling uncertainty.
 
 ## Results
+
 The script produced `hillsborough-acs-summary.csv` and `hillsborough-acs-tracts.csv`.
 
-The 10 returned tracts contain 41,291 people. Unweighted mean tract median household income is $46,986; the unweighted median is $44,412.50. The population-weighted mean is $46,035.66 and the population-weighted median is $44,255.
+The 325 retained tracts contain 1,480,484 people. Unweighted mean tract median household income is $78,407.52 and the unweighted median is $71,750. The population-weighted mean is $83,623.00 and the population-weighted median is $79,444.
 
-Population and tract median household income have Pearson r = -0.238 (p = 0.508) and a bootstrap 95% CI of -0.918 to 0.386. Spearman rho = -0.345 (p = 0.328). In this small, incomplete tract result, neither association is statistically distinguishable from no linear or rank association.
+The tract population-weighted median bootstrap 95% resampling interval is $71,975 to $84,097. This is not a Census margin-of-error interval.
 
-The population-weighted median income bootstrap 95% CI is $31,429 to $54,859. This is a resampling interval for the available 10 tract records, not a Census margin-of-error interval.
+The direct Hillsborough County estimate is $75,011 median household income, with a Census-reported margin of error of +/- $1,202.
 
 Run the script to regenerate the outputs:
 
@@ -37,5 +38,5 @@ python research/analysis/analyze_census_hillsborough.py
 
 - The population and income data do not establish healthcare access or PE outcomes.
 - The analysis should not be used to assign a MagPerf risk score or diagnosis probability.
-- The raw values cover only the 10 records returned by the saved API query, not a complete documented Hillsborough County tract download.
-- The result cannot establish geographic disparities in care without tract-level margins of error and independent CT access, diagnosis, and outcome datasets.
+- Negative income sentinels were excluded after an explicit count of 10 records.
+- The tract statistics describe the tract distribution and weighted tract medians; they do not replace the direct county median estimate.
