@@ -296,9 +296,19 @@ load();setInterval(load,3000);setTimeout(()=>refreshBoard(),300);setInterval(()=
 </script></body></html>"""
 
 
+class Server(ThreadingHTTPServer):
+    allow_reuse_address = False  # Windows would otherwise let a 2nd copy share the port
+
+
 def main():
-    srv = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
     url = f"http://127.0.0.1:{PORT}"
+    try:
+        srv = Server(("127.0.0.1", PORT), Handler)
+    except OSError:
+        print(f"Agent Control is already running. Opening {url}")
+        print("To load a new version, close the old Agent Control window first.")
+        webbrowser.open(url)
+        return
     print(f"Agent Control running at {url}  (Ctrl+C to quit; agents keep running until stopped in the app)")
     if "--no-browser" not in sys.argv:
         threading.Timer(0.8, lambda: webbrowser.open(url)).start()
