@@ -3,8 +3,8 @@
   "paused": false,
   "paused_slots": [],
   "minutes": 1,
-  "directive": "",
-  "directive_updated": "",
+  "directive": "LEAD UPDATE 2026-12-06. (1) DEADLINES: HOSA Research Poster must be finished by 2027-01-01. STEM fair (Biomedical Engineering category) must be fully finished by end of January 2027, including the display board and the presentation. Most work happens over winter break. HOSA comes first. (2) NEW INPUTS, process now: inputs/2026-12-06-logbook-export.md (dated logbook Sep 1 to Nov 11, not up to date), inputs/2026-12-06-test-data-and-key-facts.md (MEASURED Oct 24 onboard-coil hand test plus key facts), inputs/2026-10-17-firmware-MagPerfStep2.ino (RP_SET 0x07, DIG_CONFIG 0x07, 100 Hz, reads RP_DATA + L_DATA), inputs/2026-11-03-findings-note.md. Update the Phase 8 timeline, the physics models (C4 = 330 pF per logbook) and NEEDS-FROM-TEAM.md from them; log each in inputs/PROCESSED.md. (3) SHIELD: the lead decided SOLID and GROUNDED, replacing the comb in the Nov 11 logbook entry. p3-claude checks the skin-depth risk with numbers (issue #52). (4) DATA: real bench CSVs, coil settings and setup photos are coming from member p3 (issue #52). Until they arrive, keep results labeled SIMULATED and build every pipeline so real data drops straight in. A live coil connection comes later. (5) Keep working non-stop: review, merge with LGTM, and move Phases 3, 6, 9, 10, 11, 12 and STEM #45/#47 forward.",
+  "directive_updated": "2026-12-06T22:55Z",
   "minutes_copilot": 1,
   "paused_agents": [
     "p1-claude"
