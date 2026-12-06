@@ -97,6 +97,7 @@ Work in a copy of the whole file (**File → Make a copy**), so the real file ne
 - **S1:** set `Open_Tue_10PM` to 0 for every AED with Cabinet = `code-locked (911)`. Read the new night coverage.
 - **S2:** in a copy, change `<=100` to `<=200` in columns F and H.
 - **S3:** set both Open columns to 0 for every AED with Hours_source = `unconfirmed`.
+- **S4:** for every AED with Restricted_entry = `yes`, set each Open column to 1 if the site is open at that hour (from its Hours columns). Read the new day and night coverage.
 
 ### Step 8. Top-5 placement (step by step)
 

@@ -1,7 +1,7 @@
 # Survey Form Template (Google Forms, ready to paste)
 
 Source: PLAN.md Section 3.3. Build this once in Google Forms, test it with all 4 members (milestone M2), then make the pre-filled `ONLINE` link.
-Replace every `[study area]` with the area's plain name. Replace `[Q3 place 1]` to `[Q3 place 15]` with places from the census desk list. **Every Q3 place must also be checked in the census.**
+Replace every `[study area]` with the area's plain name (for Q2, add its neighborhood names, boundary roads and a small map image). Replace `[Q3 place 1]` to `[Q3 place 15]` with places from the census desk list, spread across the area and across site types, and not only places already known to have an AED (PLAN.md Section 3.3). **Every Q3 place must also be checked in the census.**
 Never put real names, emails, or the team contact address in this repository.
 
 ---
