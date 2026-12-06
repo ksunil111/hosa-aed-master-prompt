@@ -23,6 +23,14 @@ class BuildPosterTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "at least 12 inches"):
                 build_poster(11.9, 24, output)
 
+    def test_rejects_dimensions_above_powerpoint_limit(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            output = Path(temp_dir) / "poster.pptx"
+            for width, height in ((57, 36), (48, 57)):
+                with self.subTest(width=width, height=height):
+                    with self.assertRaisesRegex(ValueError, "not exceed 56 inches"):
+                        build_poster(width, height, output)
+
     def test_rejects_non_powerpoint_output_path(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             output = Path(temp_dir) / "poster.pdf"

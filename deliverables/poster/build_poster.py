@@ -128,6 +128,8 @@ def build_poster(width_in: float, height_in: float, output: Path) -> None:
         raise ValueError("Poster width and height must be finite numbers.")
     if width_in < 12 or height_in < 12:
         raise ValueError("Poster width and height must each be at least 12 inches.")
+    if width_in > 56 or height_in > 56:
+        raise ValueError("Poster width and height must not exceed 56 inches.")
     if output.suffix.lower() != ".pptx":
         raise ValueError("Poster output path must use the .pptx extension.")
 
