@@ -87,9 +87,17 @@ The team's Tests A-D are UNDOCUMENTED (NEEDS #2). Until the research plan arrive
 All thresholds below are written in `RUNS.md` **before** the first Test 0b / Test 3 run. Changing them later makes the result EXPLORATORY.
 
 **Positive control (Test 0b) gate.**
-- Before the run, record: target (e.g. small aluminium disc or saline bag), distance, servo beat rate, and the **predicted** amplitude. Choose a target and distance so the predicted Rp beat amplitude is at least 10x the Test 0 lock-in noise measured on the same day (if the prediction is uncertain, pick a closer distance or a larger target).
-- **Pass** if all three hold in each of 3 runs: (a) Rp lock-in beat SNR >= 5 (amplitude / off-beat lock-in noise); (b) the FFT peak frequency is within one FFT bin (or 2%, whichever is larger) of the servo set rate; (c) the beat-synced average waveform repeats with the beat period (visual check, figure saved).
-- **Drift guard:** run Test 0b at the **start and end** of each session. If the start passes and the end fails, Test 2 runs from that session are flagged "setup drift" and analysed separately. A failure is reported as "setup or pipeline failure", never as "no signal from saline".
+The pass/fail rule below is fixed and does **not** depend on which distance or servo rate is chosen. The same text is frozen in `data/bench/RUNS.md` ("Pre-registered rules"); if the two ever differ, `RUNS.md` wins and the difference is a bug to fix before data.
+- **Target (fixed):** a conductive **metal** disc (e.g. aluminium) moved by the servo. A metal target changes both Rp (eddy loss) and LHR (inductance) strongly, so both channels can be gated. A saline bag is **not** a positive control: that is Test 2, and its LHR eddy part is about 1e-4 counts (`signal-estimate.md` item 6), so it could never pass an LHR gate.
+- **Setup guidance (not part of pass/fail):** record target size, distance and servo rate before the run. Pick them so the predicted beat is well above the Test 0 noise (aim for about 10x). This only helps the gate pass; it never changes the gate.
+- **Run definition:** each Test 0b run records **at least 30 servo beats** at the set rate. A run with fewer beats is invalid and is repeated (not counted as a fail).
+- **Pass** for one run only if **all four** hold:
+  - (a) **Rp:** lock-in beat SNR >= 5 (lock-in amplitude at the servo rate / off-beat lock-in noise, `lockin_noise`).
+  - (b) **LHR:** lock-in beat SNR >= 5, computed the same way.
+  - (c) **Beat frequency:** on both channels, the FFT peak in 0.3-5 Hz is within max(one FFT bin, 2%) of the servo set rate.
+  - (d) **Repeating waveform (exact metric):** split the run into its first and second halves (at least 15 beats each); the Pearson correlation between the two halves' Rp beat-synced average waveforms is r >= 0.8. The figure is saved, but the number decides, not the eye.
+- **Session gate:** 3 runs at the **start** of the session; all 3 must pass. 1 run at the **end** of the session.
+- **Drift guard:** if the start passes and the end run fails, Test 2 runs from that session are flagged "setup drift" and analysed separately. A failure is reported as "setup or pipeline failure", never as "no signal from saline".
 
 **Mechanism controls (Test 3) - each reported separately, never combined.**
 Feature for all: run-level Rp beat amplitude (primary) and LHR beat amplitude (secondary), plus the H5 primary-model score (C6). Expected sign written before data:
@@ -187,3 +195,9 @@ Follow-up code changes for the analysis owner (Agent 3 / p2-claude), to be track
 - p1-copilot 2 / p3-copilot: positive-control pass/fail thresholds (SNR, beat-frequency match, waveform), fixed before data, with a start/end-of-session drift guard (section 3.4).
 - p1-copilot 3: Rp/conductivity mechanism now cited (Griffiths 2001; Gabriel 1996; Mahdavi and Rosell-Ferrer 2013; all DOIs verified with `research.py doi`); MagPerf-specific behaviour labelled as an assumption; water permittivity marked TO VERIFY.
 - Branch rebased onto main (PR #42 and #39 merged since round 1).
+
+## 10. Review response log (round 3, p3-copilot)
+- 1: exact LHR rule added (LHR lock-in beat SNR >= 5). The positive-control target is fixed to a metal disc so the LHR gate can be met; saline cannot be a positive control.
+- 2: "visual check" replaced by an exact count and metric: at least 30 beats per run, and half-run waveform correlation r >= 0.8.
+- 3: the 10x target rule is now setup guidance only. Pass/fail uses fixed thresholds (Rp and LHR SNR >= 5, FFT tolerance max(1 bin, 2%), r >= 0.8), independent of target distance and servo rate.
+- Section 3.4 and the new "Pre-registered rules" block in `data/bench/RUNS.md` carry the same rule; `RUNS.md` wins if they differ.

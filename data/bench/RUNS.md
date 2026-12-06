@@ -2,3 +2,25 @@
 
 | File | Date | Test | Distance | Shield | Coil | Notes |
 |---|---|---|---|---|---|---|
+
+## Pre-registered rules (frozen before the first real Test 0b / Test 2 / Test 3 run)
+Source: `competition/stem-fair-plan.md` section 3.4. Any change after the first real run makes the affected result EXPLORATORY; log the change and its date here.
+
+### Test 0b positive-control gate
+- Target: conductive metal disc (e.g. aluminium) moved by the servo. Not a saline bag.
+- Run: at least 30 servo beats at the set rate; fewer beats = invalid run, repeat it.
+- A run passes only if all four hold:
+  - (a) Rp lock-in beat SNR >= 5 (amplitude at servo rate / off-beat lock-in noise).
+  - (b) LHR lock-in beat SNR >= 5, same method.
+  - (c) On both channels, FFT peak in 0.3-5 Hz within max(1 FFT bin, 2%) of the servo set rate.
+  - (d) Pearson r >= 0.8 between the Rp beat-synced average waveforms of the first and second half of the run.
+- Session: 3 runs at start (all must pass), 1 run at end. Start pass + end fail = Test 2 runs from that session flagged "setup drift".
+- A fail is reported as "setup or pipeline failure", never as "no signal from saline".
+
+### To fill in before the main runs (UNDOCUMENTED now)
+| Item | Value | Date written |
+|---|---|---|
+| n runs per cell (from pilot, lower 80% CI bound of g, capped by budget) | UNDOCUMENTED | |
+| Phantom segment under the coil (downstream / upstream of clamp) | UNDOCUMENTED | |
+| Expected sign (non-pulsing state has lower Rp beat amplitude if downstream) | UNDOCUMENTED | |
+| Distilled-water conductivity (if a meter is available) | UNDOCUMENTED | |
