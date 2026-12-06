@@ -4,8 +4,19 @@ benchlib.py - reusable functions for MagPerf bench data (LDC1101 Rp / LHR).
 Used by `bench_analysis.py`. Every function has a short "In plain words" note so
 any team member can explain it to a judge.
 
-Input format (one CSV per run, from the DAQ app):
-    timestamp_us,rp_raw,lhr_raw
+Input formats (one CSV per run). Both load the same way; the format is detected
+from the column names:
+    1. DAQ app:          timestamp_us,rp_raw,lhr_raw
+       (lhr_raw = 24-bit LHR_DATA, the high-resolution frequency count)
+    2. Step 2 firmware (inputs/2026-10-17-firmware-MagPerfStep2.ino, serial log):
+       "# ..." header lines (sample_hz, servo on/off, bpm, notes), then
+       t_us,rp_raw,l_raw,osc_ok,temp_c,servo_deg,beat_n,beat_t_us
+       (l_raw = 16-bit L_DATA, a COARSER frequency count than LHR; it is never
+       called LHR in outputs). Rows with osc_ok = 0 (coil not oscillating) are
+       dropped and counted. The servo beat markers (beat_t_us) give the exact
+       beat rate and the start of each beat, so no FFT guess is needed.
+Internally the frequency channel is always keyed "lhr"; use `run.freq_label`
+("LHR" or "L_DATA") for any text a person reads.
 
 Run facts are read from the file name, e.g.
     2027-01-10-test-B-5cm-shield-on-clot-r2.csv
@@ -40,6 +51,10 @@ class Run:
     fs: float                   # samples per second after resampling
     t: np.ndarray               # seconds from start, evenly spaced
     data: dict = field(default_factory=dict)   # channel -> np.ndarray
+    fmt: str = "daq"            # "daq" or "step2" (see module docstring)
+    freq_label: str = "LHR"     # name of the frequency channel for people: "LHR" or "L_DATA"
+    beat_hz_marker: float | None = None   # beat rate from servo markers (step2 only)
+    qc: dict = field(default_factory=dict)  # data-quality facts (dropped rows, temperature, notes)
 
 
 def parse_name(name: str) -> dict:
@@ -66,20 +81,109 @@ def parse_name(name: str) -> dict:
     return out
 
 
+U32 = 2 ** 32   # ESP32 micros() is a 32-bit counter: it rolls over to 0 every ~71.6 min
+
+
+def unwrap_micros(t_us: np.ndarray) -> np.ndarray:
+    """Undo the 32-bit micros() rollover so time keeps increasing.
+
+    In plain words: the ESP32 stopwatch counts microseconds in a 32-bit number and
+    restarts at 0 after about 71.6 minutes. Each time we see it jump backwards by
+    more than half its range, we add one full lap (2^32 us).
+    """
+    t = np.asarray(t_us, dtype=float)
+    jumps = np.diff(t) < -U32 / 2
+    return t + U32 * np.concatenate([[0], np.cumsum(jumps)])
+
+
+def read_header(path: Path) -> dict:
+    """Read the "# key=value" lines the Step 2 firmware prints before and during a run."""
+    head, notes = {}, []
+    with path.open(encoding="utf-8", errors="replace") as fh:
+        for line in fh:
+            if not line.startswith("#"):
+                continue
+            body = line[1:].strip()
+            if body.lower().startswith("note:"):
+                notes.append(body[5:].strip())
+                continue
+            for key, val in re.findall(r"(\w+)=([^\s]+)", body):
+                head[key.lower()] = val
+    head["notes"] = notes
+    return head
+
+
+def _read_table(path: Path) -> tuple[pd.DataFrame, str, dict]:
+    """Read a run CSV in either supported format -> (columns timestamp_us/rp_raw/lhr_raw, fmt, qc)."""
+    # A log copied from a serial monitor can start with ESP32 boot text. Start reading at
+    # the real column-header line, skip "#" lines, and turn any garbled value into NaN.
+    skip = 0
+    with path.open(encoding="utf-8", errors="replace") as fh:
+        for i, line in enumerate(fh):
+            if line.strip().lower().startswith(("t_us,", "timestamp_us,")):
+                skip = i
+                break
+    df = pd.read_csv(path, skiprows=skip, comment="#", skip_blank_lines=True,
+                     encoding_errors="replace", on_bad_lines="skip")
+    df.columns = [c.strip().lower() for c in df.columns]
+    df = df.apply(pd.to_numeric, errors="coerce")
+    qc: dict = {}
+    if {"timestamp_us", "rp_raw", "lhr_raw"}.issubset(df.columns):
+        return df, "daq", qc
+    step2 = {"t_us", "rp_raw", "l_raw"}
+    if not step2.issubset(df.columns):
+        raise ValueError(f"{path.name}: expected DAQ columns timestamp_us,rp_raw,lhr_raw or "
+                         f"Step 2 firmware columns t_us,rp_raw,l_raw,...; got {list(df.columns)}")
+    head = read_header(path)
+    qc["notes"] = head["notes"]
+    for key in ("sample_hz", "bpm", "servo"):
+        if key in head:
+            qc[f"header_{key}"] = head[key]
+    df = df.dropna(subset=["t_us", "rp_raw", "l_raw"]).reset_index(drop=True)
+    df["timestamp_us"] = unwrap_micros(df["t_us"].to_numpy(float))
+    qc["rows_total"] = len(df)
+    if "osc_ok" in df.columns:
+        bad = df["osc_ok"].fillna(0).astype(int) != 1
+        qc["rows_osc_fail"] = int(bad.sum())
+        df = df[~bad]
+    if "temp_c" in df.columns:
+        tc = pd.to_numeric(df["temp_c"], errors="coerce")
+        ok = tc.notna().to_numpy()
+        if ok.sum() >= 2:
+            tmin = (df["timestamp_us"].to_numpy(float)[ok] - df["timestamp_us"].iloc[0]) / 60e6
+            qc["temp_c_mean"] = float(tc[ok].mean())
+            qc["temp_c_range"] = float(tc[ok].max() - tc[ok].min())
+            qc["temp_drift_c_per_min"] = float(np.polyfit(tmin, tc[ok].to_numpy(float), 1)[0])
+    if {"beat_n", "beat_t_us"}.issubset(df.columns):
+        beats = df[df["beat_n"] >= 1].drop_duplicates("beat_n")
+        if len(beats) >= 3:
+            starts = unwrap_micros(beats["beat_t_us"].to_numpy(float))
+            qc["beat_starts_us"] = starts
+    return df.rename(columns={"l_raw": "lhr_raw"}), "step2", qc
+
+
 def load_run(path: str | Path) -> Run:
-    """Load one CSV and put it on an even time grid.
+    """Load one CSV (DAQ app or Step 2 firmware format) and put it on an even time grid.
 
     In plain words: the logger's timestamps wobble a little, so we line the samples
     up on a perfectly even clock (linear interpolation). Even spacing is needed for
-    the FFT and for cutting the signal into beats.
+    the FFT and for cutting the signal into beats. If the file has servo beat
+    markers, the run is trimmed to start exactly at the first full beat, so
+    "time 0" is "beat start" and every beat lines up in the averaging.
     """
     path = Path(path)
-    df = pd.read_csv(path)
-    df.columns = [c.strip().lower() for c in df.columns]
-    need = {"timestamp_us", "rp_raw", "lhr_raw"}
-    if not need.issubset(df.columns):
-        raise ValueError(f"{path.name}: expected columns {sorted(need)}, got {list(df.columns)}")
-    df = df.dropna(subset=list(need)).sort_values("timestamp_us").drop_duplicates("timestamp_us")
+    df, fmt, qc = _read_table(path)
+    need = ["timestamp_us", "rp_raw", "lhr_raw"]
+    df = df.dropna(subset=need).sort_values("timestamp_us").drop_duplicates("timestamp_us")
+    beat_hz_marker = None
+    starts = qc.pop("beat_starts_us", None)
+    if starts is not None:
+        beat_hz_marker = 1e6 / float(np.median(np.diff(starts)))
+        first = starts[starts >= df["timestamp_us"].iloc[0]]
+        if len(first):
+            df = df[df["timestamp_us"] >= first[0]]
+    if len(df) < 10:
+        raise ValueError(f"{path.name}: fewer than 10 usable samples after cleaning")
     t_raw = (df["timestamp_us"].to_numpy(float) - df["timestamp_us"].iloc[0]) / 1e6
     raw = {"lhr": df["lhr_raw"].to_numpy(float), "rp": df["rp_raw"].to_numpy(float)}
     dt = np.diff(t_raw)
@@ -94,8 +198,11 @@ def load_run(path: str | Path) -> Run:
         fs = 1.0 / np.median(dt)
         t = np.arange(0, t_raw[-1], 1.0 / fs)
         data = {ch: np.interp(t, t_raw, v) for ch, v in raw.items()}
+        qc["gaps_filled"] = True
     meta = parse_name(path.stem)
-    return Run(path=path, name=path.stem, fs=fs, t=t, data=data, **meta)
+    return Run(path=path, name=path.stem, fs=fs, t=t, data=data, fmt=fmt,
+               freq_label="LHR" if fmt == "daq" else "L_DATA",
+               beat_hz_marker=beat_hz_marker, qc=qc, **meta)
 
 
 def find_runs(folder: str | Path, simulated: bool) -> list[Path]:

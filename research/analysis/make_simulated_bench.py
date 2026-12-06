@@ -13,7 +13,13 @@ Inputs
 
 Outputs
     data/bench/SIMULATED-2026-12-06-test-X-<3|5|7>cm-shield-<on|off>-<open|clot>-r<1|2>.csv
-    Format: timestamp_us,rp_raw,lhr_raw  (same as the real serial CSV).
+    Format: timestamp_us,rp_raw,lhr_raw  (DAQ app format).
+    With --format step2 --out <folder>: the same runs in the Step 2 firmware serial
+    format (inputs/2026-10-17-firmware-MagPerfStep2.ino): "# ..." header, then
+    t_us,rp_raw,l_raw,osc_ok,temp_c,servo_deg,beat_n,beat_t_us at 100 Hz, 60 bpm.
+    These files also contain the messy parts of a real log on purpose: a "# note:"
+    line, a few osc_ok = 0 rows, a slow temperature rise and a micros() start value
+    that is not 0, so the loader is tested against them.
 
 Plain-language explanation
     We fake what the LDC1101 might print. Each sample is:
@@ -34,7 +40,9 @@ Plain-language explanation
 
 Run
     python research/analysis/make_simulated_bench.py
+    python research/analysis/make_simulated_bench.py --format step2 --out <folder>
 """
+import argparse
 from pathlib import Path
 
 import numpy as np
@@ -102,22 +110,81 @@ def make_run(rng, distance_cm, shield, condition):
     return t_us, np.round(rp, 1), np.round(lhr, 1)
 
 
-def main():
+# ---------------- Step 2 firmware format (ALL ASSUMPTIONS except the firmware constants) ----------
+STEP2_FS_HZ = 100.0        # SAMPLE_HZ in the Step 2 firmware
+STEP2_BPM = 60             # BEAT_BPM in the Step 2 firmware
+STEP2_PUSH_S = 0.150       # PUSH_MS in the Step 2 firmware
+STEP2_FIRST_BEAT_S = 1.0   # firmware: nextBeatMs = millis() + 1000
+L_BASE = 30000.0           # 16-bit L_DATA level, ASSUMPTION (real value unknown)
+L_NOISE = {"off": 2.0, "on": 1.5}   # counts, ASSUMPTION
+L_PULSE_AT_3CM = 4.0       # counts, ASSUMPTION (planted so the pipeline has something to find)
+
+
+def make_step2_run(rng, distance_cm, shield, condition):
+    """One SIMULATED run as the Step 2 firmware would print it (list of text lines)."""
+    n = int(STEP2_FS_HZ * DURATION_S)
+    t = np.arange(n) / STEP2_FS_HZ
+    t0_us = int(rng.integers(2_000_000, 9_000_000))          # micros() at the first sample
+    t_us = t0_us + np.round(t * 1e6 + rng.normal(0, 150, n)).astype(np.int64)
+    t_us = np.maximum.accumulate(t_us)
+    period = 60.0 / STEP2_BPM
+    since_first = t - STEP2_FIRST_BEAT_S
+    beat_n = np.where(since_first >= 0, np.floor(since_first / period) + 1, 0).astype(int)
+    beat_start_s = STEP2_FIRST_BEAT_S + (beat_n - 1) * period
+    beat_t_us = np.where(beat_n > 0, t0_us + np.round(beat_start_s * 1e6), 0).astype(np.int64)
+    servo_deg = np.where((beat_n > 0) & (t - beat_start_s < STEP2_PUSH_S), 60, 0)
+    phase = np.where(beat_n > 0, (since_first / period) % 1.0, 0.0)
+
+    amp = L_PULSE_AT_3CM * (3.0 / distance_cm) ** 3 * (CLOT_FACTOR if condition == "clot" else 1.0)
+    pulse = np.where(beat_n > 0, beat_shape(phase), 0.0)
+    l_raw = np.round(L_BASE + rng.normal(0, 5) + amp * pulse + rng.normal(0, L_NOISE[shield], n))
+    rp_raw = np.round(RP_BASE + rng.normal(0, 200) + np.cumsum(rng.normal(0, RP_WALK_STEP, n))
+                      - RP_PULSE_RATIO * 6 * amp * pulse + rng.normal(0, RP_WHITE_NOISE, n))
+    temp_c = 22.0 + 0.05 * t / 60.0 + rng.normal(0, 0.02, n)   # slow warm-up, ASSUMPTION
+    osc_ok = np.ones(n, dtype=int)
+    osc_ok[rng.choice(n, 3, replace=False)] = 0                 # a few dropouts
+    l_raw[osc_ok == 0] = 0
+    rp_raw[osc_ok == 0] = 0
+
+    lines = ["# SIMULATED file: not measured data",
+             "# LDC1101 chip id 0xD4 (expected 0xD4): OK",
+             "# DS18B20 sensors found: 1",
+             f"# sample_hz={int(STEP2_FS_HZ)} servo=on bpm={STEP2_BPM} push_deg=60",
+             "t_us,rp_raw,l_raw,osc_ok,temp_c,servo_deg,beat_n,beat_t_us"]
+    for i in range(n):
+        if i == n // 2:
+            lines.append("# note: SIMULATED note line in the middle of a run")
+        lines.append(f"{t_us[i]},{int(rp_raw[i])},{int(l_raw[i])},{osc_ok[i]},{temp_c[i]:.2f},"
+                     f"{servo_deg[i]},{beat_n[i]},{beat_t_us[i]}")
+    return lines
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="Write SIMULATED bench CSVs (fake data for pipeline tests).")
+    ap.add_argument("--format", choices=("daq", "step2"), default="daq")
+    ap.add_argument("--out", default=None, help="output folder (default data/bench for daq)")
+    args = ap.parse_args(argv)
+    if args.format == "step2" and args.out is None:
+        ap.error("--format step2 needs --out <folder>: one analysis folder must hold one format")
+    out_dir = Path(args.out) if args.out else OUT_DIR
     rng = np.random.default_rng(20261206)
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    out_dir.mkdir(parents=True, exist_ok=True)
     count = 0
     for d in DISTANCES_CM:
         for shield in ("off", "on"):
             for condition in ("open", "clot"):
                 for r in range(1, REPEATS + 1):
-                    t_us, rp, lhr = make_run(rng, d, shield, condition)
                     name = f"SIMULATED-2026-12-06-test-X-{d}cm-shield-{shield}-{condition}-r{r}.csv"
-                    with open(OUT_DIR / name, "w", newline="") as f:
-                        f.write("timestamp_us,rp_raw,lhr_raw\n")
-                        for a, b, c in zip(t_us, rp, lhr):
-                            f.write(f"{a},{b},{c}\n")
+                    with open(out_dir / name, "w", newline="") as f:
+                        if args.format == "step2":
+                            f.write("\n".join(make_step2_run(rng, d, shield, condition)) + "\n")
+                        else:
+                            t_us, rp, lhr = make_run(rng, d, shield, condition)
+                            f.write("timestamp_us,rp_raw,lhr_raw\n")
+                            for a, b, c in zip(t_us, rp, lhr):
+                                f.write(f"{a},{b},{c}\n")
                     count += 1
-    print(f"Wrote {count} SIMULATED files to {OUT_DIR}")
+    print(f"Wrote {count} SIMULATED {args.format} files to {out_dir}")
 
 
 if __name__ == "__main__":
