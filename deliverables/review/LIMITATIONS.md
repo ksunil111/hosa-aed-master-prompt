@@ -17,7 +17,7 @@ Draft by Agent 5 (p3-claude), 2026-12-06. Short, honest list for the poster's Li
 | B1 | Signal falls steeply with depth: field about 1/d^3, eddy power about 1/d^6 (PROJECT-RECONSTRUCTION.md s.4) | Modeled 3 cm signal is 5-15 ppm; at 5 cm 0.6-1.7 ppm (signal_estimate.py, SIMULATED). Deep targets such as pulmonary arteries are out of reach for this design |
 | B2 | Saline and tissue conduct weakly | The eddy-current signal is small compared with capacitive coupling, which dominated the hand and bag tests (JUDGE-QA Q5) |
 | B3 | The sensor sees per-beat **volume** change, not flow or clot material | Cannot tell low flow from no flow if the vessel still pulses. Upstream of a block, the pulse can **rise** (MODEL-DOCS.md M4) |
-| B4 | A solid metal shield blocks the magnetic signal as well as capacitive coupling: foil keeps about 1e-4 to 1e-7 of it at 0.9-6 MHz (shield_attenuation.py, MODELED, PR #59) | A shield on/off test with metal foil cannot separate the two paths. Grounded resistive film (10-100 ohm/sq) would. See OPEN-DISPUTES.md |
+| B4 | A solid metal shield between coil and phantom blocks the magnetic signal as well as capacitive coupling: foil keeps about 1e-3 to 3e-7 of it at 0.9-6 MHz (shield_attenuation.py, MODELED, PR #59). Shield material and placement are UNDOCUMENTED | A shield on/off test with in-path metal foil cannot separate the two paths. Grounded resistive film (10-100 ohm/sq) in the path would; metal behind the coil stays out of the path. See OPEN-DISPUTES.md |
 | B5 | The onboard coil stays in parallel with the external coil | Part of the field energy stays in the board coil, which dilutes the signal (PROJECT-RECONSTRUCTION.md s.3) |
 
 ## C. Phantom vs body
