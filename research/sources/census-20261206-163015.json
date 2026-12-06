@@ -1,0 +1,14 @@
+{
+  "source": "census",
+  "query": "B19013_001E,B19013_001M|county:057&in=state:12",
+  "date": "2026-12-06",
+  "results": [
+    {
+      "NAME": "Hillsborough County, Florida",
+      "B19013_001E": "75011",
+      "B19013_001M": "1202",
+      "state": "12",
+      "county": "057"
+    }
+  ]
+}
