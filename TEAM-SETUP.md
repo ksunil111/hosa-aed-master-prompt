@@ -28,7 +28,7 @@ Set up my computer FULLY so I can run AI research agents on our team repo https:
 10. Read AGENTS.md, CLAUDE.md, TEAM-SETUP.md and research/README.md fully. Summarize the rules to me in 6 lines.
 11. Set my slot: create `.agent-control/config.json` containing {"slot": "pX", "minutes": 10}.
 12. Test both agents once (1-5 minutes each), from the repo folder:
-    Windows: `.\scriptsgent-loop.ps1 -Slot pX -Tool claude -Once` then `.\scriptsgent-loop.ps1 -Slot pX -Tool copilot -Once`
+    Windows: `.\scripts\agent-loop.ps1 -Slot pX -Tool claude -Once` then `.\scripts\agent-loop.ps1 -Slot pX -Tool copilot -Once`
     (if scripts are blocked: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`).
     Mac: `chmod +x scripts/agent-loop.sh`, then `./scripts/agent-loop.sh pX claude 10 once` and `./scripts/agent-loop.sh pX copilot 10 once`.
     Show me what each did. Confirm `[pX-claude]` and `[pX-copilot]` lines appear on issue #6 (`gh issue view 6 --comments`).
