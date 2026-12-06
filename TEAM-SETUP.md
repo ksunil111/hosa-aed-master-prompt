@@ -22,7 +22,12 @@ Set up my computer FULLY so I can run AI research agents on our team repo https:
 4. My slot: run `gh api user --jq .login`. DishenD = p2, harshabotics = p3 (match ignoring case). Any other account: stop and ask me. Use this slot everywhere below as pX.
 5. Repo access: `gh api repos/ksunil111/magperf --jq .permissions.push` must print true. If not, list invites with `gh api user/repository_invitations` and accept ours with `gh api -X PATCH user/repository_invitations/<id>`.
 6. Run `gh auth setup-git`.
-7. Clone the repo into my home folder (`git clone https://github.com/ksunil111/magperf`), or `git pull` if it already exists. cd into it.
+7. Get the repo into my home folder as `magperf`:
+   - If an old Agent Control app is running, close it first (Windows: stop any python process whose command line contains agent_control; Mac: `pkill -f agent_control`).
+   - If an old folder `hosa-aed-master-prompt` exists in my home folder: rename it to `magperf`, then in it run `git remote set-url origin https://github.com/ksunil111/magperf.git`, `git checkout main`, `git pull`. Update any old desktop shortcut.
+   - Else if `magperf` exists: `git checkout main` and `git pull`.
+   - Else: `git clone https://github.com/ksunil111/magperf`.
+   cd into it.
 8. Install the research + ML stack: `python -m pip install -r requirements.txt` (Mac: python3). Verify with `python -c "import pandas,sklearn,statsmodels,scipy,serial,pywt"`.
 9. Test the research toolkit: `python scripts/research.py list`, then `python scripts/research.py pubmed "pulmonary embolism detection" -n 3` and `python scripts/research.py openalex "magnetic induction sensing blood flow" -n 3`. All must print results.
 10. Read PROJECT.md, AGENTS.md, CLAUDE.md, TEAM-SETUP.md and inputs/README.md fully. Summarize the project and rules to me in 8 lines.
@@ -33,9 +38,14 @@ Set up my computer FULLY so I can run AI research agents on our team repo https:
     Mac: `chmod +x scripts/agent-loop.sh`, then `./scripts/agent-loop.sh pX claude 10 once` and `./scripts/agent-loop.sh pX copilot 10 once`.
     Show me what each did. Confirm `[pX-claude]` and `[pX-copilot]` lines appear on issue #6 (`gh issue view 6 --comments`).
 13. One-click launcher: Windows: desktop shortcut "Agent Control" pointing to `Agent Control.bat` in the repo. Mac: desktop file `Agent Control.command` that cds into the repo and runs `python3 scripts/agent_control.py`, then chmod +x it.
-14. Launch the app (`python scripts/agent_control.py`). It opens http://127.0.0.1:8798. Confirm the slot shows pX.
-15. Comment on the setup issue: `gh issue comment 16 -R ksunil111/magperf --body "[pX] setup done, agents tested"`.
-16. Tell me: all installed, both agent tests passed, and that I press "Start all" in the app to begin (and "Stop all" to stop). Starting only runs agents on MY computer.
+14. Launch the app in the background so it keeps running after this chat (Windows: `Start-Process "Agent Control.bat"` from the repo folder; Mac: `open "~/Desktop/Agent Control.command"`). It opens http://127.0.0.1:8798. Confirm `curl -s http://127.0.0.1:8798/api/state` shows slot pX.
+15. Start my agents for good: `curl -s -X POST http://127.0.0.1:8798/api/agent -d '{"tool":"all","action":"start"}'` (Windows PowerShell: `Invoke-RestMethod -Method Post http://127.0.0.1:8798/api/agent -Body '{"tool":"all","action":"start"}'`). Then confirm both show running in `/api/state`.
+16. Comment on the setup issue: `gh issue comment 16 -R ksunil111/magperf --body "[pX] setup done, agents tested and running"`.
+17. Tell me in plain words:
+    - Everything is installed, both agent tests passed, and my 2 agents are now RUNNING.
+    - Keep my computer on and the Agent Control window open (it can be minimized). If I restart my computer, double-click "Agent Control" on the desktop and press "Start all".
+    - The team lead controls all agents from the lead dashboard (pause, directives, tasks). I don't need to do anything else.
+    - To add info myself: in the app, use "Give the agents info", or tell Claude "add this to inputs in magperf and push it".
 
 Never put my name, email, school, or any personal info in the repo. It is public.
 ```
@@ -47,8 +57,10 @@ Never put my name, email, school, or any personal info in the repo. It is public
 - Run `python scripts/agent_control.py` (Windows: double-click `Agent Control.bat`), pick your slot, press Start all.
 
 ## Adding project info
-Drop files in `inputs/` (notes, research plan, logbook, bench CSVs, photos) and push, or just tell your Claude "add this to inputs". Agents process them automatically. No personal info.
+Use "Give the agents info" in the app, drop files in `inputs/` and push, or tell your Claude "add this to inputs in magperf and push it". Agents process them automatically. No personal info.
 
 ## The app (http://127.0.0.1:8798)
-Start, stop, or run once each agent; set the interval; watch logs; see open issues, PRs and the status board; post new tasks for the agents (labels: research, data, ml, poster).
-Start all only starts agents on YOUR computer. Each member presses it on their own.
+- **Lead console** (team-wide, works across all PCs through `control.json` in the repo): pause/resume the whole team or one member's agents, set the team run interval, send a directive every agent follows until cleared, see which of the 6 agents are online.
+- **Give the agents info**: paste text or upload files (CSV, PDF, images) straight into `inputs/`. Agents process new inputs before other work.
+- **Ask for something specific**: posts an issue; tick PRIORITY to make the next free agent do it first.
+- Your own 2 agents: start, stop, run once, live logs. Start all only starts agents on YOUR computer.
