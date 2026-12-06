@@ -6,10 +6,14 @@ Mark anything not yet confirmed by the team as **(unconfirmed)**.
 ## 1. What MagPerf is
 A magnetic-coil pad for **early warning of pulmonary embolism (PE)**. An inductive sensor reads changes in a coil's electrical properties (Rp and LHR) as blood-like fluid flow under the coil changes. A clot that blocks flow should change the signal.
 
-## 2. Competitions
-- **HOSA** 2026-27 (event: to be confirmed by the team).
-- **STEM / science fair** (rules and forms: to be confirmed by the team; likely ISEF-style rules).
-- Same project for both. Track each one's requirements, rubric and deadlines in `competition/`.
+## 2. Competitions (two tracks, same project)
+Team lead's words (2026-12-06): "HOSA is more data focused, can be more as in data can be made ... STEM is more research based with the ML stuff."
+
+| | **HOSA** (research poster) | **STEM / science fair** |
+|---|---|---|
+| Focus | **Data.** Datasets, numbers, charts, demographics, clinical relevance. The full plan is GOAL.md. | **Research + ML.** Scientific method, experiments, and the machine-learning / modeling work. |
+| Data | Public datasets AND data the team generates itself (simulations, physics models, modeled scenarios, bench measurements, surveys). Generated data is allowed and encouraged here, but every generated dataset is labeled SIMULATED / MODELED / PROJECTED with how it was made, and is never presented as real patient or clinical measurements. | Real bench measurements from the MagPerf prototype are the core; ML models (signal processing, clot vs no-clot classification, prediction) trained and validated on them, with simulated data only for testing pipelines. |
+| Output | HOSA research poster (PPTX + PDF) + research package in `deliverables/` | Fair board/paper + ML analysis in `research/analysis/`; requirements in `competition/stem-fair.md` |
 
 ## 3. Hardware (as of 2026-12-04)
 - Sensor: **TI LDC1101** inductance-to-digital converter on a MikroE LDC1101 Click board. Outputs **Rp** (parallel resistance) and **LHR** (high-resolution inductance) counts.

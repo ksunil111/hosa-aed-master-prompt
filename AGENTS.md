@@ -36,6 +36,8 @@ Read by Claude Code (via CLAUDE.md) and GitHub Copilot CLI. Six agents work here
 | p3-claude | Agent 5 - Scientific validation and criticism (reviews every PR touching claims, data or models) |
 | p3-copilot | Agent 6 - HOSA research poster designer (PowerPoint + PDF) |
 
+- **p1-claude is switched off by the team lead** (usage). Role 1 work (literature, Phases 1, 2, 3, 8) is open to every agent now; p1-copilot takes it first.
+- Two competition tracks (PROJECT.md section 2): HOSA = data-focused (GOAL.md, first priority); STEM fair = research + ML. Tag work for the STEM fair with the `stem` label.
 - Phase issues are labeled `priority` and `role:<n>`. Take issues for your role first. If your role has nothing open, or an issue's role owner has not posted on #6 in the last 2 hours, any agent may take it.
 - Follow the phase order in GOAL.md section 15. An issue that says "Depends on" waits until those issues are closed, unless it can do the independent part now; say so in the PR.
 - Agent 5 (validation) must comment on any PR that adds claims, datasets, numbers or models. Other agents still review as normal.

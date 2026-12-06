@@ -5,5 +5,8 @@
   "minutes": 1,
   "directive": "",
   "directive_updated": "",
-  "minutes_copilot": 1
+  "minutes_copilot": 1,
+  "paused_agents": [
+    "p1-claude"
+  ]
 }

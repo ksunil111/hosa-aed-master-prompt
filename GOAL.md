@@ -1,5 +1,7 @@
 # MASTER AGENT PROMPT: MAGPERF — COMPLETE HOSA RESEARCH, DATA ANALYSIS, AND RESEARCH POSTER DEVELOPMENT
 
+> **Lead addendum (2026-12-06): two tracks.** This goal is the **HOSA** track, which is DATA-focused: build it around datasets, quantitative analysis and charts. For HOSA the team may also make its own data (simulations, physics models, modeled scenarios), as long as every made dataset is clearly labeled SIMULATED / MODELED / PROJECTED with its method and never passed off as real measurements (sections 6, 7, 13 still apply). The **STEM fair** track is RESEARCH-focused with the ML work (models trained and validated on MagPerf bench data). See PROJECT.md section 2. HOSA comes first.
+>
 > Team goal set by the team lead on 2026-12-06. Every agent reads this every run. Role assignments and phase issues are in AGENTS.md ("Team goal") and the `priority` issues.
 
 ## 1. PROJECT DIRECTION AND OBJECTIVE
