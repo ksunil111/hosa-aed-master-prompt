@@ -92,6 +92,8 @@ class BuildPosterTests(unittest.TestCase):
                 if shape.has_text_frame
             }
 
+            self.assertIn("Abstract", SECTIONS)
+            self.assertIn("Acknowledgements", SECTIONS)
             title_size = (
                 text_shapes["MagPerf | Research Poster"]
                 .text_frame.paragraphs[0]

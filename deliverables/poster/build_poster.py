@@ -23,6 +23,7 @@ WHITE = RGBColor(255, 255, 255)
 MUTED = RGBColor(77, 91, 103)
 
 SECTIONS = (
+    "Abstract",
     "Background and significance",
     "Research question and hypothesis",
     "Methods",
@@ -30,10 +31,15 @@ SECTIONS = (
     "Discussion",
     "Limitations",
     "Conclusions and next steps",
+    "Acknowledgements",
     "References",
 )
 
 SECTION_PROMPTS = {
+    "Abstract": (
+        "Summarize the research question, design, current findings, and conclusion; "
+        "label preliminary and modeled evidence clearly."
+    ),
     "Background and significance": (
         "Explain the motivation with verified sources; distinguish the prototype's "
         "research scope from clinical diagnosis."
@@ -61,6 +67,10 @@ SECTION_PROMPTS = {
     "Conclusions and next steps": (
         "Answer only what the evidence supports; name the next validation steps "
         "without diagnostic claims."
+    ),
+    "Acknowledgements": (
+        "Acknowledge only confirmed assistance or organizations; do not add "
+        "unverified partners or personal identifiers."
     ),
     "References": (
         "List verified literature, datasets, and source records; include citations "
@@ -183,8 +193,8 @@ def build_poster(width_in: float, height_in: float, output: Path) -> None:
     column_width = (width - 2 * margin - 2 * gap) // 3
     columns = (
         SECTIONS[0:3],
-        SECTIONS[3:6],
-        SECTIONS[6:8],
+        SECTIONS[3:7],
+        SECTIONS[7:10],
     )
 
     for column_index, section_titles in enumerate(columns):
