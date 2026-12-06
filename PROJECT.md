@@ -21,14 +21,15 @@ Team lead's words (2026-12-06): "HOSA is more data focused, can be more as in da
 
 Schedule (team lead, 2026-12-06): most of the work for both happens over **winter break**. HOSA comes first because it is due first.
 
-## 3. Hardware (as of 2026-12-04)
-- Shield (team lead decision, 2026-12-06): **SOLID, GROUNDED.** This replaces the comb (slotted) shield in the 2026-11-11 logbook entry. p3 agents are confirming with Member A which shield each existing test used (issue #52). Agents: model and report what a solid grounded sheet does to the eddy-current signal at the real coil frequency (sheet material and thickness vs skin depth), and flag it clearly if it would block the signal.
-- Firmware: `inputs/2026-10-17-firmware-MagPerfStep2.ino` (Step 2 logger: RP_SET 0x07, DIG_CONFIG 0x07 = MIN_FREQ 500 kHz + RESP_TIME 6144 cycles, reads RP_DATA and L_DATA (16-bit), 100 Hz, DS18B20 temperature, 60 bpm servo beat). Later firmware may differ.
+## 3. Hardware (documented through 2026-12-06)
+- Shield (team lead decision, 2026-12-06): **SOLID, GROUNDED.** This replaces the comb (slotted) shield built on 2026-11-11. The material, thickness, exact placement, and which shield each earlier test used remain unconfirmed (issue #52). A solid conductive sheet may attenuate the magnetic signal; the physics model's copper example is not a measurement of the team's shield.
+- Firmware: `inputs/2026-10-17-firmware-MagPerfStep2.ino` (Step 2 logger: RP_SET 0x07, DIG_CONFIG 0x07 = MIN_FREQ 500 kHz + RESP_TIME 6144 cycles; reads RP_DATA and 16-bit L_DATA, samples at 100 Hz, logs DS18B20 temperature and a 60 bpm servo beat). The file emits `l_raw`, not 24-bit LHR data; whether later desktop-app `lhr_raw` values map to this field is unresolved. This file is not confirmed as the firmware used in any external-coil test.
+- Tank capacitor: the 2026-10-30 logbook describes C4 as **330 pF** and proposes changing it to 150 pF for a frequency comparison. Whether the installed board still has 330 pF is unconfirmed; the actual tank frequency also depends on the coil inductance.
 - Sensor: **TI LDC1101** inductance-to-digital converter on a MikroE LDC1101 Click board. Outputs **Rp** (parallel resistance) and **LHR** (high-resolution inductance) counts.
 - Coil: a **large external coil** soldered to the Click's C4 pads, in **parallel** with the onboard coil (the board coil is not cut). The external coil is sized to 1/4 - 1/10 of the board coil's inductance.
 - Clock: an **ESP32** supplies the 10 MHz clock and also drives the servo, so one clock times the beat.
 - Readout dropped: AD8302 phase-shift readout (no safe US seller).
-- Data: serial CSV `timestamp_us,rp_raw,lhr_raw`. A desktop DAQ app streams and exports it (not in this repo).
+- Data: the supplied Step 2 firmware emits `t_us,rp_raw,l_raw,osc_ok,temp_c,servo_deg,beat_n,beat_t_us`. The Nov 3 DAQ note describes desktop exports as `timestamp_us,rp_raw,lhr_raw`; how `l_raw` maps to the reported `lhr_raw` field, and which firmware produced each dataset, are unconfirmed.
 
 ## 4. Phantom and flow model
 - Saline phantom concentrations chosen on purpose: **0.45%** (blood), **0.35%** (muscle), **0.1%** (lung).
@@ -52,18 +53,22 @@ Schedule (team lead, 2026-12-06): most of the work for both happens over **winte
 | 7 | Hand touch | 53190.9 | 380203.9 |
 | 8 | Baseline | 55936.1 | 382546.8 |
 
-Takeaways: LHR baseline noise about 9 counts (stable); Rp baseline noise about 380 counts (drifts). Hand at 2 cm shifts LHR by about -50 (about 6 sigma); at 1 cm about -91 (about 10 sigma). Rp only responds clearly to touch. So **LHR is the sensitive channel**, Rp is weak.
+Takeaways from the reported fields: reported LHR baseline noise about 9 counts (stable); Rp baseline noise about 380 counts (drifts). Hand at 2 cm shifts reported LHR by about -50 (about 6 sigma); at 1 cm about -91 (about 10 sigma). Rp only responds clearly to touch. The reported LHR-like field is more proximity-sensitive, but its mapping to the supplied firmware's 16-bit L_DATA output remains unresolved.
 
-External-coil data: none in the repo yet. Goes in `data/bench/`.
+**Onboard coil only (2026-10-30) - MEASURED summary in the logbook; raw CSV is not in the repo.** A saline-versus-distilled bag test reported similar Rp reductions (about 3-4%) for both liquids and no significant saline-specific Rp loss above drift. Saline produced about 2.3 times the LHR drop of distilled water; the entry attributes this provisionally to stronger capacitive coupling. Two ESP32 restarts and baseline drift (200-1200 codes between empty runs) limit interpretation. This does not establish a magnetic saline response.
+
+On 2026-11-11, the logbook records a brine and baseline rerun after building the grounded comb shield, but gives no numerical result or raw data. The team lead's 2026-12-06 decision is a solid, grounded shield; do not treat the comb run as a test of that design.
+
+External-coil data: none in the repo yet. Goes in `data/bench/`. The Oct 24 hand test, Oct 30 bag test, and Nov 11 brine rerun used the onboard coil per the logbook.
 
 ## 7. Open questions (agents: help answer these)
 - Which HOSA event, and which STEM fair (rules, forms, deadlines)?
 - Exact research question and hypothesis wording: proposed in `deliverables/RESEARCH-QUESTION.md` (H1 detection, H2 depth, H3 mechanism, H4 shield); final after Agent 5 review. Team's original wording still UNDOCUMENTED (NEEDS #2).
 - External-coil noise floor (Test 0, continuous time series) and a positive control (Test 0b): decide whether pulsing-vs-non-pulsing detection is testable at all.
 - Phantom geometry: which segment is under the coil and where the clamp sits (NEEDS #10).
-- Real board constants (f_CLKIN, sensor capacitor, RP range settings).
+- Actual installed C4 value, sensor register settings, and external-coil tank frequency (the Oct 30 logbook describes C4 as 330 pF; installed value and coil inductance are unconfirmed).
 - Expected size of the signal change for a blocked vs open vessel at 3 / 5 / 7 cm. Is it above the noise floor?
-  - Model estimate (#24, `research/analysis/signal-estimate.md`, SIMULATED): the eddy-current per-beat Rp change is about 25 ppm at 3 cm and under 3 ppm at 5-7 cm (best case). The onboard-coil Rp noise is about 6,800 ppm, so a true inductive signal is likely too small unless the external coil is far quieter. The hand-test LHR response is most likely capacitive coupling. Needed next: external-coil noise floor, a distilled-water control, a motion-only control, and the real shield design (solid vs slotted).
+  - Model estimate (#24, `research/analysis/signal-estimate.md`, SIMULATED): the current fixed-Q model estimates a best-case balloon-in-air per-beat Rp change of about 5-15 ppm at 3 cm for 2-6 MHz scenarios; the earlier 25 ppm estimate was the 10 MHz upper-limit case. The onboard-coil Rp baseline spread is about 6,800 ppm, so a true inductive signal is likely too small unless the external coil is far quieter. The reported hand-test LHR response is most likely capacitive coupling, though its firmware field mapping is unresolved. Needed next: external-coil noise floor, a distilled-water control, a motion-only control, and measurement/characterization of the selected solid grounded shield.
 - Real external coil size, turns, Q and tank (sensor) frequency.
 - What has been published on inductive / magnetic induction / bioimpedance sensing of blood flow, PE detection, or clot detection?
 

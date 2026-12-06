@@ -52,10 +52,12 @@ Method (textbook physics, low-frequency limit)
        own loss. Tube loss scales as a^4 (2x the volume fraction).
     6. Inductance (LHR) part of the eddy effect is smaller than the resistive part
        by about (a/delta)^2/10, so it is printed but expected to be negligible.
-    7. Shield: a solid metal sheet thicker than its skin depth (copper: 21 um at
-       10 MHz) blocks the magnetic field (attenuation exp(-t/delta) per pass,
-       squared for the power). A slotted / thin electrostatic shield passes the
-       magnetic field but removes capacitive coupling.
+    7. C4 was described as 330 pF in the 2026-10-30 logbook. With no measured
+       coil inductance, that value alone cannot determine tank frequency; the
+       2-6 MHz frequencies below are scenarios, not measurements.
+    8. The team lead selected a solid, grounded shield on 2026-12-06. The
+       35 um copper calculation below is only an illustrative material /
+       thickness scenario, not a measured description of that shield.
 
 Sources (verified with scripts/research.py doi)
     - Griffiths H. Magnetic induction tomography. Meas Sci Technol 2001.
@@ -88,7 +90,8 @@ ASSUMPTIONS = {
     "coil_radius_m": 0.025,        # external coil radius (5 cm diameter), unknown
     "wire_radius_m": 0.25e-3,      # wire radius, unknown
     "coil_Q": 30.0,                # loaded quality factor of the tank, unknown (sweep 15-60)
-    "sensor_freq_hz": [2e6, 5e6, 10e6],  # LC tank frequency; LDC1101 allows ~0.5-10 MHz
+    "sensor_freq_hz": [2e6, 4e6, 6e6],  # scenarios; expected 2-6 MHz range, not measured
+    "tank_capacitance_f": 330e-12,  # C4 described in the 2026-10-30 logbook; installed value unconfirmed
     "distances_m": [0.03, 0.05, 0.07],
     "balloon_radius_m": 0.015,     # balloon modeled as a sphere, 3 cm diameter
     "balloon_pulse_frac": 0.10,    # volume change per beat, open vessel (10%)
@@ -104,7 +107,7 @@ ASSUMPTIONS = {
     "lhr_counts": 382549.0,
     "lhr_noise_counts": 9.0,
     # Shield
-    "shield_thickness_m": 35e-6,   # 1 oz copper foil, if a solid sheet is used
+    "shield_thickness_m": 35e-6,   # illustrative 1 oz copper; actual shield unknown
     "copper_sigma": 5.8e7,
 }
 
@@ -123,6 +126,11 @@ def saline_sigma(pct_w_v: float) -> float:
 
 def skin_depth(f: float, sigma: float) -> float:
     return 1.0 / math.sqrt(math.pi * f * MU0 * sigma)
+
+
+def resonant_inductance(f: float, capacitance: float) -> float:
+    """LC inductance required for a stated frequency and capacitance."""
+    return 1.0 / ((2 * math.pi * f) ** 2 * capacitance)
 
 
 def loop_field_per_amp(R: float, rho: np.ndarray, z: float):
@@ -176,6 +184,12 @@ def main():
     for f in A["sensor_freq_hz"]:
         print(f"  {f/1e6:4.1f} MHz  saline 0.45%: {skin_depth(f, s_v)*100:5.1f} cm   "
               f"copper: {skin_depth(f, A['copper_sigma'])*1e6:5.1f} um")
+    print(f"\nLC scenarios using C4={A['tank_capacitance_f']*1e12:.0f} pF "
+          "(logbook value; installed value unconfirmed):")
+    for f in A["sensor_freq_hz"]:
+        implied_l = resonant_inductance(f, A["tank_capacitance_f"])
+        print(f"  {f/1e6:4.1f} MHz requires L={implied_l*1e6:5.2f} uH; "
+              "coil inductance has not been measured")
 
     rp_floor = A["rp_noise_counts"] / A["rp_counts"]
     lhr_floor = A["lhr_noise_counts"] / A["lhr_counts"]
@@ -223,13 +237,14 @@ def main():
               f"{r['pulse_dRp_over_Rp_ppm']:10.2f} {r['pulse_Rp_counts']:10.3f} {r['pulse_LHR_counts_eddy']:12.2e} "
               f"{r['beats_for_SNR3_Rp']:14.3g}")
 
-    print("\nShield (solid copper sheet, 35 um):")
+    print("\nShield sensitivity only (solid copper sheet, 35 um; not the confirmed team shield):")
     for f in A["sensor_freq_hz"]:
         dcu = skin_depth(f, A["copper_sigma"])
         # dRs ~ B^2 at the target; B is cut by ~exp(-t/delta) (absorption only, ignores reflection loss)
         att = math.exp(-2 * A["shield_thickness_m"] / dcu)
-        print(f"  {f/1e6:4.1f} MHz: eddy signal multiplied by <= ~{att:.1e} (solid sheet). "
-              f"Slotted/thin electrostatic shield: ~1x eddy signal, capacitive part removed.")
+        print(f"  {f/1e6:4.1f} MHz: eddy signal multiplied by <= ~{att:.1e} "
+              f"(illustrative solid sheet). Former slotted-comb design, not selected: "
+              "~1x eddy signal, capacitive part reduced.")
 
     out_csv = ROOT / "research" / "analysis" / "signal-estimate-SIMULATED.csv"
     with out_csv.open("w", newline="") as fh:
@@ -247,7 +262,7 @@ def main():
         return
     fig, ax = plt.subplots(figsize=(7, 4.5), dpi=150)
     dd = np.linspace(0.02, 0.08, 61)
-    f = 10e6
+    f = 6e6
     Rs1 = 2 * math.pi * f * L1 / Q
     for target, fn, style in (("balloon", lambda d: drs_sphere(s_v, f, R, d, A["balloon_radius_m"]) * (5 / 3) * A["balloon_pulse_frac"], "-"),
                               ("tube", lambda d: drs_tube(s_v, f, R, d, A["tube_radius_m"], A["tube_length_m"]) * 2 * A["tube_pulse_frac"], "--")):
@@ -258,7 +273,7 @@ def main():
         ax.axvline(d * 100, color="0.85", lw=0.8)
     ax.set_xlabel("Coil to vessel distance (cm)")
     ax.set_ylabel("|dRp / Rp| (ppm)")
-    ax.set_title("SIMULATED model estimate, 10 MHz, Q=30, 5 cm diameter coil, in air")
+    ax.set_title("SIMULATED model estimate, 6 MHz scenario, Q=30, 5 cm diameter coil, in air")
     ax.legend(fontsize=8)
     fig.tight_layout()
     out_png = ROOT / "research" / "figures" / "signal-estimate-SIMULATED.png"
