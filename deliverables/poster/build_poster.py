@@ -6,6 +6,7 @@ placeholders only with evidence that is traceable to project sources or scripts.
 """
 
 import argparse
+import math
 from pathlib import Path
 
 from pptx import Presentation
@@ -84,8 +85,12 @@ def add_section(slide, title, x, y, width, height, scale):
 
 
 def build_poster(width_in: float, height_in: float, output: Path) -> None:
+    if not math.isfinite(width_in) or not math.isfinite(height_in):
+        raise ValueError("Poster width and height must be finite numbers.")
     if width_in < 12 or height_in < 12:
         raise ValueError("Poster width and height must each be at least 12 inches.")
+    if output.suffix.lower() != ".pptx":
+        raise ValueError("Poster output path must use the .pptx extension.")
 
     presentation = Presentation()
     presentation.slide_width = Inches(width_in)
