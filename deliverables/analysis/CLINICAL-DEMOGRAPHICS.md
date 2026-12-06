@@ -81,7 +81,7 @@ Three verified papers show that impedance/perfusion approaches have been explore
 
 - A 2022 simulation study used multiband focused bioimpedance and electrical-impedance-tomography reconstruction across simulated massive-to-segmental blockage. This is a simulation, not human PE validation. [PMID:34986471](https://pubmed.ncbi.nlm.nih.gov/34986471/)
 - A 2025 porcine acute-PE experiment tested dynamic electrical-impedance-tomography monitoring. Animal evidence does not establish human clinical benefit. [PMID:39780173](https://pubmed.ncbi.nlm.nih.gov/39780173/)
-- A 2025 paper reported bedside electrical-impedance-tomography detection and monitoring of PE. The study design and applicability to MagPerf's inductive architecture require independent review. [PMID:41684371](https://pubmed.ncbi.nlm.nih.gov/41684371/)
+- A 2025 narrative review described bedside electrical-impedance-tomography detection and monitoring of PE. This is review-level evidence, not a new patient study, and its applicability to MagPerf's inductive architecture requires independent review. [PMID:41684371](https://pubmed.ncbi.nlm.nih.gov/41684371/)
 
 These sources support the general plausibility of using electrical/perfusion signals to study PE-related perfusion changes. They do not validate the LDC1101, its coil geometry, or MagPerf.
 
