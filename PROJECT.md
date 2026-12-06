@@ -16,8 +16,14 @@ Team lead's words (2026-12-06): "HOSA is more data focused, can be more as in da
 | Focus | **Data.** Datasets, numbers, charts, demographics, clinical relevance. The full plan is GOAL.md. | **Research + ML.** Scientific method, experiments, and the machine-learning / modeling work. |
 | Data | Public datasets AND data the team generates itself (simulations, physics models, modeled scenarios, bench measurements, surveys). Generated data is allowed and encouraged here, but every generated dataset is labeled SIMULATED / MODELED / PROJECTED with how it was made, and is never presented as real patient or clinical measurements. | Real bench measurements from the MagPerf prototype are the core; ML models (signal processing, clot vs no-clot classification, prediction) trained and validated on them, with simulated data only for testing pipelines. |
 | Output | HOSA research poster (PPTX + PDF) + research package in `deliverables/` | Fair board/paper + ML analysis in `research/analysis/`; requirements in `competition/stem-fair.md` |
+| Event | **HOSA Research Poster** | **Biomedical Engineering** category |
+| Deadline | **Finished by 2027-01-01** | **Whole project finished by end of January 2027, including the display board and the presentation** |
+
+Schedule (team lead, 2026-12-06): most of the work for both happens over **winter break**. HOSA comes first because it is due first.
 
 ## 3. Hardware (as of 2026-12-04)
+- Shield (team lead, 2026-12-06): **solid, grounded**. Note for agents: the logbook (2026-11-11) records a grounded *comb* (slotted) shield being built; check with the team which one is used for which test, and explain the physics difference (a solid sheet can block eddy currents as well as capacitive coupling).
+- Firmware: `inputs/2026-10-17-firmware-MagPerfStep2.ino` (Step 2 logger: RP_SET 0x07, DIG_CONFIG 0x07 = MIN_FREQ 500 kHz + RESP_TIME 6144 cycles, reads RP_DATA and L_DATA (16-bit), 100 Hz, DS18B20 temperature, 60 bpm servo beat). Later firmware may differ.
 - Sensor: **TI LDC1101** inductance-to-digital converter on a MikroE LDC1101 Click board. Outputs **Rp** (parallel resistance) and **LHR** (high-resolution inductance) counts.
 - Coil: a **large external coil** soldered to the Click's C4 pads, in **parallel** with the onboard coil (the board coil is not cut). The external coil is sized to 1/4 - 1/10 of the board coil's inductance.
 - Clock: an **ESP32** supplies the 10 MHz clock and also drives the servo, so one clock times the beat.
