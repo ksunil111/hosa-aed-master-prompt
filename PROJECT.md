@@ -6,6 +6,8 @@ Mark anything not yet confirmed by the team as **(unconfirmed)**.
 ## 1. What MagPerf is
 A magnetic-coil pad for **early warning of pulmonary embolism (PE)**. An inductive sensor reads changes in a coil's electrical properties (Rp and LHR) as blood-like fluid flow under the coil changes. A clot that blocks flow should change the signal.
 
+**Research question (Phase 2, proposed, see `deliverables/RESEARCH-QUESTION.md`):** In a pulsatile saline flow phantom, can a low-cost inductive sensor (LDC1101 + external coil) detect the per-beat pulsatile volume change of blood-conductivity saline and distinguish a pulsing segment from a non-pulsing (occluded, downstream of the clamp) segment, and how does this change with distance from coil face to vessel center (3/5/7 cm)? Primary endpoint: Rp beat-frequency amplitude. The sensor measures volume change per beat, not flow speed. PE is kept as the motivating problem only; physics makes PE detection through the chest implausible for this prototype. Long-term direction: non-contact, plethysmography-like monitoring of limb (peripheral) blood volume pulses, where impedance plethysmography has a published DVT track record.
+
 ## 2. Competitions (two tracks, same project)
 Team lead's words (2026-12-06): "HOSA is more data focused, can be more as in data can be made ... STEM is more research based with the ML stuff."
 
@@ -50,7 +52,9 @@ External-coil data: none in the repo yet. Goes in `data/bench/`.
 
 ## 7. Open questions (agents: help answer these)
 - Which HOSA event, and which STEM fair (rules, forms, deadlines)?
-- Exact research question and hypothesis wording.
+- Exact research question and hypothesis wording: proposed in `deliverables/RESEARCH-QUESTION.md` (H1 detection, H2 depth, H3 mechanism, H4 shield); final after Agent 5 review. Team's original wording still UNDOCUMENTED (NEEDS #2).
+- External-coil noise floor (Test 0, continuous time series) and a positive control (Test 0b): decide whether pulsing-vs-non-pulsing detection is testable at all.
+- Phantom geometry: which segment is under the coil and where the clamp sits (NEEDS #10).
 - Real board constants (f_CLKIN, sensor capacitor, RP range settings).
 - Expected size of the signal change for a blocked vs open vessel at 3 / 5 / 7 cm. Is it above the noise floor?
   - Model estimate (#24, `research/analysis/signal-estimate.md`, SIMULATED): the eddy-current per-beat Rp change is about 25 ppm at 3 cm and under 3 ppm at 5-7 cm (best case). The onboard-coil Rp noise is about 6,800 ppm, so a true inductive signal is likely too small unless the external coil is far quieter. The hand-test LHR response is most likely capacitive coupling. Needed next: external-coil noise floor, a distilled-water control, a motion-only control, and the real shield design (solid vs slotted).

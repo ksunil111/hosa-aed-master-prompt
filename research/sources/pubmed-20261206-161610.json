@@ -1,0 +1,31 @@
+{
+  "source": "pubmed",
+  "query": "impedance plethysmography compression ultrasonography comparison deep vein thrombosis",
+  "date": "2026-12-06",
+  "results": [
+    {
+      "title": "Comparison of the accuracy of impedance plethysmography and compression ultrasonography in outpatients with clinically suspected deep vein thrombosis. A two centre paired-design prospective trial.",
+      "year": "1995",
+      "journal": "Thromb Haemost",
+      "authors": "Wells PS, Hirsh J, Anderson DR",
+      "id": "PMID:8772213",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8772213/"
+    },
+    {
+      "title": "A comparison of real-time compression ultrasonography with impedance plethysmography for the diagnosis of deep-vein thrombosis in symptomatic outpatients.",
+      "year": "1993",
+      "journal": "N Engl J Med",
+      "authors": "Heijboer H, B\u00fcller HR, Lensing AW",
+      "id": "PMID:8413431",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8413431/"
+    },
+    {
+      "title": "Detection of deep vein thrombosis with impedance plethysmography and real-time compression ultrasonography in hospitalized patients.",
+      "year": "1992",
+      "journal": "Arch Intern Med",
+      "authors": "Heijboer H, Cogo A, B\u00fcller HR",
+      "id": "PMID:1520059",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/1520059/"
+    }
+  ]
+}

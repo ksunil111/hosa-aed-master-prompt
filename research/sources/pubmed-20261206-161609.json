@@ -1,0 +1,71 @@
+{
+  "source": "pubmed",
+  "query": "impedance plethysmography deep vein thrombosis",
+  "date": "2026-12-06",
+  "results": [
+    {
+      "title": "ThrombUS+ Project: Toward Wearable Continuous Point-of-Care Monitoring for Deep Vein Thrombosis of the Lower Limb.",
+      "year": "2026",
+      "journal": "Comput Struct Biotechnol J",
+      "authors": "Marozas V, Didaskalou S, Eitminavi\u010dius R",
+      "id": "PMID:42828401",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42828401/"
+    },
+    {
+      "title": "Bridging vascular physiology to vascular medicine: an integrative laboratory class.",
+      "year": "2023",
+      "journal": "Adv Physiol Educ",
+      "authors": "Heinrich T, B\u00e4hring R, Larena-Avellaneda A",
+      "id": "PMID:36476117",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36476117/"
+    },
+    {
+      "title": "Gravity-Induced Lower-Leg Swelling Can Be Ameliorated by Ingestion of \u03b1-Glucosyl Hesperidin Beverage.",
+      "year": "2021",
+      "journal": "Front Physiol",
+      "authors": "Nishimura N, Iwase S, Takumi H",
+      "id": "PMID:34248662",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34248662/"
+    },
+    {
+      "title": "Recommendations for the medical management of chronic venous disease: The role of Micronized Purified Flavanoid Fraction (MPFF).",
+      "year": "2017",
+      "journal": "Phlebology",
+      "authors": "Bush R, Comerota A, Meissner M",
+      "id": "PMID:28211296",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28211296/"
+    },
+    {
+      "title": "Diagnosis of deep venous thrombosis and pulmonary embolism.",
+      "year": "2012",
+      "journal": "Am Fam Physician",
+      "authors": "Wilbur J, Shian B",
+      "id": "PMID:23157144",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23157144/"
+    },
+    {
+      "title": "Vena cava filters: current concepts and controversies for the surgeon.",
+      "year": "2010",
+      "journal": "Curr Probl Surg",
+      "authors": "Martin MJ, Blair KS, Curry TK",
+      "id": "PMID:20682152",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20682152/"
+    },
+    {
+      "title": "Role of screening tests for deep venous thrombosis in asymptomatic adults with acute spinal cord injury: an evidence-based analysis.",
+      "year": "2007",
+      "journal": "Spine (Phila Pa 1976)",
+      "authors": "Furlan JC, Fehlings MG",
+      "id": "PMID:17762301",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17762301/"
+    },
+    {
+      "title": "Diagnosis of deep vein thrombosis.",
+      "year": "2006",
+      "journal": "Semin Thromb Hemost",
+      "authors": "Palareti G, Cosmi B, Legnani C",
+      "id": "PMID:17024593",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17024593/"
+    }
+  ]
+}
