@@ -26,7 +26,7 @@ The 325 retained tracts contain 1,480,484 people. Unweighted mean tract median h
 
 The tract population-weighted median bootstrap 95% resampling interval is $71,975 to $84,097. This is not a Census margin-of-error interval.
 
-The direct Hillsborough County estimate is $75,011 median household income, with a Census-reported margin of error of +/- $1,202.
+The direct Hillsborough County estimates are 1,489,634 residents and $75,011 median household income, with a Census-reported income margin of error of +/- $1,202. The population margin-of-error field returned `-555555555` (unavailable), so no population MOE is reported here.
 
 Run the script to regenerate the outputs:
 
