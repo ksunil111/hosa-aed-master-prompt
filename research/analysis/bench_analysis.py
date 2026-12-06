@@ -7,11 +7,16 @@ Question
     we tell a clot from an open vessel?
 
 Inputs
-    Every CSV in data/bench/ (format timestamp_us,rp_raw,lhr_raw). Run facts come from
-    the file name, e.g. 2027-01-10-test-B-5cm-shield-on-clot-r2.csv.
+    Every CSV in data/bench/, in either format (details in benchlib.py):
+      DAQ app          timestamp_us,rp_raw,lhr_raw
+      Step 2 firmware  "# ..." header, then t_us,rp_raw,l_raw,osc_ok,temp_c,servo_deg,beat_n,beat_t_us
+    A raw Step 2 serial log can be saved as .csv and dropped in as-is. Its frequency
+    channel is 16-bit L_DATA, so outputs call it L_DATA, not LHR. One analysis must
+    use one format (the two frequency channels are not comparable).
+    Run facts come from the file name, e.g. 2027-01-10-test-B-5cm-shield-on-clot-r2.csv.
     Real and SIMULATED files are never mixed: real files by default, or --simulated.
 
-Outputs (prefix "SIMULATED-" when run with --simulated)
+Outputs (prefix "SIMULATED-" when run with --simulated, then "step2-" for Step 2 logs)
     research/analysis/results/<prefix>bench-*.csv and <prefix>bench-report.md
     research/figures/<prefix>bench-*.png (300 dpi; simulated figures are stamped)
 
@@ -19,8 +24,9 @@ Plain-language explanation of the steps
     1. Load each run, put samples on an even clock.
     2. Noise and drift: how much the reading jitters (std) and creeps (counts/min).
        Allan deviation shows how long we can usefully average before drift wins.
-    3. Remove slow drift (high-pass filter) and find the beat rate (FFT peak), or use
-       --beat-hz (best: the servo's set rate).
+    3. Remove slow drift (high-pass filter) and find the beat rate. Best: the servo
+       beat markers in a Step 2 log, or --beat-hz (the servo's set rate). Last resort:
+       the tallest FFT peak.
     4. Beat-synced averaging: stack all beats and average them; noise cancels, beat stays.
     5. Signal-to-noise and detection limit: is the beat bigger than what noise alone gives?
     6. Compare groups (shield on vs off, clot vs open, 3 vs 5 vs 7 cm) with t-test,
@@ -31,6 +37,8 @@ Plain-language explanation of the steps
 Run
     python research/analysis/make_simulated_bench.py   # SIMULATED CSVs are not committed (gitignored)
     python research/analysis/bench_analysis.py --simulated --beat-hz 1.2
+    python research/analysis/make_simulated_bench.py --format step2 --out <folder>
+    python research/analysis/bench_analysis.py --simulated --bench-dir <folder>
     python research/analysis/bench_analysis.py                 # real data
     python research/analysis/bench_analysis.py --per-run       # also one figure per run
 """
@@ -78,7 +86,7 @@ def style():
 
 
 def save(fig, name, simulated):
-    prefix = "SIMULATED-" if simulated else ""
+    prefix = ("SIMULATED-" if simulated else "") + TAG
     if simulated:
         fig.text(0.5, 0.995, "SIMULATED DATA - NOT MEASURED - pipeline test only",
                  ha="center", va="top", fontsize=10, fontweight="bold", color=INK)
@@ -93,21 +101,31 @@ def label(run):
             if run.distance_cm is not None else run.name)
 
 
+# Name of the frequency channel for people ("LHR" for DAQ files, "L_DATA" for Step 2 logs).
+# Set once in main() from the loaded runs.
+FREQ = "LHR"
+TAG = ""    # "step2-" for Step 2 logs, so their outputs never overwrite DAQ-format outputs
+
+
+def chname(ch: str) -> str:
+    return FREQ if ch == "lhr" else ch.upper()
+
+
 # --------------------------------------------------------------------------- figures
 def fig_run_overview(run, res, beat_hz, simulated):
     fig, ax = plt.subplots(2, 2, figsize=(9, 6))
     lhr = run.data["lhr"]
     ax[0, 0].plot(run.t, lhr, color=INK2, lw=0.8)
-    ax[0, 0].set(title="Raw LHR", xlabel="time (s)", ylabel="counts")
+    ax[0, 0].set(title=f"Raw {FREQ}", xlabel="time (s)", ylabel="counts")
     xd = bl.bandpass(lhr, run.fs)
     ax[0, 1].plot(run.t, xd, color=COND_COLOR.get(run.condition, INK), lw=0.8)
-    ax[0, 1].set(title="LHR after band-pass 0.5-5 Hz", xlabel="time (s)", ylabel="counts")
+    ax[0, 1].set(title=f"{FREQ} after band-pass 0.5-5 Hz", xlabel="time (s)", ylabel="counts")
     f, a = bl.spectrum(bl.detrend(lhr, run.fs), run.fs)
     ax[1, 0].plot(f, a, color=INK, lw=1)
     ax[1, 0].axvline(beat_hz, color=COND_COLOR["clot"], ls="--", lw=1)
     ax[1, 0].annotate(f"beat {beat_hz:.2f} Hz", (beat_hz, a.max()), xytext=(5, -5),
                       textcoords="offset points", va="top", color=INK, fontsize=8)
-    ax[1, 0].set(title="FFT of detrended LHR", xlabel="frequency (Hz)", ylabel="amplitude (counts)",
+    ax[1, 0].set(title=f"FFT of detrended {FREQ}", xlabel="frequency (Hz)", ylabel="amplitude (counts)",
                  xlim=(0, min(12, run.fs / 2)))
     r = res["lhr"]
     ph = np.linspace(0, 1, len(r.template), endpoint=False)
@@ -116,7 +134,7 @@ def fig_run_overview(run, res, beat_hz, simulated):
     ax[1, 1].plot(ph, r.template, color=COND_COLOR.get(run.condition, INK))
     ax[1, 1].set(title=f"Beat-synced average of {r.n_beats} beats (+/- 1 SE)",
                  xlabel="beat phase (0-1)", ylabel="counts")
-    fig.suptitle(f"{run.name}\n{label(run)}  |  LHR SNR {r.snr:.1f}", y=0.97, fontsize=10)
+    fig.suptitle(f"{run.name}\n{label(run)}  |  {FREQ} SNR {r.snr:.1f}", y=0.97, fontsize=10)
     fig.tight_layout(rect=(0, 0, 1, 0.93))
     return save(fig, f"run-{run.name.removeprefix('SIMULATED-')}", simulated)
 
@@ -128,7 +146,7 @@ def fig_allan(runs, results, simulated):
             r = results[run.name][ch]
             sh = run.shield or "off"
             ax.loglog(r.taus, r.adev, color=SHIELD_COLOR[sh], ls=SHIELD_LS[sh], lw=1, alpha=0.8)
-        ax.set(title=f"{ch.upper()} Allan deviation, beat removed", xlabel="averaging time tau (s)",
+        ax.set(title=f"{chname(ch)} Allan deviation, beat removed", xlabel="averaging time tau (s)",
                ylabel="Allan deviation (counts)")
     handles = [plt.Line2D([], [], color=SHIELD_COLOR[s], ls=SHIELD_LS[s], label=f"shield {s}")
                for s in ("off", "on")]
@@ -149,7 +167,7 @@ def fig_amp_vs_distance(run_df, simulated):
         lod = d.groupby("distance_cm")["lod"].median()
         ax.plot(lod.index, lod.values, color=INK2, ls=":", lw=1.5, label="detection limit (3 sigma)")
         ax.set_yscale("log")
-        ax.set(title=f"{ch.upper()} beat amplitude vs distance", xlabel="coil-to-vessel distance (cm)",
+        ax.set(title=f"{chname(ch)} beat amplitude vs distance", xlabel="coil-to-vessel distance (cm)",
                ylabel="beat amplitude (counts, log)", xticks=sorted(d.distance_cm.unique()))
     axes[0].legend(fontsize=7, loc="upper right")
     fig.tight_layout(rect=(0, 0, 1, 0.93))
@@ -181,11 +199,11 @@ def fig_templates(runs, results, simulated):
                         label=cond)
             ax.set_title(f"{d:g} cm, shield {s}", fontsize=9)
             if j == 0:
-                ax.set_ylabel("LHR (counts)")
+                ax.set_ylabel(f"{FREQ} (counts)")
             if i == len(dists) - 1:
                 ax.set_xlabel("beat phase (0-1)")
     axes[0, -1].legend(loc="lower right")
-    fig.suptitle("Beat-synced average LHR beat (mean of runs)", y=0.975, fontsize=10)
+    fig.suptitle(f"Beat-synced average {FREQ} beat (mean of runs)", y=0.975, fontsize=10)
     fig.tight_layout(rect=(0, 0, 1, 0.95))
     return save(fig, "beat-templates", simulated)
 
@@ -207,7 +225,7 @@ def fig_shield_noise(win, simulated):
             for med in bp["medians"]:
                 med.set(color=INK)
         ax.set_xticks(range(len(dists)), [f"{x:g} cm" for x in dists])
-        ax.set(title=f"{ch.upper()} noise per 5-beat window", ylabel="noise (counts)")
+        ax.set(title=f"{chname(ch)} noise per 5-beat window", ylabel="noise (counts)")
     handles = [plt.Rectangle((0, 0), 1, 1, facecolor=SHIELD_COLOR[s], alpha=0.6,
                              hatch="" if s == "off" else "//", label=f"shield {s}") for s in ("off", "on")]
     axes[1].legend(handles=handles, loc="upper right")
@@ -234,10 +252,13 @@ def fig_roc(probs, y, metrics, simulated):
 def choose_beat_hz(runs, fixed):
     if fixed:
         return {r.name: (fixed, np.nan, "given") for r in runs}
-    est = {r.name: bl.estimate_beat_hz(r.data["lhr"], r.fs) for r in runs}
+    out = {r.name: (r.beat_hz_marker, np.nan, "servo markers") for r in runs if r.beat_hz_marker}
+    rest = [r for r in runs if r.name not in out]
+    if not rest:
+        return out
+    est = {r.name: bl.estimate_beat_hz(r.data["lhr"], r.fs) for r in rest}
     good = [f for f, p in est.values() if p >= CONF_PROMINENCE]
     fallback = float(np.median(good)) if good else None
-    out = {}
     for name, (f, p) in est.items():
         if p >= CONF_PROMINENCE:
             out[name] = (f, p, "auto")
@@ -263,10 +284,17 @@ def main(argv=None):
     style()
     RESULTS.mkdir(parents=True, exist_ok=True)
     FIGS.mkdir(parents=True, exist_ok=True)
-    prefix = "SIMULATED-" if args.simulated else ""
     sim = args.simulated
 
     runs = [bl.load_run(f) for f in files]
+    fmts = {r.fmt for r in runs}
+    if len(fmts) > 1:
+        raise SystemExit(f"Mixed file formats {sorted(fmts)} in {args.bench_dir}: LHR (DAQ) and L_DATA "
+                         "(Step 2) counts are not comparable. Put each format in its own folder.")
+    global FREQ, TAG
+    FREQ = runs[0].freq_label
+    TAG = "step2-" if runs[0].fmt == "step2" else ""
+    prefix = ("SIMULATED-" if sim else "") + TAG
     beat = choose_beat_hz(runs, args.beat_hz)
     results, rows, wins = {}, [], []
     for run in runs:
@@ -283,7 +311,11 @@ def main(argv=None):
                          "noise_vs_white": r.beat_amp_noise / r.beat_amp_noise_white,
                          "lod": r.lod, "snr": r.snr,
                          "seconds_to_detect": r.seconds_to_detect,
-                         "allan_min": float(r.adev.min()), "allan_min_tau_s": float(r.taus[np.argmin(r.adev)])})
+                         "allan_min": float(r.adev.min()), "allan_min_tau_s": float(r.taus[np.argmin(r.adev)]),
+                         "format": run.fmt, "freq_channel": run.freq_label,
+                         "rows_osc_fail": run.qc.get("rows_osc_fail", 0),
+                         "temp_c_mean": run.qc.get("temp_c_mean", np.nan),
+                         "temp_drift_c_per_min": run.qc.get("temp_drift_c_per_min", np.nan)})
         wins.append(bl.window_features(run, bhz))
     run_df = pd.DataFrame(rows)
     win = pd.concat(wins, ignore_index=True)
@@ -363,7 +395,7 @@ def main(argv=None):
 
     # ---- report
     write_report(prefix, sim, run_df, comp_df, kw_df, metrics, clf_note, figs, power_df, alias_warn,
-                 sorted({round(r.fs, 2) for r in runs}))
+                 sorted({round(r.fs, 1) for r in runs}))
     print(f"Analyzed {len(runs)} runs. Report: {RESULTS / (prefix + 'bench-report.md')}")
     return 0
 
@@ -388,7 +420,19 @@ def write_report(prefix, sim, run_df, comp_df, kw_df, metrics, clf_note, figs, p
              + ("**WARNING** " + " ".join(alias_warn) if alias_warn else
                 "OK (50/60 Hz hum and their 2nd harmonics alias outside 0.5-5 Hz).") + "\n")
 
-    L.append("## 1. Per-run summary (LHR)\n")
+    if (run_df["format"] == "step2").any():
+        lr = run_df[run_df.channel == "lhr"]
+        L.append("**Data quality (Step 2 firmware logs).** Frequency channel = 16-bit L_DATA (not 24-bit "
+                 "LHR). L_DATA is a period count, so it rises when the sensor frequency falls (opposite to "
+                 "LHR); amplitudes below do not depend on the sign, but any up/down reading does. "
+                 f"Beat rate source: {', '.join(sorted(lr.beat_source.unique()))}. "
+                 f"Rows dropped because the coil was not oscillating (osc_ok = 0): "
+                 f"{int(lr.rows_osc_fail.sum())} in {int((lr.rows_osc_fail > 0).sum())} of {len(lr)} runs. "
+                 f"Temperature: mean {lr.temp_c_mean.min():.1f}-{lr.temp_c_mean.max():.1f} C across runs, "
+                 f"drift {lr.temp_drift_c_per_min.min():+.3f} to {lr.temp_drift_c_per_min.max():+.3f} C/min "
+                 "(saline conductivity rises about 2% per C, so temperature drift becomes signal drift).\n")
+
+    L.append(f"## 1. Per-run summary ({FREQ})\n")
     L.append("noise_std = jitter left after removing drift and the average beat. beat_amp = beat size at "
              "the beat rate. beat_amp_noise = noise of that amplitude, MEASURED at frequencies next to "
              "the beat (not assumed white). noise_vs_white = measured / white-noise formula; above 1 means "
@@ -423,7 +467,7 @@ def write_report(prefix, sim, run_df, comp_df, kw_df, metrics, clf_note, figs, p
              "pilot estimate only. Plan the number of runs from this table instead:\n")
     L.append(md(power_df))
     if len(kw_df):
-        L.append("## 5. Does distance matter? (Kruskal-Wallis across distances, LHR amplitude)\n")
+        L.append(f"## 5. Does distance matter? (Kruskal-Wallis across distances, {FREQ} amplitude)\n")
         L.append("Computed on windows, so the same pseudoreplication caution applies: p-values are "
                  "optimistic.\n")
         L.append(md(kw_df))
