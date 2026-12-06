@@ -14,6 +14,7 @@ Set up my computer FULLY so I can run AI research agents on our team repo https:
      Windows: `winget install Git.Git`, `winget install GitHub.cli`, `winget install Python.Python.3.12`, `winget install OpenJS.NodeJS.LTS`.
      Mac: Homebrew (install it first if missing), then `brew install git gh python@3.12 node`.
    - GitHub Copilot CLI: `npm install -g @github/copilot`.
+   - LibreOffice (for poster PDF export). Windows: `winget install -e --id TheDocumentFoundation.LibreOffice`. Mac: `brew install --cask libreoffice`. Make sure `soffice` runs (on Windows add `C:\Program Files\LibreOffice\program` to my user PATH).
    - After installs, refresh PATH or tell me to reopen the terminal and paste this prompt again.
 3. Logins (interactive: tell me to type each one in this chat with a `!` prefix, one at a time, and wait for me):
    - `! gh auth login` (GitHub.com, HTTPS, login with browser). Confirm with `gh auth status`.
@@ -28,9 +29,9 @@ Set up my computer FULLY so I can run AI research agents on our team repo https:
    - Else if `magperf` exists: `git checkout main` and `git pull`.
    - Else: `git clone https://github.com/ksunil111/magperf`.
    cd into it.
-8. Install the research + ML stack: `python -m pip install -r requirements.txt` (Mac: python3). Verify with `python -c "import pandas,sklearn,statsmodels,scipy,serial,pywt"`.
+8. Install the research + ML stack: `python -m pip install -r requirements.txt` (Mac: python3). Verify with `python -c "import pandas,sklearn,statsmodels,scipy,serial,pywt,pptx"`.
 9. Test the research toolkit: `python scripts/research.py list`, then `python scripts/research.py pubmed "pulmonary embolism detection" -n 3` and `python scripts/research.py openalex "magnetic induction sensing blood flow" -n 3`. All must print results.
-10. Read PROJECT.md, AGENTS.md, CLAUDE.md, TEAM-SETUP.md and inputs/README.md fully. Summarize the project and rules to me in 8 lines.
+10. Read GOAL.md, PROJECT.md, AGENTS.md, CLAUDE.md, TEAM-SETUP.md and inputs/README.md fully. Summarize the goal, my two agents' roles, and the rules to me in 10 lines.
 11. Set my slot: create `.agent-control/config.json` containing {"slot": "pX", "minutes": 10}.
 12. Test both agents once (1-5 minutes each), from the repo folder:
     Windows: `.\scripts\agent-loop.ps1 -Slot pX -Tool claude -Once` then `.\scripts\agent-loop.ps1 -Slot pX -Tool copilot -Once`

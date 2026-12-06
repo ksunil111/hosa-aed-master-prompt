@@ -24,7 +24,7 @@ while ($true) {
   }
   Write-Host "`n=== $($env:AGENT_ID) run at $(Get-Date -Format 'HH:mm') ==="
   if ($Tool -eq 'claude') {
-    claude -p $ctl.prompt --permission-mode acceptEdits --allowedTools "Bash(git *)" "Bash(gh *)" "Bash(python *)" "Bash(python3 *)" "Bash(pip *)" "Bash(mkdir *)" "Bash(ls *)" Read Edit Write Glob Grep WebSearch WebFetch
+    claude -p $ctl.prompt --permission-mode acceptEdits --allowedTools "Bash(git *)" "Bash(gh *)" "Bash(python *)" "Bash(python3 *)" "Bash(pip *)" "Bash(mkdir *)" "Bash(ls *)" "Bash(curl *)" "Bash(node *)" "Bash(npm *)" "Bash(npx *)" "Bash(soffice *)" "Bash(cp *)" "Bash(mv *)" Read Edit Write Glob Grep WebSearch WebFetch
   } else {
     copilot -p $ctl.prompt --allow-all-tools --allow-all-urls
   }

@@ -22,4 +22,7 @@ nbconvert
 openpyxl
 tabulate
 pyserial
+python-pptx
+Pillow
+kaleido
 PyWavelets
