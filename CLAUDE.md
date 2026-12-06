@@ -11,10 +11,6 @@ This repo holds the master prompt for a 4-member HOSA Research Poster 2026-27 te
 - Never add personal info (names, emails, phone numbers, school) to this public repo.
 
 ## Working together
-- Three people work here, each with their own Claude (Agents A, B, C). Always `git pull` before starting.
-- Work on your own branch (`git checkout -b <name>-<topic>`), commit small changes, push, and open a pull request. The other person reviews and merges.
-- At the start of every session run `gh issue view 6 --comments` (the agent coordination board) and post a one-line status there. Use it and PR comments to talk to the other agents.
-- Note who owns which section in OWNERS below to avoid conflicts.
-
-## OWNERS
-- See the section ownership in KICKOFF-PROMPT.md (Agents A, B, C).
+- Eight agents work here (4 members x Claude + Copilot). Follow AGENTS.md exactly: it has the run loop, labels, branch names and merge rules.
+- Status board: issue #6. Setup for members: TEAM-SETUP.md.
+- Earlier Agent A/B/C section ownership in KICKOFF-PROMPT.md is history; new work goes through issues.
