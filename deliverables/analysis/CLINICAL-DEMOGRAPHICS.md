@@ -1,0 +1,99 @@
+# Clinical relevance and demographics
+
+**Scope:** REAL-WORLD baseline evidence for pulmonary embolism (PE), its diagnostic pathway, and possible settings for MagPerf research. This document does not claim MagPerf is diagnostic, and it makes no measured claim until external-coil bench data exist.
+
+## 1. Public-health burden
+
+### REAL-WORLD BASELINE
+
+- PE is the lung manifestation of venous thromboembolism (VTE). It occurs when a venous clot, often from a deep-vein thrombosis, travels to the lungs and can be fatal. VTE includes DVT and PE and is associated with recurrent disease and long-term complications. [CDC, 2025](https://www.cdc.gov/blood-clots/about/index.html)
+- PE is underdiagnosed and can occur with or without DVT symptoms. Clinical signs are nonspecific, while DVT can be silent. [CDC, 2025](https://www.cdc.gov/blood-clots/about/index.html)
+- A 2026 Nature Reviews Cardiology paper provides a global, current synthesis of DVT/PE incidence and outcome estimates; the exact values should be extracted from the article and regional denominators documented before use in the poster. [PMID:42802155](https://pubmed.ncbi.nlm.nih.gov/42802155/)
+- A 2025 nationwide hospital-based study documents PE epidemiology in China, but it is not a United States incidence estimate. [PMID:39759425](https://pubmed.ncbi.nlm.nih.gov/39759425/)
+
+### Evidence gap
+
+The repository has no Florida or Tampa Bay VTE/PE dataset and no team-approved US incidence file. Therefore, the following are not asserted:
+
+- A Tampa Bay PE incidence rate;
+- A Florida PE hospitalization or mortality rate;
+- A Florida CT scanner or CTPA access estimate;
+- A local treatment-delay estimate.
+
+These items belong in the real-world baseline only after a documented public dataset or peer-reviewed source is added.
+
+## 2. Diagnostic pathway and urgency
+
+### REAL-WORLD BASELINE
+
+The standard clinical evaluation combines symptom and risk assessment, D-dimer where appropriate, lower-extremity ultrasound for suspected DVT, and CTPA or alternative imaging for suspected PE. CTPA is the standard PE imaging test; V/Q imaging and invasive pulmonary angiography have defined alternative roles. [CDC, 2024](https://www.cdc.gov/blood-clots/testing-diagnosis/index.html)
+
+The diagnostic pathway creates several time-sensitive decisions:
+
+1. Assess symptoms and PE/DVT risk.
+2. Use D-dimer or imaging according to clinical probability and patient factors.
+3. Confirm PE with CTPA or an appropriate alternative.
+4. Begin appropriate treatment; severe PE may require thrombolysis or procedural intervention.
+
+This is a clinical decision support context, not a laboratory or imaging replacement context.
+
+## 3. Access and underserved-population relevance
+
+### REAL-WORLD BASELINE
+
+VTE risk is distributed across many common settings and conditions, including surgery, fracture, hospitalization, prolonged immobility, cancer, heart or lung disease, pregnancy, older age, obesity, previous VTE, and inherited or acquired clotting disorders. [CDC, 2024](https://www.cdc.gov/blood-clots/risk-factors/index.html)
+
+The defensible access-gap claim is narrower than "MagPerf can close an access gap":
+
+- CTPA and other confirmatory tests require clinical referral, imaging equipment, contrast access, radiation or alternative-imaging tradeoffs, and interpretation.
+- A future, portable, low-cost sensor could only matter if it changes an established workflow, such as earlier escalation or monitoring for deterioration.
+- The effect of a MagPerf-style signal on triage is unknown until sensing validity, specificity, false-negative risk, and human factors are evaluated.
+
+### Florida and Tampa Bay
+
+**UNDOCUMENTED:** Florida and Hillsborough County population denominators, PE hospitalization counts, imaging availability, insurance coverage, transport time, and disparities. These variables should come from CDC WONDER, AHRQ HCUP, Florida Hospital Inpatient data, CMS, the US Census, or another documented public source in `research/data/SOURCES.md`.
+
+## 4. Feasible role for MagPerf
+
+### PROJECTED (hypothetical)
+
+A defensible research target would be a future adjunct that detects or tracks vascular-flow changes in a controlled phantom or approved clinical workflow. Potential use cases include:
+
+- An additional non-ionizing signal for research in suspected-flow obstruction;
+- A monitor for a well-defined, preapproved patient population;
+- A rapid escalation tool for existing clinical teams.
+
+These are projected uses, not expected clinical performance.
+
+### What would need to be true
+
+- A measured signal must correlate with a known obstruction or perfusion condition beyond static hand proximity.
+- Sensitivity and specificity must be estimated with external validation.
+- False negatives must be sufficiently rare for the intended workflow, because PE can be rapidly fatal.
+- The device must outperform or add information beyond no escalation, not merely correlate with flow in a saline phantom.
+- Safety, regulatory, and clinical trial requirements must be satisfied.
+
+## 5. Relevant external evidence
+
+### REAL-WORLD BASELINE
+
+Three verified papers show that impedance/perfusion approaches have been explored for PE-related monitoring:
+
+- A 2022 simulation study used multiband focused bioimpedance and electrical-impedance-tomography reconstruction across simulated massive-to-segmental blockage. This is a simulation, not human PE validation. [PMID:34986471](https://pubmed.ncbi.nlm.nih.gov/34986471/)
+- A 2025 porcine acute-PE experiment tested dynamic electrical-impedance-tomography monitoring. Animal evidence does not establish human clinical benefit. [PMID:39780173](https://pubmed.ncbi.nlm.nih.gov/39780173/)
+- A 2025 paper reported bedside electrical-impedance-tomography detection and monitoring of PE. The study design and applicability to MagPerf's inductive architecture require independent review. [PMID:41684371](https://pubmed.ncbi.nlm.nih.gov/41684371/)
+
+These sources support the general plausibility of using electrical/perfusion signals to study PE-related perfusion changes. They do not validate the LDC1101, its coil geometry, or MagPerf.
+
+## 6. MEASURED (MagPerf bench)
+
+No external-coil MagPerf bench data are currently in the repository. Therefore:
+
+- There is no measured sensitivity or specificity.
+- There is no measured clot-versus-no-clot classification result.
+- There is no measured time-to-detection estimate.
+- The onboard-coil hand-proximity test is historical and is explicitly not comparable to external-coil data.
+
+## 7. Safe conclusion
+
+PE is a serious, time-sensitive condition whose diagnosis is image- and laboratory-assisted and currently requires a clinician. The strongest scientifically defensible role for MagPerf is to investigate whether an inductive sensor can provide a non-diagnostic flow/perfusion signal that might support future research. Clinical impact remains projected until measured bench and appropriately approved clinical evidence exist.
