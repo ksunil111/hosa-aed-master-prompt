@@ -1,7 +1,7 @@
 """Prints the team control settings from origin/main as JSON for the agent loops.
 
 Usage: python scripts/team_control.py <slot> <tool>
-Output: {"run": true|false, "reason": "...", "minutes": N, "prompt": "..."}
+Output: {"run": true|false, "reason": "...", "minutes": N, "args": [extra CLI flags], "prompt": "..."}
 Reads control.json from origin/main (after git fetch) so it works even while an
 agent has a feature branch checked out. Falls back to safe defaults on any error.
 """
@@ -29,11 +29,17 @@ def _mins(v):
     return v if isinstance(v, int) and v > 0 else None
 
 
-minutes = _mins(cfg.get(f"minutes_{tool}")) or _mins(cfg.get("minutes"))  # per-tool interval wins
+over = (cfg.get("agents") or {}).get(agent) or {}  # per-agent overrides, e.g. {"p1-claude": {"minutes": 20, "args": [...], "mode": "..."}}
+minutes = _mins(over.get("minutes")) or _mins(cfg.get(f"minutes_{tool}")) or _mins(cfg.get("minutes"))  # agent > tool > team
+args = over.get("args") if "args" in over else (cfg.get(f"args_{tool}") or [])
+args = [str(a) for a in args] if isinstance(args, list) else []
+mode = (over.get("mode") or cfg.get("mode") or "").strip()
 prompt = f"Your AGENT_ID is {agent}. Read AGENTS.md and do exactly one run as it describes, then stop."
+if mode:
+    prompt += f"\n\nWORK MODE (from the team lead): {mode}"
 directive = (cfg.get("directive") or "").strip()
 if directive:
     prompt += (f"\n\nLEAD DIRECTIVE (from the team lead, updated {cfg.get('directive_updated') or 'recently'}). "
                f"It overrides your normal priorities until it is removed. Follow it this run, coordinating via issue #6 "
                f"so the six agents split the work instead of duplicating it:\n{directive}")
-print(json.dumps({"run": not paused, "reason": "paused by team lead" if paused else "", "minutes": minutes, "prompt": prompt}))
+print(json.dumps({"run": not paused, "reason": "paused by team lead" if paused else "", "minutes": minutes, "args": args, "prompt": prompt}))

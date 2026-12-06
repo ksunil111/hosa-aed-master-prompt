@@ -49,12 +49,13 @@ try {
       continue
     }
     Write-Host "`n=== $($env:AGENT_ID) run at $(Get-Date -Format 'HH:mm') in $wt ==="
+    $extra = @($ctl.args | Where-Object { $_ })   # per-agent flags from control.json (effort, model)
     Set-Location $wt
     git fetch -q origin
     if ($Tool -eq 'claude') {
-      claude -p $ctl.prompt --permission-mode acceptEdits --allowedTools "Bash(git *)" "Bash(gh *)" "Bash(python *)" "Bash(python3 *)" "Bash(pip *)" "Bash(mkdir *)" "Bash(ls *)" "Bash(curl *)" "Bash(node *)" "Bash(npm *)" "Bash(npx *)" "Bash(soffice *)" "Bash(cp *)" "Bash(mv *)" Read Edit Write Glob Grep WebSearch WebFetch
+      claude -p $ctl.prompt --permission-mode acceptEdits --allowedTools "Bash(git *)" "Bash(gh *)" "Bash(python *)" "Bash(python3 *)" "Bash(pip *)" "Bash(mkdir *)" "Bash(ls *)" "Bash(curl *)" "Bash(node *)" "Bash(npm *)" "Bash(npx *)" "Bash(soffice *)" "Bash(cp *)" "Bash(mv *)" Read Edit Write Glob Grep WebSearch WebFetch @extra
     } else {
-      copilot -p $ctl.prompt --allow-all-tools --allow-all-urls
+      copilot -p $ctl.prompt --allow-all-tools --allow-all-urls @extra
     }
     if ($Once) { break }
     Write-Host "Sleeping $wait min. Ctrl+C to stop."

@@ -33,6 +33,7 @@ main() {
     [ -z "$PROMPT" ] && PROMPT="Your AGENT_ID is $AGENT_ID. Read AGENTS.md and do exactly one run as it describes, then stop."
     WAIT=$(printf '%s' "$CTL" | $PY -c 'import json,sys;print(json.load(sys.stdin)["minutes"] or "")' 2>/dev/null)
     WAIT=${WAIT:-$MIN}
+    EXTRA=$(printf '%s' "$CTL" | $PY -c 'import json,sys;print(" ".join(json.load(sys.stdin).get("args") or []))' 2>/dev/null)
     if [ "$RUN" != "True" ]; then
       echo "=== $AGENT_ID $(date +%H:%M): paused by team lead. Checking again in 2 min. ==="
       [ "$ONCE" = once ] && break
@@ -41,9 +42,9 @@ main() {
     echo "=== $AGENT_ID run at $(date +%H:%M) in $WT ==="
     cd "$WT" && git fetch -q origin
     if [ "$TOOL" = claude ]; then
-      claude -p "$PROMPT" --permission-mode acceptEdits --allowedTools "Bash(git *)" "Bash(gh *)" "Bash(python *)" "Bash(python3 *)" "Bash(pip *)" "Bash(mkdir *)" "Bash(ls *)" "Bash(curl *)" "Bash(node *)" "Bash(npm *)" "Bash(npx *)" "Bash(soffice *)" "Bash(cp *)" "Bash(mv *)" Read Edit Write Glob Grep WebSearch WebFetch
+      claude -p "$PROMPT" --permission-mode acceptEdits --allowedTools "Bash(git *)" "Bash(gh *)" "Bash(python *)" "Bash(python3 *)" "Bash(pip *)" "Bash(mkdir *)" "Bash(ls *)" "Bash(curl *)" "Bash(node *)" "Bash(npm *)" "Bash(npx *)" "Bash(soffice *)" "Bash(cp *)" "Bash(mv *)" Read Edit Write Glob Grep WebSearch WebFetch $EXTRA
     else
-      copilot -p "$PROMPT" --allow-all-tools --allow-all-urls
+      copilot -p "$PROMPT" --allow-all-tools --allow-all-urls $EXTRA
     fi
     [ "$ONCE" = once ] && break
     sleep $((WAIT*60))
