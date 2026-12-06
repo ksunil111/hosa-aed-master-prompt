@@ -29,6 +29,7 @@ Plain-language explanation of the steps
     8. Power analysis: how many runs we need for a convincing result.
 
 Run
+    python research/analysis/make_simulated_bench.py   # SIMULATED CSVs are not committed (gitignored)
     python research/analysis/bench_analysis.py --simulated --beat-hz 1.2
     python research/analysis/bench_analysis.py                 # real data
     python research/analysis/bench_analysis.py --per-run       # also one figure per run
@@ -127,7 +128,7 @@ def fig_allan(runs, results, simulated):
             r = results[run.name][ch]
             sh = run.shield or "off"
             ax.loglog(r.taus, r.adev, color=SHIELD_COLOR[sh], ls=SHIELD_LS[sh], lw=1, alpha=0.8)
-        ax.set(title=f"{ch.upper()} Allan deviation (one line per run)", xlabel="averaging time tau (s)",
+        ax.set(title=f"{ch.upper()} Allan deviation, beat removed", xlabel="averaging time tau (s)",
                ylabel="Allan deviation (counts)")
     handles = [plt.Line2D([], [], color=SHIELD_COLOR[s], ls=SHIELD_LS[s], label=f"shield {s}")
                for s in ("off", "on")]
@@ -277,7 +278,10 @@ def main(argv=None):
                          "fs_hz": run.fs, "duration_s": run.t[-1], "beat_hz": bhz, "beat_source": src,
                          "fft_prominence": prom, "n_beats": r.n_beats, "raw_std": r.raw_std,
                          "drift_per_min": r.drift_per_min, "noise_std": r.noise_std,
-                         "beat_amp": r.beat_amp, "lod": r.lod, "snr": r.snr,
+                         "beat_amp": r.beat_amp, "beat_amp_noise": r.beat_amp_noise,
+                         "beat_amp_noise_white": r.beat_amp_noise_white,
+                         "noise_vs_white": r.beat_amp_noise / r.beat_amp_noise_white,
+                         "lod": r.lod, "snr": r.snr,
                          "seconds_to_detect": r.seconds_to_detect,
                          "allan_min": float(r.adev.min()), "allan_min_tau_s": float(r.taus[np.argmin(r.adev)])})
         wins.append(bl.window_features(run, bhz))
@@ -302,6 +306,14 @@ def main(argv=None):
                                       "open", "clot")
                 comps.append({"comparison": "open vs clot", "distance_cm": d, "condition": "",
                               "shield": "on" if sh else "off", "metric": f"{ch}_amp", "unit": "window", **c})
+        # Run level shield noise: one noise number per run (the honest unit).
+        for ch in bl.CHANNELS:
+            rc = run_df[run_df.channel == ch]
+            for (d, cond), g in rc.groupby(["distance_cm", "condition"]):
+                c = bl.compare_groups(g[g.shield == "on"].noise_std, g[g.shield == "off"].noise_std,
+                                      "shield on", "shield off")
+                comps.append({"comparison": "shield noise", "distance_cm": d, "condition": cond,
+                              "shield": "", "metric": f"{ch}_noise_std", "unit": "run", **c})
         lr = run_df[run_df.channel == "lhr"]
         for (d, sh), g in lr.groupby(["distance_cm", "shield"]):
             c = bl.compare_groups(g[g.condition == "open"].beat_amp, g[g.condition == "clot"].beat_amp,
@@ -339,8 +351,19 @@ def main(argv=None):
         figs.append(fig_run_overview(run, results[run.name], beat[run.name][0], sim))
     figs = [f for f in figs if f is not None]
 
+    # ---- power table for a range of effect sizes (the n=2 pilot g is too unstable to rely on)
+    power_df = pd.DataFrame([{"hedges_g": g, "runs_needed_per_group": bl.runs_needed(g)}
+                             for g in (0.5, 0.8, 1.2, 2.0, 3.0)])
+    power_df.to_csv(RESULTS / f"{prefix}bench-power.csv", index=False)
+
+    # ---- mains alias check (real sample rate is still UNDOCUMENTED)
+    alias_warn = sorted({w for run in runs for w in bl.mains_alias_warnings(run.fs)})
+    for w in alias_warn:
+        print("WARNING:", w)
+
     # ---- report
-    write_report(prefix, sim, run_df, comp_df, kw_df, metrics, clf_note, figs)
+    write_report(prefix, sim, run_df, comp_df, kw_df, metrics, clf_note, figs, power_df, alias_warn,
+                 sorted({round(r.fs, 2) for r in runs}))
     print(f"Analyzed {len(runs)} runs. Report: {RESULTS / (prefix + 'bench-report.md')}")
     return 0
 
@@ -352,7 +375,8 @@ def md(df, cols=None, digits=3):
     return d.to_markdown(index=False, floatfmt=f".{digits}g") + "\n"
 
 
-def write_report(prefix, sim, run_df, comp_df, kw_df, metrics, clf_note, figs):
+def write_report(prefix, sim, run_df, comp_df, kw_df, metrics, clf_note, figs, power_df, alias_warn,
+                 rates):
     L = []
     title = "SIMULATED bench analysis (pipeline test, NOT measured data)" if sim else "Bench analysis"
     L.append(f"# {title}\n")
@@ -360,33 +384,53 @@ def write_report(prefix, sim, run_df, comp_df, kw_df, metrics, clf_note, figs):
         L.append("> Every number below comes from fake data made by `make_simulated_bench.py`. "
                  "The signal sizes are placeholders, not predictions. Do not cite these results.\n")
     L.append("Made by `research/analysis/bench_analysis.py`. Units are raw LDC1101 counts.\n")
+    L.append(f"Sample rate(s): {', '.join(f'{r:g}' for r in rates)} Hz. Mains-hum alias check: "
+             + ("**WARNING** " + " ".join(alias_warn) if alias_warn else
+                "OK (50/60 Hz hum and their 2nd harmonics alias outside 0.5-5 Hz).") + "\n")
 
     L.append("## 1. Per-run summary (LHR)\n")
     L.append("noise_std = jitter left after removing drift and the average beat. beat_amp = beat size at "
-             "the beat rate. lod = smallest beat detectable in this run (3 sigma). snr > 3 = detected.\n")
+             "the beat rate. beat_amp_noise = noise of that amplitude, MEASURED at frequencies next to "
+             "the beat (not assumed white). noise_vs_white = measured / white-noise formula; above 1 means "
+             "low-frequency (drift-like) noise near the beat. lod = smallest beat detectable in this run "
+             "(3 sigma). snr > 3 = detected. seconds_to_detect assumes noise averages down as "
+             "1/sqrt(time); drift does not, so it is a best case.\n")
     cols = ["run", "distance_cm", "shield", "condition", "beat_hz", "noise_std", "drift_per_min",
-            "beat_amp", "lod", "snr", "seconds_to_detect"]
+            "beat_amp", "beat_amp_noise", "noise_vs_white", "lod", "snr", "seconds_to_detect"]
     L.append(md(run_df[run_df.channel == "lhr"], cols))
     L.append("## 2. Per-run summary (Rp)\n")
     L.append(md(run_df[run_df.channel == "rp"], cols))
 
+    pseudo = ("Windows from one run are not independent (same setup, same drift), so window-level "
+              "p-values are optimistic (pseudoreplication). The run-level rows are the honest test.")
     if len(comp_df):
         cc = ["comparison", "distance_cm", "condition", "shield", "metric", "unit", "n_a", "n_b",
               "mean_a", "mean_b", "diff", "ci_low", "ci_high", "welch_p", "mannwhitney_p", "hedges_g"]
-        L.append("## 3. Shield on vs off (noise per 5-beat window)\n")
-        L.append(md(comp_df[comp_df.comparison == "shield noise"], cc))
+        sh = comp_df[comp_df.comparison == "shield noise"]
+        L.append("## 3. Shield on vs off (noise)\n")
+        L.append(pseudo + "\n")
+        L.append(md(sh[sh.unit == "window"], cc))
+        L.append(md(sh[sh.unit == "run"], cc))
         L.append("## 4. Open vs clot (beat amplitude)\n")
-        L.append("Window level has many points but windows from one run are not independent, so p-values "
-                 "there are optimistic. The run-level rows are the honest test; `runs_needed_per_group` is "
-                 "the power analysis (80% power, alpha 0.05). With only 2 runs per group, Mann-Whitney "
-                 "cannot give p below 0.33 and the Welch test is fragile: collect at least the "
-                 "runs_needed number before trusting a run-level p-value.\n")
+        L.append(pseudo + " With only 2 runs per group, Mann-Whitney cannot give p below 0.33 and the "
+                 "Welch test is fragile.\n")
         L.append(md(comp_df[(comp_df.comparison == "open vs clot") & (comp_df.unit == "window")], cc))
-        L.append(md(comp_df[comp_df.unit == "run"], cc + ["runs_needed_per_group"]))
+        L.append(md(comp_df[(comp_df.comparison == "open vs clot") & (comp_df.unit == "run")],
+                    cc + ["runs_needed_per_group"]))
+    L.append("### Power analysis (80% power, alpha 0.05, two-group t-test)\n")
+    L.append("`runs_needed_per_group` above uses the Hedges g from this pilot. With 2 runs per group that g "
+             "is very unstable (and a bootstrap CI from 2 points is not meaningful), so treat it as a rough "
+             "pilot estimate only. Plan the number of runs from this table instead:\n")
+    L.append(md(power_df))
     if len(kw_df):
         L.append("## 5. Does distance matter? (Kruskal-Wallis across distances, LHR amplitude)\n")
+        L.append("Computed on windows, so the same pseudoreplication caution applies: p-values are "
+                 "optimistic.\n")
         L.append(md(kw_df))
     L.append("## 6. Clot vs open classifier (grouped cross-validation, clot = positive)\n")
+    L.append("Scope: features include the known coil distance and the absolute beat amplitude, so this "
+             "only shows the model can tell clot from open at a known, fixed bench setup. In a patient, "
+             "distance and coupling are unknown and there is no 'open' reference. Bench-only result.\n")
     L.append(md(metrics) if metrics is not None else f"Not run: {clf_note}\n")
     L.append("## Figures\n")
     for f in figs:

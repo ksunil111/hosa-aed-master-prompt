@@ -128,11 +128,34 @@ def detrend(x: np.ndarray, fs: float, cutoff_hz: float = 0.3) -> np.ndarray:
 def bandpass(x: np.ndarray, fs: float, lo: float = 0.5, hi: float = 5.0) -> np.ndarray:
     """Keep only 0.5-5 Hz, the range where a heartbeat and its harmonics live.
 
-    In plain words: throws away slow drift and fast electrical noise (like 60 Hz hum).
+    In plain words: throws away slow drift and fast electrical noise. Caution: 60 Hz
+    mains hum is only removed if its sampled "alias" lands outside 0.5-5 Hz. A sampled
+    tone at 60 Hz shows up at |60 - k * fs|; at fs = 50 that is 10 Hz (removed), but at
+    fs near 59 or 61 it is near 1 Hz, right on the beat. `mains_alias_warnings` checks this.
     """
     hi = min(hi, 0.45 * fs)
     sos = signal.butter(3, [lo, hi], btype="bandpass", fs=fs, output="sos")
     return signal.sosfiltfilt(sos, x)
+
+
+def alias_hz(tone_hz: float, fs: float) -> float:
+    """Where a tone at `tone_hz` appears after sampling at `fs` (between 0 and fs/2).
+
+    In plain words: a sensor that samples too slowly sees a fast tone as a slow fake
+    one, like a spinning wheel that looks still on video.
+    """
+    return float(abs(tone_hz - round(tone_hz / fs) * fs))
+
+
+def mains_alias_warnings(fs: float, lo: float = 0.5, hi: float = 5.0) -> list[str]:
+    """Warn if 50 or 60 Hz mains hum (or its 2nd harmonic) aliases into the beat band."""
+    out = []
+    for mains in (50.0, 60.0, 100.0, 120.0):
+        a = alias_hz(mains, fs)
+        if lo <= a <= hi:
+            out.append(f"{mains:g} Hz mains hum aliases to {a:.2f} Hz at fs = {fs:.2f} Hz, "
+                       f"inside the {lo:g}-{hi:g} Hz beat band: the band-pass cannot remove it.")
+    return out
 
 
 def allan_deviation(x: np.ndarray, fs: float, n_taus: int = 30):
@@ -221,6 +244,32 @@ def lockin_amplitude(x: np.ndarray, t: np.ndarray, freq: float) -> float:
     return float(np.abs(c))
 
 
+def lockin_noise(resid: np.ndarray, t: np.ndarray, beat_hz: float, fs: float,
+                 min_hz: float = 0.4, n_side: int = 8):
+    """Noise level of the lock-in measurement, measured next to the beat frequency.
+
+    In plain words: we tune the same "radio" to frequencies just beside the heartbeat
+    (beat +/- 0.2 to 0.8 Hz), where there is no beat, and see how big the reading is
+    from noise alone. This is honest even when the noise is not "white" (spread
+    evenly over all frequencies): Rp drift puts extra noise at low frequencies, near
+    the beat, and a white-noise formula would underestimate it about 2x.
+    Uses the residual (beat already removed), skips frequencies within 0.1 Hz of any
+    beat harmonic and below `min_hz` (the drift filter removes those).
+    Returns (sigma per lock-in component, number of frequencies used). If fewer
+    than 4 frequencies are usable, returns (nan, n).
+    """
+    offs = np.linspace(0.2, 0.8, n_side)
+    freqs = np.concatenate([beat_hz - offs, beat_hz + offs])
+    nyq = 0.45 * fs
+    harmonics = beat_hz * np.arange(1, int(nyq / beat_hz) + 2)
+    ok = [f for f in freqs if min_hz <= f <= nyq and np.min(np.abs(harmonics - f)) > 0.1]
+    if len(ok) < 4:
+        return np.nan, len(ok)
+    amps = np.array([lockin_amplitude(resid, t, f) for f in ok])
+    # For pure noise |c|^2 = re^2 + im^2, with mean 2 sigma^2, so sigma = RMS(|c|) / sqrt(2).
+    return float(np.sqrt(np.mean(amps ** 2) / 2.0)), len(ok)
+
+
 @dataclass
 class ChannelResult:
     channel: str
@@ -228,7 +277,8 @@ class ChannelResult:
     drift_per_min: float
     noise_std: float            # leftover noise after removing drift and the average beat
     beat_amp: float             # lock-in amplitude over the whole run (counts)
-    beat_amp_noise: float       # expected amplitude from noise alone (1 sigma)
+    beat_amp_noise: float       # noise of the amplitude measurement (1 sigma, measured off-beat)
+    beat_amp_noise_white: float  # same, from the white-noise formula (for comparison only)
     snr: float                  # beat_amp / beat_amp_noise
     lod: float                  # 3-sigma detection limit for beat_amp (counts)
     seconds_to_detect: float    # run length needed for this amplitude to reach SNR 3
@@ -248,8 +298,13 @@ def analyze_channel(run: Run, channel: str, beat_hz: float) -> ChannelResult:
     - snr: beat_amp divided by what pure noise would give. Above 3 = clearly detected.
     - lod (limit of detection): the smallest beat we could detect with this noise and
       run length (3 x noise level of the amplitude measurement).
+    - beat_amp_noise: the noise of the beat_amp measurement, MEASURED at frequencies
+      next to the beat (see `lockin_noise`), not assumed from a formula.
     - seconds_to_detect: how long a run must be to detect this beat at SNR 3.
-      Averaging longer lowers the noise by sqrt(time).
+      ASSUMPTION: noise averages down as 1/sqrt(time). That holds for random noise
+      but NOT for drift (drift does not average away), so with real Rp drift this is
+      a best case. Check the Allan deviation: averaging longer than its minimum does
+      not help.
     """
     x, t, fs = run.data[channel], run.t, run.fs
     xd = detrend(x, fs)
@@ -265,14 +320,21 @@ def analyze_channel(run: Run, channel: str, beat_hz: float) -> ChannelResult:
 
     n = len(xd)
     amp = lockin_amplitude(xd, t, beat_hz)
-    amp_noise = noise_std * np.sqrt(2.0 / n)    # std of each lock-in component from white noise
+    amp_noise_white = noise_std * np.sqrt(2.0 / n)   # only right if the noise is white
+    amp_noise, _ = lockin_noise(resid, t, beat_hz, fs)
+    if not np.isfinite(amp_noise):                   # run too short / band too narrow
+        amp_noise = amp_noise_white
     snr = amp / amp_noise if amp_noise > 0 else np.nan
     lod = 3 * amp_noise
-    secs = 2 * (3 * noise_std / amp) ** 2 / fs if amp > 0 else np.inf
-    taus, adev = allan_deviation(x, fs)
+    duration = n / fs
+    secs = duration * (3 * amp_noise / amp) ** 2 if amp > 0 else np.inf
+    # Allan deviation on the raw signal minus the beat (drift kept, beat removed), so the
+    # beat's own rise and fall does not put fake bumps in the curve.
+    taus, adev = allan_deviation(x - template[phase_bin], fs)
     return ChannelResult(
         channel=channel, raw_std=float(np.std(x, ddof=1)), drift_per_min=drift_per_min(t, x),
-        noise_std=noise_std, beat_amp=amp, beat_amp_noise=amp_noise, snr=snr, lod=lod,
+        noise_std=noise_std, beat_amp=amp, beat_amp_noise=amp_noise,
+        beat_amp_noise_white=amp_noise_white, snr=snr, lod=lod,
         seconds_to_detect=secs, template=template, template_se=template_se, n_beats=len(mat),
         taus=taus, adev=adev)
 

@@ -83,12 +83,18 @@ def make_run(rng, distance_cm, shield, condition):
     pulse = beat_shape((t * BEAT_HZ + rng.uniform()) % 1.0)
 
     hum = HUM_COUNTS[shield] * np.sin(2 * np.pi * 60.0 * t + rng.uniform(0, 2 * np.pi))
-    # More saline flowing under the coil -> more eddy currents -> lower LHR (like the hand test).
+    # LHR: more saline under the coil -> more eddy currents -> LOWER inductance -> HIGHER
+    # resonant frequency -> HIGHER LHR. (The LHR DROP in the hand test is a different effect:
+    # capacitive coupling to the hand, not eddy currents. See review on PR #25.)
+    # The sign does not change the analysis: the lock-in uses the size |amplitude| only.
     lhr = (LHR_BASE + rng.normal(0, 20)
            + LHR_DRIFT_PER_MIN * t / 60.0
-           - amp * pulse
+           + amp * pulse
            + hum
            + rng.normal(0, LHR_NOISE[shield], n))
+    # Rp: eddy currents add loss, so the coil's parallel resistance Rp goes DOWN. Whether the
+    # rp_raw count goes up or down with Rp depends on the LDC1101 RP_DATA conversion; check
+    # the datasheet before reading meaning into the sign. Placeholder sign; |amplitude| only.
     rp = (RP_BASE + rng.normal(0, 200)
           + np.cumsum(rng.normal(0, RP_WALK_STEP, n))
           - RP_PULSE_RATIO * amp * pulse
