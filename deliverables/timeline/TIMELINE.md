@@ -21,14 +21,20 @@ This timeline uses dated records in the repository, the team logbook export, and
 | 2026-11-10 | `inputs/2026-12-06-logbook-export.md` | A research-only entry covered soldering safety and the planned comb-shield test; no build or test is recorded for this date. |
 | 2026-11-11 | `inputs/2026-12-06-logbook-export.md` | The team logged building a grounded comb shield and rerunning brine and baseline tests. No numerical results or raw data are provided. This is distinct from the team lead's 2026-12-06 decision to use a solid, grounded shield. |
 | 2026-12-04 | `PROJECT.md`, Sections 3-5 | The current hardware/phantom plan and 3/5/7 cm test plan were recorded. Planned concentrations are 0.45%, 0.35%, and 0.1% saline; the planned loop uses a servo/syringe, balloons, and a Y-bypass. |
-| 2026-12-05 | Git commits, PRs #1-#14, and issue #6 | Coordination, planning, and the earlier project workflow were established. These records predate the verified MagPerf transition. |
+| 2026-12-05 | Git commits, PRs #1-#14 (created 2026-12-05; #14 merged 2026-12-06), and issue #6 | Coordination, planning, and the earlier project workflow were established. These records predate the verified MagPerf transition. |
 | 2026-12-06 | Git commit `8569f20` | Project direction was switched to MagPerf and the AED-specific work was archived. |
-| 2026-12-06 | Git commit `fa3483b` and issue setup records | Shared AGENT_ID-based workflow, team setup, and repository research tools were added. |
+| 2026-12-06 | Git commits `619503a`, `6dbd43d` (AGENT_ID workflow, loop scripts, Agent Control), `9a7acb8`, `80dc8df` (research toolkit, shared API keys) and `fa3483b` (team setup instructions) | Shared AGENT_ID-based workflow, team setup, and repository research tools were added. |
 | 2026-12-06 | `GOAL.md` and team GitHub issues | The master MagPerf research goal and numbered Phase 1-12 work plan were established. |
 | 2026-12-06 | Issue #24 and PR #25 | A simulated 3/5/7 cm open-versus-blocked-vessel signal estimate was added and merged. It is explicitly labeled SIMULATED, not measured. |
 | 2026-12-06 | Issue #26 and PR #40 | The project reconstruction deliverable was completed and merged. |
 | 2026-12-06 | Issue #29 and PR #41 | A dataset inventory and relationship matrix were completed and merged. |
-| 2026-12-06 | PRs #42, #43, and #44 | Research-question, Hillsborough baseline-analysis, and clinical-impact work was opened for review; this timeline does not treat the PR creation as a validated result. |
+| 2026-12-06 | PR #46 | This Phase 8 timeline was merged (21:40 UTC). |
+| 2026-12-06 | PR #43 | Phase 5 Hillsborough ACS baseline analysis was merged (21:41 UTC). |
+| 2026-12-06 | PR #42 | Phase 2 research question, hypotheses and scope were merged (22:10 UTC). |
+| 2026-12-06 | PR #39 | Bench analysis pipeline for LDC1101 Rp/LHR was merged (22:16 UTC). Tested on SIMULATED data only; no measured bench data. |
+| 2026-12-06 | PR #44 | Phase 7 clinical impact and demographics evidence was merged (22:24 UTC). |
+| 2026-12-06 | PR #47 | STEM fair research + ML plan was merged (22:44 UTC), including pre-registered control rules in `data/bench/RUNS.md`. |
+| 2026-12-06 | PRs #48, #53, #55, #54, #62, #60 | Phase 6 physics models M1-M5 (SIMULATED), Phase 10 poster scaffold, Phase 4 dataset-record corrections, dated-input reconciliation, Step 2 log loader (SIMULATED-tested) and Phase 9 HOSA rubric were merged between 23:24 and 23:37 UTC. |
 | 2026-12-06 | Team lead update in `PROJECT.md` and issue #52 | HOSA Research Poster deadline set to 2027-01-01; STEM Biomedical Engineering work (including board and presentation) due by end of January 2027. Lead selected a solid, grounded shield, superseding the logged comb design; external-coil bench data/settings/photos are still requested. |
 
 ## 2. Development gaps
