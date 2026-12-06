@@ -1,0 +1,77 @@
+{
+  "source": "zenodo",
+  "query": "bioimpedance blood conductivity tissue",
+  "date": "2026-12-06",
+  "results": [
+    {
+      "title": "IN-VIVO CHARACTERIZATION OF BREAST TISSUE BY NON-INVASIVE BIO-IMPEDANCE MEASUREMENTS ANALYSIS",
+      "type": "publication",
+      "year": "2015",
+      "id": "10.5281/zenodo.1406833",
+      "url": "https://zenodo.org/records/1406833"
+    },
+    {
+      "title": "Measurement of Electrical Conductivity of Human Blood at Frequencies Below 100 kHz with Four-electrode Probe Method",
+      "type": "publication",
+      "year": "2021",
+      "id": "10.5281/zenodo.5576324",
+      "url": "https://zenodo.org/records/5576324"
+    },
+    {
+      "title": "AI-OPTIMIZED BIO-IMPEDANCE SENSING WITH PUFFER FISH ALGORITHM: A BREAKTHROUGH IN NON-INVASIVE GLUCOSE MONITORING",
+      "type": "publication",
+      "year": "2025",
+      "id": "10.5281/zenodo.15033940",
+      "url": "https://zenodo.org/records/15033940"
+    },
+    {
+      "title": "In-vivo tissue bioimpedance dataset",
+      "type": "dataset",
+      "year": "2026",
+      "id": "10.5281/zenodo.20408128",
+      "url": "https://zenodo.org/records/20408128"
+    },
+    {
+      "title": "WEIGHT REDUCTION METHODS IN WOMEN OF REPRODUCTIVE AGE: BIOIMPEDANCE-BASED ASSESSMENT",
+      "type": "publication",
+      "year": "2026",
+      "id": "10.5281/zenodo.18402391",
+      "url": "https://zenodo.org/records/18402391"
+    },
+    {
+      "title": "Geometry-Aware Calibration Method for a Surface Electrical Bioimpedance Probe: Experimental Validation and Tissue Characterization - Supporting Dataset",
+      "type": "dataset",
+      "year": "2026",
+      "id": "10.5281/zenodo.23056924",
+      "url": "https://zenodo.org/records/23056924"
+    },
+    {
+      "title": "AN ELECTRICAL IMPEDANCE TOMOGRAPHY SYSTEM FOR THYROID GLAND WITH A TINY ELECTRODE ARRAY",
+      "type": "publication",
+      "year": "2016",
+      "id": "10.5281/zenodo.1443148",
+      "url": "https://zenodo.org/records/1443148"
+    },
+    {
+      "title": "Relationship Between the Conductivity of Human Blood and Blood Counts",
+      "type": "publication",
+      "year": "2021",
+      "id": "10.5281/zenodo.5778382",
+      "url": "https://zenodo.org/records/5778382"
+    },
+    {
+      "title": "TOMOGRAF\u00cdA DE IMPEDANCIA EL\u00c9CTRICA COMO M\u00c9TODO DE EVALUACI\u00d3N DE LA SOBREHIDRATACI\u00d3N",
+      "type": "publication",
+      "year": "2023",
+      "id": "10.5281/zenodo.8395606",
+      "url": "https://zenodo.org/records/8395606"
+    },
+    {
+      "title": "Medi\u00e7\u00e3o da bioimped\u00e2ncia card\u00edaca e respirat\u00f3ria aplicada em marcapasso card\u00edaco sens\u00edvel a frequ\u00eancia",
+      "type": "publication",
+      "year": "2019",
+      "id": "10.5281/zenodo.3464444",
+      "url": "https://zenodo.org/records/3464444"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "source": "census",
+  "query": "B01003_001E,B19013_001E|tract:*&in=state:12+county:057",
+  "date": "2026-12-06",
+  "results": [
+    {
+      "NAME": "Census Tract 1.01; Hillsborough County; Florida",
+      "B01003_001E": "4092",
+      "B19013_001E": "44570",
+      "state": "12",
+      "county": "057",
+      "tract": "000101"
+    },
+    {
+      "NAME": "Census Tract 1.02; Hillsborough County; Florida",
+      "B01003_001E": "6201",
+      "B19013_001E": "30876",
+      "state": "12",
+      "county": "057",
+      "tract": "000102"
+    },
+    {
+      "NAME": "Census Tract 2.01; Hillsborough County; Florida",
+      "B01003_001E": "3264",
+      "B19013_001E": "31429",
+      "state": "12",
+      "county": "057",
+      "tract": "000201"
+    },
+    {
+      "NAME": "Census Tract 2.02; Hillsborough County; Florida",
+      "B01003_001E": "5543",
+      "B19013_001E": "35323",
+      "state": "12",
+      "county": "057",
+      "tract": "000202"
+    },
+    {
+      "NAME": "Census Tract 3.01; Hillsborough County; Florida",
+      "B01003_001E": "4527",
+      "B19013_001E": "43250",
+      "state": "12",
+      "county": "057",
+      "tract": "000301"
+    },
+    {
+      "NAME": "Census Tract 3.02; Hillsborough County; Florida",
+      "B01003_001E": "3009",
+      "B19013_001E": "44255",
+      "state": "12",
+      "county": "057",
+      "tract": "000302"
+    },
+    {
+      "NAME": "Census Tract 4.01; Hillsborough County; Florida",
+      "B01003_001E": "2355",
+      "B19013_001E": "52500",
+      "state": "12",
+      "county": "057",
+      "tract": "000401"
+    },
+    {
+      "NAME": "Census Tract 4.02; Hillsborough County; Florida",
+      "B01003_001E": "3136",
+      "B19013_001E": "50179",
+      "state": "12",
+      "county": "057",
+      "tract": "000402"
+    },
+    {
+      "NAME": "Census Tract 5; Hillsborough County; Florida",
+      "B01003_001E": "4177",
+      "B19013_001E": "82619",
+      "state": "12",
+      "county": "057",
+      "tract": "000500"
+    },
+    {
+      "NAME": "Census Tract 6.01; Hillsborough County; Florida",
+      "B01003_001E": "4987",
+      "B19013_001E": "54859",
+      "state": "12",
+      "county": "057",
+      "tract": "000601"
+    }
+  ]
+}
