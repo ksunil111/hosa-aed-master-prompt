@@ -3,10 +3,10 @@
 3 members x (Claude + Copilot) = 6 agents. Slots: p1 (repo owner), p2, p3. No repeats.
 
 ## Fastest way: paste this into Claude Code
-Open a terminal, run `claude`, and paste the prompt below. Replace `pX` with your slot (p2 or p3).
+Open a terminal, run `claude`, and paste the prompt below. It picks your slot from your GitHub username automatically.
 
 ```
-Set up my computer FULLY so I can run AI research agents on our team repo https://github.com/ksunil111/hosa-aed-master-prompt. My agent slot is pX (p2 or p3; never p1). Do every step yourself. Only stop to ask me when I must log in or approve something. Verify each step before moving on, and fix any error you hit.
+Set up my computer FULLY so I can run AI research agents on our team repo https://github.com/ksunil111/hosa-aed-master-prompt. Do every step yourself. Only stop to ask me when I must log in or approve something. Verify each step before moving on, and fix any error you hit.
 
 1. Detect my OS (Windows or Mac).
 2. Install anything missing, then confirm each with --version:
@@ -19,22 +19,23 @@ Set up my computer FULLY so I can run AI research agents on our team repo https:
    - `! gh auth login` (GitHub.com, HTTPS, login with browser). Confirm with `gh auth status`.
    - `! copilot`, then type /login, finish in the browser, then /exit.
    - Claude Code is already logged in.
-4. Repo access: `gh api repos/ksunil111/hosa-aed-master-prompt --jq .permissions.push` must print true. If not, list invites with `gh api user/repository_invitations` and accept ours with `gh api -X PATCH user/repository_invitations/<id>`.
-5. Run `gh auth setup-git`.
-6. Clone the repo into my home folder (`git clone https://github.com/ksunil111/hosa-aed-master-prompt`), or `git pull` if it already exists. cd into it.
-7. Install the research + ML stack: `python -m pip install -r requirements.txt` (Mac: python3). Verify with `python -c "import pandas,sklearn,statsmodels,geopandas,osmnx,pulp,folium"`.
-8. Test the research toolkit: `python scripts/research.py list`, then `python scripts/research.py pubmed "automated external defibrillator" -n 3` and `python scripts/research.py osm-aed "27.6,-82.9,28.2,-82.2" -n 3`. Both must print results.
-9. Read AGENTS.md, CLAUDE.md, TEAM-SETUP.md and research/README.md fully. Summarize the rules to me in 6 lines.
-10. Set my slot: create `.agent-control/config.json` containing {"slot": "pX", "minutes": 10}.
-11. Test both agents once (1-5 minutes each), from the repo folder:
-    Windows: `.\scripts\agent-loop.ps1 -Slot pX -Tool claude -Once` then `.\scripts\agent-loop.ps1 -Slot pX -Tool copilot -Once`
+4. My slot: run `gh api user --jq .login`. DishenD = p2, harshabotics = p3 (match ignoring case). Any other account: stop and ask me. Use this slot everywhere below as pX.
+5. Repo access: `gh api repos/ksunil111/hosa-aed-master-prompt --jq .permissions.push` must print true. If not, list invites with `gh api user/repository_invitations` and accept ours with `gh api -X PATCH user/repository_invitations/<id>`.
+6. Run `gh auth setup-git`.
+7. Clone the repo into my home folder (`git clone https://github.com/ksunil111/hosa-aed-master-prompt`), or `git pull` if it already exists. cd into it.
+8. Install the research + ML stack: `python -m pip install -r requirements.txt` (Mac: python3). Verify with `python -c "import pandas,sklearn,statsmodels,geopandas,osmnx,pulp,folium"`.
+9. Test the research toolkit: `python scripts/research.py list`, then `python scripts/research.py pubmed "automated external defibrillator" -n 3`, `python scripts/research.py osm-aed "27.6,-82.9,28.2,-82.2" -n 3` and `python scripts/research.py census "B01003_001E|county:057&in=state:12"`. All must print results.
+10. Read AGENTS.md, CLAUDE.md, TEAM-SETUP.md and research/README.md fully. Summarize the rules to me in 6 lines.
+11. Set my slot: create `.agent-control/config.json` containing {"slot": "pX", "minutes": 10}.
+12. Test both agents once (1-5 minutes each), from the repo folder:
+    Windows: `.\scriptsgent-loop.ps1 -Slot pX -Tool claude -Once` then `.\scriptsgent-loop.ps1 -Slot pX -Tool copilot -Once`
     (if scripts are blocked: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`).
     Mac: `chmod +x scripts/agent-loop.sh`, then `./scripts/agent-loop.sh pX claude 10 once` and `./scripts/agent-loop.sh pX copilot 10 once`.
     Show me what each did. Confirm `[pX-claude]` and `[pX-copilot]` lines appear on issue #6 (`gh issue view 6 --comments`).
-12. One-click launcher: Windows: desktop shortcut "Agent Control" pointing to `Agent Control.bat` in the repo. Mac: desktop file `Agent Control.command` that cds into the repo and runs `python3 scripts/agent_control.py`, then chmod +x it.
-13. Launch the app (`python scripts/agent_control.py`). It opens http://127.0.0.1:8798. Confirm the slot shows pX.
-14. Comment on the setup issue: `gh issue comment 16 --body "[pX] setup done, agents tested"` (use the issue number titled "Team setup", find it with `gh issue list`).
-15. Tell me: all installed, both agent tests passed, and that I press "Start all" in the app to begin (and "Stop all" to stop).
+13. One-click launcher: Windows: desktop shortcut "Agent Control" pointing to `Agent Control.bat` in the repo. Mac: desktop file `Agent Control.command` that cds into the repo and runs `python3 scripts/agent_control.py`, then chmod +x it.
+14. Launch the app (`python scripts/agent_control.py`). It opens http://127.0.0.1:8798. Confirm the slot shows pX.
+15. Comment on the setup issue: `gh issue comment 16 -R ksunil111/hosa-aed-master-prompt --body "[pX] setup done, agents tested"`.
+16. Tell me: all installed, both agent tests passed, and that I press "Start all" in the app to begin (and "Stop all" to stop). Starting only runs agents on MY computer.
 
 Never put my name, email, school, or any personal info in the repo. It is public.
 ```
