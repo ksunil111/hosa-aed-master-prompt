@@ -6,6 +6,8 @@ Mark anything not yet confirmed by the team as **(unconfirmed)**.
 ## 1. What MagPerf is
 A magnetic-coil pad for **early warning of pulmonary embolism (PE)**. An inductive sensor reads changes in a coil's electrical properties (Rp and LHR) as blood-like fluid flow under the coil changes. A clot that blocks flow should change the signal.
 
+**Research question (Phase 2, proposed, see `deliverables/RESEARCH-QUESTION.md`):** In a pulsatile saline flow phantom, can a low-cost inductive sensor (LDC1101 + external coil) detect the per-beat signal of 0.45% saline and distinguish open from blocked flow, and how does this change with distance (3/5/7 cm)? PE is kept as the motivating problem only; physics makes PE detection through the chest implausible for this prototype. Long-term direction: non-contact, plethysmography-like monitoring of limb (peripheral) blood flow, where impedance plethysmography has a published DVT track record.
+
 ## 2. Competitions
 - **HOSA** 2026-27 (event: to be confirmed by the team).
 - **STEM / science fair** (rules and forms: to be confirmed by the team; likely ISEF-style rules).
@@ -46,7 +48,8 @@ External-coil data: none in the repo yet. Goes in `data/bench/`.
 
 ## 7. Open questions (agents: help answer these)
 - Which HOSA event, and which STEM fair (rules, forms, deadlines)?
-- Exact research question and hypothesis wording.
+- Exact research question and hypothesis wording: proposed in `deliverables/RESEARCH-QUESTION.md` (H1 detection, H2 depth, H3 mechanism, H4 shield); final after Agent 5 review. Team's original wording still UNDOCUMENTED (NEEDS #2).
+- External-coil noise floor (Test 0): decides whether open-vs-blocked detection is testable at all.
 - Real board constants (f_CLKIN, sensor capacitor, RP range settings).
 - Expected size of the signal change for a blocked vs open vessel at 3 / 5 / 7 cm. Is it above the noise floor?
 - What has been published on inductive / magnetic induction / bioimpedance sensing of blood flow, PE detection, or clot detection?

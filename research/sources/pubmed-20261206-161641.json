@@ -1,0 +1,87 @@
+{
+  "source": "pubmed",
+  "query": "magnetic induction plethysmography",
+  "date": "2026-12-06",
+  "results": [
+    {
+      "title": "Buffering effects of amusement and awe on stress responses: Behavioral, physiological, and neural response.",
+      "year": "2025",
+      "journal": "Neuroimage",
+      "authors": "Tsujimoto M, Matsuzaki Y, Yamaya N",
+      "id": "PMID:41318046",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41318046/"
+    },
+    {
+      "title": "Unobtrusive in-car measurement of physiological signals on the road.",
+      "year": "2024",
+      "journal": "Annu Int Conf IEEE Eng Med Biol Soc",
+      "authors": "Teichmann D, Radomski A, Arai M",
+      "id": "PMID:40039373",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40039373/"
+    },
+    {
+      "title": "Exercise training reduces brainstem oxidative stress and restores normal breathing function in heart failure.",
+      "year": "2021",
+      "journal": "Free Radic Biol Med",
+      "authors": "D\u00edaz-Jara E, D\u00edaz HS, Rios-Gallardo A",
+      "id": "PMID:34216779",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34216779/"
+    },
+    {
+      "title": "A Multi-Modal Sensor for a Bed-Integrated Unobtrusive Vital Signs Sensing Array.",
+      "year": "2019",
+      "journal": "IEEE Trans Biomed Circuits Syst",
+      "authors": "Yu X, Neu W, Vetter P",
+      "id": "PMID:30990438",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30990438/"
+    },
+    {
+      "title": "Current-induced alternating reversed dual-echo-steady-state for joint estimation of tissue relaxation and electrical properties.",
+      "year": "2017",
+      "journal": "Magn Reson Med",
+      "authors": "Lee H, Sohn CH, Park J",
+      "id": "PMID:27489196",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27489196/"
+    },
+    {
+      "title": "Digital periarterial sympathectomy in the management of post-traumatic Raynaud syndrome.",
+      "year": "2016",
+      "journal": "J Vasc Surg",
+      "authors": "Letamendia A, L\u00f3pez-Rom\u00e1n J, Bustamante-Munguira J",
+      "id": "PMID:26506940",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26506940/"
+    },
+    {
+      "title": "SAR and thermal response effects of a two-arm Archimedean spiral coil in a magnetic induction sensor on a human head.",
+      "year": "2015",
+      "journal": "Biomed Mater Eng",
+      "authors": "Zhang Z, Liu P, Zhou D",
+      "id": "PMID:26406030",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26406030/"
+    },
+    {
+      "title": "Biological impedance cross evaluation and imaging from composite measurements of magnetic and electrical methods.",
+      "year": "2015",
+      "journal": "Biomed Mater Eng",
+      "authors": "Ran P, Xiao X, He W",
+      "id": "PMID:26405936",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26405936/"
+    },
+    {
+      "title": "A bendable and wearable cardiorespiratory monitoring device fusing two noncontact sensor principles.",
+      "year": "2015",
+      "journal": "IEEE J Biomed Health Inform",
+      "authors": "Teichmann D, De Matteis D, Bartelt T",
+      "id": "PMID:25826812",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25826812/"
+    },
+    {
+      "title": "An adaptive Kalman filter approach for cardiorespiratory signal extraction and fusion of non-contacting sensors.",
+      "year": "2014",
+      "journal": "BMC Med Inform Decis Mak",
+      "authors": "Foussier J, Teichmann D, Jia J",
+      "id": "PMID:24886253",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24886253/"
+    }
+  ]
+}
