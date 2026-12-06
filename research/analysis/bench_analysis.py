@@ -378,7 +378,9 @@ def write_report(prefix, sim, run_df, comp_df, kw_df, metrics, clf_note, figs):
         L.append("## 4. Open vs clot (beat amplitude)\n")
         L.append("Window level has many points but windows from one run are not independent, so p-values "
                  "there are optimistic. The run-level rows are the honest test; `runs_needed_per_group` is "
-                 "the power analysis (80% power, alpha 0.05).\n")
+                 "the power analysis (80% power, alpha 0.05). With only 2 runs per group, Mann-Whitney "
+                 "cannot give p below 0.33 and the Welch test is fragile: collect at least the "
+                 "runs_needed number before trusting a run-level p-value.\n")
         L.append(md(comp_df[(comp_df.comparison == "open vs clot") & (comp_df.unit == "window")], cc))
         L.append(md(comp_df[comp_df.unit == "run"], cc + ["runs_needed_per_group"]))
     if len(kw_df):

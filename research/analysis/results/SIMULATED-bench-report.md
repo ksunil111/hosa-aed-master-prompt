@@ -83,7 +83,7 @@ noise_std = jitter left after removing drift and the average beat. beat_amp = be
 
 ## 4. Open vs clot (beat amplitude)
 
-Window level has many points but windows from one run are not independent, so p-values there are optimistic. The run-level rows are the honest test; `runs_needed_per_group` is the power analysis (80% power, alpha 0.05).
+Window level has many points but windows from one run are not independent, so p-values there are optimistic. The run-level rows are the honest test; `runs_needed_per_group` is the power analysis (80% power, alpha 0.05). With only 2 runs per group, Mann-Whitney cannot give p below 0.33 and the Welch test is fragile: collect at least the runs_needed number before trusting a run-level p-value.
 
 | comparison   |   distance_cm | condition   | shield   | metric   | unit   |   n_a |   n_b |   mean_a |   mean_b |   diff |   ci_low |   ci_high |   welch_p |   mannwhitney_p |   hedges_g |
 |:-------------|--------------:|:------------|:---------|:---------|:-------|------:|------:|---------:|---------:|-------:|---------:|----------:|----------:|----------------:|-----------:|
@@ -102,7 +102,7 @@ Window level has many points but windows from one run are not independent, so p-
 
 | comparison   |   distance_cm | condition   | shield   | metric       | unit   |   n_a |   n_b |   mean_a |   mean_b |   diff |   ci_low |   ci_high |   welch_p |   mannwhitney_p |   hedges_g |   runs_needed_per_group |
 |:-------------|--------------:|:------------|:---------|:-------------|:-------|------:|------:|---------:|---------:|-------:|---------:|----------:|----------:|----------------:|-----------:|------------------------:|
-| open vs clot |             3 |             | off      | lhr_beat_amp | run    |     2 |     2 |    3.57  |    0.89  |  2.68  |  2.5     |     2.85  |   0.00254 |           0.333 |     12.2   |                       6 |
+| open vs clot |             3 |             | off      | lhr_beat_amp | run    |     2 |     2 |    3.57  |    0.89  |  2.68  |  2.5     |     2.85  |   0.00254 |           0.333 |     12.2   |                       2 |
 | open vs clot |             3 |             | on       | lhr_beat_amp | run    |     2 |     2 |    3.49  |    1.02  |  2.47  |  2.07    |     2.87  |   0.0518  |           0.333 |      4.47  |                       3 |
 | open vs clot |             5 |             | off      | lhr_beat_amp | run    |     2 |     2 |    0.752 |    0.453 |  0.299 | -0.00533 |     0.603 |   0.367   |           0.667 |      0.744 |                      30 |
 | open vs clot |             5 |             | on       | lhr_beat_amp | run    |     2 |     2 |    0.811 |    0.289 |  0.522 |  0.412   |     0.632 |   0.0553  |           0.333 |      3.57  |                       3 |
