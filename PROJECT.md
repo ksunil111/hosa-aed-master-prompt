@@ -49,6 +49,8 @@ External-coil data: none in the repo yet. Goes in `data/bench/`.
 - Exact research question and hypothesis wording.
 - Real board constants (f_CLKIN, sensor capacitor, RP range settings).
 - Expected size of the signal change for a blocked vs open vessel at 3 / 5 / 7 cm. Is it above the noise floor?
+  - Model estimate (#24, `research/analysis/signal-estimate.md`, SIMULATED): the eddy-current per-beat Rp change is about 25 ppm at 3 cm and under 3 ppm at 5-7 cm (best case). The onboard-coil Rp noise is about 6,800 ppm, so a true inductive signal is likely too small unless the external coil is far quieter. The hand-test LHR response is most likely capacitive coupling. Needed next: external-coil noise floor, a distilled-water control, a motion-only control, and the real shield design (solid vs slotted).
+- Real external coil size, turns, Q and tank (sensor) frequency.
 - What has been published on inductive / magnetic induction / bioimpedance sensing of blood flow, PE detection, or clot detection?
 
 ## 8. Safety and ethics
