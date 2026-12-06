@@ -11,8 +11,10 @@ from the column names:
     2. Step 2 firmware (inputs/2026-10-17-firmware-MagPerfStep2.ino, serial log):
        "# ..." header lines (sample_hz, servo on/off, bpm, notes), then
        t_us,rp_raw,l_raw,osc_ok,temp_c,servo_deg,beat_n,beat_t_us
-       (l_raw = 16-bit L_DATA, a COARSER frequency count than LHR; it is never
-       called LHR in outputs). Rows with osc_ok = 0 (coil not oscillating) are
+       (l_raw = 16-bit L_DATA, an inverse-frequency (period) count: in RP+L mode
+       f_SENSOR = f_CLKIN x RESP_TIME / (3 x L_DATA), LDC1101 datasheet. It is
+       coarser than LHR and moves in the OPPOSITE direction: L_DATA rises when
+       the sensor frequency falls. It is never called LHR in outputs). Rows with osc_ok = 0 (coil not oscillating) are
        dropped and counted. The servo beat markers (beat_t_us) give the exact
        beat rate and the start of each beat, so no FFT guess is needed.
 Internally the frequency channel is always keyed "lhr"; use `run.freq_label`

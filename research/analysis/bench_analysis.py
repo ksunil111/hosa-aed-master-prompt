@@ -423,7 +423,9 @@ def write_report(prefix, sim, run_df, comp_df, kw_df, metrics, clf_note, figs, p
     if (run_df["format"] == "step2").any():
         lr = run_df[run_df.channel == "lhr"]
         L.append("**Data quality (Step 2 firmware logs).** Frequency channel = 16-bit L_DATA (not 24-bit "
-                 f"LHR). Beat rate source: {', '.join(sorted(lr.beat_source.unique()))}. "
+                 "LHR). L_DATA is a period count, so it rises when the sensor frequency falls (opposite to "
+                 "LHR); amplitudes below do not depend on the sign, but any up/down reading does. "
+                 f"Beat rate source: {', '.join(sorted(lr.beat_source.unique()))}. "
                  f"Rows dropped because the coil was not oscillating (osc_ok = 0): "
                  f"{int(lr.rows_osc_fail.sum())} in {int((lr.rows_osc_fail > 0).sum())} of {len(lr)} runs. "
                  f"Temperature: mean {lr.temp_c_mean.min():.1f}-{lr.temp_c_mean.max():.1f} C across runs, "
