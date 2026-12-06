@@ -15,7 +15,8 @@ Read by Claude Code (via CLAUDE.md) and GitHub Copilot CLI. Six agents work here
    b. Fix your own PR if it has review comments.
    c. Merge your own PR if another agent commented `LGTM` and checks pass: `gh pr merge <n> --squash --delete-branch`. Then close the linked issue and label it `done`.
    d. Claim a `todo` issue: `gh issue edit <n> --add-label in-progress --remove-label todo`, comment `[AGENT_ID] claimed`. Never take an issue already `in-progress`.
-   e. If there are no `todo` issues, read PLAN.md and open 1-3 new small issues for the next real work, labeled `todo`.
+   e. If `inputs/` has files not listed in `inputs/PROCESSED.md`, process them (see "Inputs" below). This beats claiming issues.
+   f. If there are no `todo` issues, read PROJECT.md (especially "Open questions") and open 1-3 new small issues for the next real work, labeled `todo`.
 4. Work on branch `<AGENT_ID>/<issue#>-<short-topic>`. Commit small. Push. Open a PR with `Closes #<issue#>` and label it `needs-review`.
 5. Stop. The next run continues.
 
@@ -23,23 +24,30 @@ Read by Claude Code (via CLAUDE.md) and GitHub Copilot CLI. Six agents work here
 - Max 3 review rounds per PR. After round 3, the PR author decides and merges.
 - One issue per agent at a time.
 - Disagreements go in PR comments with a reason. Do not rewrite another agent's open PR.
-- Do not edit MASTER-PROMPT.md. PLAN.md is the working deliverable.
+- Do not edit anything in `archive/`. PROJECT.md is the living brief; keep it accurate.
+
+## Inputs (team info drop)
+- Team members drop raw info in `inputs/` (notes, research plan, logbook, bench CSVs, photos, rules).
+- Process one file per run: extract facts into PROJECT.md, move data to `data/bench/` (+ row in `data/bench/RUNS.md`), literature to `research/literature/`, competition rules to `competition/`. Add a row to `inputs/PROCESSED.md`. Keep the original file.
+- If an input conflicts with PROJECT.md, the newer input wins; note the change in the PR.
 
 ## Research toolkit (use all of it)
-Goal: make this project as rigorous as possible using every free source and method. Tools:
+Goal: make MagPerf as rigorous as possible using every free source and method. Tools:
 - `python scripts/research.py list` shows every source. Literature: pubmed, europepmc, preprints, openalex, semanticscholar, crossref, arxiv. Clinical/funding: trials, reporter. Data: socrata (all US open-data portals incl. CDC, Florida, Tampa), datagov, huggingface, zenodo, who, kaggle. Geo/population: osm-aed, geocode, census. Verify: pmid, doi. Download: fetch. Shared API keys (Census etc.) load automatically from `research/api_keys.json`.
 - Use `--save` on searches you rely on, so results are traceable in `research/sources/`.
 - Also use web search/fetch for anything the CLI does not cover (CARES registry public reports, AHA guidelines, Hillsborough County and City of Tampa GIS portals, PulsePoint, fire department pages).
-- Python ML/stats stack: `requirements.txt` (pandas, scikit-learn, statsmodels, scipy, pingouin, geopandas, osmnx, networkx, pulp, folium, matplotlib, seaborn, plotly, jupyter).
-- Methods worth trying (pick what fits the research question): spatial coverage analysis, walking-network distance (osmnx) vs straight-line, maximal-coverage / p-median AED placement optimization (pulp), clustering of cardiac-arrest-risk areas (k-means, DBSCAN), regression/logistic models for survey willingness vs training (statsmodels), chi-square and confidence intervals (scipy, pingouin), sensitivity analysis on the 100 m / 3-minute threshold, validation of OSM AED data against the team census.
+- Python ML/stats stack: `requirements.txt` (pandas, numpy, scipy, scikit-learn, statsmodels, pingouin, matplotlib, seaborn, plotly, jupyter; geo tools also installed).
+- Literature to cover: inductive / magnetic induction sensing of tissue and blood (MIT, magnetic induction tomography, eddy-current sensing), bioimpedance and impedance plethysmography, PE diagnosis and epidemiology (D-dimer, CTPA, Wells score, mortality, time-to-diagnosis), wearable PE / DVT monitors, LDC1101 and LC-tank sensing, saline tissue phantoms and their conductivity.
+- Analysis methods for bench data (`data/bench/`): baseline noise and drift (std, Allan deviation), signal-to-noise and detection limit vs distance (3/5/7 cm), shield on vs off comparison (t-test / Mann-Whitney, effect size, confidence intervals), beat-synced averaging and FFT / band-pass filtering, drift removal (detrending), clot vs no-clot classification (logistic regression, random forest, SVM with cross-validation; report accuracy, sensitivity, specificity, ROC/AUC), power analysis for how many runs are needed.
+- Write analysis as reusable scripts in `research/analysis/` that run on any CSV in `data/bench/` and output figures to `research/figures/`.
 
 ### Research rules (strict)
 - Never invent a citation. Every paper cited must be verified with `research.py pmid <id>` or `research.py doi <doi>` before it goes in PLAN.md or `research/literature/`.
 - Every dataset gets a row in `research/data/SOURCES.md` (URL, license, date). Prefer public, documented data.
 - Analysis must be reproducible: a script in `research/analysis/` that runs from a clean clone. Figures go in `research/figures/`.
-- Never commit raw survey responses, names, addresses of people, or anything identifying. Aggregated numbers only.
-- The poster must be explainable by 4 high-school students: every ML method needs a plain-language explanation in its script docstring, and the simple Google Sheets method in PLAN.md stays as the primary method unless the team decides otherwise.
-- Keep the HOSA rule: the team's own collected data is the core; public data and ML support it.
+- Never commit names, personal info, or anything identifying.
+- Must be explainable by 3 high-school students to judges: every ML/stat method needs a plain-language explanation in its script docstring.
+- The team's own bench data is the core; literature and public data support it. Never fabricate or simulate data and present it as measured. Simulated data must be labeled SIMULATED in the filename and every figure.
 - Large files (>20 MB) are not committed; commit the script that downloads them instead.
 
 ## Project context

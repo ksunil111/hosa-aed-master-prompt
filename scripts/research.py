@@ -39,7 +39,7 @@ _keys = json.loads(_keys_file.read_text(encoding="utf-8")) if _keys_file.exists(
 for _k, _v in _keys.items():
     if _v and not _k.startswith("_") and not os.environ.get(_k):
         os.environ[_k] = _v
-UA = "hosa-aed-research-agents/1.0 (student research; github.com/ksunil111/hosa-aed-master-prompt)"
+UA = "magperf-research-agents/1.0 (student research; github.com/ksunil111/hosa-aed-master-prompt)"
 
 
 def get(url, params=None, data=None, headers=None, raw=False):
@@ -65,11 +65,11 @@ def get(url, params=None, data=None, headers=None, raw=False):
 # ---------- literature ----------
 def pubmed(q, n):
     ids = get("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
-              {"db": "pubmed", "term": q, "retmax": n, "retmode": "json", "tool": "hosa-aed-agents"})["esearchresult"]["idlist"]
+              {"db": "pubmed", "term": q, "retmax": n, "retmode": "json", "tool": "magperf-agents"})["esearchresult"]["idlist"]
     if not ids:
         return []
     s = get("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi",
-            {"db": "pubmed", "id": ",".join(ids), "retmode": "json", "tool": "hosa-aed-agents"})["result"]
+            {"db": "pubmed", "id": ",".join(ids), "retmode": "json", "tool": "magperf-agents"})["result"]
     return [{"title": s[i]["title"], "year": s[i].get("pubdate", "")[:4], "journal": s[i].get("source"),
              "authors": ", ".join(a["name"] for a in s[i].get("authors", [])[:3]),
              "id": f"PMID:{i}", "url": f"https://pubmed.ncbi.nlm.nih.gov/{i}/"} for i in ids]

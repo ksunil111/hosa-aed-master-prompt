@@ -1,0 +1,56 @@
+# PROJECT.md - MagPerf (living project brief)
+
+Single source of truth for the project. Agents keep this file current as new info lands in `inputs/`.
+Mark anything not yet confirmed by the team as **(unconfirmed)**.
+
+## 1. What MagPerf is
+A magnetic-coil pad for **early warning of pulmonary embolism (PE)**. An inductive sensor reads changes in a coil's electrical properties (Rp and LHR) as blood-like fluid flow under the coil changes. A clot that blocks flow should change the signal.
+
+## 2. Competitions
+- **HOSA** 2026-27 (event: to be confirmed by the team).
+- **STEM / science fair** (rules and forms: to be confirmed by the team; likely ISEF-style rules).
+- Same project for both. Track each one's requirements, rubric and deadlines in `competition/`.
+
+## 3. Hardware (as of 2026-12-04)
+- Sensor: **TI LDC1101** inductance-to-digital converter on a MikroE LDC1101 Click board. Outputs **Rp** (parallel resistance) and **LHR** (high-resolution inductance) counts.
+- Coil: a **large external coil** soldered to the Click's C4 pads, in **parallel** with the onboard coil (the board coil is not cut). The external coil is sized to 1/4 - 1/10 of the board coil's inductance.
+- Clock: an **ESP32** supplies the 10 MHz clock and also drives the servo, so one clock times the beat.
+- Readout dropped: AD8302 phase-shift readout (no safe US seller).
+- Data: serial CSV `timestamp_us,rp_raw,lhr_raw`. A desktop DAQ app streams and exports it (not in this repo).
+
+## 4. Phantom and flow model
+- Saline phantom concentrations chosen on purpose: **0.45%** (blood), **0.35%** (muscle), **0.1%** (lung).
+- Pulsatile loop (build plan 2026-12-04): syringe + **MG996R servo**, saline loop with **2 balloons** and a **Y bypass** acting as the fake clot.
+
+## 5. Planned bench tests
+- Tests **A-D** at **3 / 5 / 7 cm**, with the **shield on and off**, using **beat-synced averaging**.
+- Details per test: to be filled in from the research plan (in `inputs/`).
+
+## 6. Data so far
+**Onboard coil only (2026-10-24) - NOT comparable to external-coil data.** Hand-proximity sanity test:
+
+| Run | Step | Rp | LHR |
+|---|---|---|---|
+| 1 | Baseline | 55650.0 | 382549.2 |
+| 2 | Baseline | 55666.5 | 382548.3 |
+| 3 | Hand 2 cm | 55235.0 | 382507.5 |
+| 4 | Baseline | 55161.6 | 382567.1 |
+| 5 | Hand 1 cm | 54872.1 | 382472.4 |
+| 6 | Baseline | 55032.4 | 382559.2 |
+| 7 | Hand touch | 53190.9 | 380203.9 |
+| 8 | Baseline | 55936.1 | 382546.8 |
+
+Takeaways: LHR baseline noise about 9 counts (stable); Rp baseline noise about 380 counts (drifts). Hand at 2 cm shifts LHR by about -50 (about 6 sigma); at 1 cm about -91 (about 10 sigma). Rp only responds clearly to touch. So **LHR is the sensitive channel**, Rp is weak.
+
+External-coil data: none in the repo yet. Goes in `data/bench/`.
+
+## 7. Open questions (agents: help answer these)
+- Which HOSA event, and which STEM fair (rules, forms, deadlines)?
+- Exact research question and hypothesis wording.
+- Real board constants (f_CLKIN, sensor capacitor, RP range settings).
+- Expected size of the signal change for a blocked vs open vessel at 3 / 5 / 7 cm. Is it above the noise floor?
+- What has been published on inductive / magnetic induction / bioimpedance sensing of blood flow, PE detection, or clot detection?
+
+## 8. Safety and ethics
+- Bench and phantom work only. **No human or animal testing** without the fair's required approvals (ISEF-style rules need SRC/IRB pre-approval for human subjects).
+- MagPerf is a research prototype. Never describe it as a diagnostic device.

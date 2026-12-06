@@ -22,7 +22,7 @@ LOG_DIR = STATE_DIR / "logs"
 CONFIG = STATE_DIR / "config.json"
 REPO = "ksunil111/hosa-aed-master-prompt"
 TOOLS = ("claude", "copilot")
-EXTRA_LABELS = ("research", "data", "ml", "poster")
+EXTRA_LABELS = ("research", "data", "ml", "poster", "bench", "competition")
 WIN = os.name == "nt"
 
 LOG_DIR.mkdir(parents=True, exist_ok=True)
@@ -245,11 +245,13 @@ a{color:var(--fg);text-decoration:none}a:hover{color:var(--acc)}
  <section class="card"><h2>Open issues</h2><ul id="issues"></ul></section>
  <section class="card"><h2>Open PRs</h2><ul id="prs"></ul></section>
  <section class="card wide"><h2>New task for the agents</h2>
-  <div class="row"><input id="ttitle" placeholder="Task title, e.g. Find 10 PubMed papers on AED night-time access" style="flex:1;width:auto">
+  <div class="row"><input id="ttitle" placeholder="Task title, e.g. Find 10 papers on magnetic induction sensing of blood flow" style="flex:1;width:auto">
   <label><input type="checkbox" value="research" class="tl" style="width:auto"> research</label>
   <label><input type="checkbox" value="data" class="tl" style="width:auto"> data</label>
   <label><input type="checkbox" value="ml" class="tl" style="width:auto"> ml</label>
   <label><input type="checkbox" value="poster" class="tl" style="width:auto"> poster</label>
+  <label><input type="checkbox" value="bench" class="tl" style="width:auto"> bench</label>
+  <label><input type="checkbox" value="competition" class="tl" style="width:auto"> competition</label>
   <button class="go" onclick="newTask()">Post task</button></div>
   <textarea id="tbody" placeholder="Details (optional): what done looks like, files to create, sources to use" style="width:100%;margin-top:8px;height:60px;background:#0e1511;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:6px;font:inherit"></textarea>
   <div id="tmsg" class="dim"></div></section>

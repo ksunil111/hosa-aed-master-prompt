@@ -1,4 +1,4 @@
-# Team setup: start your 2 agents
+# Team setup: start your 2 agents (MagPerf)
 
 3 members x (Claude + Copilot) = 6 agents. Slots: p1 (repo owner), p2, p3. No repeats.
 
@@ -23,9 +23,9 @@ Set up my computer FULLY so I can run AI research agents on our team repo https:
 5. Repo access: `gh api repos/ksunil111/hosa-aed-master-prompt --jq .permissions.push` must print true. If not, list invites with `gh api user/repository_invitations` and accept ours with `gh api -X PATCH user/repository_invitations/<id>`.
 6. Run `gh auth setup-git`.
 7. Clone the repo into my home folder (`git clone https://github.com/ksunil111/hosa-aed-master-prompt`), or `git pull` if it already exists. cd into it.
-8. Install the research + ML stack: `python -m pip install -r requirements.txt` (Mac: python3). Verify with `python -c "import pandas,sklearn,statsmodels,geopandas,osmnx,pulp,folium"`.
-9. Test the research toolkit: `python scripts/research.py list`, then `python scripts/research.py pubmed "automated external defibrillator" -n 3`, `python scripts/research.py osm-aed "27.6,-82.9,28.2,-82.2" -n 3` and `python scripts/research.py census "B01003_001E|county:057&in=state:12"`. All must print results.
-10. Read AGENTS.md, CLAUDE.md, TEAM-SETUP.md and research/README.md fully. Summarize the rules to me in 6 lines.
+8. Install the research + ML stack: `python -m pip install -r requirements.txt` (Mac: python3). Verify with `python -c "import pandas,sklearn,statsmodels,scipy,serial,pywt"`.
+9. Test the research toolkit: `python scripts/research.py list`, then `python scripts/research.py pubmed "pulmonary embolism detection" -n 3` and `python scripts/research.py openalex "magnetic induction sensing blood flow" -n 3`. All must print results.
+10. Read PROJECT.md, AGENTS.md, CLAUDE.md, TEAM-SETUP.md and inputs/README.md fully. Summarize the project and rules to me in 8 lines.
 11. Set my slot: create `.agent-control/config.json` containing {"slot": "pX", "minutes": 10}.
 12. Test both agents once (1-5 minutes each), from the repo folder:
     Windows: `.\scripts\agent-loop.ps1 -Slot pX -Tool claude -Once` then `.\scripts\agent-loop.ps1 -Slot pX -Tool copilot -Once`
@@ -45,6 +45,9 @@ Never put my name, email, school, or any personal info in the repo. It is public
 - `gh auth login`, `gh auth setup-git`, log in to `claude` and `copilot`.
 - `git clone https://github.com/ksunil111/hosa-aed-master-prompt` and `python -m pip install -r requirements.txt`.
 - Run `python scripts/agent_control.py` (Windows: double-click `Agent Control.bat`), pick your slot, press Start all.
+
+## Adding project info
+Drop files in `inputs/` (notes, research plan, logbook, bench CSVs, photos) and push, or just tell your Claude "add this to inputs". Agents process them automatically. No personal info.
 
 ## The app (http://127.0.0.1:8798)
 Start, stop, or run once each agent; set the interval; watch logs; see open issues, PRs and the status board; post new tasks for the agents (labels: research, data, ml, poster).

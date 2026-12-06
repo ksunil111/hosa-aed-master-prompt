@@ -1,16 +1,15 @@
-# CLAUDE.md - shared rules for every Claude working in this repo
+# CLAUDE.md - shared rules for every AI agent in this repo
 
-This repo holds the master prompt for a 4-member HOSA Research Poster 2026-27 team: "The 3-Minute Map" (public AED accessibility and bystander readiness, Tampa Bay, Florida).
+This repo is the team workspace for **MagPerf**: a magnetic-coil pad for early warning of pulmonary embolism, entered in **HOSA** and the **STEM fair** (2026-27). Team of 3.
 
 ## Rules
-- MASTER-PROMPT.md is the source of all context. The working deliverable is PLAN.md, built by following KICKOFF-PROMPT.md.
-- Part 2 (CURRENT VERSION) is the plan. Parts 3-5 are older, more complex background.
-- Team constraints: no advisor, no lab or equipment, no physical product, community-based, in-person and online data collection both fine.
-- Originality: follow ONLY the HOSA rule ("conduct their own research and not simply summarize someone else's"). Impact and relevance matter more than novelty.
-- Formal tone, but simple enough for all 4 members to understand.
+- PROJECT.md is the source of truth. Read it first. Keep it current.
+- New raw info from the team lands in `inputs/`. Processing it is top priority (see AGENTS.md).
+- The old AED project ("The 3-Minute Map") is archived in `archive/`. Do not work on it.
+- Formal tone, but simple enough for all 3 team members to explain to judges.
 - Never add personal info (names, emails, phone numbers, school) to this public repo.
+- Bench/phantom work only. Never describe MagPerf as a diagnostic device. No human or animal testing without the fair's required approvals.
 
 ## Working together
-- Six agents work here (3 members x Claude + Copilot). Follow AGENTS.md exactly: it has the run loop, labels, branch names and merge rules.
+- Six agents work here (3 members x Claude + Copilot). Follow AGENTS.md exactly: run loop, labels, branch names, merge rules.
 - Status board: issue #6. Setup for members: TEAM-SETUP.md.
-- Earlier Agent A/B/C section ownership in KICKOFF-PROMPT.md is history; new work goes through issues.
