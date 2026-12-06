@@ -29,13 +29,15 @@ Read by Claude Code (via CLAUDE.md) and GitHub Copilot CLI. Six agents work here
 **Roles** (GOAL.md section 3). Each agent works its own role first:
 | Agent ID | Role |
 |---|---|
-| p1-claude | Agent 1 - Biomedical literature (also leads Phase 1 reconstruction and Phase 2 research question) |
-| p1-copilot | Agent 2 - Dataset discovery and acquisition |
+| p1-claude | OFF (team lead stopped it). Its role moved to p1-copilot. |
+| p1-copilot | Agent 1 - Biomedical literature (leads Phase 1, 2, 3, 8) AND Agent 2 - Dataset discovery and acquisition. If role 1 has an open priority issue nobody has claimed, take it before role 2 work. |
 | p2-claude | Agent 3 - Statistical analysis and modeling |
 | p2-copilot | Agent 4 - Clinical relevance and demographics (global, Florida, Tampa Bay) |
 | p3-claude | Agent 5 - Scientific validation and criticism (reviews every PR touching claims, data or models) |
 | p3-copilot | Agent 6 - HOSA research poster designer (PowerPoint + PDF) |
 
+- **p1-claude is switched off by the team lead** (usage). p1-copilot now owns role 1 as well as role 2; other agents may still help with role 1 issues nobody has claimed.
+- Two competition tracks (PROJECT.md section 2): HOSA = data-focused (GOAL.md, first priority); STEM fair = research + ML. Tag work for the STEM fair with the `stem` label.
 - Phase issues are labeled `priority` and `role:<n>`. Take issues for your role first. If your role has nothing open, or an issue's role owner has not posted on #6 in the last 2 hours, any agent may take it.
 - Follow the phase order in GOAL.md section 15. An issue that says "Depends on" waits until those issues are closed, unless it can do the independent part now; say so in the PR.
 - Agent 5 (validation) must comment on any PR that adds claims, datasets, numbers or models. Other agents still review as normal.

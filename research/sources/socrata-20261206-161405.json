@@ -1,0 +1,15 @@
+{
+  "source": "socrata",
+  "query": "blood flow",
+  "date": "2026-12-06",
+  "results": [
+    {
+      "title": "Multisystem Inflammatory Syndrome in Children (MIS-C) National Surveillance - (February 2020 - December 2022)",
+      "portal": "data.cdc.gov",
+      "updated": "2026-12-04",
+      "id": "qgfq-p8ib",
+      "api": "https://data.cdc.gov/resource/qgfq-p8ib.json",
+      "url": "https://data.cdc.gov/d/qgfq-p8ib"
+    }
+  ]
+}

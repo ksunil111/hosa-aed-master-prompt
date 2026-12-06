@@ -1,0 +1,77 @@
+{
+  "source": "zenodo",
+  "query": "blood flow velocity dataset",
+  "date": "2026-12-06",
+  "results": [
+    {
+      "title": "Ultrafast two-photon fluorescence imaging of cerebral blood circulation in the mouse brain in vivo",
+      "type": "dataset",
+      "year": "2022",
+      "id": "10.6078/D18M5V",
+      "url": "https://zenodo.org/records/6825173"
+    },
+    {
+      "title": "ULTRASONIC BLOOD FLOW SENSING USING DOPPLER VELOCIMETRY",
+      "type": "publication",
+      "year": "2013",
+      "id": "10.21307/ijssis-2017-591",
+      "url": "https://zenodo.org/records/1148382"
+    },
+    {
+      "title": "Time-averaged simulation results and in vivo measurements to show the impact of red blood cells on the flow field in the cortical microvasculature",
+      "type": "dataset",
+      "year": "2018",
+      "id": "10.5281/zenodo.1306230",
+      "url": "https://zenodo.org/records/1306230"
+    },
+    {
+      "title": "\u0413\u0415\u041c\u041e\u0414\u0418\u041d\u0410\u041c\u0418\u0427\u0415\u0421\u041a\u0418\u0415 \u041f\u041e\u041a\u0410\u0417\u0410\u0422\u0415\u041b\u0418 \u041f\u041e \u0412\u041d\u0423\u0422\u0420\u0415\u041d\u041d\u0418\u041c \u0421\u041e\u041d\u041d\u042b\u041c \u0410\u0420\u0422\u0415\u0420\u0418\u042f\u041c \u041f\u0420\u0418 \u0418\u0425 \u041f\u0410\u0422\u041e\u041b\u041e\u0413\u0418\u0427\u0415\u0421\u041a\u041e\u0419 \u0418\u0417\u0412\u0418\u0422\u041e\u0421\u0422\u0418",
+      "type": "publication",
+      "year": "2021",
+      "id": "10.5281/zenodo.15126484",
+      "url": "https://zenodo.org/records/15126484"
+    },
+    {
+      "title": "The dataset of dump recordings of power DLS spectra annotated with the actual flow of intralipid for every moment of time",
+      "type": "dataset",
+      "year": "2021",
+      "id": "10.5281/zenodo.6604326",
+      "url": "https://zenodo.org/records/6604326"
+    },
+    {
+      "title": "PULSATILE FLOW OF BLOOD WITH VOLUME FRACTION OF MICRO-ORGANISMS",
+      "type": "publication",
+      "year": "2026",
+      "id": "10.5281/zenodo.21997477",
+      "url": "https://zenodo.org/records/21997477"
+    },
+    {
+      "title": "Low-frequency oscillations of blood flow velocity",
+      "type": "dataset",
+      "year": "2023",
+      "id": "10.5281/zenodo.7548492",
+      "url": "https://zenodo.org/records/7548492"
+    },
+    {
+      "title": "Effects of 2-methoxyestradiol administration in mouse models purported to show signs of preeclampsia and fetal growth restriction",
+      "type": "publication",
+      "year": "2014",
+      "id": "10.19070/2377-1887-140006",
+      "url": "https://zenodo.org/records/579785"
+    },
+    {
+      "title": "Cine movies of four-dimensional flow MRI",
+      "type": "publication",
+      "year": "2021",
+      "id": "10.5281/zenodo.5677201",
+      "url": "https://zenodo.org/records/5677201"
+    },
+    {
+      "title": "ULTRASOUND DUPLEX SCANNING IN THE DIAGNOSTICS OF NEUROVASCULAR DISORDERS IN LUMBAR SPINE DORSOPATHIES",
+      "type": "publication",
+      "year": "2024",
+      "id": "10.5281/zenodo.10895976",
+      "url": "https://zenodo.org/records/10895976"
+    }
+  ]
+}

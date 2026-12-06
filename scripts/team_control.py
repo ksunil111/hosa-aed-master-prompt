@@ -23,7 +23,8 @@ try:
 except Exception:
     pass
 
-paused = bool(cfg.get("paused")) or slot in (cfg.get("paused_slots") or [])
+paused = (bool(cfg.get("paused")) or slot in (cfg.get("paused_slots") or [])
+          or agent in (cfg.get("paused_agents") or []))  # e.g. "p1-claude" to stop one tool only
 def _mins(v):
     return v if isinstance(v, int) and v > 0 else None
 

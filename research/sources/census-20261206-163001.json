@@ -1,0 +1,3357 @@
+{
+  "source": "census",
+  "query": "B01003_001E,B01003_001M,B19013_001E,B19013_001M|tract:*&in=state:12+county:057",
+  "date": "2026-12-06",
+  "results": [
+    {
+      "NAME": "Census Tract 1.01; Hillsborough County; Florida",
+      "B01003_001E": "4092",
+      "B01003_001M": "581",
+      "B19013_001E": "44570",
+      "B19013_001M": "10219",
+      "state": "12",
+      "county": "057",
+      "tract": "000101"
+    },
+    {
+      "NAME": "Census Tract 1.02; Hillsborough County; Florida",
+      "B01003_001E": "6201",
+      "B01003_001M": "1116",
+      "B19013_001E": "30876",
+      "B19013_001M": "10901",
+      "state": "12",
+      "county": "057",
+      "tract": "000102"
+    },
+    {
+      "NAME": "Census Tract 2.01; Hillsborough County; Florida",
+      "B01003_001E": "3264",
+      "B01003_001M": "867",
+      "B19013_001E": "31429",
+      "B19013_001M": "7527",
+      "state": "12",
+      "county": "057",
+      "tract": "000201"
+    },
+    {
+      "NAME": "Census Tract 2.02; Hillsborough County; Florida",
+      "B01003_001E": "5543",
+      "B01003_001M": "787",
+      "B19013_001E": "35323",
+      "B19013_001M": "6906",
+      "state": "12",
+      "county": "057",
+      "tract": "000202"
+    },
+    {
+      "NAME": "Census Tract 3.01; Hillsborough County; Florida",
+      "B01003_001E": "4527",
+      "B01003_001M": "888",
+      "B19013_001E": "43250",
+      "B19013_001M": "16127",
+      "state": "12",
+      "county": "057",
+      "tract": "000301"
+    },
+    {
+      "NAME": "Census Tract 3.02; Hillsborough County; Florida",
+      "B01003_001E": "3009",
+      "B01003_001M": "756",
+      "B19013_001E": "44255",
+      "B19013_001M": "3092",
+      "state": "12",
+      "county": "057",
+      "tract": "000302"
+    },
+    {
+      "NAME": "Census Tract 4.01; Hillsborough County; Florida",
+      "B01003_001E": "2355",
+      "B01003_001M": "318",
+      "B19013_001E": "52500",
+      "B19013_001M": "19266",
+      "state": "12",
+      "county": "057",
+      "tract": "000401"
+    },
+    {
+      "NAME": "Census Tract 4.02; Hillsborough County; Florida",
+      "B01003_001E": "3136",
+      "B01003_001M": "683",
+      "B19013_001E": "50179",
+      "B19013_001M": "17637",
+      "state": "12",
+      "county": "057",
+      "tract": "000402"
+    },
+    {
+      "NAME": "Census Tract 5; Hillsborough County; Florida",
+      "B01003_001E": "4177",
+      "B01003_001M": "462",
+      "B19013_001E": "82619",
+      "B19013_001M": "6016",
+      "state": "12",
+      "county": "057",
+      "tract": "000500"
+    },
+    {
+      "NAME": "Census Tract 6.01; Hillsborough County; Florida",
+      "B01003_001E": "4987",
+      "B01003_001M": "1032",
+      "B19013_001E": "54859",
+      "B19013_001M": "11604",
+      "state": "12",
+      "county": "057",
+      "tract": "000601"
+    },
+    {
+      "NAME": "Census Tract 6.02; Hillsborough County; Florida",
+      "B01003_001E": "2678",
+      "B01003_001M": "548",
+      "B19013_001E": "52138",
+      "B19013_001M": "8705",
+      "state": "12",
+      "county": "057",
+      "tract": "000602"
+    },
+    {
+      "NAME": "Census Tract 7.01; Hillsborough County; Florida",
+      "B01003_001E": "3583",
+      "B01003_001M": "693",
+      "B19013_001E": "41458",
+      "B19013_001M": "13854",
+      "state": "12",
+      "county": "057",
+      "tract": "000701"
+    },
+    {
+      "NAME": "Census Tract 7.02; Hillsborough County; Florida",
+      "B01003_001E": "2626",
+      "B01003_001M": "480",
+      "B19013_001E": "35139",
+      "B19013_001M": "16418",
+      "state": "12",
+      "county": "057",
+      "tract": "000702"
+    },
+    {
+      "NAME": "Census Tract 8; Hillsborough County; Florida",
+      "B01003_001E": "3837",
+      "B01003_001M": "555",
+      "B19013_001E": "63968",
+      "B19013_001M": "10725",
+      "state": "12",
+      "county": "057",
+      "tract": "000800"
+    },
+    {
+      "NAME": "Census Tract 9.01; Hillsborough County; Florida",
+      "B01003_001E": "2477",
+      "B01003_001M": "408",
+      "B19013_001E": "44274",
+      "B19013_001M": "5607",
+      "state": "12",
+      "county": "057",
+      "tract": "000901"
+    },
+    {
+      "NAME": "Census Tract 9.02; Hillsborough County; Florida",
+      "B01003_001E": "3888",
+      "B01003_001M": "832",
+      "B19013_001E": "38500",
+      "B19013_001M": "4661",
+      "state": "12",
+      "county": "057",
+      "tract": "000902"
+    },
+    {
+      "NAME": "Census Tract 10.01; Hillsborough County; Florida",
+      "B01003_001E": "3357",
+      "B01003_001M": "662",
+      "B19013_001E": "33914",
+      "B19013_001M": "7680",
+      "state": "12",
+      "county": "057",
+      "tract": "001001"
+    },
+    {
+      "NAME": "Census Tract 10.02; Hillsborough County; Florida",
+      "B01003_001E": "5813",
+      "B01003_001M": "928",
+      "B19013_001E": "48365",
+      "B19013_001M": "17698",
+      "state": "12",
+      "county": "057",
+      "tract": "001002"
+    },
+    {
+      "NAME": "Census Tract 11; Hillsborough County; Florida",
+      "B01003_001E": "2514",
+      "B01003_001M": "563",
+      "B19013_001E": "76042",
+      "B19013_001M": "24852",
+      "state": "12",
+      "county": "057",
+      "tract": "001100"
+    },
+    {
+      "NAME": "Census Tract 12; Hillsborough County; Florida",
+      "B01003_001E": "3077",
+      "B01003_001M": "487",
+      "B19013_001E": "51937",
+      "B19013_001M": "16233",
+      "state": "12",
+      "county": "057",
+      "tract": "001200"
+    },
+    {
+      "NAME": "Census Tract 13; Hillsborough County; Florida",
+      "B01003_001E": "5398",
+      "B01003_001M": "749",
+      "B19013_001E": "45750",
+      "B19013_001M": "8556",
+      "state": "12",
+      "county": "057",
+      "tract": "001300"
+    },
+    {
+      "NAME": "Census Tract 14; Hillsborough County; Florida",
+      "B01003_001E": "4796",
+      "B01003_001M": "670",
+      "B19013_001E": "57243",
+      "B19013_001M": "13187",
+      "state": "12",
+      "county": "057",
+      "tract": "001400"
+    },
+    {
+      "NAME": "Census Tract 15; Hillsborough County; Florida",
+      "B01003_001E": "2858",
+      "B01003_001M": "521",
+      "B19013_001E": "110274",
+      "B19013_001M": "24204",
+      "state": "12",
+      "county": "057",
+      "tract": "001500"
+    },
+    {
+      "NAME": "Census Tract 16; Hillsborough County; Florida",
+      "B01003_001E": "2211",
+      "B01003_001M": "240",
+      "B19013_001E": "84391",
+      "B19013_001M": "35051",
+      "state": "12",
+      "county": "057",
+      "tract": "001600"
+    },
+    {
+      "NAME": "Census Tract 17; Hillsborough County; Florida",
+      "B01003_001E": "5042",
+      "B01003_001M": "868",
+      "B19013_001E": "85139",
+      "B19013_001M": "30391",
+      "state": "12",
+      "county": "057",
+      "tract": "001700"
+    },
+    {
+      "NAME": "Census Tract 18; Hillsborough County; Florida",
+      "B01003_001E": "5140",
+      "B01003_001M": "889",
+      "B19013_001E": "46484",
+      "B19013_001M": "15995",
+      "state": "12",
+      "county": "057",
+      "tract": "001800"
+    },
+    {
+      "NAME": "Census Tract 19; Hillsborough County; Florida",
+      "B01003_001E": "3344",
+      "B01003_001M": "418",
+      "B19013_001E": "56750",
+      "B19013_001M": "16761",
+      "state": "12",
+      "county": "057",
+      "tract": "001900"
+    },
+    {
+      "NAME": "Census Tract 20; Hillsborough County; Florida",
+      "B01003_001E": "2998",
+      "B01003_001M": "390",
+      "B19013_001E": "52821",
+      "B19013_001M": "3797",
+      "state": "12",
+      "county": "057",
+      "tract": "002000"
+    },
+    {
+      "NAME": "Census Tract 21; Hillsborough County; Florida",
+      "B01003_001E": "2644",
+      "B01003_001M": "549",
+      "B19013_001E": "43904",
+      "B19013_001M": "24374",
+      "state": "12",
+      "county": "057",
+      "tract": "002100"
+    },
+    {
+      "NAME": "Census Tract 22; Hillsborough County; Florida",
+      "B01003_001E": "1655",
+      "B01003_001M": "216",
+      "B19013_001E": "86066",
+      "B19013_001M": "13559",
+      "state": "12",
+      "county": "057",
+      "tract": "002200"
+    },
+    {
+      "NAME": "Census Tract 23; Hillsborough County; Florida",
+      "B01003_001E": "3148",
+      "B01003_001M": "441",
+      "B19013_001E": "93942",
+      "B19013_001M": "19916",
+      "state": "12",
+      "county": "057",
+      "tract": "002300"
+    },
+    {
+      "NAME": "Census Tract 24; Hillsborough County; Florida",
+      "B01003_001E": "4254",
+      "B01003_001M": "503",
+      "B19013_001E": "60256",
+      "B19013_001M": "11321",
+      "state": "12",
+      "county": "057",
+      "tract": "002400"
+    },
+    {
+      "NAME": "Census Tract 25; Hillsborough County; Florida",
+      "B01003_001E": "6419",
+      "B01003_001M": "1387",
+      "B19013_001E": "39843",
+      "B19013_001M": "7874",
+      "state": "12",
+      "county": "057",
+      "tract": "002500"
+    },
+    {
+      "NAME": "Census Tract 26; Hillsborough County; Florida",
+      "B01003_001E": "1145",
+      "B01003_001M": "333",
+      "B19013_001E": "34167",
+      "B19013_001M": "10862",
+      "state": "12",
+      "county": "057",
+      "tract": "002600"
+    },
+    {
+      "NAME": "Census Tract 27.01; Hillsborough County; Florida",
+      "B01003_001E": "4090",
+      "B01003_001M": "736",
+      "B19013_001E": "62297",
+      "B19013_001M": "16607",
+      "state": "12",
+      "county": "057",
+      "tract": "002701"
+    },
+    {
+      "NAME": "Census Tract 27.02; Hillsborough County; Florida",
+      "B01003_001E": "2806",
+      "B01003_001M": "592",
+      "B19013_001E": "62474",
+      "B19013_001M": "24859",
+      "state": "12",
+      "county": "057",
+      "tract": "002702"
+    },
+    {
+      "NAME": "Census Tract 28; Hillsborough County; Florida",
+      "B01003_001E": "3049",
+      "B01003_001M": "468",
+      "B19013_001E": "94398",
+      "B19013_001M": "39269",
+      "state": "12",
+      "county": "057",
+      "tract": "002800"
+    },
+    {
+      "NAME": "Census Tract 29; Hillsborough County; Florida",
+      "B01003_001E": "2022",
+      "B01003_001M": "374",
+      "B19013_001E": "56075",
+      "B19013_001M": "15033",
+      "state": "12",
+      "county": "057",
+      "tract": "002900"
+    },
+    {
+      "NAME": "Census Tract 30; Hillsborough County; Florida",
+      "B01003_001E": "2953",
+      "B01003_001M": "576",
+      "B19013_001E": "37582",
+      "B19013_001M": "9213",
+      "state": "12",
+      "county": "057",
+      "tract": "003000"
+    },
+    {
+      "NAME": "Census Tract 31; Hillsborough County; Florida",
+      "B01003_001E": "2656",
+      "B01003_001M": "484",
+      "B19013_001E": "21576",
+      "B19013_001M": "19303",
+      "state": "12",
+      "county": "057",
+      "tract": "003100"
+    },
+    {
+      "NAME": "Census Tract 32; Hillsborough County; Florida",
+      "B01003_001E": "2206",
+      "B01003_001M": "348",
+      "B19013_001E": "25192",
+      "B19013_001M": "2151",
+      "state": "12",
+      "county": "057",
+      "tract": "003200"
+    },
+    {
+      "NAME": "Census Tract 33; Hillsborough County; Florida",
+      "B01003_001E": "2260",
+      "B01003_001M": "544",
+      "B19013_001E": "36829",
+      "B19013_001M": "9608",
+      "state": "12",
+      "county": "057",
+      "tract": "003300"
+    },
+    {
+      "NAME": "Census Tract 34; Hillsborough County; Florida",
+      "B01003_001E": "3475",
+      "B01003_001M": "851",
+      "B19013_001E": "28811",
+      "B19013_001M": "9590",
+      "state": "12",
+      "county": "057",
+      "tract": "003400"
+    },
+    {
+      "NAME": "Census Tract 35; Hillsborough County; Florida",
+      "B01003_001E": "2564",
+      "B01003_001M": "426",
+      "B19013_001E": "28942",
+      "B19013_001M": "8338",
+      "state": "12",
+      "county": "057",
+      "tract": "003500"
+    },
+    {
+      "NAME": "Census Tract 36; Hillsborough County; Florida",
+      "B01003_001E": "4550",
+      "B01003_001M": "682",
+      "B19013_001E": "37305",
+      "B19013_001M": "18801",
+      "state": "12",
+      "county": "057",
+      "tract": "003600"
+    },
+    {
+      "NAME": "Census Tract 37; Hillsborough County; Florida",
+      "B01003_001E": "1205",
+      "B01003_001M": "226",
+      "B19013_001E": "41181",
+      "B19013_001M": "10585",
+      "state": "12",
+      "county": "057",
+      "tract": "003700"
+    },
+    {
+      "NAME": "Census Tract 38; Hillsborough County; Florida",
+      "B01003_001E": "992",
+      "B01003_001M": "262",
+      "B19013_001E": "59792",
+      "B19013_001M": "46262",
+      "state": "12",
+      "county": "057",
+      "tract": "003800"
+    },
+    {
+      "NAME": "Census Tract 41; Hillsborough County; Florida",
+      "B01003_001E": "1810",
+      "B01003_001M": "260",
+      "B19013_001E": "24596",
+      "B19013_001M": "6913",
+      "state": "12",
+      "county": "057",
+      "tract": "004100"
+    },
+    {
+      "NAME": "Census Tract 42; Hillsborough County; Florida",
+      "B01003_001E": "1629",
+      "B01003_001M": "280",
+      "B19013_001E": "90333",
+      "B19013_001M": "40776",
+      "state": "12",
+      "county": "057",
+      "tract": "004200"
+    },
+    {
+      "NAME": "Census Tract 43; Hillsborough County; Florida",
+      "B01003_001E": "1312",
+      "B01003_001M": "268",
+      "B19013_001E": "22045",
+      "B19013_001M": "10172",
+      "state": "12",
+      "county": "057",
+      "tract": "004300"
+    },
+    {
+      "NAME": "Census Tract 44; Hillsborough County; Florida",
+      "B01003_001E": "2058",
+      "B01003_001M": "513",
+      "B19013_001E": "41111",
+      "B19013_001M": "12903",
+      "state": "12",
+      "county": "057",
+      "tract": "004400"
+    },
+    {
+      "NAME": "Census Tract 45; Hillsborough County; Florida",
+      "B01003_001E": "4042",
+      "B01003_001M": "538",
+      "B19013_001E": "61303",
+      "B19013_001M": "16953",
+      "state": "12",
+      "county": "057",
+      "tract": "004500"
+    },
+    {
+      "NAME": "Census Tract 46.01; Hillsborough County; Florida",
+      "B01003_001E": "3943",
+      "B01003_001M": "631",
+      "B19013_001E": "93071",
+      "B19013_001M": "19461",
+      "state": "12",
+      "county": "057",
+      "tract": "004601"
+    },
+    {
+      "NAME": "Census Tract 46.02; Hillsborough County; Florida",
+      "B01003_001E": "1880",
+      "B01003_001M": "531",
+      "B19013_001E": "70768",
+      "B19013_001M": "16721",
+      "state": "12",
+      "county": "057",
+      "tract": "004602"
+    },
+    {
+      "NAME": "Census Tract 47; Hillsborough County; Florida",
+      "B01003_001E": "2673",
+      "B01003_001M": "574",
+      "B19013_001E": "84075",
+      "B19013_001M": "8263",
+      "state": "12",
+      "county": "057",
+      "tract": "004700"
+    },
+    {
+      "NAME": "Census Tract 48; Hillsborough County; Florida",
+      "B01003_001E": "3869",
+      "B01003_001M": "447",
+      "B19013_001E": "88007",
+      "B19013_001M": "18198",
+      "state": "12",
+      "county": "057",
+      "tract": "004800"
+    },
+    {
+      "NAME": "Census Tract 49.01; Hillsborough County; Florida",
+      "B01003_001E": "2295",
+      "B01003_001M": "326",
+      "B19013_001E": "71847",
+      "B19013_001M": "19606",
+      "state": "12",
+      "county": "057",
+      "tract": "004901"
+    },
+    {
+      "NAME": "Census Tract 49.02; Hillsborough County; Florida",
+      "B01003_001E": "3107",
+      "B01003_001M": "647",
+      "B19013_001E": "126667",
+      "B19013_001M": "49574",
+      "state": "12",
+      "county": "057",
+      "tract": "004902"
+    },
+    {
+      "NAME": "Census Tract 50; Hillsborough County; Florida",
+      "B01003_001E": "8296",
+      "B01003_001M": "633",
+      "B19013_001E": "49238",
+      "B19013_001M": "16683",
+      "state": "12",
+      "county": "057",
+      "tract": "005000"
+    },
+    {
+      "NAME": "Census Tract 51.01; Hillsborough County; Florida",
+      "B01003_001E": "3976",
+      "B01003_001M": "451",
+      "B19013_001E": "79200",
+      "B19013_001M": "25844",
+      "state": "12",
+      "county": "057",
+      "tract": "005101"
+    },
+    {
+      "NAME": "Census Tract 51.02; Hillsborough County; Florida",
+      "B01003_001E": "4423",
+      "B01003_001M": "452",
+      "B19013_001E": "144176",
+      "B19013_001M": "32433",
+      "state": "12",
+      "county": "057",
+      "tract": "005102"
+    },
+    {
+      "NAME": "Census Tract 53.01; Hillsborough County; Florida",
+      "B01003_001E": "4588",
+      "B01003_001M": "650",
+      "B19013_001E": "116891",
+      "B19013_001M": "8468",
+      "state": "12",
+      "county": "057",
+      "tract": "005301"
+    },
+    {
+      "NAME": "Census Tract 53.02; Hillsborough County; Florida",
+      "B01003_001E": "1863",
+      "B01003_001M": "421",
+      "B19013_001E": "46058",
+      "B19013_001M": "17459",
+      "state": "12",
+      "county": "057",
+      "tract": "005302"
+    },
+    {
+      "NAME": "Census Tract 54.01; Hillsborough County; Florida",
+      "B01003_001E": "5305",
+      "B01003_001M": "660",
+      "B19013_001E": "126071",
+      "B19013_001M": "25850",
+      "state": "12",
+      "county": "057",
+      "tract": "005401"
+    },
+    {
+      "NAME": "Census Tract 55; Hillsborough County; Florida",
+      "B01003_001E": "2851",
+      "B01003_001M": "340",
+      "B19013_001E": "123995",
+      "B19013_001M": "25111",
+      "state": "12",
+      "county": "057",
+      "tract": "005500"
+    },
+    {
+      "NAME": "Census Tract 57; Hillsborough County; Florida",
+      "B01003_001E": "4408",
+      "B01003_001M": "643",
+      "B19013_001E": "102083",
+      "B19013_001M": "26308",
+      "state": "12",
+      "county": "057",
+      "tract": "005700"
+    },
+    {
+      "NAME": "Census Tract 58; Hillsborough County; Florida",
+      "B01003_001E": "5166",
+      "B01003_001M": "567",
+      "B19013_001E": "140653",
+      "B19013_001M": "16579",
+      "state": "12",
+      "county": "057",
+      "tract": "005800"
+    },
+    {
+      "NAME": "Census Tract 59; Hillsborough County; Florida",
+      "B01003_001E": "6542",
+      "B01003_001M": "863",
+      "B19013_001E": "170154",
+      "B19013_001M": "39105",
+      "state": "12",
+      "county": "057",
+      "tract": "005900"
+    },
+    {
+      "NAME": "Census Tract 60; Hillsborough County; Florida",
+      "B01003_001E": "5575",
+      "B01003_001M": "714",
+      "B19013_001E": "177961",
+      "B19013_001M": "19619",
+      "state": "12",
+      "county": "057",
+      "tract": "006000"
+    },
+    {
+      "NAME": "Census Tract 61.01; Hillsborough County; Florida",
+      "B01003_001E": "3344",
+      "B01003_001M": "545",
+      "B19013_001E": "138056",
+      "B19013_001M": "67520",
+      "state": "12",
+      "county": "057",
+      "tract": "006101"
+    },
+    {
+      "NAME": "Census Tract 61.03; Hillsborough County; Florida",
+      "B01003_001E": "3895",
+      "B01003_001M": "490",
+      "B19013_001E": "117950",
+      "B19013_001M": "30937",
+      "state": "12",
+      "county": "057",
+      "tract": "006103"
+    },
+    {
+      "NAME": "Census Tract 62; Hillsborough County; Florida",
+      "B01003_001E": "4402",
+      "B01003_001M": "552",
+      "B19013_001E": "156111",
+      "B19013_001M": "41918",
+      "state": "12",
+      "county": "057",
+      "tract": "006200"
+    },
+    {
+      "NAME": "Census Tract 63; Hillsborough County; Florida",
+      "B01003_001E": "4810",
+      "B01003_001M": "465",
+      "B19013_001E": "168558",
+      "B19013_001M": "29225",
+      "state": "12",
+      "county": "057",
+      "tract": "006300"
+    },
+    {
+      "NAME": "Census Tract 64; Hillsborough County; Florida",
+      "B01003_001E": "4390",
+      "B01003_001M": "568",
+      "B19013_001E": "182647",
+      "B19013_001M": "68347",
+      "state": "12",
+      "county": "057",
+      "tract": "006400"
+    },
+    {
+      "NAME": "Census Tract 65.01; Hillsborough County; Florida",
+      "B01003_001E": "3453",
+      "B01003_001M": "469",
+      "B19013_001E": "65990",
+      "B19013_001M": "13803",
+      "state": "12",
+      "county": "057",
+      "tract": "006501"
+    },
+    {
+      "NAME": "Census Tract 65.03; Hillsborough County; Florida",
+      "B01003_001E": "1251",
+      "B01003_001M": "275",
+      "B19013_001E": "58243",
+      "B19013_001M": "10194",
+      "state": "12",
+      "county": "057",
+      "tract": "006503"
+    },
+    {
+      "NAME": "Census Tract 65.04; Hillsborough County; Florida",
+      "B01003_001E": "670",
+      "B01003_001M": "123",
+      "B19013_001E": "53618",
+      "B19013_001M": "10922",
+      "state": "12",
+      "county": "057",
+      "tract": "006504"
+    },
+    {
+      "NAME": "Census Tract 66; Hillsborough County; Florida",
+      "B01003_001E": "4472",
+      "B01003_001M": "660",
+      "B19013_001E": "67311",
+      "B19013_001M": "20046",
+      "state": "12",
+      "county": "057",
+      "tract": "006600"
+    },
+    {
+      "NAME": "Census Tract 67; Hillsborough County; Florida",
+      "B01003_001E": "6038",
+      "B01003_001M": "871",
+      "B19013_001E": "143942",
+      "B19013_001M": "79813",
+      "state": "12",
+      "county": "057",
+      "tract": "006700"
+    },
+    {
+      "NAME": "Census Tract 68.01; Hillsborough County; Florida",
+      "B01003_001E": "4816",
+      "B01003_001M": "604",
+      "B19013_001E": "74515",
+      "B19013_001M": "16574",
+      "state": "12",
+      "county": "057",
+      "tract": "006801"
+    },
+    {
+      "NAME": "Census Tract 68.02; Hillsborough County; Florida",
+      "B01003_001E": "3308",
+      "B01003_001M": "393",
+      "B19013_001E": "92198",
+      "B19013_001M": "25468",
+      "state": "12",
+      "county": "057",
+      "tract": "006802"
+    },
+    {
+      "NAME": "Census Tract 69; Hillsborough County; Florida",
+      "B01003_001E": "5642",
+      "B01003_001M": "795",
+      "B19013_001E": "109881",
+      "B19013_001M": "19699",
+      "state": "12",
+      "county": "057",
+      "tract": "006900"
+    },
+    {
+      "NAME": "Census Tract 70.01; Hillsborough County; Florida",
+      "B01003_001E": "4294",
+      "B01003_001M": "749",
+      "B19013_001E": "63889",
+      "B19013_001M": "15705",
+      "state": "12",
+      "county": "057",
+      "tract": "007001"
+    },
+    {
+      "NAME": "Census Tract 70.02; Hillsborough County; Florida",
+      "B01003_001E": "2934",
+      "B01003_001M": "566",
+      "B19013_001E": "59873",
+      "B19013_001M": "16666",
+      "state": "12",
+      "county": "057",
+      "tract": "007002"
+    },
+    {
+      "NAME": "Census Tract 71.02; Hillsborough County; Florida",
+      "B01003_001E": "4665",
+      "B01003_001M": "561",
+      "B19013_001E": "100147",
+      "B19013_001M": "33673",
+      "state": "12",
+      "county": "057",
+      "tract": "007102"
+    },
+    {
+      "NAME": "Census Tract 71.03; Hillsborough County; Florida",
+      "B01003_001E": "4039",
+      "B01003_001M": "432",
+      "B19013_001E": "103650",
+      "B19013_001M": "12035",
+      "state": "12",
+      "county": "057",
+      "tract": "007103"
+    },
+    {
+      "NAME": "Census Tract 72; Hillsborough County; Florida",
+      "B01003_001E": "4911",
+      "B01003_001M": "762",
+      "B19013_001E": "105256",
+      "B19013_001M": "10507",
+      "state": "12",
+      "county": "057",
+      "tract": "007200"
+    },
+    {
+      "NAME": "Census Tract 73; Hillsborough County; Florida",
+      "B01003_001E": "2308",
+      "B01003_001M": "378",
+      "B19013_001E": "117880",
+      "B19013_001M": "43376",
+      "state": "12",
+      "county": "057",
+      "tract": "007300"
+    },
+    {
+      "NAME": "Census Tract 101.05; Hillsborough County; Florida",
+      "B01003_001E": "5297",
+      "B01003_001M": "1099",
+      "B19013_001E": "81738",
+      "B19013_001M": "16855",
+      "state": "12",
+      "county": "057",
+      "tract": "010105"
+    },
+    {
+      "NAME": "Census Tract 101.06; Hillsborough County; Florida",
+      "B01003_001E": "4046",
+      "B01003_001M": "460",
+      "B19013_001E": "90045",
+      "B19013_001M": "15272",
+      "state": "12",
+      "county": "057",
+      "tract": "010106"
+    },
+    {
+      "NAME": "Census Tract 101.07; Hillsborough County; Florida",
+      "B01003_001E": "4112",
+      "B01003_001M": "871",
+      "B19013_001E": "44748",
+      "B19013_001M": "4322",
+      "state": "12",
+      "county": "057",
+      "tract": "010107"
+    },
+    {
+      "NAME": "Census Tract 101.08; Hillsborough County; Florida",
+      "B01003_001E": "2101",
+      "B01003_001M": "283",
+      "B19013_001E": "65500",
+      "B19013_001M": "26554",
+      "state": "12",
+      "county": "057",
+      "tract": "010108"
+    },
+    {
+      "NAME": "Census Tract 102.03; Hillsborough County; Florida",
+      "B01003_001E": "2304",
+      "B01003_001M": "344",
+      "B19013_001E": "53672",
+      "B19013_001M": "10348",
+      "state": "12",
+      "county": "057",
+      "tract": "010203"
+    },
+    {
+      "NAME": "Census Tract 102.04; Hillsborough County; Florida",
+      "B01003_001E": "5036",
+      "B01003_001M": "868",
+      "B19013_001E": "51070",
+      "B19013_001M": "18776",
+      "state": "12",
+      "county": "057",
+      "tract": "010204"
+    },
+    {
+      "NAME": "Census Tract 102.10; Hillsborough County; Florida",
+      "B01003_001E": "5113",
+      "B01003_001M": "829",
+      "B19013_001E": "89333",
+      "B19013_001M": "30620",
+      "state": "12",
+      "county": "057",
+      "tract": "010210"
+    },
+    {
+      "NAME": "Census Tract 102.11; Hillsborough County; Florida",
+      "B01003_001E": "5279",
+      "B01003_001M": "939",
+      "B19013_001E": "105008",
+      "B19013_001M": "15598",
+      "state": "12",
+      "county": "057",
+      "tract": "010211"
+    },
+    {
+      "NAME": "Census Tract 102.12; Hillsborough County; Florida",
+      "B01003_001E": "4921",
+      "B01003_001M": "573",
+      "B19013_001E": "119010",
+      "B19013_001M": "19977",
+      "state": "12",
+      "county": "057",
+      "tract": "010212"
+    },
+    {
+      "NAME": "Census Tract 102.13; Hillsborough County; Florida",
+      "B01003_001E": "2099",
+      "B01003_001M": "343",
+      "B19013_001E": "72006",
+      "B19013_001M": "23072",
+      "state": "12",
+      "county": "057",
+      "tract": "010213"
+    },
+    {
+      "NAME": "Census Tract 102.15; Hillsborough County; Florida",
+      "B01003_001E": "8594",
+      "B01003_001M": "1002",
+      "B19013_001E": "122397",
+      "B19013_001M": "36519",
+      "state": "12",
+      "county": "057",
+      "tract": "010215"
+    },
+    {
+      "NAME": "Census Tract 102.16; Hillsborough County; Florida",
+      "B01003_001E": "7136",
+      "B01003_001M": "1278",
+      "B19013_001E": "132390",
+      "B19013_001M": "27380",
+      "state": "12",
+      "county": "057",
+      "tract": "010216"
+    },
+    {
+      "NAME": "Census Tract 102.17; Hillsborough County; Florida",
+      "B01003_001E": "4365",
+      "B01003_001M": "660",
+      "B19013_001E": "120507",
+      "B19013_001M": "18737",
+      "state": "12",
+      "county": "057",
+      "tract": "010217"
+    },
+    {
+      "NAME": "Census Tract 102.18; Hillsborough County; Florida",
+      "B01003_001E": "5593",
+      "B01003_001M": "1045",
+      "B19013_001E": "91366",
+      "B19013_001M": "27017",
+      "state": "12",
+      "county": "057",
+      "tract": "010218"
+    },
+    {
+      "NAME": "Census Tract 103.03; Hillsborough County; Florida",
+      "B01003_001E": "3419",
+      "B01003_001M": "952",
+      "B19013_001E": "58333",
+      "B19013_001M": "16753",
+      "state": "12",
+      "county": "057",
+      "tract": "010303"
+    },
+    {
+      "NAME": "Census Tract 103.04; Hillsborough County; Florida",
+      "B01003_001E": "3749",
+      "B01003_001M": "508",
+      "B19013_001E": "75093",
+      "B19013_001M": "19706",
+      "state": "12",
+      "county": "057",
+      "tract": "010304"
+    },
+    {
+      "NAME": "Census Tract 103.05; Hillsborough County; Florida",
+      "B01003_001E": "4521",
+      "B01003_001M": "764",
+      "B19013_001E": "71750",
+      "B19013_001M": "18612",
+      "state": "12",
+      "county": "057",
+      "tract": "010305"
+    },
+    {
+      "NAME": "Census Tract 104.01; Hillsborough County; Florida",
+      "B01003_001E": "5657",
+      "B01003_001M": "902",
+      "B19013_001E": "54574",
+      "B19013_001M": "3897",
+      "state": "12",
+      "county": "057",
+      "tract": "010401"
+    },
+    {
+      "NAME": "Census Tract 104.02; Hillsborough County; Florida",
+      "B01003_001E": "6545",
+      "B01003_001M": "1148",
+      "B19013_001E": "50343",
+      "B19013_001M": "12212",
+      "state": "12",
+      "county": "057",
+      "tract": "010402"
+    },
+    {
+      "NAME": "Census Tract 105.01; Hillsborough County; Florida",
+      "B01003_001E": "6481",
+      "B01003_001M": "1072",
+      "B19013_001E": "45934",
+      "B19013_001M": "16399",
+      "state": "12",
+      "county": "057",
+      "tract": "010501"
+    },
+    {
+      "NAME": "Census Tract 105.02; Hillsborough County; Florida",
+      "B01003_001E": "2773",
+      "B01003_001M": "398",
+      "B19013_001E": "54650",
+      "B19013_001M": "13305",
+      "state": "12",
+      "county": "057",
+      "tract": "010502"
+    },
+    {
+      "NAME": "Census Tract 106; Hillsborough County; Florida",
+      "B01003_001E": "3625",
+      "B01003_001M": "563",
+      "B19013_001E": "79330",
+      "B19013_001M": "10652",
+      "state": "12",
+      "county": "057",
+      "tract": "010600"
+    },
+    {
+      "NAME": "Census Tract 107.01; Hillsborough County; Florida",
+      "B01003_001E": "5544",
+      "B01003_001M": "618",
+      "B19013_001E": "88185",
+      "B19013_001M": "16591",
+      "state": "12",
+      "county": "057",
+      "tract": "010701"
+    },
+    {
+      "NAME": "Census Tract 107.02; Hillsborough County; Florida",
+      "B01003_001E": "3698",
+      "B01003_001M": "580",
+      "B19013_001E": "83256",
+      "B19013_001M": "42101",
+      "state": "12",
+      "county": "057",
+      "tract": "010702"
+    },
+    {
+      "NAME": "Census Tract 108.05; Hillsborough County; Florida",
+      "B01003_001E": "6225",
+      "B01003_001M": "983",
+      "B19013_001E": "30037",
+      "B19013_001M": "8399",
+      "state": "12",
+      "county": "057",
+      "tract": "010805"
+    },
+    {
+      "NAME": "Census Tract 108.08; Hillsborough County; Florida",
+      "B01003_001E": "3428",
+      "B01003_001M": "798",
+      "B19013_001E": "38472",
+      "B19013_001M": "3330",
+      "state": "12",
+      "county": "057",
+      "tract": "010808"
+    },
+    {
+      "NAME": "Census Tract 108.09; Hillsborough County; Florida",
+      "B01003_001E": "2417",
+      "B01003_001M": "423",
+      "B19013_001E": "53068",
+      "B19013_001M": "13091",
+      "state": "12",
+      "county": "057",
+      "tract": "010809"
+    },
+    {
+      "NAME": "Census Tract 108.10; Hillsborough County; Florida",
+      "B01003_001E": "3962",
+      "B01003_001M": "512",
+      "B19013_001E": "61739",
+      "B19013_001M": "8476",
+      "state": "12",
+      "county": "057",
+      "tract": "010810"
+    },
+    {
+      "NAME": "Census Tract 108.11; Hillsborough County; Florida",
+      "B01003_001E": "6435",
+      "B01003_001M": "813",
+      "B19013_001E": "47066",
+      "B19013_001M": "12721",
+      "state": "12",
+      "county": "057",
+      "tract": "010811"
+    },
+    {
+      "NAME": "Census Tract 108.14; Hillsborough County; Florida",
+      "B01003_001E": "3198",
+      "B01003_001M": "957",
+      "B19013_001E": "43750",
+      "B19013_001M": "21124",
+      "state": "12",
+      "county": "057",
+      "tract": "010814"
+    },
+    {
+      "NAME": "Census Tract 108.15; Hillsborough County; Florida",
+      "B01003_001E": "1949",
+      "B01003_001M": "391",
+      "B19013_001E": "31641",
+      "B19013_001M": "11233",
+      "state": "12",
+      "county": "057",
+      "tract": "010815"
+    },
+    {
+      "NAME": "Census Tract 108.16; Hillsborough County; Florida",
+      "B01003_001E": "3652",
+      "B01003_001M": "746",
+      "B19013_001E": "29066",
+      "B19013_001M": "8589",
+      "state": "12",
+      "county": "057",
+      "tract": "010816"
+    },
+    {
+      "NAME": "Census Tract 108.17; Hillsborough County; Florida",
+      "B01003_001E": "4795",
+      "B01003_001M": "676",
+      "B19013_001E": "37414",
+      "B19013_001M": "7870",
+      "state": "12",
+      "county": "057",
+      "tract": "010817"
+    },
+    {
+      "NAME": "Census Tract 108.19; Hillsborough County; Florida",
+      "B01003_001E": "1792",
+      "B01003_001M": "333",
+      "B19013_001E": "40393",
+      "B19013_001M": "20099",
+      "state": "12",
+      "county": "057",
+      "tract": "010819"
+    },
+    {
+      "NAME": "Census Tract 108.20; Hillsborough County; Florida",
+      "B01003_001E": "2857",
+      "B01003_001M": "680",
+      "B19013_001E": "44783",
+      "B19013_001M": "7111",
+      "state": "12",
+      "county": "057",
+      "tract": "010820"
+    },
+    {
+      "NAME": "Census Tract 108.21; Hillsborough County; Florida",
+      "B01003_001E": "2949",
+      "B01003_001M": "552",
+      "B19013_001E": "29281",
+      "B19013_001M": "6839",
+      "state": "12",
+      "county": "057",
+      "tract": "010821"
+    },
+    {
+      "NAME": "Census Tract 108.22; Hillsborough County; Florida",
+      "B01003_001E": "2344",
+      "B01003_001M": "412",
+      "B19013_001E": "37083",
+      "B19013_001M": "12490",
+      "state": "12",
+      "county": "057",
+      "tract": "010822"
+    },
+    {
+      "NAME": "Census Tract 108.23; Hillsborough County; Florida",
+      "B01003_001E": "2126",
+      "B01003_001M": "393",
+      "B19013_001E": "37199",
+      "B19013_001M": "18212",
+      "state": "12",
+      "county": "057",
+      "tract": "010823"
+    },
+    {
+      "NAME": "Census Tract 108.24; Hillsborough County; Florida",
+      "B01003_001E": "4395",
+      "B01003_001M": "974",
+      "B19013_001E": "24848",
+      "B19013_001M": "9436",
+      "state": "12",
+      "county": "057",
+      "tract": "010824"
+    },
+    {
+      "NAME": "Census Tract 109; Hillsborough County; Florida",
+      "B01003_001E": "7218",
+      "B01003_001M": "194",
+      "B19013_001E": "-666666666",
+      "B19013_001M": "-222222222",
+      "state": "12",
+      "county": "057",
+      "tract": "010900"
+    },
+    {
+      "NAME": "Census Tract 110.03; Hillsborough County; Florida",
+      "B01003_001E": "5880",
+      "B01003_001M": "1605",
+      "B19013_001E": "43125",
+      "B19013_001M": "16613",
+      "state": "12",
+      "county": "057",
+      "tract": "011003"
+    },
+    {
+      "NAME": "Census Tract 110.05; Hillsborough County; Florida",
+      "B01003_001E": "3213",
+      "B01003_001M": "631",
+      "B19013_001E": "134429",
+      "B19013_001M": "35740",
+      "state": "12",
+      "county": "057",
+      "tract": "011005"
+    },
+    {
+      "NAME": "Census Tract 110.06; Hillsborough County; Florida",
+      "B01003_001E": "6988",
+      "B01003_001M": "951",
+      "B19013_001E": "101406",
+      "B19013_001M": "23983",
+      "state": "12",
+      "county": "057",
+      "tract": "011006"
+    },
+    {
+      "NAME": "Census Tract 110.07; Hillsborough County; Florida",
+      "B01003_001E": "3681",
+      "B01003_001M": "833",
+      "B19013_001E": "123250",
+      "B19013_001M": "25221",
+      "state": "12",
+      "county": "057",
+      "tract": "011007"
+    },
+    {
+      "NAME": "Census Tract 110.08; Hillsborough County; Florida",
+      "B01003_001E": "7661",
+      "B01003_001M": "1088",
+      "B19013_001E": "97109",
+      "B19013_001M": "12883",
+      "state": "12",
+      "county": "057",
+      "tract": "011008"
+    },
+    {
+      "NAME": "Census Tract 110.10; Hillsborough County; Florida",
+      "B01003_001E": "5258",
+      "B01003_001M": "662",
+      "B19013_001E": "51364",
+      "B19013_001M": "20602",
+      "state": "12",
+      "county": "057",
+      "tract": "011010"
+    },
+    {
+      "NAME": "Census Tract 110.13; Hillsborough County; Florida",
+      "B01003_001E": "4363",
+      "B01003_001M": "446",
+      "B19013_001E": "75319",
+      "B19013_001M": "9720",
+      "state": "12",
+      "county": "057",
+      "tract": "011013"
+    },
+    {
+      "NAME": "Census Tract 110.16; Hillsborough County; Florida",
+      "B01003_001E": "4481",
+      "B01003_001M": "484",
+      "B19013_001E": "120671",
+      "B19013_001M": "13297",
+      "state": "12",
+      "county": "057",
+      "tract": "011016"
+    },
+    {
+      "NAME": "Census Tract 110.17; Hillsborough County; Florida",
+      "B01003_001E": "2003",
+      "B01003_001M": "344",
+      "B19013_001E": "109000",
+      "B19013_001M": "21425",
+      "state": "12",
+      "county": "057",
+      "tract": "011017"
+    },
+    {
+      "NAME": "Census Tract 110.18; Hillsborough County; Florida",
+      "B01003_001E": "5499",
+      "B01003_001M": "919",
+      "B19013_001E": "52860",
+      "B19013_001M": "11514",
+      "state": "12",
+      "county": "057",
+      "tract": "011018"
+    },
+    {
+      "NAME": "Census Tract 110.19; Hillsborough County; Florida",
+      "B01003_001E": "11714",
+      "B01003_001M": "1180",
+      "B19013_001E": "120452",
+      "B19013_001M": "16438",
+      "state": "12",
+      "county": "057",
+      "tract": "011019"
+    },
+    {
+      "NAME": "Census Tract 111.03; Hillsborough County; Florida",
+      "B01003_001E": "4013",
+      "B01003_001M": "572",
+      "B19013_001E": "120993",
+      "B19013_001M": "45002",
+      "state": "12",
+      "county": "057",
+      "tract": "011103"
+    },
+    {
+      "NAME": "Census Tract 111.06; Hillsborough County; Florida",
+      "B01003_001E": "2494",
+      "B01003_001M": "538",
+      "B19013_001E": "64100",
+      "B19013_001M": "8472",
+      "state": "12",
+      "county": "057",
+      "tract": "011106"
+    },
+    {
+      "NAME": "Census Tract 111.07; Hillsborough County; Florida",
+      "B01003_001E": "6755",
+      "B01003_001M": "594",
+      "B19013_001E": "93011",
+      "B19013_001M": "19438",
+      "state": "12",
+      "county": "057",
+      "tract": "011107"
+    },
+    {
+      "NAME": "Census Tract 111.08; Hillsborough County; Florida",
+      "B01003_001E": "1735",
+      "B01003_001M": "205",
+      "B19013_001E": "71500",
+      "B19013_001M": "19785",
+      "state": "12",
+      "county": "057",
+      "tract": "011108"
+    },
+    {
+      "NAME": "Census Tract 111.09; Hillsborough County; Florida",
+      "B01003_001E": "5323",
+      "B01003_001M": "685",
+      "B19013_001E": "122826",
+      "B19013_001M": "26454",
+      "state": "12",
+      "county": "057",
+      "tract": "011109"
+    },
+    {
+      "NAME": "Census Tract 112.03; Hillsborough County; Florida",
+      "B01003_001E": "3291",
+      "B01003_001M": "421",
+      "B19013_001E": "74760",
+      "B19013_001M": "7415",
+      "state": "12",
+      "county": "057",
+      "tract": "011203"
+    },
+    {
+      "NAME": "Census Tract 112.04; Hillsborough County; Florida",
+      "B01003_001E": "5756",
+      "B01003_001M": "551",
+      "B19013_001E": "67052",
+      "B19013_001M": "12448",
+      "state": "12",
+      "county": "057",
+      "tract": "011204"
+    },
+    {
+      "NAME": "Census Tract 112.05; Hillsborough County; Florida",
+      "B01003_001E": "3308",
+      "B01003_001M": "774",
+      "B19013_001E": "73080",
+      "B19013_001M": "30117",
+      "state": "12",
+      "county": "057",
+      "tract": "011205"
+    },
+    {
+      "NAME": "Census Tract 112.06; Hillsborough County; Florida",
+      "B01003_001E": "3784",
+      "B01003_001M": "961",
+      "B19013_001E": "52763",
+      "B19013_001M": "8589",
+      "state": "12",
+      "county": "057",
+      "tract": "011206"
+    },
+    {
+      "NAME": "Census Tract 113.01; Hillsborough County; Florida",
+      "B01003_001E": "3505",
+      "B01003_001M": "443",
+      "B19013_001E": "99034",
+      "B19013_001M": "27662",
+      "state": "12",
+      "county": "057",
+      "tract": "011301"
+    },
+    {
+      "NAME": "Census Tract 113.03; Hillsborough County; Florida",
+      "B01003_001E": "3426",
+      "B01003_001M": "438",
+      "B19013_001E": "75170",
+      "B19013_001M": "11287",
+      "state": "12",
+      "county": "057",
+      "tract": "011303"
+    },
+    {
+      "NAME": "Census Tract 113.04; Hillsborough County; Florida",
+      "B01003_001E": "5786",
+      "B01003_001M": "692",
+      "B19013_001E": "111311",
+      "B19013_001M": "39561",
+      "state": "12",
+      "county": "057",
+      "tract": "011304"
+    },
+    {
+      "NAME": "Census Tract 114.07; Hillsborough County; Florida",
+      "B01003_001E": "2093",
+      "B01003_001M": "231",
+      "B19013_001E": "94479",
+      "B19013_001M": "31880",
+      "state": "12",
+      "county": "057",
+      "tract": "011407"
+    },
+    {
+      "NAME": "Census Tract 114.08; Hillsborough County; Florida",
+      "B01003_001E": "2775",
+      "B01003_001M": "386",
+      "B19013_001E": "90139",
+      "B19013_001M": "32346",
+      "state": "12",
+      "county": "057",
+      "tract": "011408"
+    },
+    {
+      "NAME": "Census Tract 114.09; Hillsborough County; Florida",
+      "B01003_001E": "2883",
+      "B01003_001M": "431",
+      "B19013_001E": "118194",
+      "B19013_001M": "27656",
+      "state": "12",
+      "county": "057",
+      "tract": "011409"
+    },
+    {
+      "NAME": "Census Tract 114.10; Hillsborough County; Florida",
+      "B01003_001E": "6755",
+      "B01003_001M": "617",
+      "B19013_001E": "109323",
+      "B19013_001M": "23227",
+      "state": "12",
+      "county": "057",
+      "tract": "011410"
+    },
+    {
+      "NAME": "Census Tract 114.11; Hillsborough County; Florida",
+      "B01003_001E": "2224",
+      "B01003_001M": "436",
+      "B19013_001E": "92415",
+      "B19013_001M": "16822",
+      "state": "12",
+      "county": "057",
+      "tract": "011411"
+    },
+    {
+      "NAME": "Census Tract 114.12; Hillsborough County; Florida",
+      "B01003_001E": "3101",
+      "B01003_001M": "404",
+      "B19013_001E": "66875",
+      "B19013_001M": "19403",
+      "state": "12",
+      "county": "057",
+      "tract": "011412"
+    },
+    {
+      "NAME": "Census Tract 114.13; Hillsborough County; Florida",
+      "B01003_001E": "6273",
+      "B01003_001M": "767",
+      "B19013_001E": "84665",
+      "B19013_001M": "24942",
+      "state": "12",
+      "county": "057",
+      "tract": "011413"
+    },
+    {
+      "NAME": "Census Tract 114.14; Hillsborough County; Florida",
+      "B01003_001E": "8351",
+      "B01003_001M": "1004",
+      "B19013_001E": "64441",
+      "B19013_001M": "6799",
+      "state": "12",
+      "county": "057",
+      "tract": "011414"
+    },
+    {
+      "NAME": "Census Tract 114.15; Hillsborough County; Florida",
+      "B01003_001E": "6028",
+      "B01003_001M": "1545",
+      "B19013_001E": "100351",
+      "B19013_001M": "14389",
+      "state": "12",
+      "county": "057",
+      "tract": "011415"
+    },
+    {
+      "NAME": "Census Tract 114.16; Hillsborough County; Florida",
+      "B01003_001E": "6863",
+      "B01003_001M": "1351",
+      "B19013_001E": "69139",
+      "B19013_001M": "8057",
+      "state": "12",
+      "county": "057",
+      "tract": "011416"
+    },
+    {
+      "NAME": "Census Tract 114.17; Hillsborough County; Florida",
+      "B01003_001E": "5961",
+      "B01003_001M": "1658",
+      "B19013_001E": "58028",
+      "B19013_001M": "2873",
+      "state": "12",
+      "county": "057",
+      "tract": "011417"
+    },
+    {
+      "NAME": "Census Tract 114.18; Hillsborough County; Florida",
+      "B01003_001E": "3576",
+      "B01003_001M": "329",
+      "B19013_001E": "79676",
+      "B19013_001M": "14535",
+      "state": "12",
+      "county": "057",
+      "tract": "011418"
+    },
+    {
+      "NAME": "Census Tract 115.04; Hillsborough County; Florida",
+      "B01003_001E": "3163",
+      "B01003_001M": "613",
+      "B19013_001E": "112031",
+      "B19013_001M": "36918",
+      "state": "12",
+      "county": "057",
+      "tract": "011504"
+    },
+    {
+      "NAME": "Census Tract 115.06; Hillsborough County; Florida",
+      "B01003_001E": "8866",
+      "B01003_001M": "982",
+      "B19013_001E": "131961",
+      "B19013_001M": "19269",
+      "state": "12",
+      "county": "057",
+      "tract": "011506"
+    },
+    {
+      "NAME": "Census Tract 115.09; Hillsborough County; Florida",
+      "B01003_001E": "7014",
+      "B01003_001M": "1117",
+      "B19013_001E": "155750",
+      "B19013_001M": "37863",
+      "state": "12",
+      "county": "057",
+      "tract": "011509"
+    },
+    {
+      "NAME": "Census Tract 115.10; Hillsborough County; Florida",
+      "B01003_001E": "5820",
+      "B01003_001M": "1099",
+      "B19013_001E": "182250",
+      "B19013_001M": "24435",
+      "state": "12",
+      "county": "057",
+      "tract": "011510"
+    },
+    {
+      "NAME": "Census Tract 115.12; Hillsborough County; Florida",
+      "B01003_001E": "4376",
+      "B01003_001M": "438",
+      "B19013_001E": "137056",
+      "B19013_001M": "22545",
+      "state": "12",
+      "county": "057",
+      "tract": "011512"
+    },
+    {
+      "NAME": "Census Tract 115.14; Hillsborough County; Florida",
+      "B01003_001E": "6666",
+      "B01003_001M": "1464",
+      "B19013_001E": "112127",
+      "B19013_001M": "37224",
+      "state": "12",
+      "county": "057",
+      "tract": "011514"
+    },
+    {
+      "NAME": "Census Tract 115.15; Hillsborough County; Florida",
+      "B01003_001E": "4264",
+      "B01003_001M": "591",
+      "B19013_001E": "104500",
+      "B19013_001M": "13428",
+      "state": "12",
+      "county": "057",
+      "tract": "011515"
+    },
+    {
+      "NAME": "Census Tract 115.16; Hillsborough County; Florida",
+      "B01003_001E": "3292",
+      "B01003_001M": "466",
+      "B19013_001E": "88125",
+      "B19013_001M": "17615",
+      "state": "12",
+      "county": "057",
+      "tract": "011516"
+    },
+    {
+      "NAME": "Census Tract 115.18; Hillsborough County; Florida",
+      "B01003_001E": "4337",
+      "B01003_001M": "394",
+      "B19013_001E": "149327",
+      "B19013_001M": "19470",
+      "state": "12",
+      "county": "057",
+      "tract": "011518"
+    },
+    {
+      "NAME": "Census Tract 115.19; Hillsborough County; Florida",
+      "B01003_001E": "2046",
+      "B01003_001M": "156",
+      "B19013_001E": "144931",
+      "B19013_001M": "14991",
+      "state": "12",
+      "county": "057",
+      "tract": "011519"
+    },
+    {
+      "NAME": "Census Tract 115.20; Hillsborough County; Florida",
+      "B01003_001E": "5689",
+      "B01003_001M": "564",
+      "B19013_001E": "139634",
+      "B19013_001M": "16790",
+      "state": "12",
+      "county": "057",
+      "tract": "011520"
+    },
+    {
+      "NAME": "Census Tract 115.21; Hillsborough County; Florida",
+      "B01003_001E": "4878",
+      "B01003_001M": "534",
+      "B19013_001E": "62098",
+      "B19013_001M": "13175",
+      "state": "12",
+      "county": "057",
+      "tract": "011521"
+    },
+    {
+      "NAME": "Census Tract 115.22; Hillsborough County; Florida",
+      "B01003_001E": "5305",
+      "B01003_001M": "713",
+      "B19013_001E": "165208",
+      "B19013_001M": "49370",
+      "state": "12",
+      "county": "057",
+      "tract": "011522"
+    },
+    {
+      "NAME": "Census Tract 115.23; Hillsborough County; Florida",
+      "B01003_001E": "2072",
+      "B01003_001M": "386",
+      "B19013_001E": "114688",
+      "B19013_001M": "44868",
+      "state": "12",
+      "county": "057",
+      "tract": "011523"
+    },
+    {
+      "NAME": "Census Tract 115.24; Hillsborough County; Florida",
+      "B01003_001E": "4665",
+      "B01003_001M": "430",
+      "B19013_001E": "54232",
+      "B19013_001M": "13503",
+      "state": "12",
+      "county": "057",
+      "tract": "011524"
+    },
+    {
+      "NAME": "Census Tract 115.25; Hillsborough County; Florida",
+      "B01003_001E": "3919",
+      "B01003_001M": "540",
+      "B19013_001E": "125040",
+      "B19013_001M": "42173",
+      "state": "12",
+      "county": "057",
+      "tract": "011525"
+    },
+    {
+      "NAME": "Census Tract 115.26; Hillsborough County; Florida",
+      "B01003_001E": "4298",
+      "B01003_001M": "590",
+      "B19013_001E": "73667",
+      "B19013_001M": "7459",
+      "state": "12",
+      "county": "057",
+      "tract": "011526"
+    },
+    {
+      "NAME": "Census Tract 115.27; Hillsborough County; Florida",
+      "B01003_001E": "4047",
+      "B01003_001M": "737",
+      "B19013_001E": "170972",
+      "B19013_001M": "34301",
+      "state": "12",
+      "county": "057",
+      "tract": "011527"
+    },
+    {
+      "NAME": "Census Tract 115.28; Hillsborough County; Florida",
+      "B01003_001E": "6023",
+      "B01003_001M": "559",
+      "B19013_001E": "151516",
+      "B19013_001M": "25576",
+      "state": "12",
+      "county": "057",
+      "tract": "011528"
+    },
+    {
+      "NAME": "Census Tract 116.03; Hillsborough County; Florida",
+      "B01003_001E": "4196",
+      "B01003_001M": "576",
+      "B19013_001E": "82708",
+      "B19013_001M": "10221",
+      "state": "12",
+      "county": "057",
+      "tract": "011603"
+    },
+    {
+      "NAME": "Census Tract 116.05; Hillsborough County; Florida",
+      "B01003_001E": "6610",
+      "B01003_001M": "903",
+      "B19013_001E": "58550",
+      "B19013_001M": "7651",
+      "state": "12",
+      "county": "057",
+      "tract": "011605"
+    },
+    {
+      "NAME": "Census Tract 116.10; Hillsborough County; Florida",
+      "B01003_001E": "6024",
+      "B01003_001M": "1129",
+      "B19013_001E": "49526",
+      "B19013_001M": "8441",
+      "state": "12",
+      "county": "057",
+      "tract": "011610"
+    },
+    {
+      "NAME": "Census Tract 116.11; Hillsborough County; Florida",
+      "B01003_001E": "4131",
+      "B01003_001M": "728",
+      "B19013_001E": "67993",
+      "B19013_001M": "17917",
+      "state": "12",
+      "county": "057",
+      "tract": "011611"
+    },
+    {
+      "NAME": "Census Tract 116.12; Hillsborough County; Florida",
+      "B01003_001E": "6581",
+      "B01003_001M": "862",
+      "B19013_001E": "69955",
+      "B19013_001M": "17743",
+      "state": "12",
+      "county": "057",
+      "tract": "011612"
+    },
+    {
+      "NAME": "Census Tract 116.13; Hillsborough County; Florida",
+      "B01003_001E": "5777",
+      "B01003_001M": "879",
+      "B19013_001E": "53878",
+      "B19013_001M": "12845",
+      "state": "12",
+      "county": "057",
+      "tract": "011613"
+    },
+    {
+      "NAME": "Census Tract 116.14; Hillsborough County; Florida",
+      "B01003_001E": "7215",
+      "B01003_001M": "1196",
+      "B19013_001E": "57188",
+      "B19013_001M": "11040",
+      "state": "12",
+      "county": "057",
+      "tract": "011614"
+    },
+    {
+      "NAME": "Census Tract 116.15; Hillsborough County; Florida",
+      "B01003_001E": "4789",
+      "B01003_001M": "1046",
+      "B19013_001E": "70754",
+      "B19013_001M": "17943",
+      "state": "12",
+      "county": "057",
+      "tract": "011615"
+    },
+    {
+      "NAME": "Census Tract 116.16; Hillsborough County; Florida",
+      "B01003_001E": "10567",
+      "B01003_001M": "1067",
+      "B19013_001E": "83889",
+      "B19013_001M": "22279",
+      "state": "12",
+      "county": "057",
+      "tract": "011616"
+    },
+    {
+      "NAME": "Census Tract 116.17; Hillsborough County; Florida",
+      "B01003_001E": "3725",
+      "B01003_001M": "581",
+      "B19013_001E": "67788",
+      "B19013_001M": "9532",
+      "state": "12",
+      "county": "057",
+      "tract": "011617"
+    },
+    {
+      "NAME": "Census Tract 117.08; Hillsborough County; Florida",
+      "B01003_001E": "4838",
+      "B01003_001M": "791",
+      "B19013_001E": "92621",
+      "B19013_001M": "22941",
+      "state": "12",
+      "county": "057",
+      "tract": "011708"
+    },
+    {
+      "NAME": "Census Tract 117.12; Hillsborough County; Florida",
+      "B01003_001E": "5328",
+      "B01003_001M": "659",
+      "B19013_001E": "87829",
+      "B19013_001M": "26789",
+      "state": "12",
+      "county": "057",
+      "tract": "011712"
+    },
+    {
+      "NAME": "Census Tract 117.13; Hillsborough County; Florida",
+      "B01003_001E": "5671",
+      "B01003_001M": "687",
+      "B19013_001E": "83459",
+      "B19013_001M": "10387",
+      "state": "12",
+      "county": "057",
+      "tract": "011713"
+    },
+    {
+      "NAME": "Census Tract 117.14; Hillsborough County; Florida",
+      "B01003_001E": "2463",
+      "B01003_001M": "886",
+      "B19013_001E": "98068",
+      "B19013_001M": "26875",
+      "state": "12",
+      "county": "057",
+      "tract": "011714"
+    },
+    {
+      "NAME": "Census Tract 117.15; Hillsborough County; Florida",
+      "B01003_001E": "2397",
+      "B01003_001M": "352",
+      "B19013_001E": "59502",
+      "B19013_001M": "5843",
+      "state": "12",
+      "county": "057",
+      "tract": "011715"
+    },
+    {
+      "NAME": "Census Tract 117.16; Hillsborough County; Florida",
+      "B01003_001E": "6040",
+      "B01003_001M": "880",
+      "B19013_001E": "67426",
+      "B19013_001M": "21535",
+      "state": "12",
+      "county": "057",
+      "tract": "011716"
+    },
+    {
+      "NAME": "Census Tract 118.02; Hillsborough County; Florida",
+      "B01003_001E": "6569",
+      "B01003_001M": "1227",
+      "B19013_001E": "52088",
+      "B19013_001M": "24115",
+      "state": "12",
+      "county": "057",
+      "tract": "011802"
+    },
+    {
+      "NAME": "Census Tract 118.04; Hillsborough County; Florida",
+      "B01003_001E": "5745",
+      "B01003_001M": "507",
+      "B19013_001E": "56860",
+      "B19013_001M": "9736",
+      "state": "12",
+      "county": "057",
+      "tract": "011804"
+    },
+    {
+      "NAME": "Census Tract 118.05; Hillsborough County; Florida",
+      "B01003_001E": "3894",
+      "B01003_001M": "1203",
+      "B19013_001E": "65125",
+      "B19013_001M": "4666",
+      "state": "12",
+      "county": "057",
+      "tract": "011805"
+    },
+    {
+      "NAME": "Census Tract 118.06; Hillsborough County; Florida",
+      "B01003_001E": "2614",
+      "B01003_001M": "487",
+      "B19013_001E": "40670",
+      "B19013_001M": "8093",
+      "state": "12",
+      "county": "057",
+      "tract": "011806"
+    },
+    {
+      "NAME": "Census Tract 119.05; Hillsborough County; Florida",
+      "B01003_001E": "1896",
+      "B01003_001M": "1084",
+      "B19013_001E": "51969",
+      "B19013_001M": "18319",
+      "state": "12",
+      "county": "057",
+      "tract": "011905"
+    },
+    {
+      "NAME": "Census Tract 119.07; Hillsborough County; Florida",
+      "B01003_001E": "3280",
+      "B01003_001M": "594",
+      "B19013_001E": "64107",
+      "B19013_001M": "9431",
+      "state": "12",
+      "county": "057",
+      "tract": "011907"
+    },
+    {
+      "NAME": "Census Tract 119.08; Hillsborough County; Florida",
+      "B01003_001E": "2576",
+      "B01003_001M": "728",
+      "B19013_001E": "34583",
+      "B19013_001M": "11361",
+      "state": "12",
+      "county": "057",
+      "tract": "011908"
+    },
+    {
+      "NAME": "Census Tract 119.09; Hillsborough County; Florida",
+      "B01003_001E": "3301",
+      "B01003_001M": "530",
+      "B19013_001E": "43092",
+      "B19013_001M": "29566",
+      "state": "12",
+      "county": "057",
+      "tract": "011909"
+    },
+    {
+      "NAME": "Census Tract 119.10; Hillsborough County; Florida",
+      "B01003_001E": "3526",
+      "B01003_001M": "703",
+      "B19013_001E": "56720",
+      "B19013_001M": "7507",
+      "state": "12",
+      "county": "057",
+      "tract": "011910"
+    },
+    {
+      "NAME": "Census Tract 119.11; Hillsborough County; Florida",
+      "B01003_001E": "6139",
+      "B01003_001M": "842",
+      "B19013_001E": "46500",
+      "B19013_001M": "7450",
+      "state": "12",
+      "county": "057",
+      "tract": "011911"
+    },
+    {
+      "NAME": "Census Tract 120.01; Hillsborough County; Florida",
+      "B01003_001E": "2455",
+      "B01003_001M": "336",
+      "B19013_001E": "57917",
+      "B19013_001M": "25214",
+      "state": "12",
+      "county": "057",
+      "tract": "012001"
+    },
+    {
+      "NAME": "Census Tract 120.02; Hillsborough County; Florida",
+      "B01003_001E": "4259",
+      "B01003_001M": "638",
+      "B19013_001E": "40219",
+      "B19013_001M": "11888",
+      "state": "12",
+      "county": "057",
+      "tract": "012002"
+    },
+    {
+      "NAME": "Census Tract 121.03; Hillsborough County; Florida",
+      "B01003_001E": "7773",
+      "B01003_001M": "1070",
+      "B19013_001E": "63846",
+      "B19013_001M": "12893",
+      "state": "12",
+      "county": "057",
+      "tract": "012103"
+    },
+    {
+      "NAME": "Census Tract 121.06; Hillsborough County; Florida",
+      "B01003_001E": "5315",
+      "B01003_001M": "662",
+      "B19013_001E": "82563",
+      "B19013_001M": "7095",
+      "state": "12",
+      "county": "057",
+      "tract": "012106"
+    },
+    {
+      "NAME": "Census Tract 121.07; Hillsborough County; Florida",
+      "B01003_001E": "4771",
+      "B01003_001M": "857",
+      "B19013_001E": "44430",
+      "B19013_001M": "9748",
+      "state": "12",
+      "county": "057",
+      "tract": "012107"
+    },
+    {
+      "NAME": "Census Tract 121.08; Hillsborough County; Florida",
+      "B01003_001E": "4122",
+      "B01003_001M": "753",
+      "B19013_001E": "69186",
+      "B19013_001M": "9218",
+      "state": "12",
+      "county": "057",
+      "tract": "012108"
+    },
+    {
+      "NAME": "Census Tract 121.09; Hillsborough County; Florida",
+      "B01003_001E": "3161",
+      "B01003_001M": "595",
+      "B19013_001E": "44688",
+      "B19013_001M": "12737",
+      "state": "12",
+      "county": "057",
+      "tract": "012109"
+    },
+    {
+      "NAME": "Census Tract 121.10; Hillsborough County; Florida",
+      "B01003_001E": "5266",
+      "B01003_001M": "949",
+      "B19013_001E": "52396",
+      "B19013_001M": "12986",
+      "state": "12",
+      "county": "057",
+      "tract": "012110"
+    },
+    {
+      "NAME": "Census Tract 122.06; Hillsborough County; Florida",
+      "B01003_001E": "5931",
+      "B01003_001M": "648",
+      "B19013_001E": "100940",
+      "B19013_001M": "12363",
+      "state": "12",
+      "county": "057",
+      "tract": "012206"
+    },
+    {
+      "NAME": "Census Tract 122.07; Hillsborough County; Florida",
+      "B01003_001E": "7693",
+      "B01003_001M": "1031",
+      "B19013_001E": "84097",
+      "B19013_001M": "8381",
+      "state": "12",
+      "county": "057",
+      "tract": "012207"
+    },
+    {
+      "NAME": "Census Tract 122.08; Hillsborough County; Florida",
+      "B01003_001E": "6021",
+      "B01003_001M": "898",
+      "B19013_001E": "119375",
+      "B19013_001M": "20942",
+      "state": "12",
+      "county": "057",
+      "tract": "012208"
+    },
+    {
+      "NAME": "Census Tract 122.09; Hillsborough County; Florida",
+      "B01003_001E": "5266",
+      "B01003_001M": "853",
+      "B19013_001E": "101090",
+      "B19013_001M": "12732",
+      "state": "12",
+      "county": "057",
+      "tract": "012209"
+    },
+    {
+      "NAME": "Census Tract 122.10; Hillsborough County; Florida",
+      "B01003_001E": "6419",
+      "B01003_001M": "1566",
+      "B19013_001E": "76784",
+      "B19013_001M": "13469",
+      "state": "12",
+      "county": "057",
+      "tract": "012210"
+    },
+    {
+      "NAME": "Census Tract 122.11; Hillsborough County; Florida",
+      "B01003_001E": "1932",
+      "B01003_001M": "39",
+      "B19013_001E": "-666666666",
+      "B19013_001M": "-222222222",
+      "state": "12",
+      "county": "057",
+      "tract": "012211"
+    },
+    {
+      "NAME": "Census Tract 122.12; Hillsborough County; Florida",
+      "B01003_001E": "4629",
+      "B01003_001M": "632",
+      "B19013_001E": "56771",
+      "B19013_001M": "15442",
+      "state": "12",
+      "county": "057",
+      "tract": "012212"
+    },
+    {
+      "NAME": "Census Tract 122.13; Hillsborough County; Florida",
+      "B01003_001E": "5014",
+      "B01003_001M": "529",
+      "B19013_001E": "79676",
+      "B19013_001M": "11374",
+      "state": "12",
+      "county": "057",
+      "tract": "012213"
+    },
+    {
+      "NAME": "Census Tract 123.01; Hillsborough County; Florida",
+      "B01003_001E": "6657",
+      "B01003_001M": "818",
+      "B19013_001E": "70930",
+      "B19013_001M": "9188",
+      "state": "12",
+      "county": "057",
+      "tract": "012301"
+    },
+    {
+      "NAME": "Census Tract 123.03; Hillsborough County; Florida",
+      "B01003_001E": "4041",
+      "B01003_001M": "838",
+      "B19013_001E": "69896",
+      "B19013_001M": "19724",
+      "state": "12",
+      "county": "057",
+      "tract": "012303"
+    },
+    {
+      "NAME": "Census Tract 123.04; Hillsborough County; Florida",
+      "B01003_001E": "4891",
+      "B01003_001M": "479",
+      "B19013_001E": "67080",
+      "B19013_001M": "10424",
+      "state": "12",
+      "county": "057",
+      "tract": "012304"
+    },
+    {
+      "NAME": "Census Tract 124.01; Hillsborough County; Florida",
+      "B01003_001E": "4989",
+      "B01003_001M": "616",
+      "B19013_001E": "54295",
+      "B19013_001M": "17373",
+      "state": "12",
+      "county": "057",
+      "tract": "012401"
+    },
+    {
+      "NAME": "Census Tract 124.02; Hillsborough County; Florida",
+      "B01003_001E": "3170",
+      "B01003_001M": "636",
+      "B19013_001E": "66786",
+      "B19013_001M": "15870",
+      "state": "12",
+      "county": "057",
+      "tract": "012402"
+    },
+    {
+      "NAME": "Census Tract 124.03; Hillsborough County; Florida",
+      "B01003_001E": "6024",
+      "B01003_001M": "893",
+      "B19013_001E": "79444",
+      "B19013_001M": "24283",
+      "state": "12",
+      "county": "057",
+      "tract": "012403"
+    },
+    {
+      "NAME": "Census Tract 125.01; Hillsborough County; Florida",
+      "B01003_001E": "4528",
+      "B01003_001M": "959",
+      "B19013_001E": "63606",
+      "B19013_001M": "13923",
+      "state": "12",
+      "county": "057",
+      "tract": "012501"
+    },
+    {
+      "NAME": "Census Tract 125.03; Hillsborough County; Florida",
+      "B01003_001E": "4918",
+      "B01003_001M": "530",
+      "B19013_001E": "86484",
+      "B19013_001M": "24993",
+      "state": "12",
+      "county": "057",
+      "tract": "012503"
+    },
+    {
+      "NAME": "Census Tract 125.04; Hillsborough County; Florida",
+      "B01003_001E": "3777",
+      "B01003_001M": "587",
+      "B19013_001E": "97536",
+      "B19013_001M": "14615",
+      "state": "12",
+      "county": "057",
+      "tract": "012504"
+    },
+    {
+      "NAME": "Census Tract 126; Hillsborough County; Florida",
+      "B01003_001E": "5649",
+      "B01003_001M": "849",
+      "B19013_001E": "50263",
+      "B19013_001M": "16134",
+      "state": "12",
+      "county": "057",
+      "tract": "012600"
+    },
+    {
+      "NAME": "Census Tract 127.01; Hillsborough County; Florida",
+      "B01003_001E": "6092",
+      "B01003_001M": "1089",
+      "B19013_001E": "66888",
+      "B19013_001M": "24022",
+      "state": "12",
+      "county": "057",
+      "tract": "012701"
+    },
+    {
+      "NAME": "Census Tract 127.02; Hillsborough County; Florida",
+      "B01003_001E": "3932",
+      "B01003_001M": "730",
+      "B19013_001E": "55931",
+      "B19013_001M": "10398",
+      "state": "12",
+      "county": "057",
+      "tract": "012702"
+    },
+    {
+      "NAME": "Census Tract 128; Hillsborough County; Florida",
+      "B01003_001E": "3693",
+      "B01003_001M": "617",
+      "B19013_001E": "62737",
+      "B19013_001M": "10297",
+      "state": "12",
+      "county": "057",
+      "tract": "012800"
+    },
+    {
+      "NAME": "Census Tract 129; Hillsborough County; Florida",
+      "B01003_001E": "2963",
+      "B01003_001M": "537",
+      "B19013_001E": "51379",
+      "B19013_001M": "5898",
+      "state": "12",
+      "county": "057",
+      "tract": "012900"
+    },
+    {
+      "NAME": "Census Tract 130.01; Hillsborough County; Florida",
+      "B01003_001E": "3956",
+      "B01003_001M": "593",
+      "B19013_001E": "71786",
+      "B19013_001M": "12222",
+      "state": "12",
+      "county": "057",
+      "tract": "013001"
+    },
+    {
+      "NAME": "Census Tract 130.02; Hillsborough County; Florida",
+      "B01003_001E": "5469",
+      "B01003_001M": "972",
+      "B19013_001E": "62631",
+      "B19013_001M": "12449",
+      "state": "12",
+      "county": "057",
+      "tract": "013002"
+    },
+    {
+      "NAME": "Census Tract 130.03; Hillsborough County; Florida",
+      "B01003_001E": "4398",
+      "B01003_001M": "540",
+      "B19013_001E": "61442",
+      "B19013_001M": "13034",
+      "state": "12",
+      "county": "057",
+      "tract": "013003"
+    },
+    {
+      "NAME": "Census Tract 130.04; Hillsborough County; Florida",
+      "B01003_001E": "3775",
+      "B01003_001M": "879",
+      "B19013_001E": "71304",
+      "B19013_001M": "38330",
+      "state": "12",
+      "county": "057",
+      "tract": "013004"
+    },
+    {
+      "NAME": "Census Tract 131; Hillsborough County; Florida",
+      "B01003_001E": "3006",
+      "B01003_001M": "306",
+      "B19013_001E": "75625",
+      "B19013_001M": "26301",
+      "state": "12",
+      "county": "057",
+      "tract": "013100"
+    },
+    {
+      "NAME": "Census Tract 132.03; Hillsborough County; Florida",
+      "B01003_001E": "3442",
+      "B01003_001M": "401",
+      "B19013_001E": "97614",
+      "B19013_001M": "18740",
+      "state": "12",
+      "county": "057",
+      "tract": "013203"
+    },
+    {
+      "NAME": "Census Tract 132.04; Hillsborough County; Florida",
+      "B01003_001E": "3806",
+      "B01003_001M": "590",
+      "B19013_001E": "61417",
+      "B19013_001M": "5599",
+      "state": "12",
+      "county": "057",
+      "tract": "013204"
+    },
+    {
+      "NAME": "Census Tract 132.05; Hillsborough County; Florida",
+      "B01003_001E": "8958",
+      "B01003_001M": "1591",
+      "B19013_001E": "122372",
+      "B19013_001M": "26048",
+      "state": "12",
+      "county": "057",
+      "tract": "013205"
+    },
+    {
+      "NAME": "Census Tract 132.06; Hillsborough County; Florida",
+      "B01003_001E": "4929",
+      "B01003_001M": "546",
+      "B19013_001E": "98571",
+      "B19013_001M": "19847",
+      "state": "12",
+      "county": "057",
+      "tract": "013206"
+    },
+    {
+      "NAME": "Census Tract 132.07; Hillsborough County; Florida",
+      "B01003_001E": "4197",
+      "B01003_001M": "505",
+      "B19013_001E": "122656",
+      "B19013_001M": "20719",
+      "state": "12",
+      "county": "057",
+      "tract": "013207"
+    },
+    {
+      "NAME": "Census Tract 132.08; Hillsborough County; Florida",
+      "B01003_001E": "5103",
+      "B01003_001M": "543",
+      "B19013_001E": "132837",
+      "B19013_001M": "18663",
+      "state": "12",
+      "county": "057",
+      "tract": "013208"
+    },
+    {
+      "NAME": "Census Tract 133.05; Hillsborough County; Florida",
+      "B01003_001E": "5309",
+      "B01003_001M": "754",
+      "B19013_001E": "115531",
+      "B19013_001M": "15784",
+      "state": "12",
+      "county": "057",
+      "tract": "013305"
+    },
+    {
+      "NAME": "Census Tract 133.07; Hillsborough County; Florida",
+      "B01003_001E": "4003",
+      "B01003_001M": "446",
+      "B19013_001E": "63474",
+      "B19013_001M": "5877",
+      "state": "12",
+      "county": "057",
+      "tract": "013307"
+    },
+    {
+      "NAME": "Census Tract 133.10; Hillsborough County; Florida",
+      "B01003_001E": "2523",
+      "B01003_001M": "337",
+      "B19013_001E": "101591",
+      "B19013_001M": "32321",
+      "state": "12",
+      "county": "057",
+      "tract": "013310"
+    },
+    {
+      "NAME": "Census Tract 133.11; Hillsborough County; Florida",
+      "B01003_001E": "3267",
+      "B01003_001M": "451",
+      "B19013_001E": "56753",
+      "B19013_001M": "12483",
+      "state": "12",
+      "county": "057",
+      "tract": "013311"
+    },
+    {
+      "NAME": "Census Tract 133.12; Hillsborough County; Florida",
+      "B01003_001E": "5278",
+      "B01003_001M": "766",
+      "B19013_001E": "85769",
+      "B19013_001M": "23112",
+      "state": "12",
+      "county": "057",
+      "tract": "013312"
+    },
+    {
+      "NAME": "Census Tract 133.13; Hillsborough County; Florida",
+      "B01003_001E": "4863",
+      "B01003_001M": "668",
+      "B19013_001E": "102782",
+      "B19013_001M": "18495",
+      "state": "12",
+      "county": "057",
+      "tract": "013313"
+    },
+    {
+      "NAME": "Census Tract 133.14; Hillsborough County; Florida",
+      "B01003_001E": "3461",
+      "B01003_001M": "768",
+      "B19013_001E": "83359",
+      "B19013_001M": "40916",
+      "state": "12",
+      "county": "057",
+      "tract": "013314"
+    },
+    {
+      "NAME": "Census Tract 133.15; Hillsborough County; Florida",
+      "B01003_001E": "5174",
+      "B01003_001M": "598",
+      "B19013_001E": "71975",
+      "B19013_001M": "12693",
+      "state": "12",
+      "county": "057",
+      "tract": "013315"
+    },
+    {
+      "NAME": "Census Tract 133.16; Hillsborough County; Florida",
+      "B01003_001E": "3109",
+      "B01003_001M": "610",
+      "B19013_001E": "61729",
+      "B19013_001M": "6725",
+      "state": "12",
+      "county": "057",
+      "tract": "013316"
+    },
+    {
+      "NAME": "Census Tract 133.17; Hillsborough County; Florida",
+      "B01003_001E": "2909",
+      "B01003_001M": "427",
+      "B19013_001E": "67757",
+      "B19013_001M": "12341",
+      "state": "12",
+      "county": "057",
+      "tract": "013317"
+    },
+    {
+      "NAME": "Census Tract 133.19; Hillsborough County; Florida",
+      "B01003_001E": "6095",
+      "B01003_001M": "944",
+      "B19013_001E": "73561",
+      "B19013_001M": "8149",
+      "state": "12",
+      "county": "057",
+      "tract": "013319"
+    },
+    {
+      "NAME": "Census Tract 133.20; Hillsborough County; Florida",
+      "B01003_001E": "4900",
+      "B01003_001M": "834",
+      "B19013_001E": "66549",
+      "B19013_001M": "17114",
+      "state": "12",
+      "county": "057",
+      "tract": "013320"
+    },
+    {
+      "NAME": "Census Tract 133.22; Hillsborough County; Florida",
+      "B01003_001E": "6614",
+      "B01003_001M": "884",
+      "B19013_001E": "81217",
+      "B19013_001M": "15777",
+      "state": "12",
+      "county": "057",
+      "tract": "013322"
+    },
+    {
+      "NAME": "Census Tract 133.23; Hillsborough County; Florida",
+      "B01003_001E": "12051",
+      "B01003_001M": "1287",
+      "B19013_001E": "79969",
+      "B19013_001M": "19110",
+      "state": "12",
+      "county": "057",
+      "tract": "013323"
+    },
+    {
+      "NAME": "Census Tract 134.06; Hillsborough County; Florida",
+      "B01003_001E": "1311",
+      "B01003_001M": "356",
+      "B19013_001E": "57661",
+      "B19013_001M": "23563",
+      "state": "12",
+      "county": "057",
+      "tract": "013406"
+    },
+    {
+      "NAME": "Census Tract 134.07; Hillsborough County; Florida",
+      "B01003_001E": "7595",
+      "B01003_001M": "1077",
+      "B19013_001E": "114329",
+      "B19013_001M": "31197",
+      "state": "12",
+      "county": "057",
+      "tract": "013407"
+    },
+    {
+      "NAME": "Census Tract 134.09; Hillsborough County; Florida",
+      "B01003_001E": "5289",
+      "B01003_001M": "1000",
+      "B19013_001E": "97546",
+      "B19013_001M": "12416",
+      "state": "12",
+      "county": "057",
+      "tract": "013409"
+    },
+    {
+      "NAME": "Census Tract 134.10; Hillsborough County; Florida",
+      "B01003_001E": "4164",
+      "B01003_001M": "496",
+      "B19013_001E": "71673",
+      "B19013_001M": "8892",
+      "state": "12",
+      "county": "057",
+      "tract": "013410"
+    },
+    {
+      "NAME": "Census Tract 134.11; Hillsborough County; Florida",
+      "B01003_001E": "3435",
+      "B01003_001M": "777",
+      "B19013_001E": "79087",
+      "B19013_001M": "18462",
+      "state": "12",
+      "county": "057",
+      "tract": "013411"
+    },
+    {
+      "NAME": "Census Tract 134.12; Hillsborough County; Florida",
+      "B01003_001E": "4474",
+      "B01003_001M": "598",
+      "B19013_001E": "98438",
+      "B19013_001M": "16139",
+      "state": "12",
+      "county": "057",
+      "tract": "013412"
+    },
+    {
+      "NAME": "Census Tract 134.13; Hillsborough County; Florida",
+      "B01003_001E": "3730",
+      "B01003_001M": "358",
+      "B19013_001E": "120188",
+      "B19013_001M": "12043",
+      "state": "12",
+      "county": "057",
+      "tract": "013413"
+    },
+    {
+      "NAME": "Census Tract 134.14; Hillsborough County; Florida",
+      "B01003_001E": "5823",
+      "B01003_001M": "885",
+      "B19013_001E": "111290",
+      "B19013_001M": "23892",
+      "state": "12",
+      "county": "057",
+      "tract": "013414"
+    },
+    {
+      "NAME": "Census Tract 134.15; Hillsborough County; Florida",
+      "B01003_001E": "3961",
+      "B01003_001M": "453",
+      "B19013_001E": "133056",
+      "B19013_001M": "28589",
+      "state": "12",
+      "county": "057",
+      "tract": "013415"
+    },
+    {
+      "NAME": "Census Tract 135.01; Hillsborough County; Florida",
+      "B01003_001E": "4390",
+      "B01003_001M": "1285",
+      "B19013_001E": "69559",
+      "B19013_001M": "18605",
+      "state": "12",
+      "county": "057",
+      "tract": "013501"
+    },
+    {
+      "NAME": "Census Tract 135.03; Hillsborough County; Florida",
+      "B01003_001E": "3903",
+      "B01003_001M": "737",
+      "B19013_001E": "53571",
+      "B19013_001M": "10490",
+      "state": "12",
+      "county": "057",
+      "tract": "013503"
+    },
+    {
+      "NAME": "Census Tract 135.04; Hillsborough County; Florida",
+      "B01003_001E": "3122",
+      "B01003_001M": "338",
+      "B19013_001E": "55536",
+      "B19013_001M": "14109",
+      "state": "12",
+      "county": "057",
+      "tract": "013504"
+    },
+    {
+      "NAME": "Census Tract 135.05; Hillsborough County; Florida",
+      "B01003_001E": "3214",
+      "B01003_001M": "405",
+      "B19013_001E": "59736",
+      "B19013_001M": "9819",
+      "state": "12",
+      "county": "057",
+      "tract": "013505"
+    },
+    {
+      "NAME": "Census Tract 136.02; Hillsborough County; Florida",
+      "B01003_001E": "3479",
+      "B01003_001M": "688",
+      "B19013_001E": "73813",
+      "B19013_001M": "15535",
+      "state": "12",
+      "county": "057",
+      "tract": "013602"
+    },
+    {
+      "NAME": "Census Tract 136.04; Hillsborough County; Florida",
+      "B01003_001E": "1246",
+      "B01003_001M": "283",
+      "B19013_001E": "39750",
+      "B19013_001M": "21844",
+      "state": "12",
+      "county": "057",
+      "tract": "013604"
+    },
+    {
+      "NAME": "Census Tract 137.02; Hillsborough County; Florida",
+      "B01003_001E": "11532",
+      "B01003_001M": "1381",
+      "B19013_001E": "87938",
+      "B19013_001M": "9147",
+      "state": "12",
+      "county": "057",
+      "tract": "013702"
+    },
+    {
+      "NAME": "Census Tract 137.03; Hillsborough County; Florida",
+      "B01003_001E": "8495",
+      "B01003_001M": "1087",
+      "B19013_001E": "70493",
+      "B19013_001M": "23420",
+      "state": "12",
+      "county": "057",
+      "tract": "013703"
+    },
+    {
+      "NAME": "Census Tract 137.05; Hillsborough County; Florida",
+      "B01003_001E": "7474",
+      "B01003_001M": "1182",
+      "B19013_001E": "82754",
+      "B19013_001M": "22943",
+      "state": "12",
+      "county": "057",
+      "tract": "013705"
+    },
+    {
+      "NAME": "Census Tract 137.06; Hillsborough County; Florida",
+      "B01003_001E": "2976",
+      "B01003_001M": "827",
+      "B19013_001E": "51536",
+      "B19013_001M": "34777",
+      "state": "12",
+      "county": "057",
+      "tract": "013706"
+    },
+    {
+      "NAME": "Census Tract 138.01; Hillsborough County; Florida",
+      "B01003_001E": "2331",
+      "B01003_001M": "383",
+      "B19013_001E": "51898",
+      "B19013_001M": "16142",
+      "state": "12",
+      "county": "057",
+      "tract": "013801"
+    },
+    {
+      "NAME": "Census Tract 138.02; Hillsborough County; Florida",
+      "B01003_001E": "3615",
+      "B01003_001M": "514",
+      "B19013_001E": "61458",
+      "B19013_001M": "10898",
+      "state": "12",
+      "county": "057",
+      "tract": "013802"
+    },
+    {
+      "NAME": "Census Tract 138.03; Hillsborough County; Florida",
+      "B01003_001E": "1855",
+      "B01003_001M": "306",
+      "B19013_001E": "53899",
+      "B19013_001M": "9635",
+      "state": "12",
+      "county": "057",
+      "tract": "013803"
+    },
+    {
+      "NAME": "Census Tract 138.04; Hillsborough County; Florida",
+      "B01003_001E": "11043",
+      "B01003_001M": "1471",
+      "B19013_001E": "92439",
+      "B19013_001M": "13791",
+      "state": "12",
+      "county": "057",
+      "tract": "013804"
+    },
+    {
+      "NAME": "Census Tract 138.06; Hillsborough County; Florida",
+      "B01003_001E": "4578",
+      "B01003_001M": "541",
+      "B19013_001E": "98814",
+      "B19013_001M": "10503",
+      "state": "12",
+      "county": "057",
+      "tract": "013806"
+    },
+    {
+      "NAME": "Census Tract 138.07; Hillsborough County; Florida",
+      "B01003_001E": "10865",
+      "B01003_001M": "1211",
+      "B19013_001E": "87840",
+      "B19013_001M": "11766",
+      "state": "12",
+      "county": "057",
+      "tract": "013807"
+    },
+    {
+      "NAME": "Census Tract 139.03; Hillsborough County; Florida",
+      "B01003_001E": "3643",
+      "B01003_001M": "641",
+      "B19013_001E": "101964",
+      "B19013_001M": "31941",
+      "state": "12",
+      "county": "057",
+      "tract": "013903"
+    },
+    {
+      "NAME": "Census Tract 139.07; Hillsborough County; Florida",
+      "B01003_001E": "3449",
+      "B01003_001M": "2102",
+      "B19013_001E": "78672",
+      "B19013_001M": "33501",
+      "state": "12",
+      "county": "057",
+      "tract": "013907"
+    },
+    {
+      "NAME": "Census Tract 139.12; Hillsborough County; Florida",
+      "B01003_001E": "8576",
+      "B01003_001M": "1431",
+      "B19013_001E": "114219",
+      "B19013_001M": "25178",
+      "state": "12",
+      "county": "057",
+      "tract": "013912"
+    },
+    {
+      "NAME": "Census Tract 139.13; Hillsborough County; Florida",
+      "B01003_001E": "13961",
+      "B01003_001M": "1277",
+      "B19013_001E": "102699",
+      "B19013_001M": "13209",
+      "state": "12",
+      "county": "057",
+      "tract": "013913"
+    },
+    {
+      "NAME": "Census Tract 139.14; Hillsborough County; Florida",
+      "B01003_001E": "10286",
+      "B01003_001M": "2582",
+      "B19013_001E": "59773",
+      "B19013_001M": "23525",
+      "state": "12",
+      "county": "057",
+      "tract": "013914"
+    },
+    {
+      "NAME": "Census Tract 139.15; Hillsborough County; Florida",
+      "B01003_001E": "10122",
+      "B01003_001M": "1266",
+      "B19013_001E": "124076",
+      "B19013_001M": "19320",
+      "state": "12",
+      "county": "057",
+      "tract": "013915"
+    },
+    {
+      "NAME": "Census Tract 139.16; Hillsborough County; Florida",
+      "B01003_001E": "18807",
+      "B01003_001M": "2058",
+      "B19013_001E": "116516",
+      "B19013_001M": "12681",
+      "state": "12",
+      "county": "057",
+      "tract": "013916"
+    },
+    {
+      "NAME": "Census Tract 139.17; Hillsborough County; Florida",
+      "B01003_001E": "7477",
+      "B01003_001M": "1222",
+      "B19013_001E": "95457",
+      "B19013_001M": "13593",
+      "state": "12",
+      "county": "057",
+      "tract": "013917"
+    },
+    {
+      "NAME": "Census Tract 139.18; Hillsborough County; Florida",
+      "B01003_001E": "1697",
+      "B01003_001M": "205",
+      "B19013_001E": "98125",
+      "B19013_001M": "12820",
+      "state": "12",
+      "county": "057",
+      "tract": "013918"
+    },
+    {
+      "NAME": "Census Tract 139.19; Hillsborough County; Florida",
+      "B01003_001E": "7105",
+      "B01003_001M": "521",
+      "B19013_001E": "97572",
+      "B19013_001M": "21867",
+      "state": "12",
+      "county": "057",
+      "tract": "013919"
+    },
+    {
+      "NAME": "Census Tract 139.22; Hillsborough County; Florida",
+      "B01003_001E": "8831",
+      "B01003_001M": "1345",
+      "B19013_001E": "121895",
+      "B19013_001M": "22944",
+      "state": "12",
+      "county": "057",
+      "tract": "013922"
+    },
+    {
+      "NAME": "Census Tract 139.23; Hillsborough County; Florida",
+      "B01003_001E": "10362",
+      "B01003_001M": "1088",
+      "B19013_001E": "118894",
+      "B19013_001M": "19428",
+      "state": "12",
+      "county": "057",
+      "tract": "013923"
+    },
+    {
+      "NAME": "Census Tract 139.24; Hillsborough County; Florida",
+      "B01003_001E": "4819",
+      "B01003_001M": "949",
+      "B19013_001E": "105556",
+      "B19013_001M": "21653",
+      "state": "12",
+      "county": "057",
+      "tract": "013924"
+    },
+    {
+      "NAME": "Census Tract 139.25; Hillsborough County; Florida",
+      "B01003_001E": "4147",
+      "B01003_001M": "593",
+      "B19013_001E": "55382",
+      "B19013_001M": "14295",
+      "state": "12",
+      "county": "057",
+      "tract": "013925"
+    },
+    {
+      "NAME": "Census Tract 139.26; Hillsborough County; Florida",
+      "B01003_001E": "8791",
+      "B01003_001M": "933",
+      "B19013_001E": "148423",
+      "B19013_001M": "15466",
+      "state": "12",
+      "county": "057",
+      "tract": "013926"
+    },
+    {
+      "NAME": "Census Tract 140.02; Hillsborough County; Florida",
+      "B01003_001E": "2367",
+      "B01003_001M": "353",
+      "B19013_001E": "57969",
+      "B19013_001M": "10317",
+      "state": "12",
+      "county": "057",
+      "tract": "014002"
+    },
+    {
+      "NAME": "Census Tract 140.03; Hillsborough County; Florida",
+      "B01003_001E": "1908",
+      "B01003_001M": "607",
+      "B19013_001E": "87552",
+      "B19013_001M": "14794",
+      "state": "12",
+      "county": "057",
+      "tract": "014003"
+    },
+    {
+      "NAME": "Census Tract 140.07; Hillsborough County; Florida",
+      "B01003_001E": "12016",
+      "B01003_001M": "1370",
+      "B19013_001E": "93109",
+      "B19013_001M": "7837",
+      "state": "12",
+      "county": "057",
+      "tract": "014007"
+    },
+    {
+      "NAME": "Census Tract 140.08; Hillsborough County; Florida",
+      "B01003_001E": "3241",
+      "B01003_001M": "302",
+      "B19013_001E": "66808",
+      "B19013_001M": "8023",
+      "state": "12",
+      "county": "057",
+      "tract": "014008"
+    },
+    {
+      "NAME": "Census Tract 140.09; Hillsborough County; Florida",
+      "B01003_001E": "2410",
+      "B01003_001M": "218",
+      "B19013_001E": "76154",
+      "B19013_001M": "10820",
+      "state": "12",
+      "county": "057",
+      "tract": "014009"
+    },
+    {
+      "NAME": "Census Tract 140.10; Hillsborough County; Florida",
+      "B01003_001E": "2138",
+      "B01003_001M": "190",
+      "B19013_001E": "49471",
+      "B19013_001M": "4056",
+      "state": "12",
+      "county": "057",
+      "tract": "014010"
+    },
+    {
+      "NAME": "Census Tract 140.11; Hillsborough County; Florida",
+      "B01003_001E": "4347",
+      "B01003_001M": "1053",
+      "B19013_001E": "49735",
+      "B19013_001M": "7009",
+      "state": "12",
+      "county": "057",
+      "tract": "014011"
+    },
+    {
+      "NAME": "Census Tract 140.12; Hillsborough County; Florida",
+      "B01003_001E": "2958",
+      "B01003_001M": "346",
+      "B19013_001E": "72156",
+      "B19013_001M": "8326",
+      "state": "12",
+      "county": "057",
+      "tract": "014012"
+    },
+    {
+      "NAME": "Census Tract 140.13; Hillsborough County; Florida",
+      "B01003_001E": "1197",
+      "B01003_001M": "323",
+      "B19013_001E": "57583",
+      "B19013_001M": "25655",
+      "state": "12",
+      "county": "057",
+      "tract": "014013"
+    },
+    {
+      "NAME": "Census Tract 140.14; Hillsborough County; Florida",
+      "B01003_001E": "2150",
+      "B01003_001M": "258",
+      "B19013_001E": "41673",
+      "B19013_001M": "6762",
+      "state": "12",
+      "county": "057",
+      "tract": "014014"
+    },
+    {
+      "NAME": "Census Tract 140.17; Hillsborough County; Florida",
+      "B01003_001E": "2953",
+      "B01003_001M": "293",
+      "B19013_001E": "78224",
+      "B19013_001M": "8371",
+      "state": "12",
+      "county": "057",
+      "tract": "014017"
+    },
+    {
+      "NAME": "Census Tract 141.04; Hillsborough County; Florida",
+      "B01003_001E": "1597",
+      "B01003_001M": "277",
+      "B19013_001E": "45096",
+      "B19013_001M": "28941",
+      "state": "12",
+      "county": "057",
+      "tract": "014104"
+    },
+    {
+      "NAME": "Census Tract 141.06; Hillsborough County; Florida",
+      "B01003_001E": "3706",
+      "B01003_001M": "760",
+      "B19013_001E": "78939",
+      "B19013_001M": "19806",
+      "state": "12",
+      "county": "057",
+      "tract": "014106"
+    },
+    {
+      "NAME": "Census Tract 141.08; Hillsborough County; Florida",
+      "B01003_001E": "6228",
+      "B01003_001M": "825",
+      "B19013_001E": "69861",
+      "B19013_001M": "25556",
+      "state": "12",
+      "county": "057",
+      "tract": "014108"
+    },
+    {
+      "NAME": "Census Tract 141.09; Hillsborough County; Florida",
+      "B01003_001E": "8550",
+      "B01003_001M": "1266",
+      "B19013_001E": "68011",
+      "B19013_001M": "12985",
+      "state": "12",
+      "county": "057",
+      "tract": "014109"
+    },
+    {
+      "NAME": "Census Tract 141.17; Hillsborough County; Florida",
+      "B01003_001E": "2988",
+      "B01003_001M": "368",
+      "B19013_001E": "109856",
+      "B19013_001M": "34074",
+      "state": "12",
+      "county": "057",
+      "tract": "014117"
+    },
+    {
+      "NAME": "Census Tract 141.18; Hillsborough County; Florida",
+      "B01003_001E": "4521",
+      "B01003_001M": "362",
+      "B19013_001E": "98185",
+      "B19013_001M": "13858",
+      "state": "12",
+      "county": "057",
+      "tract": "014118"
+    },
+    {
+      "NAME": "Census Tract 141.19; Hillsborough County; Florida",
+      "B01003_001E": "12213",
+      "B01003_001M": "1555",
+      "B19013_001E": "122794",
+      "B19013_001M": "6984",
+      "state": "12",
+      "county": "057",
+      "tract": "014119"
+    },
+    {
+      "NAME": "Census Tract 141.21; Hillsborough County; Florida",
+      "B01003_001E": "6263",
+      "B01003_001M": "830",
+      "B19013_001E": "109770",
+      "B19013_001M": "24002",
+      "state": "12",
+      "county": "057",
+      "tract": "014121"
+    },
+    {
+      "NAME": "Census Tract 141.22; Hillsborough County; Florida",
+      "B01003_001E": "9091",
+      "B01003_001M": "1177",
+      "B19013_001E": "78625",
+      "B19013_001M": "15281",
+      "state": "12",
+      "county": "057",
+      "tract": "014122"
+    },
+    {
+      "NAME": "Census Tract 142; Hillsborough County; Florida",
+      "B01003_001E": "2949",
+      "B01003_001M": "399",
+      "B19013_001E": "34479",
+      "B19013_001M": "12792",
+      "state": "12",
+      "county": "057",
+      "tract": "014200"
+    },
+    {
+      "NAME": "Census Tract 143; Hillsborough County; Florida",
+      "B01003_001E": "5003",
+      "B01003_001M": "725",
+      "B19013_001E": "98807",
+      "B19013_001M": "30214",
+      "state": "12",
+      "county": "057",
+      "tract": "014300"
+    },
+    {
+      "NAME": "Census Tract 144; Hillsborough County; Florida",
+      "B01003_001E": "5388",
+      "B01003_001M": "682",
+      "B19013_001E": "103236",
+      "B19013_001M": "21557",
+      "state": "12",
+      "county": "057",
+      "tract": "014400"
+    },
+    {
+      "NAME": "Census Tract 9801; Hillsborough County; Florida",
+      "B01003_001E": "0",
+      "B01003_001M": "15",
+      "B19013_001E": "-666666666",
+      "B19013_001M": "-222222222",
+      "state": "12",
+      "county": "057",
+      "tract": "980100"
+    },
+    {
+      "NAME": "Census Tract 9802; Hillsborough County; Florida",
+      "B01003_001E": "0",
+      "B01003_001M": "15",
+      "B19013_001E": "-666666666",
+      "B19013_001M": "-222222222",
+      "state": "12",
+      "county": "057",
+      "tract": "980200"
+    },
+    {
+      "NAME": "Census Tract 9803; Hillsborough County; Florida",
+      "B01003_001E": "0",
+      "B01003_001M": "15",
+      "B19013_001E": "-666666666",
+      "B19013_001M": "-222222222",
+      "state": "12",
+      "county": "057",
+      "tract": "980300"
+    },
+    {
+      "NAME": "Census Tract 9804; Hillsborough County; Florida",
+      "B01003_001E": "77",
+      "B01003_001M": "46",
+      "B19013_001E": "31875",
+      "B19013_001M": "12060",
+      "state": "12",
+      "county": "057",
+      "tract": "980400"
+    },
+    {
+      "NAME": "Census Tract 9805; Hillsborough County; Florida",
+      "B01003_001E": "0",
+      "B01003_001M": "15",
+      "B19013_001E": "-666666666",
+      "B19013_001M": "-222222222",
+      "state": "12",
+      "county": "057",
+      "tract": "980500"
+    },
+    {
+      "NAME": "Census Tract 9806; Hillsborough County; Florida",
+      "B01003_001E": "0",
+      "B01003_001M": "15",
+      "B19013_001E": "-666666666",
+      "B19013_001M": "-222222222",
+      "state": "12",
+      "county": "057",
+      "tract": "980600"
+    },
+    {
+      "NAME": "Census Tract 9807; Hillsborough County; Florida",
+      "B01003_001E": "0",
+      "B01003_001M": "15",
+      "B19013_001E": "-666666666",
+      "B19013_001M": "-222222222",
+      "state": "12",
+      "county": "057",
+      "tract": "980700"
+    },
+    {
+      "NAME": "Census Tract 9900; Hillsborough County; Florida",
+      "B01003_001E": "0",
+      "B01003_001M": "15",
+      "B19013_001E": "-666666666",
+      "B19013_001M": "-222222222",
+      "state": "12",
+      "county": "057",
+      "tract": "990000"
+    },
+    {
+      "NAME": "Census Tract 9901; Hillsborough County; Florida",
+      "B01003_001E": "0",
+      "B01003_001M": "15",
+      "B19013_001E": "-666666666",
+      "B19013_001M": "-222222222",
+      "state": "12",
+      "county": "057",
+      "tract": "990100"
+    }
+  ]
+}

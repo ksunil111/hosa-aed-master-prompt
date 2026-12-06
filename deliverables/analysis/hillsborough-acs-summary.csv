@@ -1,0 +1,12 @@
+metric,value
+source_tract_count,335
+tract_count_used,325
+tract_count_dropped_negative_sentinel,10
+population_sum,1480484
+income_unweighted_mean,78407.516923
+income_unweighted_median,71750.000000
+income_population_weighted_mean,83622.998926
+income_population_weighted_median,79444.000000
+income_weighted_median_bootstrap_ci_95,71975.000 to 84097.000
+county_median_household_income,75011.000000
+county_median_household_income_moe,1202.000000
