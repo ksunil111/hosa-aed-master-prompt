@@ -8,10 +8,14 @@ A magnetic-coil pad for **early warning of pulmonary embolism (PE)**. An inducti
 
 **Research question (Phase 2, proposed, see `deliverables/RESEARCH-QUESTION.md`):** In a pulsatile saline flow phantom, can a low-cost inductive sensor (LDC1101 + external coil) detect the per-beat pulsatile volume change of blood-conductivity saline and distinguish a pulsing segment from a non-pulsing (occluded, downstream of the clamp) segment, and how does this change with distance from coil face to vessel center (3/5/7 cm)? Primary endpoint: Rp beat-frequency amplitude. The sensor measures volume change per beat, not flow speed. PE is kept as the motivating problem only; physics makes PE detection through the chest implausible for this prototype. Long-term direction: non-contact, plethysmography-like monitoring of limb (peripheral) blood volume pulses, where impedance plethysmography has a published DVT track record.
 
-## 2. Competitions
-- **HOSA** 2026-27 (event: to be confirmed by the team).
-- **STEM / science fair** (rules and forms: to be confirmed by the team; likely ISEF-style rules).
-- Same project for both. Track each one's requirements, rubric and deadlines in `competition/`.
+## 2. Competitions (two tracks, same project)
+Team lead's words (2026-12-06): "HOSA is more data focused, can be more as in data can be made ... STEM is more research based with the ML stuff."
+
+| | **HOSA** (research poster) | **STEM / science fair** |
+|---|---|---|
+| Focus | **Data.** Datasets, numbers, charts, demographics, clinical relevance. The full plan is GOAL.md. | **Research + ML.** Scientific method, experiments, and the machine-learning / modeling work. |
+| Data | Public datasets AND data the team generates itself (simulations, physics models, modeled scenarios, bench measurements, surveys). Generated data is allowed and encouraged here, but every generated dataset is labeled SIMULATED / MODELED / PROJECTED with how it was made, and is never presented as real patient or clinical measurements. | Real bench measurements from the MagPerf prototype are the core; ML models (signal processing, clot vs no-clot classification, prediction) trained and validated on them, with simulated data only for testing pipelines. |
+| Output | HOSA research poster (PPTX + PDF) + research package in `deliverables/` | Fair board/paper + ML analysis in `research/analysis/`; requirements in `competition/stem-fair.md` |
 
 ## 3. Hardware (as of 2026-12-04)
 - Sensor: **TI LDC1101** inductance-to-digital converter on a MikroE LDC1101 Click board. Outputs **Rp** (parallel resistance) and **LHR** (high-resolution inductance) counts.
