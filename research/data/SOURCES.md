@@ -10,3 +10,17 @@
 - **Retrieved:** 2026-12-06
 - **Saved tract response:** `research/sources/census-20261206-163001.json`
 - **Saved county response:** `research/sources/census-20261206-163015.json`
+
+## Public clinical evidence and literature
+
+| Source | Type | URL | License/access | Date reviewed | Role in MagPerf package |
+|---|---|---|---|---|---|
+| CDC - About Venous Thromboembolism | Federal public-health guidance | https://www.cdc.gov/blood-clots/about/index.html | Public web content | 2026-12-06 | REAL-WORLD BASELINE for PE/DVT severity and prevention |
+| CDC - Testing and Diagnosis for Venous Thromboembolism | Federal public-health guidance | https://www.cdc.gov/blood-clots/testing-diagnosis/index.html | Public web content | 2026-12-06 | REAL-WORLD BASELINE for clinical diagnostic pathway |
+| CDC - Risk Factors for Blood Clots | Federal public-health guidance | https://www.cdc.gov/blood-clots/risk-factors/index.html | Public web content | 2026-12-06 | REAL-WORLD BASELINE for VTE risk factors |
+| CDC - Facts and statistics | Federal public-health data page | https://www.cdc.gov/blood-clots/data-research/facts-stats/index.html | Public web content | 2026-12-06 | REAL-WORLD BASELINE for estimated US VTE burden |
+| Bikdeli et al., 2026, PMID 42802155 | Peer-reviewed review | https://pubmed.ncbi.nlm.nih.gov/42802155/ | Abstract and article availability require journal access; PMID verified | 2026-12-06 | Global context; exact estimates require full-text extraction |
+| Zhen et al., 2025, PMID 39759425 | Peer-reviewed nationwide hospital-based study | https://pubmed.ncbi.nlm.nih.gov/39759425/ | Publication access varies; PMID verified | 2026-12-06 | China context only; not a US or Florida estimate |
+| Nguyen Minh et al., 2022, PMID 34986471 | Peer-reviewed simulation | https://pubmed.ncbi.nlm.nih.gov/34986471/ | Publication access varies; PMID verified | 2026-12-06 | Evidence that bioimpedance/PE obstruction concepts are being explored |
+| Li et al., 2025, PMID 39780173 | Peer-reviewed porcine experiment | https://pubmed.ncbi.nlm.nih.gov/39780173/ | Publication access varies; PMID verified | 2026-12-06 | Animal evidence only |
+| Deng et al., 2025, PMID 41684371 | Peer-reviewed narrative review | https://pubmed.ncbi.nlm.nih.gov/41684371/ | Publication access varies; PMID verified | 2026-12-06 | Adjacent methodology; not MagPerf validation |

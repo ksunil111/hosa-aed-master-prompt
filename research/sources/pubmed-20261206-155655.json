@@ -1,0 +1,31 @@
+{
+  "source": "pubmed",
+  "query": "bioimpedance pulmonary embolism diagnosis",
+  "date": "2026-12-06",
+  "results": [
+    {
+      "title": "Breath-hold safety divers exhibit pulmonary stress but not decompression strain.",
+      "year": "2026",
+      "journal": "Respir Physiol Neurobiol",
+      "authors": "Leferme I, Elia A, Valdivia-Valdivia J",
+      "id": "PMID:42749002",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42749002/"
+    },
+    {
+      "title": "Associations of body fat and inflammation with non-communicable chronic diseases and mortality: a prospective cohort study of the UK Biobank.",
+      "year": "2025",
+      "journal": "BMJ Open",
+      "authors": "Wiebe N, Tonelli M",
+      "id": "PMID:41062143",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41062143/"
+    },
+    {
+      "title": "An efficient and fast multi-band focused bioimpedance solution with EIT-based reconstruction for pulmonary embolism assessment: a simulation study from massive to segmental blockage.",
+      "year": "2022",
+      "journal": "Physiol Meas",
+      "authors": "Nguyen Minh D, Duong Trong L, McEwan A",
+      "id": "PMID:34986471",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34986471/"
+    }
+  ]
+}
