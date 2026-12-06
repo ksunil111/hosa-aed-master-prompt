@@ -8,7 +8,7 @@ Outputs: `signal-estimate-SIMULATED.csv` (this folder), `research/figures/signal
 - The coil's changing magnetic field drives tiny circular currents (eddy currents) in salt water. They waste energy, which the sensor reads as a drop in **Rp**.
 - A clot does **not** change how salty the water is. Blocked saline is still under the coil; it just stops pulsing. So "open vs blocked" is not a steady difference. It is **whether a per-beat wobble exists**. In an open vessel the balloon/vessel swells each beat; when blocked, that wobble disappears.
 - The field weakens about like 1/distance^3, so the wasted energy falls about like 1/distance^6. Going from 3 cm to 7 cm cuts the signal about 50x.
-- **Main finding:** at the 2-6 MHz scenario frequencies, the modeled eddy-current per-beat signal for the best-case 3 cm balloon-in-air case is about **5-15 ppm of Rp**, compared with about **6,800 ppm** measured step-to-step Rp spread on the onboard coil. The earlier **25 ppm** estimate was the 10 MHz upper-limit scenario, not the expected operating frequency. Beat averaging cannot close a gap that large (it would need many millions of beats or more).
+- **Main finding:** at the 2-6 MHz scenario frequencies, the modeled eddy-current per-beat signal for the best-case 3 cm balloon-in-air case is about **5-15 ppm of Rp**. The onboard coil's **6,800 ppm** baseline-to-baseline spread includes drift; it is not measured within-run or per-beat noise. Therefore this comparison does not establish detectability or a required beat count. The external coil's time-series noise is still unmeasured.
 - So the LHR response seen in the hand test is almost certainly **not** eddy currents. It is most likely **capacitive coupling** (the body/water acts like a capacitor plate near the coil) and **movement**. That kind of signal is real and may be usable, but we must name it correctly and control for it.
 
 ## Method (math)
@@ -16,7 +16,7 @@ Outputs: `signal-estimate-SIMULATED.csv` (this folder), `research/figures/signal
    - 0.10% = 0.20 S/m, 0.35% = 0.66 S/m, 0.45% = 0.84 S/m, 0.9% = 1.64 S/m.
    - The 0.9% value (0.154 M) is above the table's top point (0.1 M), so Lambda is held at 106.7 and sigma is slightly overstated (real value about 1.6 S/m). The 0.45% and 0.35% values are inside the table.
    - Check: Gabriel et al. 1996 (doi:10.1088/0031-9155/41/11/002) give blood about 1 S/m near 10 MHz, so 0.45% saline is a fair "blood" stand-in.
-2. **Tank-frequency scenarios:** the 2026-10-30 logbook describes C4 as 330 pF, but the installed value and external-coil inductance are not confirmed. C alone does not determine the resonant frequency: at 330 pF, 2, 4, and 6 MHz would require about 19.2, 4.80, and 2.13 uH, respectively. The model uses 2/4/6 MHz as scenarios based on the 2-6 MHz expected range in `deliverables/PROJECT-RECONSTRUCTION.md`, not measured values. Skin depth in 0.45% saline is about 39 cm at 2 MHz and 23 cm at 6 MHz, much larger than the vessel, so the weak-coupling limit holds.
+2. **Tank-frequency scenarios:** the 2026-10-30 logbook describes C4 as 330 pF, but the installed value and external-coil inductance are not confirmed. The same logbook says the coil voltage flips "about 2 million times a second"; this is a qualitative frequency hint, not a tank-frequency measurement. C alone does not determine resonance: at 330 pF, 2, 4, and 6 MHz would require about 19.2, 4.80, and 2.13 uH, respectively. The model uses 2/4/6 MHz as scenarios, not measured values. Skin depth in 0.45% saline is about 39 cm at 2 MHz and 23 cm at 6 MHz, much larger than the vessel, so the weak-coupling limit holds.
 3. **Coil field**: exact single-loop formula (elliptic integrals), radius R = 2.5 cm.
 4. **Eddy loss to coil resistance** (time-averaged, peak current I):
    - Sphere radius a (balloon): dRs = sigma omega^2 b^2 (2 pi a^5 / 15), b = field per amp at the sphere.
@@ -25,27 +25,27 @@ Outputs: `signal-estimate-SIMULATED.csv` (this folder), `research/figures/signal
 5. **Per-beat (pulsatile) signal**: sphere loss ~ a^5, so dLoss/Loss = (5/3) dV/V. Tube loss ~ a^4, so dLoss/Loss = 2 dA/A.
 6. **Inductance (LHR) part** of the eddy effect: smaller than the resistive part by about (a/delta)^2/10. Printed in the CSV; it is 10^-4 counts or less (negligible).
 7. **Embedded case**: if the vessel sits inside 0.35% "muscle" saline, only the conductivity contrast (0.84 - 0.66 = 0.18 S/m) counts (first-order approximation).
-8. **Noise floor** (PROJECT.md section 6, onboard coil): Rp 380 / 55,650 counts = 6,828 ppm; LHR 9 / 382,549 = 23.5 ppm. Averaging N beats lowers random noise by sqrt(N). Beats for SNR 3 = (3 x noise / signal)^2.
-   - Caution: the 380-count Rp figure is the spread between baselines (drift), not random noise within one reading. Drift does not average down as sqrt(N). The beats-for-SNR column assumes random noise; drift must first be removed by detrending or beat-synced differencing (see issue #22).
+8. **Reference spread** (PROJECT.md section 6, onboard coil): Rp 380 / 55,650 counts = 6,828 ppm; LHR 9 / 382,549 = 23.5 ppm. The Rp value is spread between baseline steps and includes drift, not measured within-run per-beat noise. The CSV's hypothetical SNR ratio and beat-count columns assume this spread acts like independent random noise; they are illustrative only, not detection estimates. Drift does not average down as sqrt(N); external-coil time-series noise must be measured first (see issue #22).
    - The hand-test file reports LHR counts, but the supplied Step 2 firmware reads 16-bit L_DATA rather than the 24-bit LHR subsystem; the mapping of that reported field to the firmware is unresolved. The count-based LHR comparison is therefore provisional.
-9. **Distance** means coil face to balloon/tube **center** in this model. If the bench measures to the balloon **surface**, a 3 cm surface distance puts the 3 cm balloon's center at 4.5 cm, and the 3 cm best case drops about 5x (about 5 ppm, not 25). The bench team must record which one they measure.
+9. **Distance** means coil face to balloon/tube **center** in this model. If the bench measures to the balloon **surface**, a 3 cm surface distance puts the 3 cm balloon's center at 4.5 cm; rerun the model at that center distance before quoting a signal estimate. The bench team must record which distance they measure.
 
-## Results (10 MHz sensitivity upper-bound, Q = 30, 5 cm coil)
+## Results (6 MHz scenario, Q = 30, 5 cm coil; SIMULATED)
 
-This table preserves the former 10 MHz high-end comparison, not the expected tank frequency. The reproducible CSV now reports the 2/4/6 MHz scenarios; the 10 MHz scenario is not treated as the measured or expected operating point.
+These are selected 6 MHz rows from `signal-estimate-SIMULATED.csv`; 6 MHz is a scenario, not a measured operating frequency. Rp counts are model estimates, not measured device outputs.
 
-| Distance | Target | Case | Per-beat dRp/Rp (ppm) | Rp counts | Beats for SNR 3 |
-|---|---|---|---|---|---|
-| 3 cm | balloon (3 cm, 10% pulse) | in air | 24.7 | 1.4 | ~7 x 10^5 |
-| 3 cm | balloon | embedded in 0.35% | 5.2 | 0.3 | ~1.5 x 10^7 |
-| 3 cm | tube (10 mm ID, 5% pulse) | in air | 1.0 | 0.06 | ~4 x 10^8 |
-| 5 cm | balloon | in air | 2.9 | 0.16 | ~5 x 10^7 |
-| 5 cm | tube | in air | 0.14 | 0.008 | ~2 x 10^10 |
-| 7 cm | balloon | in air | 0.52 | 0.03 | ~1.6 x 10^9 |
-| 7 cm | tube | in air | 0.03 | 0.002 | ~5 x 10^11 |
+| Distance | Target | Case | Per-beat dRp/Rp (ppm) | Rp counts |
+|---|---|---|---|---|
+| 3 cm | balloon (3 cm, 10% pulse) | in air | 14.83 | 0.825 |
+| 3 cm | balloon | embedded in 0.35% | 3.14 | 0.175 |
+| 3 cm | tube (10 mm ID, 5% pulse) | in air | 0.60 | 0.033 |
+| 5 cm | balloon | in air | 1.72 | 0.096 |
+| 5 cm | tube | in air | 0.08 | 0.005 |
+| 7 cm | balloon | in air | 0.31 | 0.017 |
+| 7 cm | tube | in air | 0.02 | 0.001 |
 
 Blocked vessel: per-beat change is about 0 (no pulse), so the "open minus blocked" difference equals the open-vessel row.
 The eddy-current loss itself scales as f^2, but this script computes fractional Rp change against a coil loss set by constant Q (Rs = omega L/Q), so the modeled fractional change scales approximately as f. Actual values require measuring the tank frequency and coil Q.
+The onboard baseline spread is not a per-beat noise measurement; no detection or averaging requirement follows from this table.
 
 ### Shield
 - The team lead selected a **solid, grounded shield** on 2026-12-06, replacing the grounded comb built and used for the 2026-11-11 brine rerun. The selected shield's material, thickness, size, and exact position are not documented.
@@ -58,13 +58,13 @@ The eddy-current loss itself scales as f^2, but this script computes fractional 
 - For judges: "a conductor pushes LHR up; capacitance pulls it down." Bench rule: a true eddy signal from saline should push LHR **up**.
 
 ## What this means for the bench tests
-1. Measure the external coil's real noise per sample and after averaging. The 6,828 ppm Rp floor came from step-to-step drift with the onboard coil, so the external coil may be much better. This is the most important unknown.
+1. Measure the external coil's real noise per sample and after averaging. The 6,828 ppm Rp reference came from step-to-step drift with the onboard coil; it is not a per-beat noise floor. This is the most important unknown.
 2. Add a **distilled-water control** (same balloon, same pulse, sigma about 0). Eddy signal goes to zero; capacitive and motion signals stay. This separates the mechanisms.
 3. Add a **"balloon moves, no fluid change" control** (pump air or tap the tubing) to measure motion artifact.
 4. Record the solid shield's actual material, thickness, size, grounding, and placement before interpreting shield-on runs. Do not treat it as a capacitive-only control; its effect on the magnetic signal needs a frequency- and material-specific check.
 5. Run the sensor near the top of its frequency range and keep coil Q high. Eddy-current loss rises approximately as f^2; with the script's constant-Q assumption, the fractional Rp change rises approximately as f.
 6. Try a larger coil: when the target is deeper than the coil radius, a bigger coil reaches further. Change `coil_radius_m` in the script to compare.
-7. Expect 3 cm to be the only distance with a chance for a true inductive signal. Frame 5 and 7 cm as "find the limit".
+7. Test all planned distances; do not infer a detectable distance from this model until the external-coil noise is measured.
 
 ## Assumptions (all unconfirmed; edit `ASSUMPTIONS` in the script)
 | Assumption | Value | Why it matters |
@@ -79,7 +79,7 @@ The eddy-current loss itself scales as f^2, but this script computes fractional 
 | Temperature | 25 C | sigma rises ~2% per C |
 | External coil dominates | board coil in parallel ignored | external coil has 4-10x lower L, so carries most current |
 | Rp code ~ proportional to Rp | over a small range | real mapping depends on RP_SET (open question) |
-| Noise floor | onboard coil, 2026-10-24 | external coil not yet measured |
+| Baseline spread | onboard coil, 2026-10-24 | external coil within-run noise not yet measured |
 | Capacitive coupling | not modeled numerically | needs confirmed tank capacitor and geometry |
 
 ## Sources

@@ -1,4 +1,4 @@
-freq_MHz,distance_cm,target,case,static_dRp_over_Rp_ppm,pulse_dRp_over_Rp_ppm,pulse_Rp_counts,pulse_LHR_counts_eddy,SNR_single_beat_Rp,beats_for_SNR3_Rp
+freq_MHz,distance_cm,target,case,static_dRp_over_Rp_ppm,pulse_dRp_over_Rp_ppm,pulse_Rp_counts,pulse_LHR_counts_eddy,ratio_to_baseline_spread_Rp,hypothetical_beats_for_SNR3_if_spread_were_random
 2,3,balloon,in air,29.6613,4.94355,0.275108,9.3757e-06,0.000723969,1.71713e+07
 2,3,tube,in air,1.98498,0.198498,0.0110464,4.18291e-08,2.90695e-05,1.06504e+10
 2,3,balloon,embedded in 0.35%,6.27188,1.04531,0.0581717,1.98249e-06,0.000153083,3.84049e+08

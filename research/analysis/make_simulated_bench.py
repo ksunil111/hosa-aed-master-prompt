@@ -27,8 +27,7 @@ Plain-language explanation
     - A metal shield is ASSUMED to cut random noise and remove 60 Hz mains hum.
     All of these are placeholders. The updated physics estimate gives a
     per-beat eddy signal of about 5-15 ppm of Rp at 3 cm and under 2 ppm at
-    5-7 cm across 2-6 MHz scenarios; the earlier 25 ppm value was a 10 MHz
-    upper-limit case. The planted Rp bump here (24 counts of ~55,650, about
+    5-7 cm across 2-6 MHz scenarios. The planted Rp bump here (24 counts of ~55,650, about
     430 ppm) is far larger, so these files are OPTIMISTIC on purpose: they test
     that the pipeline can find a signal, not whether MagPerf can. Do not read
     the simulated SNR or classifier scores as a prediction.

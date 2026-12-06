@@ -3,8 +3,8 @@
 Question
     How much should the coil's Rp (energy loss) and LHR (inductance / frequency)
     change when saline under the coil is pulsing (open vessel) versus not pulsing
-    (blocked vessel), at 3, 5 and 7 cm, with and without a shield? Is that change
-    above the noise floor measured on 2026-10-24 (PROJECT.md section 6)?
+    (blocked vessel), at 3, 5 and 7 cm, with and without a shield? How does that
+    modeled signal compare with the 2026-10-24 onboard-coil baseline spread?
 
 Inputs
     None. All inputs are assumptions listed in ASSUMPTIONS below. Change them and re-run.
@@ -35,13 +35,15 @@ Plain-language explanation (for judges)
     balloon/vessel swells a little with every beat, so the amount of salt water
     under the coil goes up and down. When blocked, that up-and-down stops. The
     signal is therefore the small per-beat wobble, which is why we average many
-    beats (beat-synced averaging): averaging N beats cuts random noise by sqrt(N).
+    beats (beat-synced averaging): averaging N beats cuts independent random noise
+    by sqrt(N). The available 380-count variation is between-baseline drift, not
+    measured within-run noise, so it cannot establish a detection limit.
 
 Method (textbook physics, low-frequency limit)
     1. Saline conductivity from NaCl molar conductivity at 25 C (Kohlrausch table,
        interpolated). 0.45% NaCl comes out near 0.84 S/m.
-    2. Skin depth delta = 1/sqrt(pi f mu0 sigma). For saline at 10 MHz delta is
-       about 17 cm, much larger than the vessel, so the "weak coupling" formula
+    2. Skin depth delta = 1/sqrt(pi f mu0 sigma). For saline at 6 MHz delta is
+       about 23 cm, much larger than the vessel, so the "weak coupling" formula
        applies: eddy-current power is proportional to sigma * omega^2 * B^2.
     3. Coil field from the exact circular-loop formula (elliptic integrals).
     4. Eddy power in a sphere (balloon) or a horizontal tube (vessel), turned into
@@ -101,11 +103,11 @@ ASSUMPTIONS = {
     "vessel_saline_pct": 0.45,     # "blood"
     "background_saline_pct": 0.35, # "muscle" around the vessel (embedded case)
     "temp_note": "25 C; conductivity rises ~2%/C",
-    # Noise floor from PROJECT.md section 6 (onboard coil, 2026-10-24).
+    # Between-baseline spread from PROJECT.md section 6 (onboard coil, 2026-10-24).
     "rp_counts": 55650.0,
-    "rp_noise_counts": 380.0,
+    "rp_baseline_spread_counts": 380.0,
     "lhr_counts": 382549.0,
-    "lhr_noise_counts": 9.0,
+    "lhr_baseline_spread_counts": 9.0,
     # Shield
     "shield_thickness_m": 35e-6,   # illustrative 1 oz copper; actual shield unknown
     "copper_sigma": 5.8e7,
@@ -191,10 +193,11 @@ def main():
         print(f"  {f/1e6:4.1f} MHz requires L={implied_l*1e6:5.2f} uH; "
               "coil inductance has not been measured")
 
-    rp_floor = A["rp_noise_counts"] / A["rp_counts"]
-    lhr_floor = A["lhr_noise_counts"] / A["lhr_counts"]
-    print(f"\nNoise floor (single reading, onboard coil): Rp {rp_floor*1e6:.0f} ppm, "
-          f"LHR {lhr_floor*1e6:.1f} ppm")
+    rp_spread_fraction = A["rp_baseline_spread_counts"] / A["rp_counts"]
+    lhr_baseline_fraction = A["lhr_baseline_spread_counts"] / A["lhr_counts"]
+    print(f"\nBaseline reference spread (onboard coil): Rp {rp_spread_fraction*1e6:.0f} ppm, "
+          f"LHR {lhr_baseline_fraction*1e6:.1f} ppm. Rp includes drift; neither is "
+          "the external coil's measured per-beat noise.")
 
     rows = []
     for f in A["sensor_freq_hz"]:
@@ -218,24 +221,29 @@ def main():
                     lhr_frac = frac_pulse / Q * (size / delta) ** 2 / 10  # reactive part, rough
                     rp_counts = frac_pulse * A["rp_counts"]
                     lhr_counts = lhr_frac * A["lhr_counts"]
-                    snr1 = frac_pulse / rp_floor
-                    beats_snr3 = math.inf if snr1 == 0 else (3 / snr1) ** 2
+                    ratio_to_spread = frac_pulse / rp_spread_fraction
+                    hypothetical_beats_snr3 = (
+                        math.inf if ratio_to_spread == 0 else (3 / ratio_to_spread) ** 2
+                    )
                     rows.append({
                         "freq_MHz": f / 1e6, "distance_cm": d * 100, "target": target, "case": case,
                         "static_dRp_over_Rp_ppm": frac_static * 1e6,
                         "pulse_dRp_over_Rp_ppm": frac_pulse * 1e6,
                         "pulse_Rp_counts": rp_counts,
                         "pulse_LHR_counts_eddy": lhr_counts,
-                        "SNR_single_beat_Rp": snr1,
-                        "beats_for_SNR3_Rp": beats_snr3,
+                        "ratio_to_baseline_spread_Rp": ratio_to_spread,
+                        "hypothetical_beats_for_SNR3_if_spread_were_random": hypothetical_beats_snr3,
                     })
 
     print("\nPulsatile (open-vessel) Rp change per beat. Blocked vessel: ~0 (pulse stops).")
-    print("freq  dist  target   case                pulse ppm   Rp counts  LHR cnt(eddy)  beats for SNR 3")
+    print("freq  dist  target   case                pulse ppm   Rp counts  LHR cnt(eddy)  ratio to spread  hypothetical beats*")
     for r in rows:
         print(f"{r['freq_MHz']:4.0f}  {r['distance_cm']:3.0f}cm {r['target']:8s} {r['case']:18s} "
               f"{r['pulse_dRp_over_Rp_ppm']:10.2f} {r['pulse_Rp_counts']:10.3f} {r['pulse_LHR_counts_eddy']:12.2e} "
-              f"{r['beats_for_SNR3_Rp']:14.3g}")
+              f"{r['ratio_to_baseline_spread_Rp']:14.3g} "
+              f"{r['hypothetical_beats_for_SNR3_if_spread_were_random']:18.3g}")
+    print("*Illustration only: treats between-baseline spread as independent random noise; "
+          "not a per-beat noise or detectability estimate.")
 
     print("\nShield sensitivity only (solid copper sheet, 35 um; not the confirmed team shield):")
     for f in A["sensor_freq_hz"]:
@@ -267,13 +275,17 @@ def main():
     for target, fn, style in (("balloon", lambda d: drs_sphere(s_v, f, R, d, A["balloon_radius_m"]) * (5 / 3) * A["balloon_pulse_frac"], "-"),
                               ("tube", lambda d: drs_tube(s_v, f, R, d, A["tube_radius_m"], A["tube_length_m"]) * 2 * A["tube_pulse_frac"], "--")):
         ax.semilogy(dd * 100, [fn(d) / Rs1 * 1e6 for d in dd], style, label=f"open {target}, per-beat change")
-    ax.axhline(rp_floor * 1e6, color="k", lw=1, label="Rp noise, 1 reading")
-    ax.axhline(rp_floor * 1e6 / math.sqrt(1000), color="gray", lw=1, ls=":", label="Rp noise, 1000 beats averaged")
+    ax.axhline(
+        rp_spread_fraction * 1e6,
+        color="k",
+        lw=1,
+        label="Onboard Rp baseline spread (not per-beat noise)",
+    )
     for d in A["distances_m"]:
         ax.axvline(d * 100, color="0.85", lw=0.8)
     ax.set_xlabel("Coil to vessel distance (cm)")
     ax.set_ylabel("|dRp / Rp| (ppm)")
-    ax.set_title("SIMULATED model estimate, 6 MHz scenario, Q=30, 5 cm diameter coil, in air")
+    ax.set_title("SIMULATED estimate, 6 MHz scenario; reference is baseline spread, not noise")
     ax.legend(fontsize=8)
     fig.tight_layout()
     out_png = ROOT / "research" / "figures" / "signal-estimate-SIMULATED.png"
