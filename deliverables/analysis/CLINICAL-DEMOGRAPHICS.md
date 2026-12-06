@@ -8,7 +8,8 @@
 
 - PE is the lung manifestation of venous thromboembolism (VTE). It occurs when a venous clot, often from a deep-vein thrombosis, travels to the lungs and can be fatal. VTE includes DVT and PE and is associated with recurrent disease and long-term complications. [CDC, 2025](https://www.cdc.gov/blood-clots/about/index.html)
 - PE is underdiagnosed and can occur with or without DVT symptoms. Clinical signs are nonspecific, while DVT can be silent. [CDC, 2025](https://www.cdc.gov/blood-clots/about/index.html)
-- A 2026 Nature Reviews Cardiology paper provides a global, current synthesis of DVT/PE incidence and outcome estimates; the exact values should be extracted from the article and regional denominators documented before use in the poster. [PMID:42802155](https://pubmed.ncbi.nlm.nih.gov/42802155/)
+- CDC estimates that up to 900,000 people in the United States are affected by VTE each year and that 60,000-100,000 Americans die of VTE each year. Sudden death is the first symptom in about 25% of people who have a PE. These are estimated national totals, not a Florida or Tampa Bay incidence rate. [CDC, facts and statistics](https://www.cdc.gov/blood-clots/data-research/facts-stats/index.html)
+- A 2026 Nature Reviews Cardiology review provides a global, current synthesis of DVT/PE incidence and outcome estimates; the exact values should be extracted from the article and regional denominators documented before use in the poster. [PMID:42802155](https://pubmed.ncbi.nlm.nih.gov/42802155/)
 - A 2025 nationwide hospital-based study documents PE epidemiology in China, but it is not a United States incidence estimate. [PMID:39759425](https://pubmed.ncbi.nlm.nih.gov/39759425/)
 
 ### Evidence gap
@@ -68,9 +69,11 @@ These are projected uses, not expected clinical performance.
 ### What would need to be true
 
 - A measured signal must correlate with a known obstruction or perfusion condition beyond static hand proximity.
+- The historical onboard-coil hand-proximity test is most likely capacitive coupling, and it is not evidence of blood or clot sensing. Its onboard-coil response is not comparable to external-coil data, and the modeled inductive Rp effect is below the onboard-coil Rp noise unless external-coil measurements show otherwise.
+- The measured signal must exceed the external-coil sensor noise floor, and distilled-water and motion-only controls must rule out non-flow and electromagnetic confounders.
 - Sensitivity and specificity must be estimated with external validation.
 - False negatives must be sufficiently rare for the intended workflow, because PE can be rapidly fatal.
-- The device must outperform or add information beyond no escalation, not merely correlate with flow in a saline phantom.
+- The device must add information beyond the current clinical pathway (Wells score, D-dimer, and imaging), not merely correlate with flow in a saline phantom.
 - Safety, regulatory, and clinical trial requirements must be satisfied.
 
 ## 5. Relevant external evidence
