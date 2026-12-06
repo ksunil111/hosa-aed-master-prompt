@@ -1,8 +1,8 @@
 """Build an editable, clearly marked MagPerf poster scaffold.
 
-The official HOSA poster dimensions must be supplied explicitly after Phase 9
-verifies them. This scaffold contains no findings or measurements; replace its
-placeholders only with evidence that is traceable to project sources or scripts.
+HOSA's verified poster size is 48 x 36 inches. This scaffold contains no
+findings or measurements; replace its placeholders only with evidence that is
+traceable to project sources or scripts.
 """
 
 import argparse
@@ -96,14 +96,18 @@ def add_section(slide, title, x, y, width, height, scale):
     card.fill.solid()
     card.fill.fore_color.rgb = WHITE
     card.line.color.rgb = RGBColor(211, 222, 228)
+    heading_size = round(24 * scale)
+    heading_height = max(
+        Inches(0.56), Inches(heading_size * 1.2 / 72 + 0.08)
+    )
     add_text(
         slide,
         title,
         x + Inches(0.12),
         y + Inches(0.08),
         width - Inches(0.24),
-        Inches(0.56),
-        round(24 * scale),
+        heading_height,
+        heading_size,
         NAVY,
         bold=True,
     )
@@ -111,9 +115,9 @@ def add_section(slide, title, x, y, width, height, scale):
         slide,
         SECTION_PROMPTS[title],
         x + Inches(0.12),
-        y + Inches(0.74),
+        y + heading_height + Inches(0.18),
         width - Inches(0.24),
-        height - Inches(0.86),
+        height - heading_height - Inches(0.28),
         round(18 * scale),
         MUTED,
     )
@@ -136,7 +140,7 @@ def build_poster(width_in: float, height_in: float, output: Path) -> None:
 
     width = presentation.slide_width
     height = presentation.slide_height
-    scale = min(width_in, height_in) / 24
+    scale = min(width_in, height_in) / 18
     margin = Inches(0.45)
     gap = Inches(0.18)
     header_height = int(height * 0.17)
@@ -162,7 +166,7 @@ def build_poster(width_in: float, height_in: float, output: Path) -> None:
     )
     add_text(
         slide,
-        "DRAFT TEMPLATE - NOT FOR JUDGING; official dimensions and content pending verification",
+        "DRAFT TEMPLATE - NOT FOR JUDGING; evidence and final copy pending review",
         margin,
         int(header_height * 0.52),
         width - 2 * margin,
