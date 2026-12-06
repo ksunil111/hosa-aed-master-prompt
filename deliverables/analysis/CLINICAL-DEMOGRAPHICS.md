@@ -52,9 +52,11 @@ The defensible access-gap claim is narrower than "MagPerf can close an access ga
 
 ### Florida and Tampa Bay
 
-**Hillsborough population and income:** The 2023 ACS 5-year data provide a Hillsborough County demographic baseline; see `deliverables/analysis/ACS-HILLSBOROUGH-STATISTICS.md` and `research/data/SOURCES.md`. The 1,480,484 person tract sum is a descriptive result for retained tracts, not a county PE-rate denominator.
+**Hillsborough population and income:** The 2023 ACS 5-year county estimate is 1,489,634 people and median household income is $75,011 (MOE +/- $1,202). The population estimate is controlled to the Census Bureau's official population estimates, so ACS reports no population MOE (code `-555555555`). See `deliverables/analysis/TAMPA-BAY-ACCESS-EVIDENCE.md`, `deliverables/analysis/ACS-HILLSBOROUGH-STATISTICS.md`, and `research/data/SOURCES.md`. The 1,480,484 person tract sum is a descriptive result for retained tracts, not a county PE-rate denominator.
 
-**UNDOCUMENTED:** Florida population denominators, PE hospitalization and death counts, imaging availability, insurance coverage, transport time, and disparities. These variables should come from CDC WONDER, FLHealthCHARTS, AHRQ HCUP, Florida Hospital Inpatient data, CMS, or another documented public source in `research/data/SOURCES.md`.
+**Regional services:** Tampa General Hospital describes a regional network of hospital-based and freestanding emergency departments, on-site specialists, and air/ground transport. Its public service page does not state local CTPA or ultrasound capacity, utilization, wait times, or countywide coverage; this does not establish equitable or timely access. See `deliverables/analysis/TAMPA-BAY-ACCESS-EVIDENCE.md`.
+
+**UNDOCUMENTED:** Florida/Tampa Bay PE/VTE rates or counts, PE-specific hospitalizations and deaths, CTPA/ultrasound capacity and availability, imaging wait times, insurance coverage, transport time, diagnosis delays, and disparities. The national CDC VTE estimates are not local rates. These variables require documented public sources such as CDC WONDER, FLHealthCHARTS, AHRQ HCUP, Florida Hospital Inpatient data, CMS, or another documented source in `research/data/SOURCES.md`.
 
 ## 4. Feasible role for MagPerf
 

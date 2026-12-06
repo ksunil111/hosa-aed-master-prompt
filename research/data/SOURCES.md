@@ -3,14 +3,17 @@
 ## Hillsborough County ACS 2023 5-Year tract and county data
 
 - **Tract dataset URL:** https://api.census.gov/data/2023/acs/acs5
-- **Variables:** `B01003_001E`, `B01003_001M`, `B19013_001E`, `B19013_001M`
+- **Tract variables:** `B01003_001E`, `B01003_001M`, `B19013_001E`, `B19013_001M`
 - **Query:** `B01003_001E,B01003_001M,B19013_001E,B19013_001M|tract:*&in=state:12+county:057`
-- **County query:** `B19013_001E,B19013_001M|county:057&in=state:12`
+- **County variables:** `B01003_001E`, `B01003_001M`, `B19013_001E`, `B19013_001M`
+- **County query:** `B01003_001E,B01003_001M,B19013_001E,B19013_001M|county:057&in=state:12`
+- **Population MOE annotation:** `B01003_001MA` (`-555555555` indicates an MOE is not appropriate for the controlled population estimate); see the [Census API Core Concepts](https://www.census.gov/data/developers/guidance/api-user-guide.Core_Concepts.html) and [ACS annotation metadata](https://api.census.gov/data/2023/acs/acs5/variables/B01003_001MA.html)
 - **License:** U.S. Census Bureau public data
 - **Publication date:** 2024-12-12; [Census Bureau 2019-2023 ACS 5-Year press kit](https://www.census.gov/newsroom/press-kits/2024/acs-5-year.html)
 - **Retrieved:** 2026-12-06
 - **Saved tract response:** `research/sources/census-20261206-163001.json`
-- **Saved county response:** `research/sources/census-20261206-163015.json`
+- **Saved original county income response:** `research/sources/census-20261206-163015.json`
+- **Saved county population and income response:** `research/sources/census-20261206-181427.json`
 
 ## Candidate datasets and screened records
 
@@ -31,6 +34,7 @@
 | CDC - Testing and Diagnosis for Venous Thromboembolism | Federal public-health guidance | https://www.cdc.gov/blood-clots/testing-diagnosis/index.html | Public web content | 2026-12-06 | REAL-WORLD BASELINE for clinical diagnostic pathway |
 | CDC - Risk Factors for Blood Clots | Federal public-health guidance | https://www.cdc.gov/blood-clots/risk-factors/index.html | Public web content | 2026-12-06 | REAL-WORLD BASELINE for VTE risk factors |
 | CDC - Facts and statistics | Federal public-health data page | https://www.cdc.gov/blood-clots/data-research/facts-stats/index.html | Public web content | 2026-12-06 | REAL-WORLD BASELINE for estimated US VTE burden |
+| Tampa General Hospital - Emergency Services Institute | Health-system service description | https://www.tgh.org/institutes-and-services/emergency-services-institute | Public web content | 2026-12-06 | Documents TGH's described regional emergency-care network; does not quantify local CTPA/ultrasound capacity, utilization, wait times, or coverage |
 | Bikdeli et al., 2026, PMID 42802155 | Peer-reviewed review | https://pubmed.ncbi.nlm.nih.gov/42802155/ | Abstract and article availability require journal access; PMID verified | 2026-12-06 | Global context; exact estimates require full-text extraction |
 | Zhen et al., 2025, PMID 39759425 | Peer-reviewed nationwide hospital-based study | https://pubmed.ncbi.nlm.nih.gov/39759425/ | Publication access varies; PMID verified | 2026-12-06 | China context only; not a US or Florida estimate |
 | Nguyen Minh et al., 2022, PMID 34986471 | Peer-reviewed simulation | https://pubmed.ncbi.nlm.nih.gov/34986471/ | Publication access varies; PMID verified | 2026-12-06 | Evidence that bioimpedance/PE obstruction concepts are being explored |

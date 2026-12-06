@@ -15,6 +15,8 @@ This document separates what is known about the current diagnostic setting, what
 
 Current PE diagnostic practice is described by the CDC and requires special tests performed by a clinician. [CDC, 2024](https://www.cdc.gov/blood-clots/testing-diagnosis/index.html)
 
+Verified Hillsborough population context and the limits of local PE/access evidence are documented in `TAMPA-BAY-ACCESS-EVIDENCE.md`.
+
 ### VTE seriousness
 
 PE can occur without DVT symptoms and can be fatal. VTE is associated with preventable and treatable illness but can also cause disability, recurrent disease, chronic thromboembolic complications, and death. [CDC, 2025](https://www.cdc.gov/blood-clots/about/index.html)
