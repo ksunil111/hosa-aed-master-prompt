@@ -52,7 +52,9 @@ The defensible access-gap claim is narrower than "MagPerf can close an access ga
 
 ### Florida and Tampa Bay
 
-**UNDOCUMENTED:** Florida and Hillsborough County population denominators, PE hospitalization counts, imaging availability, insurance coverage, transport time, and disparities. These variables should come from CDC WONDER, AHRQ HCUP, Florida Hospital Inpatient data, CMS, the US Census, or another documented public source in `research/data/SOURCES.md`.
+**Hillsborough population and income:** The 2023 ACS 5-year data provide a Hillsborough County demographic baseline; see `deliverables/analysis/ACS-HILLSBOROUGH-STATISTICS.md` and `research/data/SOURCES.md`. The 1,480,484 person tract sum is a descriptive result for retained tracts, not a county PE-rate denominator.
+
+**UNDOCUMENTED:** Florida population denominators, PE hospitalization and death counts, imaging availability, insurance coverage, transport time, and disparities. These variables should come from CDC WONDER, FLHealthCHARTS, AHRQ HCUP, Florida Hospital Inpatient data, CMS, or another documented public source in `research/data/SOURCES.md`.
 
 ## 4. Feasible role for MagPerf
 
