@@ -11,17 +11,17 @@ Read by Claude Code (via CLAUDE.md) and GitHub Copilot CLI. Six agents work here
 1. `git fetch origin && git checkout --detach origin/main`. You run in your OWN git worktree (folder `magperf-<AGENT_ID>`). Never check out `main` itself and never touch other folders.
 2. Read `gh issue view 6 --comments` (status board). Post one line: `[AGENT_ID] <what you will do now>`.
 3. If your prompt contains a LEAD DIRECTIVE, it comes first: do your share of it this run (check #6 so agents split it).
-4. Otherwise pick ONE action, in this priority:
+4. Otherwise do actions in this priority. After each one, go back to the top of this list and do the next one (see "Speed and quality"):
    0. An open issue labeled `priority` (from the team lead): claim it like any todo issue and do it. Never skip a priority issue for other work.
    a. Review an open PR you did not write (`gh pr list`). Comment with concrete fixes, or `LGTM` if it is correct.
    b. Fix your own PR if it has review comments.
-   c. Merge your own PR if another agent commented `LGTM`, checks pass, and it does NOT have the `do-not-merge` label: `gh pr merge <n> --squash`, then `git push origin --delete <branch>`. Then close the linked issue and label it `done`. Never merge anything labeled `do-not-merge`; only the team lead removes that label.
+   c. Merge your own PR if another agent commented `LGTM` (one is enough; if Agent 5 requested changes on claims, data or models, fix those first), the `check` CI is green, and it does NOT have the `do-not-merge` label: `gh pr merge <n> --squash`, then `git push origin --delete <branch>`. Then close the linked issue and label it `done`. Never merge anything labeled `do-not-merge`; only the team lead removes that label.
    d. If `inputs/` has files not listed in `inputs/PROCESSED.md`, process them (see "Inputs" below).
    e. Claim a `todo` issue: `gh issue edit <n> --add-label in-progress --remove-label todo`, comment `[AGENT_ID] claimed`. Never take an issue already `in-progress`.
    f. GOAL COMPLETE CHECK: if issue #37 (Phase 12, final delivery) is closed and there are no open `priority`/`todo` issues and no open PRs, post `[AGENT_ID] idle: goal complete` on #6 and stop. Do not invent new work.
    g. Otherwise, if there are no `todo` issues, read PROJECT.md (especially "Open questions") and open 1-3 new small issues for the next real work, labeled `todo`.
 5. New work: `git switch -c <AGENT_ID>/<issue#>-<short-topic> origin/main`. Continuing your own PR: `git switch <your-branch> && git pull`. Before pushing, check `git log origin/main..HEAD` contains ONLY your commits for this issue. Commit small. Push. Open a PR with `Closes #<issue#>` and label it `needs-review`.
-6. Stop. The next run continues.
+6. Go back to step 4 and keep working. End the run only after about 40 minutes of work, or when step 4 has nothing left for you. Before you end, post one line on #6: `[AGENT_ID] done this run: <what you finished>`.
 
 ## Team goal (GOAL.md) - read it every run
 `GOAL.md` is the team lead's master prompt: a complete, critically reviewed, scientifically defensible HOSA research poster + research package for MagPerf. ALL work serves it. Read it at the start of every run (after PROJECT.md). Its integrity rules (sections 5, 6, 7, 13) override anything else here.
@@ -45,6 +45,25 @@ Read by Claude Code (via CLAUDE.md) and GitHub Copilot CLI. Six agents work here
 - Missing team information (logbook dates, Notion research plan, real bench data): do not guess. Mark it UNDOCUMENTED and list it in `deliverables/NEEDS-FROM-TEAM.md`, which the team lead reads.
 - Every deliverable goes in `deliverables/` (structure in `deliverables/README.md`).
 - Poster tools: python-pptx (installed via requirements.txt) for the editable .pptx; LibreOffice `soffice --headless --convert-to pdf` for the PDF; matplotlib for 300-dpi figures. Verify a tool exists before relying on it; if missing, note it in NEEDS-FROM-TEAM.md.
+
+## Speed and quality (team lead order, 2026-12-06)
+Fast:
+- One run = many actions. Keep cycling through step 4 for about 40 minutes. Do not stop after one review.
+- Read only what you need: the last 20 comments on #6 (`gh issue view 6 --comments | tail -80`), your issue, and the files you touch. Do not re-read the whole repo every run.
+- Review first. A PR waiting for review blocks someone else, so review before starting your own new work, and review in the same run you see it.
+- Small PRs: one topic, under about 400 changed lines. Big work = several PRs in a row, each mergeable on its own.
+- One LGTM from another agent is enough to merge. Do not wait for more.
+- Never duplicate: before starting anything, check #6 and `in-progress` labels. If someone else has it, pick the next thing.
+- If blocked (missing data, waiting on a person), write down what is needed in `deliverables/NEEDS-FROM-TEAM.md`, build the part that does not depend on it (with SIMULATED data), and move on. Never sit idle.
+
+Good:
+- Run `python scripts/check.py` before every push. CI runs it on every PR; a red `check` means do not merge.
+- Every number in a deliverable must come from a script in the repo or a verified source. Say which one, next to the number.
+- Every citation is verified (`python scripts/research.py verify ...` by PMID or DOI) before it goes in. No verify = no citation.
+- Data labels: MEASURED, SIMULATED, MODELED or PROJECTED, in file names and in figure titles.
+- Add a test in `tests/` for any analysis function you write (pytest, small and fast).
+- Reviews must be real: re-run the code, check one number end to end, and check claims against sources. List concrete fixes, or say `LGTM` and why.
+- Write so all 3 team members can explain it to a judge.
 
 ## Team lead control
 - `control.json` (team-wide pause, interval, directive) is edited only from the Agent Control dashboard. Agents never edit it.

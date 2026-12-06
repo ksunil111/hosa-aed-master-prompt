@@ -14,7 +14,7 @@
     "max"
   ],
   "args_copilot": [],
-  "mode": "MAXIMUM EFFORT. Think deeply, check your work, and take on the biggest useful task you can finish this run. When this run ends, the next one starts in about 1 minute: keep going without waiting.",
+  "mode": "MAXIMUM EFFORT AND SPEED. Follow AGENTS.md 'Speed and quality' exactly: keep cycling through the action list for about 40 minutes (do not stop after one task), review first, small PRs, one LGTM is enough, run python scripts/check.py before every push, verify every number and citation, never sit idle. The next run starts about 1 minute after this one ends.",
   "agents": {
     "p1-claude": {
       "minutes": 20,
@@ -24,7 +24,7 @@
         "--effort",
         "medium"
       ],
-      "mode": "EFFICIENCY MODE (team lead's own Claude, slow on purpose to save usage). Do ONE small, high-value task per run: a careful review of one open PR, or one small fix. Keep tool calls and reading to the minimum. p1-copilot still owns roles 1 and 2; do not start large tasks."
+      "mode": "EFFICIENCY MODE (team lead's own Claude, slow on purpose to save usage). Do ONE small, high-value task per run: a careful review of one open PR, or one small fix. Keep tool calls and reading to the minimum. p1-copilot still owns roles 1 and 2; do not start large tasks. This overrides the 40-minute rule in AGENTS.md for you: one small task, then end the run."
     }
   },
   "_note_agents": "agents: per-agent overrides (minutes, args = extra CLI flags, mode). args_claude / args_copilot: flags for every agent of that tool. mode: text added to every prompt."
