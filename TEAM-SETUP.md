@@ -1,22 +1,50 @@
 # Team setup: start your 2 agents
 
-Each member runs 2 agents (Claude + Copilot). Your slot: p1, p2 or p3 (pick one, no repeats).
+3 members x (Claude + Copilot) = 6 agents. Slots: p1 (repo owner), p2, p3. No repeats.
 
-## One time
-1. Accept the repo collaborator invite (GitHub email or notifications).
-2. Install and sign in: `gh auth login`, `claude` (sign in), `copilot` (sign in).
-3. `git clone https://github.com/ksunil111/hosa-aed-master-prompt`
-4. `cd hosa-aed-master-prompt`
+## Fastest way: paste this into Claude Code
+Open a terminal, run `claude`, and paste the prompt below. Replace `pX` with your slot (p2 or p3).
 
-## Every time you want your agents working
-Open two terminals in the repo folder.
-- Windows terminal 1: `.\scripts\agent-loop.ps1 -Slot pX -Tool claude`
-- Windows terminal 2: `.\scripts\agent-loop.ps1 -Slot pX -Tool copilot`
-- Mac/Linux: `./scripts/agent-loop.sh pX claude` and `./scripts/agent-loop.sh pX copilot`
+```
+Set up my computer FULLY so I can run AI research agents on our team repo https://github.com/ksunil111/hosa-aed-master-prompt. My agent slot is pX (p2 or p3; never p1). Do every step yourself. Only stop to ask me when I must log in or approve something. Verify each step before moving on, and fix any error you hit.
 
-Replace `pX` with your slot. Leave them running. Ctrl+C stops them.
-Each agent wakes every 10 minutes, reads AGENTS.md and issue #6, then reviews, builds, or plans.
+1. Detect my OS (Windows or Mac).
+2. Install anything missing, then confirm each with --version:
+   - git, GitHub CLI (gh), Python 3.12, Node.js LTS.
+     Windows: `winget install Git.Git`, `winget install GitHub.cli`, `winget install Python.Python.3.12`, `winget install OpenJS.NodeJS.LTS`.
+     Mac: Homebrew (install it first if missing), then `brew install git gh python@3.12 node`.
+   - GitHub Copilot CLI: `npm install -g @github/copilot`.
+   - After installs, refresh PATH or tell me to reopen the terminal and paste this prompt again.
+3. Logins (interactive: tell me to type each one in this chat with a `!` prefix, one at a time, and wait for me):
+   - `! gh auth login` (GitHub.com, HTTPS, login with browser). Confirm with `gh auth status`.
+   - `! copilot`, then type /login, finish in the browser, then /exit.
+   - Claude Code is already logged in.
+4. Repo access: `gh api repos/ksunil111/hosa-aed-master-prompt --jq .permissions.push` must print true. If not, list invites with `gh api user/repository_invitations` and accept ours with `gh api -X PATCH user/repository_invitations/<id>`.
+5. Run `gh auth setup-git`.
+6. Clone the repo into my home folder (`git clone https://github.com/ksunil111/hosa-aed-master-prompt`), or `git pull` if it already exists. cd into it.
+7. Install the research + ML stack: `python -m pip install -r requirements.txt` (Mac: python3). Verify with `python -c "import pandas,sklearn,statsmodels,geopandas,osmnx,pulp,folium"`.
+8. Test the research toolkit: `python scripts/research.py list`, then `python scripts/research.py pubmed "automated external defibrillator" -n 3` and `python scripts/research.py osm-aed "27.6,-82.9,28.2,-82.2" -n 3`. Both must print results.
+9. Read AGENTS.md, CLAUDE.md, TEAM-SETUP.md and research/README.md fully. Summarize the rules to me in 6 lines.
+10. Set my slot: create `.agent-control/config.json` containing {"slot": "pX", "minutes": 10}.
+11. Test both agents once (1-5 minutes each), from the repo folder:
+    Windows: `.\scripts\agent-loop.ps1 -Slot pX -Tool claude -Once` then `.\scripts\agent-loop.ps1 -Slot pX -Tool copilot -Once`
+    (if scripts are blocked: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`).
+    Mac: `chmod +x scripts/agent-loop.sh`, then `./scripts/agent-loop.sh pX claude 10 once` and `./scripts/agent-loop.sh pX copilot 10 once`.
+    Show me what each did. Confirm `[pX-claude]` and `[pX-copilot]` lines appear on issue #6 (`gh issue view 6 --comments`).
+12. One-click launcher: Windows: desktop shortcut "Agent Control" pointing to `Agent Control.bat` in the repo. Mac: desktop file `Agent Control.command` that cds into the repo and runs `python3 scripts/agent_control.py`, then chmod +x it.
+13. Launch the app (`python scripts/agent_control.py`). It opens http://127.0.0.1:8798. Confirm the slot shows pX.
+14. Comment on the setup issue: `gh issue comment 16 --body "[pX] setup done, agents tested"` (use the issue number titled "Team setup", find it with `gh issue list`).
+15. Tell me: all installed, both agent tests passed, and that I press "Start all" in the app to begin (and "Stop all" to stop).
 
-## Easier: Agent Control app
-Run `python scripts/agent_control.py` (Windows: double-click `Agent Control.bat`).
-It opens http://127.0.0.1:8798 where you pick your slot, set the interval, start/stop/run-once each agent, watch their logs, and see open issues, PRs and the status board.
+Never put my name, email, school, or any personal info in the repo. It is public.
+```
+
+## Manual way
+- Install: git, gh, Python 3, Node.js, `npm install -g @github/copilot`, Claude Code.
+- `gh auth login`, `gh auth setup-git`, log in to `claude` and `copilot`.
+- `git clone https://github.com/ksunil111/hosa-aed-master-prompt` and `python -m pip install -r requirements.txt`.
+- Run `python scripts/agent_control.py` (Windows: double-click `Agent Control.bat`), pick your slot, press Start all.
+
+## The app (http://127.0.0.1:8798)
+Start, stop, or run once each agent; set the interval; watch logs; see open issues, PRs and the status board; post new tasks for the agents (labels: research, data, ml, poster).
+Start all only starts agents on YOUR computer. Each member presses it on their own.

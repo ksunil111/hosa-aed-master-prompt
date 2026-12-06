@@ -7,9 +7,9 @@ cd "$(dirname "$0")/.."
 while true; do
   echo "=== $AGENT_ID run at $(date +%H:%M) ==="
   if [ "$TOOL" = claude ]; then
-    claude -p "$PROMPT" --permission-mode acceptEdits --allowedTools "Bash(git *)" "Bash(gh *)" Read Edit Write Glob Grep
+    claude -p "$PROMPT" --permission-mode acceptEdits --allowedTools "Bash(git *)" "Bash(gh *)" "Bash(python *)" "Bash(python3 *)" "Bash(pip *)" "Bash(mkdir *)" "Bash(ls *)" Read Edit Write Glob Grep WebSearch WebFetch
   else
-    copilot -p "$PROMPT" --allow-all-tools
+    copilot -p "$PROMPT" --allow-all-tools --allow-all-urls
   fi
   [ "$ONCE" = once ] && break
   sleep $((MIN*60))

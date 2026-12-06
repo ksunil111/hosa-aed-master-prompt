@@ -22,6 +22,7 @@ LOG_DIR = STATE_DIR / "logs"
 CONFIG = STATE_DIR / "config.json"
 REPO = "ksunil111/hosa-aed-master-prompt"
 TOOLS = ("claude", "copilot")
+EXTRA_LABELS = ("research", "data", "ml", "poster")
 WIN = os.name == "nt"
 
 LOG_DIR.mkdir(parents=True, exist_ok=True)
@@ -188,6 +189,19 @@ class Handler(BaseHTTPRequestHandler):
                 cfg["minutes"] = max(1, min(240, int(body["minutes"])))
             save_config(cfg)
             msg = cfg
+        elif self.path == "/api/task":
+            title = (body.get("title") or "").strip()
+            if not title:
+                msg = {"error": "title required"}
+            else:
+                labels = ["todo"] + [l for l in body.get("labels", []) if l in EXTRA_LABELS]
+                args = ["gh", "issue", "create", "-R", REPO, "-t", title, "-b",
+                        (body.get("body") or "").strip() or "Created from Agent Control."]
+                for l in labels:
+                    args += ["-l", l]
+                r = subprocess.run(args, capture_output=True, text=True, encoding="utf-8", errors="replace")
+                msg = {"url": r.stdout.strip()} if r.returncode == 0 else {"error": r.stderr.strip()}
+                board_cache["ts"] = 0
         elif self.path == "/api/refresh":
             board_cache["ts"] = 0
         self.send(200, json.dumps(msg))
@@ -230,6 +244,15 @@ a{color:var(--fg);text-decoration:none}a:hover{color:var(--acc)}
  <section class="card" id="copilot"></section>
  <section class="card"><h2>Open issues</h2><ul id="issues"></ul></section>
  <section class="card"><h2>Open PRs</h2><ul id="prs"></ul></section>
+ <section class="card wide"><h2>New task for the agents</h2>
+  <div class="row"><input id="ttitle" placeholder="Task title, e.g. Find 10 PubMed papers on AED night-time access" style="flex:1;width:auto">
+  <label><input type="checkbox" value="research" class="tl" style="width:auto"> research</label>
+  <label><input type="checkbox" value="data" class="tl" style="width:auto"> data</label>
+  <label><input type="checkbox" value="ml" class="tl" style="width:auto"> ml</label>
+  <label><input type="checkbox" value="poster" class="tl" style="width:auto"> poster</label>
+  <button class="go" onclick="newTask()">Post task</button></div>
+  <textarea id="tbody" placeholder="Details (optional): what done looks like, files to create, sources to use" style="width:100%;margin-top:8px;height:60px;background:#0e1511;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:6px;font:inherit"></textarea>
+  <div id="tmsg" class="dim"></div></section>
  <section class="card wide"><div class="row"><h2 style="margin:0">Status board (#6)</h2>
   <button onclick="refreshBoard(true)" style="margin-left:auto">Refresh</button></div>
   <ul id="status" style="margin-top:10px"></ul><div id="berr" class="err"></div></section>
@@ -238,6 +261,10 @@ a{color:var(--fg);text-decoration:none}a:hover{color:var(--acc)}
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const post=(u,b)=>fetch(u,{method:'POST',body:JSON.stringify(b)}).then(r=>r.json());
 let cfgLoaded=false, REPO='';
+function newTask(){const labels=[...document.querySelectorAll('.tl:checked')].map(x=>x.value);
+ tmsg.textContent='posting...';post('/api/task',{title:ttitle.value,body:tbody.value,labels}).then(r=>{
+ tmsg.innerHTML=r.url?'posted: <a target=_blank href="'+esc(r.url)+'">'+esc(r.url)+'</a>':'<span class=err>'+esc(r.error)+'</span>';
+ if(r.url){ttitle.value='';tbody.value='';document.querySelectorAll('.tl').forEach(x=>x.checked=false);refreshBoard()}})}
 function act(tool,action){post('/api/agent',{tool,action}).then(load)}
 function saveCfg(){post('/api/config',{slot:slot.value,minutes:minutes.value}).then(()=>alertless('Saved. Restart agents to apply.'))}
 function alertless(m){document.getElementById('repo').textContent=m;setTimeout(()=>repo.textContent=REPO,2500)}

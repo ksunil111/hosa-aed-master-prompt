@@ -14,9 +14,9 @@ Set-Location (Split-Path $PSScriptRoot -Parent)
 while ($true) {
   Write-Host "`n=== $($env:AGENT_ID) run at $(Get-Date -Format 'HH:mm') ==="
   if ($Tool -eq 'claude') {
-    claude -p $prompt --permission-mode acceptEdits --allowedTools "Bash(git *)" "Bash(gh *)" Read Edit Write Glob Grep
+    claude -p $prompt --permission-mode acceptEdits --allowedTools "Bash(git *)" "Bash(gh *)" "Bash(python *)" "Bash(python3 *)" "Bash(pip *)" "Bash(mkdir *)" "Bash(ls *)" Read Edit Write Glob Grep WebSearch WebFetch
   } else {
-    copilot -p $prompt --allow-all-tools
+    copilot -p $prompt --allow-all-tools --allow-all-urls
   }
   if ($Once) { break }
   Write-Host "Sleeping $Minutes min. Ctrl+C to stop."

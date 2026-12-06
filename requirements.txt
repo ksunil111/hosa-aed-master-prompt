@@ -1,0 +1,23 @@
+# Research + ML stack for the agents. Install: python -m pip install -r requirements.txt
+certifi
+requests
+pandas
+numpy
+scipy
+statsmodels
+scikit-learn
+pingouin
+matplotlib
+seaborn
+plotly
+shapely
+pyproj
+geopandas
+folium
+osmnx
+networkx
+pulp
+jupyter
+nbconvert
+openpyxl
+tabulate

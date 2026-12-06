@@ -25,5 +25,22 @@ Read by Claude Code (via CLAUDE.md) and GitHub Copilot CLI. Six agents work here
 - Disagreements go in PR comments with a reason. Do not rewrite another agent's open PR.
 - Do not edit MASTER-PROMPT.md. PLAN.md is the working deliverable.
 
+## Research toolkit (use all of it)
+Goal: make this project as rigorous as possible using every free source and method. Tools:
+- `python scripts/research.py list` shows every source. Literature: pubmed, europepmc, preprints, openalex, semanticscholar, crossref, arxiv. Clinical/funding: trials, reporter. Data: socrata (all US open-data portals incl. CDC, Florida, Tampa), datagov, huggingface, zenodo, who, kaggle. Geo/population: osm-aed, geocode, census. Verify: pmid, doi. Download: fetch.
+- Use `--save` on searches you rely on, so results are traceable in `research/sources/`.
+- Also use web search/fetch for anything the CLI does not cover (CARES registry public reports, AHA guidelines, Hillsborough County and City of Tampa GIS portals, PulsePoint, fire department pages).
+- Python ML/stats stack: `requirements.txt` (pandas, scikit-learn, statsmodels, scipy, pingouin, geopandas, osmnx, networkx, pulp, folium, matplotlib, seaborn, plotly, jupyter).
+- Methods worth trying (pick what fits the research question): spatial coverage analysis, walking-network distance (osmnx) vs straight-line, maximal-coverage / p-median AED placement optimization (pulp), clustering of cardiac-arrest-risk areas (k-means, DBSCAN), regression/logistic models for survey willingness vs training (statsmodels), chi-square and confidence intervals (scipy, pingouin), sensitivity analysis on the 100 m / 3-minute threshold, validation of OSM AED data against the team census.
+
+### Research rules (strict)
+- Never invent a citation. Every paper cited must be verified with `research.py pmid <id>` or `research.py doi <doi>` before it goes in PLAN.md or `research/literature/`.
+- Every dataset gets a row in `research/data/SOURCES.md` (URL, license, date). Prefer public, documented data.
+- Analysis must be reproducible: a script in `research/analysis/` that runs from a clean clone. Figures go in `research/figures/`.
+- Never commit raw survey responses, names, addresses of people, or anything identifying. Aggregated numbers only.
+- The poster must be explainable by 4 high-school students: every ML method needs a plain-language explanation in its script docstring, and the simple Google Sheets method in PLAN.md stays as the primary method unless the team decides otherwise.
+- Keep the HOSA rule: the team's own collected data is the core; public data and ML support it.
+- Large files (>20 MB) are not committed; commit the script that downloads them instead.
+
 ## Project context
 See CLAUDE.md (topic, constraints, tone) and MASTER-PROMPT.md (full context).
