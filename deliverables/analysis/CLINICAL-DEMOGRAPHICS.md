@@ -73,7 +73,7 @@ These are projected uses, not expected clinical performance.
 - A measured signal must correlate with a known obstruction or perfusion condition beyond static hand proximity.
 - The historical onboard-coil hand-proximity test is most likely capacitive coupling, and it is not evidence of blood or clot sensing. Its onboard-coil response is not comparable to external-coil data, and the modeled inductive Rp effect is below the onboard-coil Rp noise unless external-coil measurements show otherwise.
 - The measured signal must exceed the external-coil sensor noise floor, and distilled-water and motion-only controls must rule out non-flow and electromagnetic confounders.
-- Sensitivity and specificity must be estimated with external validation.
+- Sensitivity and specificity must be estimated on independent runs or subjects, not on individual beats from the same run, using a threshold fixed in advance and reported with 95% confidence intervals.
 - False negatives must be sufficiently rare for the intended workflow, because PE can be rapidly fatal.
 - The device must add information beyond the current clinical pathway (Wells score, D-dimer, and imaging), not merely correlate with flow in a saline phantom.
 - Safety, regulatory, and clinical trial requirements must be satisfied.
@@ -82,7 +82,7 @@ These are projected uses, not expected clinical performance.
 
 ### REAL-WORLD BASELINE
 
-Three verified papers show that impedance/perfusion approaches have been explored for PE-related monitoring:
+Three verified sources show that impedance/perfusion approaches have been explored for PE-related monitoring:
 
 - A 2022 simulation study used multiband focused bioimpedance and electrical-impedance-tomography reconstruction across simulated massive-to-segmental blockage. This is a simulation, not human PE validation. [PMID:34986471](https://pubmed.ncbi.nlm.nih.gov/34986471/)
 - A 2025 porcine acute-PE experiment tested dynamic electrical-impedance-tomography monitoring. Animal evidence does not establish human clinical benefit. [PMID:39780173](https://pubmed.ncbi.nlm.nih.gov/39780173/)

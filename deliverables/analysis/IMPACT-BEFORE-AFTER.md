@@ -57,7 +57,7 @@ Current measured evidence is limited to the historical onboard-coil hand-proximi
 - It used the onboard coil and is not comparable to the external-coil configuration.
 - It showed a signal response to hand proximity, but the response is most likely capacitive coupling rather than an inductive blood-flow signal.
 - It did not test blood, tissue, clot, flow, or PE, and the measured signal must exceed the sensor noise floor with distilled-water and motion-only controls before it can support blood or clot sensing.
-- It cannot establish sensitivity, specificity, positive predictive value, or clinical timing.
+- It cannot establish sensitivity, specificity, positive predictive value, or clinical timing. Positive predictive value depends on disease prevalence in a real population, so bench open/clot ratios cannot estimate it.
 
 The external-coil test plan should report open/blocked flow, shield on/off, 3/5/7 cm, beat-synced averaging, drift, uncertainty, and replicate count as measured values. PROJECT.md describes the phantom plan; team bench CSVs are still needed.
 
