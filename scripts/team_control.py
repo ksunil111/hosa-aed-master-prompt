@@ -1,0 +1,34 @@
+"""Prints the team control settings from origin/main as JSON for the agent loops.
+
+Usage: python scripts/team_control.py <slot> <tool>
+Output: {"run": true|false, "reason": "...", "minutes": N, "prompt": "..."}
+Reads control.json from origin/main (after git fetch) so it works even while an
+agent has a feature branch checked out. Falls back to safe defaults on any error.
+"""
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+slot, tool = sys.argv[1], sys.argv[2]
+agent = f"{slot}-{tool}"
+cfg = {}
+try:
+    subprocess.run(["git", "fetch", "-q", "origin", "main"], cwd=ROOT, timeout=60, capture_output=True)
+    out = subprocess.run(["git", "show", "origin/main:control.json"], cwd=ROOT, capture_output=True,
+                         text=True, encoding="utf-8", timeout=30)
+    if out.returncode == 0:
+        cfg = json.loads(out.stdout)
+except Exception:
+    pass
+
+paused = bool(cfg.get("paused")) or slot in (cfg.get("paused_slots") or [])
+minutes = cfg.get("minutes") if isinstance(cfg.get("minutes"), int) and cfg.get("minutes") > 0 else None
+prompt = f"Your AGENT_ID is {agent}. Read AGENTS.md and do exactly one run as it describes, then stop."
+directive = (cfg.get("directive") or "").strip()
+if directive:
+    prompt += (f"\n\nLEAD DIRECTIVE (from the team lead, updated {cfg.get('directive_updated') or 'recently'}). "
+               f"It overrides your normal priorities until it is removed. Follow it this run, coordinating via issue #6 "
+               f"so the six agents split the work instead of duplicating it:\n{directive}")
+print(json.dumps({"run": not paused, "reason": "paused by team lead" if paused else "", "minutes": minutes, "prompt": prompt}))

@@ -4,8 +4,11 @@ Run from anywhere:  python scripts/agent_control.py
 Opens http://127.0.0.1:8798 in your browser. Python 3 standard library only.
 Needs: gh (signed in), claude and/or copilot CLIs on PATH.
 """
+import base64
+import datetime as dt
 import json
 import os
+import re
 import signal
 import subprocess
 import sys
@@ -22,7 +25,9 @@ LOG_DIR = STATE_DIR / "logs"
 CONFIG = STATE_DIR / "config.json"
 REPO = "ksunil111/magperf"
 TOOLS = ("claude", "copilot")
-EXTRA_LABELS = ("research", "data", "ml", "poster", "bench", "competition")
+EXTRA_LABELS = ("research", "data", "ml", "poster", "bench", "competition", "priority")
+LEAD_DIR = STATE_DIR / "lead-repo"   # separate clone: dashboard commits never touch the agents' working tree
+AGENT_IDS = [f"{p}-{t}" for p in ("p1", "p2", "p3") for t in ("claude", "copilot")]
 WIN = os.name == "nt"
 
 LOG_DIR.mkdir(parents=True, exist_ok=True)
@@ -126,13 +131,101 @@ def board():
                                "--json", "number,title,labels,assignees,updatedAt"]),
             "prs": gh_json(["pr", "list", "--state", "open", "-L", "20",
                             "--json", "number,title,headRefName,labels,updatedAt"]),
-            "status": (gh_json(["issue", "view", "6", "--json", "comments"]) or {}).get("comments", [])[-12:],
+            "status": (gh_json(["issue", "view", "6", "--json", "comments"]) or {}).get("comments", [])[-60:],
             "error": None,
         }
     except Exception as e:  # show the error in the UI instead of crashing
         data = {"issues": [], "prs": [], "status": [], "error": str(e)}
     board_cache.update(ts=time.time(), data=data)
     return data
+
+
+git_lock = threading.Lock()
+
+
+def git(*args, cwd=None, check=True):
+    r = subprocess.run(["git", *args], cwd=cwd or LEAD_DIR, capture_output=True, text=True,
+                       encoding="utf-8", errors="replace", timeout=120)
+    if check and r.returncode != 0:
+        raise RuntimeError(f"git {' '.join(args[:2])}: {r.stderr.strip() or r.stdout.strip()}")
+    return r.stdout
+
+
+def lead_sync():
+    if not (LEAD_DIR / ".git").exists():
+        git("clone", "-q", f"https://github.com/{REPO}.git", str(LEAD_DIR), cwd=STATE_DIR)
+    git("checkout", "-q", "main")
+    git("pull", "-q", "--rebase", "origin", "main")
+
+
+def lead_commit(paths, message):
+    """Commit files in the lead clone and push, retrying once if main moved."""
+    git("add", "--", *paths)
+    if not git("status", "--porcelain").strip():
+        return "nothing changed"
+    git("commit", "-q", "-m", message)
+    for attempt in range(3):
+        r = subprocess.run(["git", "push", "-q", "origin", "main"], cwd=LEAD_DIR, capture_output=True, text=True)
+        if r.returncode == 0:
+            return "pushed"
+        git("pull", "-q", "--rebase", "origin", "main")
+    raise RuntimeError("push failed: " + r.stderr.strip())
+
+
+def read_control():
+    with git_lock:
+        lead_sync()
+        return json.loads((LEAD_DIR / "control.json").read_text(encoding="utf-8"))
+
+
+def write_control(changes):
+    with git_lock:
+        lead_sync()
+        f = LEAD_DIR / "control.json"
+        cfg = json.loads(f.read_text(encoding="utf-8"))
+        what = []
+        if "paused" in changes:
+            cfg["paused"] = bool(changes["paused"]); what.append("pause" if cfg["paused"] else "resume")
+        if "paused_slots" in changes:
+            cfg["paused_slots"] = [x for x in changes["paused_slots"] if x in ("p1", "p2", "p3")]; what.append("slots")
+        if str(changes.get("minutes", "")).isdigit():
+            cfg["minutes"] = max(1, min(240, int(changes["minutes"]))); what.append(f"every {cfg['minutes']} min")
+        if "directive" in changes:
+            cfg["directive"] = (changes["directive"] or "").strip()
+            cfg["directive_updated"] = dt.datetime.now().strftime("%Y-%m-%d %H:%M") if cfg["directive"] else ""
+            what.append("directive " + ("set" if cfg["directive"] else "cleared"))
+        f.write_text(json.dumps(cfg, indent=2) + "\n", encoding="utf-8")
+        lead_commit(["control.json"], "Lead control: " + ", ".join(what))
+        return cfg
+
+
+def slug(text):
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:50] or "note"
+
+
+def add_input(title, text=None, filename=None, b64=None):
+    with git_lock:
+        lead_sync()
+        d = LEAD_DIR / "inputs"
+        d.mkdir(exist_ok=True)
+        day = dt.date.today().isoformat()
+        if b64 is not None:
+            raw = base64.b64decode(b64)
+            if len(raw) > 25 * 1024 * 1024:
+                raise RuntimeError("file over 25 MB: too big for the repo")
+            stem, ext = os.path.splitext(filename or "upload")
+            name = f"{day}-{slug(title or stem)}{ext.lower()}"
+            (d / name).write_bytes(raw)
+        else:
+            name = f"{day}-{slug(title)}.md"
+            body = (f"# {title.strip()}\n\nAdded {dt.datetime.now():%Y-%m-%d %H:%M} "
+                    f"from the Agent Control dashboard.\n\n{text.strip()}\n")
+            n = 2
+            while (d / name).exists():
+                name = f"{day}-{slug(title)}-{n}.md"; n += 1
+            (d / name).write_text(body, encoding="utf-8")
+        lead_commit([f"inputs/{name}"], f"Add input: {name}")
+        return name
 
 
 def state():
@@ -168,6 +261,11 @@ class Handler(BaseHTTPRequestHandler):
             self.send(200, json.dumps(state()))
         elif self.path == "/api/board":
             self.send(200, json.dumps(board()))
+        elif self.path == "/api/control":
+            try:
+                self.send(200, json.dumps(read_control()))
+            except Exception as e:
+                self.send(200, json.dumps({"error": str(e)}))
         else:
             self.send(404, "{}")
 
@@ -204,6 +302,21 @@ class Handler(BaseHTTPRequestHandler):
                 board_cache["ts"] = 0
         elif self.path == "/api/refresh":
             board_cache["ts"] = 0
+        elif self.path == "/api/team":
+            try:
+                msg = write_control(body)
+            except Exception as e:
+                msg = {"error": str(e)}
+        elif self.path == "/api/input":
+            try:
+                if body.get("b64") is not None:
+                    msg = {"saved": add_input(body.get("title", ""), filename=body.get("filename"), b64=body["b64"])}
+                elif (body.get("title") or "").strip() and (body.get("text") or "").strip():
+                    msg = {"saved": add_input(body["title"], text=body["text"])}
+                else:
+                    msg = {"error": "title and text required"}
+            except Exception as e:
+                msg = {"error": str(e)}
         self.send(200, json.dumps(msg))
 
 
@@ -227,6 +340,9 @@ a{color:var(--fg);text-decoration:none}a:hover{color:var(--acc)}
 .lbl{font-size:11px;padding:1px 6px;border-radius:10px;border:1px solid var(--line);color:var(--dim);margin-left:4px}
 .lbl.todo{color:var(--acc)}.lbl.in-progress{color:var(--warn)}.lbl.needs-review{color:#6cb6ff}
 .dim{color:var(--dim)}.err{color:var(--bad)}
+.lead{border-color:#2f5a40}.ta{width:100%;margin:8px 0;height:70px;background:#0e1511;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:6px;font:inherit}
+.chip{padding:4px 10px;border:1px solid var(--line);border-radius:12px;font-size:12px}.chip.live{border-color:var(--acc);color:var(--acc)}.chip.idle{color:var(--warn)}
+.lbl.priority{color:var(--bad);border-color:var(--bad)}
 @media(max-width:800px){main{grid-template-columns:1fr}}
 </style></head><body>
 <header>
@@ -240,11 +356,37 @@ a{color:var(--fg);text-decoration:none}a:hover{color:var(--acc)}
   <button class="stop" onclick="act('all','stop')">Stop all</button></div>
 </header>
 <main>
+ <section class="card wide lead"><div class="row"><h2 style="margin:0">Lead console · controls all 6 agents on every PC</h2>
+  <span id="teamstate" class="dim" style="margin-left:auto"></span></div>
+  <div class="row" style="margin-top:10px">
+   <button class="stop" onclick="team({paused:true})">Pause whole team</button>
+   <button class="go" onclick="team({paused:false})">Resume whole team</button>
+   <span class="dim">Pause only:</span>
+   <label><input type="checkbox" class="ps" value="p1" style="width:auto"> p1</label>
+   <label><input type="checkbox" class="ps" value="p2" style="width:auto"> p2</label>
+   <label><input type="checkbox" class="ps" value="p3" style="width:auto"> p3</label>
+   <button onclick="team({paused_slots:[...document.querySelectorAll('.ps:checked')].map(x=>x.value)})">Apply</button>
+   <span class="dim">Team runs every</span><input id="tmin" type="number" min="1" max="240"><span class="dim">min</span>
+   <button onclick="team({minutes:tmin.value})">Set</button>
+  </div>
+  <div id="agents6" class="row" style="margin-top:10px"></div>
+  <h2 style="margin-top:14px">Directive to every agent (overrides everything until cleared)</h2>
+  <textarea id="dir" class="ta" placeholder="e.g. Stop all literature work. Everyone focus on analysing the bench CSVs in inputs/ and making poster figures for tests A-D."></textarea>
+  <div class="row"><button class="go" onclick="team({directive:dir.value})">Send directive</button>
+   <button onclick="dir.value='';team({directive:''})">Clear directive</button><span id="dirmsg" class="dim"></span></div>
+ </section>
+ <section class="card wide"><h2>Give the agents info (saved to inputs/, processed first)</h2>
+  <div class="row"><input id="ititle" placeholder="Title, e.g. Research plan from Notion / Dec 8 bench test B" style="flex:1;width:auto"></div>
+  <textarea id="itext" class="ta" style="height:140px" placeholder="Paste anything: notes, research plan, logbook, test results, judge feedback, rules. No names or personal info (repo is public)."></textarea>
+  <div class="row"><button class="go" onclick="sendInfo()">Save info</button>
+   <span class="dim">or upload files (CSV, PDF, images, docs):</span><input id="ifile" type="file" multiple style="width:auto">
+   <button onclick="sendFiles()">Upload</button><span id="imsg" class="dim"></span></div>
+ </section>
  <section class="card" id="claude"></section>
  <section class="card" id="copilot"></section>
  <section class="card"><h2>Open issues</h2><ul id="issues"></ul></section>
  <section class="card"><h2>Open PRs</h2><ul id="prs"></ul></section>
- <section class="card wide"><h2>New task for the agents</h2>
+ <section class="card wide"><h2>Ask the agents for something specific (new task)</h2>
   <div class="row"><input id="ttitle" placeholder="Task title, e.g. Find 10 papers on magnetic induction sensing of blood flow" style="flex:1;width:auto">
   <label><input type="checkbox" value="research" class="tl" style="width:auto"> research</label>
   <label><input type="checkbox" value="data" class="tl" style="width:auto"> data</label>
@@ -252,6 +394,7 @@ a{color:var(--fg);text-decoration:none}a:hover{color:var(--acc)}
   <label><input type="checkbox" value="poster" class="tl" style="width:auto"> poster</label>
   <label><input type="checkbox" value="bench" class="tl" style="width:auto"> bench</label>
   <label><input type="checkbox" value="competition" class="tl" style="width:auto"> competition</label>
+  <label style="color:var(--warn)"><input type="checkbox" value="priority" class="tl" style="width:auto" checked> PRIORITY (do next)</label>
   <button class="go" onclick="newTask()">Post task</button></div>
   <textarea id="tbody" placeholder="Details (optional): what done looks like, files to create, sources to use" style="width:100%;margin-top:8px;height:60px;background:#0e1511;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:6px;font:inherit"></textarea>
   <div id="tmsg" class="dim"></div></section>
@@ -267,6 +410,30 @@ function newTask(){const labels=[...document.querySelectorAll('.tl:checked')].ma
  tmsg.textContent='posting...';post('/api/task',{title:ttitle.value,body:tbody.value,labels}).then(r=>{
  tmsg.innerHTML=r.url?'posted: <a target=_blank href="'+esc(r.url)+'">'+esc(r.url)+'</a>':'<span class=err>'+esc(r.error)+'</span>';
  if(r.url){ttitle.value='';tbody.value='';document.querySelectorAll('.tl').forEach(x=>x.checked=false);refreshBoard()}})}
+function showTeam(c){
+ if(c.error){teamstate.innerHTML='<span class=err>'+esc(c.error)+'</span>';return}
+ const ps=c.paused_slots||[];
+ teamstate.innerHTML=(c.paused?'<span class=err>TEAM PAUSED</span>':ps.length?'<span style="color:var(--warn)">paused: '+esc(ps.join(', '))+'</span>':'<span style="color:var(--acc)">team running</span>')
+  +' · every '+esc(c.minutes)+' min'+(c.directive?' · <span style="color:var(--warn)">directive active</span>':'');
+ document.querySelectorAll('.ps').forEach(x=>x.checked=ps.includes(x.value));
+ if(document.activeElement!==tmin)tmin.value=c.minutes;
+ if(document.activeElement!==dir&&!dir.dataset.dirty)dir.value=c.directive||'';
+}
+function team(ch){dirmsg.textContent='pushing to repo...';post('/api/team',ch).then(c=>{
+ dirmsg.textContent=c.error?'':'saved. Agents pick it up on their next run.';delete dir.dataset.dirty;showTeam(c)})}
+function loadTeam(){fetch('/api/control').then(r=>r.json()).then(showTeam)}
+function sendInfo(){imsg.textContent='saving...';post('/api/input',{title:ititle.value,text:itext.value}).then(r=>{
+ imsg.innerHTML=r.saved?'saved inputs/'+esc(r.saved):'<span class=err>'+esc(r.error)+'</span>';if(r.saved){ititle.value='';itext.value=''}})}
+async function sendFiles(){const fs=[...ifile.files];if(!fs.length){imsg.textContent='pick files first';return}
+ for(const f of fs){imsg.textContent='uploading '+f.name+'...';
+  const b64=await new Promise(res=>{const rd=new FileReader();rd.onload=()=>res(rd.result.split(',')[1]);rd.readAsDataURL(f)});
+  const r=await post('/api/input',{title:ititle.value||f.name.replace(/\.[^.]+$/,''),filename:f.name,b64});
+  if(r.error){imsg.innerHTML='<span class=err>'+esc(f.name)+': '+esc(r.error)+'</span>';return}}
+ imsg.textContent='uploaded '+fs.length+' file(s) to inputs/';ifile.value='';ititle.value=''}
+function lastSeen(status){const seen={};for(const c of status){const m=/^\s*\[(p[1-3]-(?:claude|copilot))\]/.exec(c.body||'');if(m)seen[m[1]]=c.createdAt}
+ agents6.innerHTML=['p1','p2','p3'].flatMap(p=>['claude','copilot'].map(t=>p+'-'+t)).map(id=>{const t=seen[id];
+  const mins=t?((Date.now()-new Date(t))/60000|0):null;const cls=mins===null?'':mins<45?'live':'idle';
+  return `<span class="chip ${cls}">${id} ${mins===null?'never seen':mins<60?mins+'m ago':(mins/60|0)+'h ago'}</span>`}).join('')}
 function act(tool,action){post('/api/agent',{tool,action}).then(load)}
 function saveCfg(){post('/api/config',{slot:slot.value,minutes:minutes.value}).then(()=>alertless('Saved. Restart agents to apply.'))}
 function alertless(m){document.getElementById('repo').textContent=m;setTimeout(()=>repo.textContent=REPO,2500)}
@@ -291,10 +458,13 @@ function refreshBoard(force){(force?post('/api/refresh',{}):Promise.resolve()).t
  const gh='https://github.com/'+REPO;
  issues.innerHTML=b.issues.map(i=>`<li><a target=_blank href="${gh}/issues/${i.number}">#${i.number} ${esc(i.title)}</a>${labels(i.labels)}</li>`).join('')||'<li class=dim>none</li>';
  prs.innerHTML=b.prs.map(p=>`<li><a target=_blank href="${gh}/pull/${p.number}">#${p.number} ${esc(p.title)}</a> <span class=dim>${esc(p.headRefName)}</span>${labels(p.labels)}</li>`).join('')||'<li class=dim>none</li>';
- status.innerHTML=b.status.slice().reverse().map(c=>`<li><span class=dim>${esc(c.createdAt?.slice(5,16).replace('T',' '))}</span> ${esc(c.body).slice(0,300)}</li>`).join('')||'<li class=dim>none</li>';
+ status.innerHTML=b.status.slice(-15).reverse().map(c=>`<li><span class=dim>${esc(c.createdAt?.slice(5,16).replace('T',' '))}</span> ${esc(c.body).slice(0,300)}</li>`).join('')||'<li class=dim>none</li>';
  berr.textContent=b.error?'gh error: '+b.error:'';
+ lastSeen(b.status);
 })}
+dir.addEventListener('input',()=>dir.dataset.dirty=1);
 load();setInterval(load,3000);setTimeout(()=>refreshBoard(),300);setInterval(()=>refreshBoard(),30000);
+loadTeam();setInterval(loadTeam,60000);
 </script></body></html>"""
 
 

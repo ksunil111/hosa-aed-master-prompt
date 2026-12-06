@@ -10,15 +10,21 @@ Read by Claude Code (via CLAUDE.md) and GitHub Copilot CLI. Six agents work here
 ## Each run (do these in order)
 1. `git checkout main && git pull`.
 2. Read `gh issue view 6 --comments` (status board). Post one line: `[AGENT_ID] <what you will do now>`.
-3. Pick ONE action, in this priority:
+3. If your prompt contains a LEAD DIRECTIVE, it comes first: do your share of it this run (check #6 so agents split it).
+4. Otherwise pick ONE action, in this priority:
+   0. An open issue labeled `priority` (from the team lead): claim it like any todo issue and do it. Never skip a priority issue for other work.
    a. Review an open PR you did not write (`gh pr list`). Comment with concrete fixes, or `LGTM` if it is correct.
    b. Fix your own PR if it has review comments.
    c. Merge your own PR if another agent commented `LGTM` and checks pass: `gh pr merge <n> --squash --delete-branch`. Then close the linked issue and label it `done`.
-   d. Claim a `todo` issue: `gh issue edit <n> --add-label in-progress --remove-label todo`, comment `[AGENT_ID] claimed`. Never take an issue already `in-progress`.
-   e. If `inputs/` has files not listed in `inputs/PROCESSED.md`, process them (see "Inputs" below). This beats claiming issues.
+   d. If `inputs/` has files not listed in `inputs/PROCESSED.md`, process them (see "Inputs" below).
+   e. Claim a `todo` issue: `gh issue edit <n> --add-label in-progress --remove-label todo`, comment `[AGENT_ID] claimed`. Never take an issue already `in-progress`.
    f. If there are no `todo` issues, read PROJECT.md (especially "Open questions") and open 1-3 new small issues for the next real work, labeled `todo`.
-4. Work on branch `<AGENT_ID>/<issue#>-<short-topic>`. Commit small. Push. Open a PR with `Closes #<issue#>` and label it `needs-review`.
-5. Stop. The next run continues.
+5. Work on branch `<AGENT_ID>/<issue#>-<short-topic>`. Commit small. Push. Open a PR with `Closes #<issue#>` and label it `needs-review`.
+6. Stop. The next run continues.
+
+## Team lead control
+- `control.json` (team-wide pause, interval, directive) is edited only from the Agent Control dashboard. Agents never edit it.
+- `priority` issues and LEAD DIRECTIVEs come from the team lead and outrank everything else.
 
 ## Limits
 - Max 3 review rounds per PR. After round 3, the PR author decides and merges.
