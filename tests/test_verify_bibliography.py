@@ -30,3 +30,31 @@ def test_rejected_ids_are_not_counted_as_citations():
 def test_dois_are_case_insensitive():
     _, dois = vb.extract_ids("doi:10.1093/EURHEARTJ/ehz405 and 10.1093/eurheartj/ehz405")
     assert dois == {"10.1093/eurheartj/ehz405"}
+
+
+def _fake_get(exc):
+    def get(*args, **kwargs):
+        raise exc
+    return get
+
+
+def test_registry_404_is_not_found_but_network_error_is_not_checked(monkeypatch):
+    import urllib.error
+    import research
+    monkeypatch.setattr(research, "get", _fake_get(urllib.error.HTTPError("u", 404, "Not Found", {}, None)))
+    assert vb.lookup("DOI:10.1/does-not-exist")["status"] == "not_found"
+    monkeypatch.setattr(research, "get", _fake_get(urllib.error.URLError("timed out")))
+    r = vb.lookup("DOI:10.1088/0957-0233/12/8/319")
+    assert r["status"] == "error" and not r["found"]
+    monkeypatch.setattr(research, "get", _fake_get(urllib.error.HTTPError("u", 503, "Busy", {}, None)))
+    assert vb.lookup("DOI:10.1088/0957-0233/12/8/319")["status"] == "error"
+
+
+def test_render_separates_not_found_from_errors():
+    cited = {"DOI:10.1/a": ["x.md"], "DOI:10.1/b": ["x.md"], "DOI:10.1/c": ["x.md"]}
+    res = {"DOI:10.1/a": {"status": "found", "found": True, "title": "A", "year": "2001"},
+           "DOI:10.1/b": vb._blank("not_found", "NOT FOUND (HTTP 404)"),
+           "DOI:10.1/c": vb._blank("error", "LOOKUP ERROR")}
+    md = vb.render(cited, res)
+    assert "1 of 3 IDs found" in md and "1 not found" in md and "1 lookup errors" in md
+    assert "**NOT FOUND**" in md and "**ERROR** (rerun)" in md

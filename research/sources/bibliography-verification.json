@@ -2,6 +2,7 @@
  "DOI:10.1002/mrm.1072": {
   "authors": "Spees W, Yablonskiy D, Oswood M, Ackerman J",
   "found": true,
+  "status": "found",
   "title": "Water proton MR properties of human blood at 1.5 Tesla: Magnetic susceptibility,\n                    <i>T</i>\n                    <sub>1</sub>\n                    ,\n                    <i>T</i>\n                    <sub>2</sub>\n                    ,\n                    <i>T</i>\n                    , and non‐Lorentzian signal behavior",
   "venue": "Magnetic Resonance in Medicine",
   "year": "2001"
@@ -9,6 +10,7 @@
  "DOI:10.1002/mrm.28668": {
   "authors": "Eldeniz C, Binkley M, Fields M, Guilliams K, Ragan D, Chen Y",
   "found": true,
+  "status": "found",
   "title": "Bulk volume susceptibility difference between deoxyhemoglobin and oxyhemoglobin for HbA and HbS: A comparative study",
   "venue": "Magnetic Resonance in Medicine",
   "year": "2021"
@@ -16,6 +18,7 @@
  "DOI:10.1007/bf02446796": {
   "authors": "Visser K",
   "found": true,
+  "status": "found",
   "title": "Electric conductivity of stationary and flowing human blood at low frequencies",
   "venue": "Medical &amp; Biological Engineering &amp; Computing",
   "year": "1992"
@@ -23,6 +26,7 @@
  "DOI:10.1007/s11517-008-0359-2": {
   "authors": "Westerhof N, Lankhaar J, Westerhof B",
   "found": true,
+  "status": "found",
   "title": "The arterial Windkessel",
   "venue": "Medical &amp; Biological Engineering &amp; Computing",
   "year": "2008"
@@ -30,6 +34,7 @@
  "DOI:10.1038/s41597-022-01899-x": {
   "authors": "Johnson A, Bulgarelli L, Shen L, Gayles A, Shammout A, Horng S",
   "found": true,
+  "status": "found",
   "title": "MIMIC-IV, a freely accessible electronic health record dataset",
   "venue": "Scientific Data",
   "year": "2023"
@@ -37,6 +42,7 @@
  "DOI:10.1056/nejm199311043291901": {
   "authors": "Heijboer H, Buller H, Lensing A, Turpie A, Colly L, ten Cate J",
   "found": true,
+  "status": "found",
   "title": "A Comparison of Real-Time Compression Ultrasonography with Impedance Plethysmography for the Diagnosis of Deep-Vein Thrombosis in Symptomatic Outpatients",
   "venue": "New England Journal of Medicine",
   "year": "1993"
@@ -44,6 +50,7 @@
  "DOI:10.1073/pnas.22.4.210": {
   "authors": "Pauling L, Coryell C",
   "found": true,
+  "status": "found",
   "title": "The Magnetic Properties and Structure of Hemoglobin, Oxyhemoglobin and Carbonmonoxyhemoglobin",
   "venue": "Proceedings of the National Academy of Sciences",
   "year": "1936"
@@ -51,6 +58,7 @@
  "DOI:10.1088/0031-9155/41/11/001": {
   "authors": "Gabriel C, Gabriel S, Corthout E",
   "found": true,
+  "status": "found",
   "title": "The dielectric properties of biological tissues: I. Literature survey",
   "venue": "Physics in Medicine and Biology",
   "year": "1996"
@@ -58,6 +66,7 @@
  "DOI:10.1088/0031-9155/41/11/002": {
   "authors": "Gabriel S, Lau R, Gabriel C",
   "found": true,
+  "status": "found",
   "title": "The dielectric properties of biological tissues: II. Measurements in the frequency range 10 Hz to 20 GHz",
   "venue": "Physics in Medicine and Biology",
   "year": "1996"
@@ -65,6 +74,7 @@
  "DOI:10.1088/0031-9155/41/11/003": {
   "authors": "Gabriel S, Lau R, Gabriel C",
   "found": true,
+  "status": "found",
   "title": "The dielectric properties of biological tissues: III. Parametric models for the dielectric spectrum of tissues",
   "venue": "Physics in Medicine and Biology",
   "year": "1996"
@@ -72,6 +82,7 @@
  "DOI:10.1088/0957-0233/12/8/319": {
   "authors": "Griffiths H",
   "found": true,
+  "status": "found",
   "title": "Magnetic induction tomography",
   "venue": "Measurement Science and Technology",
   "year": "2001"
@@ -79,6 +90,7 @@
  "DOI:10.1088/0967-3334/14/3/008": {
   "authors": "Zhao T",
   "found": true,
+  "status": "found",
   "title": "Electrical impedance and haematocrit of human blood with various anticoagulants",
   "venue": "Physiological Measurement",
   "year": "1993"
@@ -86,6 +98,7 @@
  "DOI:10.1088/0967-3334/14/4/007": {
   "authors": "Netz J, Forner E, Haagemann S",
   "found": true,
+  "status": "found",
   "title": "Contactless impedance measurement by magnetic induction - a possible method for investigation of brain impedance",
   "venue": "Physiological Measurement",
   "year": "1993"
@@ -93,6 +106,7 @@
  "DOI:10.1088/1742-6596/434/1/012085": {
   "authors": "Mahdavi H, Rosell-Ferrer J",
   "found": true,
+  "status": "found",
   "title": "A magnetic induction measurement system for adult vital sign monitoring: evaluation of capacitive and inductive effects",
   "venue": "Journal of Physics: Conference Series",
   "year": "2013"
@@ -100,6 +114,7 @@
  "DOI:10.1093/eurheartj/ehz405": {
   "authors": "Konstantinides S, Meyer G, Becattini C, Bueno H, Geersing G, Harjola V",
   "found": true,
+  "status": "found",
   "title": "2019 ESC Guidelines for the diagnosis and management of acute pulmonary embolism developed in collaboration with the European Respiratory Society (ERS)",
   "venue": "European Heart Journal",
   "year": "2019"
@@ -107,6 +122,7 @@
  "DOI:10.1103/physrev.24.575": {
   "authors": "Fricke H",
   "found": true,
+  "status": "found",
   "title": "A Mathematical Treatment of the Electric Conductivity and Capacity of Disperse Systems I. The Electric Conductivity of a Suspension of Homogeneous Spheroids",
   "venue": "Physical Review",
   "year": "1924"
@@ -114,6 +130,7 @@
  "DOI:10.1109/jbhi.2015.2417760": {
   "authors": "Teichmann D, De Matteis D, Bartelt T, Walter M, Leonhardt S",
   "found": true,
+  "status": "found",
   "title": "A Bendable and Wearable Cardiorespiratory Monitoring Device Fusing Two Noncontact Sensor Principles",
   "venue": "IEEE Journal of Biomedical and Health Informatics",
   "year": "2015"
@@ -121,6 +138,7 @@
  "DOI:10.1109/tbme.2004.827263": {
   "authors": "Hoetink A, Faes T, Visser K, Heethaar R",
   "found": true,
+  "status": "found",
   "title": "On the Flow Dependency of the Electrical Conductivity of Blood",
   "venue": "IEEE Transactions on Biomedical Engineering",
   "year": "2004"
@@ -128,6 +146,7 @@
  "DOI:10.1118/1.597854": {
   "authors": "Schenck J",
   "found": true,
+  "status": "found",
   "title": "The role of magnetic susceptibility in magnetic resonance imaging: MRI magnetic compatibility of the first and second kinds",
   "venue": "Medical Physics",
   "year": "1996"
@@ -135,6 +154,7 @@
  "DOI:10.14311/1021": {
   "authors": "Steffen M, Leonhardt S",
   "found": true,
+  "status": "found",
   "title": "Non-Contact Monitoring of Heart and Lung Activity by Magnetic Induction Measurement",
   "venue": "Acta Polytechnica",
   "year": "2008"
@@ -142,6 +162,7 @@
  "DOI:10.34133/csbj.0082": {
   "authors": "Marozas V, Didaskalou S, Eitminavičius R, Portokallidis N, Jurkonis R, Daukantas S",
   "found": true,
+  "status": "found",
   "title": "ThrombUS+ Project: Toward Wearable Continuous Point-of-Care Monitoring for Deep Vein Thrombosis of the Lower Limb",
   "venue": "Computational and Structural Biotechnology Journal",
   "year": "2026"
@@ -149,6 +170,7 @@
  "DOI:10.5281/zenodo.20408128": {
   "authors": "Chiara Falagario, Mattos L, DE MOMI E",
   "found": true,
+  "status": "found",
   "title": "In-vivo tissue bioimpedance dataset",
   "venue": "Zenodo",
   "year": "2026"
@@ -156,6 +178,7 @@
  "PMID:1297019": {
   "authors": "Visser KR",
   "found": true,
+  "status": "found",
   "title": "Electric conductivity of stationary and flowing human blood at low frequencies.",
   "venue": "Med Biol Eng Comput",
   "year": "1992"
@@ -163,6 +186,7 @@
  "PMID:15248541": {
   "authors": "Hoetink AE, Faes TJ, Visser KR, Heethaar RM",
   "found": true,
+  "status": "found",
   "title": "On the flow dependency of the electrical conductivity of blood.",
   "venue": "IEEE Trans Biomed Eng",
   "year": "2004"
@@ -170,6 +194,7 @@
  "PMID:25826812": {
   "authors": "Teichmann D, De Matteis D, Bartelt T, Walter M, Leonhardt S",
   "found": true,
+  "status": "found",
   "title": "A bendable and wearable cardiorespiratory monitoring device fusing two noncontact sensor principles.",
   "venue": "IEEE J Biomed Health Inform",
   "year": "2015"
@@ -177,6 +202,7 @@
  "PMID:28569924": {
   "authors": "van der Hulle T, van Es N, den Exter PL, van Es J, Mos ICM, Douma RA",
   "found": true,
+  "status": "found",
   "title": "Is a normal computed tomography pulmonary angiography safe to rule out acute pulmonary embolism in patients with a likely clinical probability? A patient-level meta-analysis.",
   "venue": "Thromb Haemost",
   "year": "2017"
@@ -184,6 +210,7 @@
  "PMID:30198551": {
   "authors": "van der Pol LM, Bistervels IM, van Mens TE, van der Hulle T, Beenen LFM, den Exter PL",
   "found": true,
+  "status": "found",
   "title": "Lower prevalence of subsegmental pulmonary embolism after application of the YEARS diagnostic algorithm.",
   "venue": "Br J Haematol",
   "year": "2018"
@@ -191,6 +218,7 @@
  "PMID:34986471": {
   "authors": "Nguyen Minh D, Duong Trong L, McEwan A",
   "found": true,
+  "status": "found",
   "title": "An efficient and fast multi-band focused bioimpedance solution with EIT-based reconstruction for pulmonary embolism assessment: a simulation study from massive to segmental blockage.",
   "venue": "Physiol Meas",
   "year": "2022"
@@ -198,6 +226,7 @@
  "PMID:38322858": {
   "authors": "Ding C, Zhu Y, Zhang S, Zhao Z, Gao Y, Li Z",
   "found": true,
+  "status": "found",
   "title": "Bedside electrical impedance tomography to assist the management of pulmonary embolism: A case report.",
   "venue": "Heliyon",
   "year": "2024"
@@ -205,6 +234,7 @@
  "PMID:39065936": {
   "authors": "Cui Z, Liu X, Qu H, Wang H",
   "found": true,
+  "status": "found",
   "title": "Technical Principles and Clinical Applications of Electrical Impedance Tomography in Pulmonary Monitoring.",
   "venue": "Sensors (Basel)",
   "year": "2024"
@@ -212,6 +242,7 @@
  "PMID:39352240": {
   "authors": "Chen R, Du Y, Zhu X, Zhang Y, Wang H, Sun H",
   "found": true,
+  "status": "found",
   "title": "Simulation study of abdominal hemorrhage based on magnetic induction tomography.",
   "venue": "Rev Sci Instrum",
   "year": "2024"
@@ -219,6 +250,7 @@
  "PMID:39759425": {
   "authors": "Zhen K, Tao Y, Xia L, Wang S, Gao Q, Wang D",
   "found": true,
+  "status": "found",
   "title": "Epidemiology of pulmonary embolism in China, 2021: a nationwide hospital-based study.",
   "venue": "Lancet Reg Health West Pac",
   "year": "2025"
@@ -226,6 +258,7 @@
  "PMID:39780173": {
   "authors": "Li J, Zhu M, Guo Y, Li W, He Q, Wang Y",
   "found": true,
+  "status": "found",
   "title": "Dynamic EIT technology for real-time non-invasive monitoring of acute pulmonary embolism: a porcine model experiment.",
   "venue": "Respir Res",
   "year": "2025"
@@ -233,6 +266,7 @@
  "PMID:41438080": {
   "authors": "Shen H, Ghodsi SM, Fixman B, Ghodsi B, Azarraga K, Prasad N",
   "found": true,
+  "status": "found",
   "title": "Machine learning enhanced noninvasive transcranial stroke detection using a portable eddy current damping sensor.",
   "venue": "iScience",
   "year": "2025"
@@ -240,6 +274,7 @@
  "PMID:41684371": {
   "authors": "Deng M, Li N, Wang J, Zhao S, Yu M",
   "found": true,
+  "status": "found",
   "title": "Bedside detection and monitoring of pulmonary embolism using electrical impedance tomography.",
   "venue": "Front Physiol",
   "year": "2025"
@@ -247,6 +282,7 @@
  "PMID:42802155": {
   "authors": "Bikdeli B, Rashedi S, Pfeferman M, Amalan C, Leyva H, Krishnathasan D",
   "found": true,
+  "status": "found",
   "title": "Global burden of venous thromboembolism: incidence and outcome estimates of deep-vein thrombosis and pulmonary embolism.",
   "venue": "Nat Rev Cardiol",
   "year": "2026"
@@ -254,6 +290,7 @@
  "PMID:42828401": {
   "authors": "Marozas V, Didaskalou S, Eitminavičius R, Portokallidis N, Jurkonis R, Daukantas S",
   "found": true,
+  "status": "found",
   "title": "ThrombUS+ Project: Toward Wearable Continuous Point-of-Care Monitoring for Deep Vein Thrombosis of the Lower Limb.",
   "venue": "Comput Struct Biotechnol J",
   "year": "2026"
@@ -261,6 +298,7 @@
  "PMID:8401269": {
   "authors": "Zhao TX",
   "found": true,
+  "status": "found",
   "title": "Electrical impedance and haematocrit of human blood with various anticoagulants.",
   "venue": "Physiol Meas",
   "year": "1993"
@@ -268,6 +306,7 @@
  "PMID:8413431": {
   "authors": "Heijboer H, Büller HR, Lensing AW, Turpie AG, Colly LP, ten Cate JW",
   "found": true,
+  "status": "found",
   "title": "A comparison of real-time compression ultrasonography with impedance plethysmography for the diagnosis of deep-vein thrombosis in symptomatic outpatients.",
   "venue": "N Engl J Med",
   "year": "1993"
@@ -275,6 +314,7 @@
  "PMID:8772213": {
   "authors": "Wells PS, Hirsh J, Anderson DR, Lensing AW, Foster G, Kearon C",
   "found": true,
+  "status": "found",
   "title": "Comparison of the accuracy of impedance plethysmography and compression ultrasonography in outpatients with clinically suspected deep vein thrombosis. A two centre paired-design prospective trial.",
   "venue": "Thromb Haemost",
   "year": "1995"
