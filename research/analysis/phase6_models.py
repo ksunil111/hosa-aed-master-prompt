@@ -88,9 +88,12 @@ ASSUMPTIONS = {
     # M5. Detection test: two-sided alpha 0.05, power 0.80, independent beats (white noise).
     "z_alpha": 1.959964,
     "z_beta": 0.841621,
-    # Per-beat SNR of the open-vessel pulse (pulse amplitude / per-beat noise sd).
-    # 0.0037 = best-case 25 ppm pulse (PR #25 estimate, SIMULATED, unmerged) /
-    #          6,828 ppm Rp noise (380/55,650 counts, PROJECT.md s.6, onboard coil, MEASURED).
+    # Per-beat SNR of the open-vessel Rp pulse (pulse amplitude / per-beat noise sd). Rp channel only:
+    # the eddy-current part of an LHR pulse is ~1e-4 counts (signal-estimate.md item 6), so any LHR
+    # pulse is capacitive/motion and M2 does not apply to it (see MODEL-DOCS M5 field 9).
+    # 0.0037 is ILLUSTRATIVE ONLY = best-case 25 ppm pulse (signal-estimate.md, SIMULATED) /
+    #          6,828 ppm (380/55,650 counts, PROJECT.md s.6, onboard coil). The 6,828 ppm is the
+    #          spread BETWEEN baselines (drift), not per-beat noise. True per-beat noise is UNMEASURED.
     "snr_per_beat_values": (0.0037, 0.1, 0.5, 1.0, 3.0),
     "beat_hz": 1.2,                     # bench servo beat rate used in the pipeline (#22)
 }
@@ -214,6 +217,8 @@ def m4_balloon_pulses(rc_over_rout, tau, c2_over_c1=1.0):
         (P1 - P2)/R_c = jwC2 P2 + P2/R_out
     Units: R_out = 1, C1 = 1, w = tau (so tau = w R_out C1), q = 1. Volume pulse V_i = C_i |P_i|.
     Returns (|V1|, |V2|, |V1+V2|) in units of q/w (the full stroke volume amplitude).
+    Only the beat-frequency (AC) part is modeled. With net-forward (DC) flow, a full block makes
+    balloon 1 fill without limit, so predictions near full block assume a push-pull stroke.
     """
     w = tau
     c1, c2 = 1.0, c2_over_c1
@@ -265,6 +270,8 @@ def m5_beats_needed(delta_frac, snr_per_beat, z_a=ASSUMPTIONS["z_alpha"], z_b=AS
         N = 2 (z_alpha + z_beta)^2 / (delta * s)^2
     Assumes white (independent) beat-to-beat noise. Drift (red noise) makes the real N larger;
     PR #39 measures the real off-beat noise floor (lockin_noise) to plug in here.
+    Note: RESEARCH-QUESTION.md s.6 uses a one-condition 3-sigma rule, N = (3/s)^2, so it gives a
+    different (smaller) N from the same SNR. Both are planning illustrations, not results.
     """
     return 2 * (z_a + z_b) ** 2 / (np.asarray(delta_frac) * snr_per_beat) ** 2
 
