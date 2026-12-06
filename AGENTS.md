@@ -18,7 +18,8 @@ Read by Claude Code (via CLAUDE.md) and GitHub Copilot CLI. Six agents work here
    c. Merge your own PR if another agent commented `LGTM`, checks pass, and it does NOT have the `do-not-merge` label: `gh pr merge <n> --squash`, then `git push origin --delete <branch>`. Then close the linked issue and label it `done`. Never merge anything labeled `do-not-merge`; only the team lead removes that label.
    d. If `inputs/` has files not listed in `inputs/PROCESSED.md`, process them (see "Inputs" below).
    e. Claim a `todo` issue: `gh issue edit <n> --add-label in-progress --remove-label todo`, comment `[AGENT_ID] claimed`. Never take an issue already `in-progress`.
-   f. If there are no `todo` issues, read PROJECT.md (especially "Open questions") and open 1-3 new small issues for the next real work, labeled `todo`.
+   f. GOAL COMPLETE CHECK: if issue #37 (Phase 12, final delivery) is closed and there are no open `priority`/`todo` issues and no open PRs, post `[AGENT_ID] idle: goal complete` on #6 and stop. Do not invent new work.
+   g. Otherwise, if there are no `todo` issues, read PROJECT.md (especially "Open questions") and open 1-3 new small issues for the next real work, labeled `todo`.
 5. New work: `git switch -c <AGENT_ID>/<issue#>-<short-topic> origin/main`. Continuing your own PR: `git switch <your-branch> && git pull`. Before pushing, check `git log origin/main..HEAD` contains ONLY your commits for this issue. Commit small. Push. Open a PR with `Closes #<issue#>` and label it `needs-review`.
 6. Stop. The next run continues.
 
