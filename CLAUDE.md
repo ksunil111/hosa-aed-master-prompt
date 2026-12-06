@@ -3,7 +3,7 @@
 This repo is the team workspace for **MagPerf**: a magnetic-coil pad for early warning of pulmonary embolism, entered in **HOSA** and the **STEM fair** (2026-27). Team of 3.
 
 ## Rules
-- PROJECT.md is the source of truth. Read it first. Keep it current.
+- PROJECT.md is the source of truth for facts. GOAL.md is the team goal (the HOSA research poster + research package). Read both first.
 - New raw info from the team lands in `inputs/`. Processing it is top priority (see AGENTS.md).
 - The old AED project ("The 3-Minute Map") is archived in `archive/`. Do not work on it.
 - Formal tone, but simple enough for all 3 team members to explain to judges.

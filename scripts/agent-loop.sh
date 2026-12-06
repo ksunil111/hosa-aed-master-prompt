@@ -19,7 +19,7 @@ while true; do
   fi
   echo "=== $AGENT_ID run at $(date +%H:%M) ==="
   if [ "$TOOL" = claude ]; then
-    claude -p "$PROMPT" --permission-mode acceptEdits --allowedTools "Bash(git *)" "Bash(gh *)" "Bash(python *)" "Bash(python3 *)" "Bash(pip *)" "Bash(mkdir *)" "Bash(ls *)" Read Edit Write Glob Grep WebSearch WebFetch
+    claude -p "$PROMPT" --permission-mode acceptEdits --allowedTools "Bash(git *)" "Bash(gh *)" "Bash(python *)" "Bash(python3 *)" "Bash(pip *)" "Bash(mkdir *)" "Bash(ls *)" "Bash(curl *)" "Bash(node *)" "Bash(npm *)" "Bash(npx *)" "Bash(soffice *)" "Bash(cp *)" "Bash(mv *)" Read Edit Write Glob Grep WebSearch WebFetch
   else
     copilot -p "$PROMPT" --allow-all-tools --allow-all-urls
   fi

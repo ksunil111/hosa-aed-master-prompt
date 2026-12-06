@@ -22,6 +22,27 @@ Read by Claude Code (via CLAUDE.md) and GitHub Copilot CLI. Six agents work here
 5. Work on branch `<AGENT_ID>/<issue#>-<short-topic>`. Commit small. Push. Open a PR with `Closes #<issue#>` and label it `needs-review`.
 6. Stop. The next run continues.
 
+## Team goal (GOAL.md) - read it every run
+`GOAL.md` is the team lead's master prompt: a complete, critically reviewed, scientifically defensible HOSA research poster + research package for MagPerf. ALL work serves it. Read it at the start of every run (after PROJECT.md). Its integrity rules (sections 5, 6, 7, 13) override anything else here.
+
+**Roles** (GOAL.md section 3). Each agent works its own role first:
+| Agent ID | Role |
+|---|---|
+| p1-claude | Agent 1 - Biomedical literature (also leads Phase 1 reconstruction and Phase 2 research question) |
+| p1-copilot | Agent 2 - Dataset discovery and acquisition |
+| p2-claude | Agent 3 - Statistical analysis and modeling |
+| p2-copilot | Agent 4 - Clinical relevance and demographics (global, Florida, Tampa Bay) |
+| p3-claude | Agent 5 - Scientific validation and criticism (reviews every PR touching claims, data or models) |
+| p3-copilot | Agent 6 - HOSA research poster designer (PowerPoint + PDF) |
+
+- Phase issues are labeled `priority` and `role:<n>`. Take issues for your role first. If your role has nothing open, or an issue's role owner has not posted on #6 in the last 2 hours, any agent may take it.
+- Follow the phase order in GOAL.md section 15. An issue that says "Depends on" waits until those issues are closed, unless it can do the independent part now; say so in the PR.
+- Agent 5 (validation) must comment on any PR that adds claims, datasets, numbers or models. Other agents still review as normal.
+- Challenge each other in PR comments with evidence. Disagreements that remain after 3 rounds go in `deliverables/review/OPEN-DISPUTES.md` for the team lead.
+- Missing team information (logbook dates, Notion research plan, real bench data): do not guess. Mark it UNDOCUMENTED and list it in `deliverables/NEEDS-FROM-TEAM.md`, which the team lead reads.
+- Every deliverable goes in `deliverables/` (structure in `deliverables/README.md`).
+- Poster tools: python-pptx (installed via requirements.txt) for the editable .pptx; LibreOffice `soffice --headless --convert-to pdf` for the PDF; matplotlib for 300-dpi figures. Verify a tool exists before relying on it; if missing, note it in NEEDS-FROM-TEAM.md.
+
 ## Team lead control
 - `control.json` (team-wide pause, interval, directive) is edited only from the Agent Control dashboard. Agents never edit it.
 - `priority` issues and LEAD DIRECTIVEs come from the team lead and outrank everything else.
