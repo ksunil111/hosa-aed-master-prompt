@@ -52,7 +52,7 @@ The defensible access-gap claim is narrower than "MagPerf can close an access ga
 
 ### Florida and Tampa Bay
 
-**Hillsborough population and income:** The 2023 ACS 5-year county estimate is 1,489,634 people and median household income is $75,011 (MOE +/- $1,202); the population MOE was unavailable in the retrieved response. See `deliverables/analysis/TAMPA-BAY-ACCESS-EVIDENCE.md`, `deliverables/analysis/ACS-HILLSBOROUGH-STATISTICS.md`, and `research/data/SOURCES.md`. The 1,480,484 person tract sum is a descriptive result for retained tracts, not a county PE-rate denominator.
+**Hillsborough population and income:** The 2023 ACS 5-year county estimate is 1,489,634 people and median household income is $75,011 (MOE +/- $1,202). The population estimate is controlled to the Census Bureau's official population estimates, so ACS reports no population MOE (code `-555555555`). See `deliverables/analysis/TAMPA-BAY-ACCESS-EVIDENCE.md`, `deliverables/analysis/ACS-HILLSBOROUGH-STATISTICS.md`, and `research/data/SOURCES.md`. The 1,480,484 person tract sum is a descriptive result for retained tracts, not a county PE-rate denominator.
 
 **Regional services:** Tampa General Hospital describes a regional network of hospital-based and freestanding emergency departments, on-site specialists, and air/ground transport. Its public service page does not state local CTPA or ultrasound capacity, utilization, wait times, or countywide coverage; this does not establish equitable or timely access. See `deliverables/analysis/TAMPA-BAY-ACCESS-EVIDENCE.md`.
 

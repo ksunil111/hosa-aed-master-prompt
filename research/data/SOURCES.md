@@ -7,6 +7,7 @@
 - **Query:** `B01003_001E,B01003_001M,B19013_001E,B19013_001M|tract:*&in=state:12+county:057`
 - **County variables:** `B01003_001E`, `B01003_001M`, `B19013_001E`, `B19013_001M`
 - **County query:** `B01003_001E,B01003_001M,B19013_001E,B19013_001M|county:057&in=state:12`
+- **Population MOE annotation:** `B01003_001MA` (`-555555555` indicates an MOE is not appropriate for the controlled population estimate); see the [Census API Core Concepts](https://www.census.gov/data/developers/guidance/api-user-guide.Core_Concepts.html) and [ACS annotation metadata](https://api.census.gov/data/2023/acs/acs5/variables/B01003_001MA.html)
 - **License:** U.S. Census Bureau public data
 - **Retrieved:** 2026-12-06
 - **Saved tract response:** `research/sources/census-20261206-163001.json`
