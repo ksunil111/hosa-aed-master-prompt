@@ -268,7 +268,7 @@ def main():
         import matplotlib.pyplot as plt
     except ImportError:
         return
-    fig, ax = plt.subplots(figsize=(7, 4.5), dpi=150)
+    fig, ax = plt.subplots(figsize=(7, 4.5), dpi=300)
     dd = np.linspace(0.02, 0.08, 61)
     f = 6e6
     Rs1 = 2 * math.pi * f * L1 / Q
