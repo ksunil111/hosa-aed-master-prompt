@@ -1,0 +1,23 @@
+{
+  "source": "pubmed",
+  "query": "electric conductivity stationary flowing human blood low frequencies",
+  "date": "2026-12-06",
+  "results": [
+    {
+      "title": "On the flow dependency of the electrical conductivity of blood.",
+      "year": "2004",
+      "journal": "IEEE Trans Biomed Eng",
+      "authors": "Hoetink AE, Faes TJ, Visser KR",
+      "id": "PMID:15248541",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15248541/"
+    },
+    {
+      "title": "Electric conductivity of stationary and flowing human blood at low frequencies.",
+      "year": "1992",
+      "journal": "Med Biol Eng Comput",
+      "authors": "Visser KR",
+      "id": "PMID:1297019",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/1297019/"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "source": "europepmc",
+  "query": "flow dependency electrical conductivity blood Hoetink",
+  "date": "2026-12-06",
+  "results": [
+    {
+      "title": "On the flow dependency of the electrical conductivity of blood.",
+      "year": "2004",
+      "journal": "IEEE Trans Biomed Eng",
+      "authors": "Hoetink AE, Faes TJ, Visser KR, Heethaar RM.",
+      "open_access": false,
+      "id": "PMID:15248541",
+      "url": "https://europepmc.org/article/MED/15248541"
+    }
+  ]
+}

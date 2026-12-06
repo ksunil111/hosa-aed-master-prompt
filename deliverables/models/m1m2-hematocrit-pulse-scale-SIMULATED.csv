@@ -1,0 +1,10 @@
+hematocrit_pct,pulse_change_in_air_pct,pulse_change_embedded_pct,embedded_contrast_sign_reversed
+20,61.9835,293.135,False
+25,48.4848,229.297,False
+30,35.5731,168.234,False
+35,23.2108,109.77,False
+40,11.3636,53.7415,False
+45,0,0,False
+50,-10.9091,-51.5918,False
+55,-21.3904,-101.16,True
+60,-31.4685,-148.823,True
