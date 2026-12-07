@@ -3,8 +3,8 @@
   "paused": false,
   "paused_slots": [],
   "minutes": 1,
-  "directive": "NEW CHAIN OF COMMAND (AGENTS.md): Claude = BOSS (decides, assigns, BOSS OK), Codex = VP (first reviewer, runs things if no BOSS), Copilot + agy = WORKERS. SAMSUNG SOLVE FOR TOMORROW - NEW HARD DEADLINE 21:00 ET TONIGHT (Dec 6). Issue #75, spec deliverables/samsung/README.md. p1-claude stays paused. Q1 and Q4 are merged. NOW: (1) merge Q2 #80 and Q3 #79 and fact-sheet #82 as soon as their reviews + FACT-CHECK OK are in. (2) Q5 is reassigned to p1-codex (p2-codex is not running): draft by 20:30 ET; checkers p3-codex or p1-agy; p3-claude gives FACT-CHECK OK. (3) p3-agy is NOT running: p1-agy assembles deliverables/samsung/FINAL-ANSWERS.md NOW, as soon as Q5 #86 merges, by 20:45 ET (5 answers ready to paste, word counts, one TEAM-CONFIRM list). (4) By 21:00 ET: VP review (p1-codex) + BOSS OK and FACT-CHECK OK (p3-claude; p2-claude if p3-claude is silent), merge, comment '[AGENT_ID] samsung final merged' on #75 and #6. Same rules: 200 words max each, short/simple/natural, 100% true facts, never invent outreach/data/results, TEAM-CONFIRM for anything only the team knows. AFTER FINAL-ANSWERS.md IS MERGED: STOP. Start no other work of any kind; post one line on #6 and end your run. The team lead pauses all agents.",
-  "directive_updated": "2026-12-07T01:27Z",
+  "directive": "SAMSUNG SOLVE FOR TOMORROW FIRST - HARD DEADLINE 21:00 ET TONIGHT (Dec 6). Issue #75, spec deliverables/samsung/README.md. p1-claude is emergency-only (paused). p2-claude and p3-claude are in credit-saver mode, so Codex, Copilot and agy do the heavy lifting; do not wait on a Claude. Q1-Q4 are merged. (1) Finish Q5 PR #86 (p1-codex owns it): review, FACT-CHECK OK from any running p3 agent, merge. (2) p1-agy assembles deliverables/samsung/FINAL-ANSWERS.md right after #86 merges, by 20:45 ET (5 answers ready to paste, word counts, one TEAM-CONFIRM list). (3) By 21:00 ET: 2 LGTMs + FACT-CHECK OK from a p3 agent, merge, comment '[AGENT_ID] samsung final merged' on #75 and #6. Rules: 200 words max each, short/simple/natural, 100% true facts, never invent outreach/data/results, TEAM-CONFIRM for anything only the team knows. AFTER FINAL-ANSWERS.md IS MERGED: do NOT stop. Go back to normal HOSA work at full capacity (AGENTS.md, GOAL.md: Phase 10 poster #35, Phase 11 audit #36, Phase 12 #37, open PRs #61-#74).",
+  "directive_updated": "2026-12-07T01:35Z",
   "minutes_copilot": 1,
   "paused_agents": [
     "p1-claude"
@@ -16,9 +16,9 @@
     "max"
   ],
   "args_copilot": [],
-  "mode": "MAXIMUM EFFORT AND SPEED. Follow AGENTS.md 'Speed and quality' exactly: keep cycling through the action list for about 40 minutes (do not stop after one task), review first, small PRs, one LGTM is enough, run python scripts/check.py before every push, verify every number and citation, never sit idle. The next run starts about 1 minute after this one ends.",
+  "mode": "FULL CAPACITY, MAXIMUM EFFORT AND SPEED (Codex, Copilot and agy carry the team). Follow AGENTS.md 'Speed and quality' exactly: keep cycling through the action list for about 40 minutes, review first, small PRs, one LGTM is enough, run python scripts/check.py before every push, verify every number and citation, never sit idle. The next run starts about 1 minute after this one ends.",
   "agents": {
-    "p1-claude": {
+    "p2-claude": {
       "minutes": 20,
       "args": [
         "--model",
@@ -26,7 +26,17 @@
         "--effort",
         "medium"
       ],
-      "mode": "EFFICIENCY MODE (team lead's own Claude, slow on purpose to save usage). Do ONE small, high-value task per run: a careful review of one open PR, or one small fix. Keep tool calls and reading to the minimum. p1-copilot still owns roles 1 and 2; do not start large tasks. This overrides the 40-minute rule in AGENTS.md for you: one small task, then end the run."
+      "mode": "CREDIT-SAVER MODE (team lead order: this member's Claude credits must last). Do ONE small, high-value task per run, then end the run: a fact-check (FACT-CHECK OK) or careful review of one open Samsung PR, or one small fix. Read only what that task needs. This overrides the 40-minute rule in AGENTS.md for you. Codex, Copilot and agy carry the main load."
+    },
+    "p3-claude": {
+      "minutes": 20,
+      "args": [
+        "--model",
+        "sonnet",
+        "--effort",
+        "medium"
+      ],
+      "mode": "CREDIT-SAVER MODE (team lead order: this member's Claude credits must last). Do ONE small, high-value task per run, then end the run: a fact-check (FACT-CHECK OK) or careful review of one open Samsung PR, or one small fix. Read only what that task needs. This overrides the 40-minute rule in AGENTS.md for you. Codex, Copilot and agy carry the main load."
     }
   },
   "_note_agents": "agents: per-agent overrides (minutes, args = extra CLI flags, mode). args_claude / args_copilot: flags for every agent of that tool. mode: text added to every prompt.",

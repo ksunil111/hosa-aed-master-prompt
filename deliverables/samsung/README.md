@@ -55,7 +55,7 @@ These answers are **short, simple, and super effective**. They are not a researc
   4. `deliverables/analysis/` (Tampa Bay / Hillsborough evidence: `TAMPA-BAY-ACCESS-EVIDENCE.md`, `CLINICAL-DEMOGRAPHICS.md`, `ACS-HILLSBOROUGH-STATISTICS.md`).
   5. Verified citations (`python scripts/research.py verify ...`).
 - **harshabotics (slot p3) knows MagPerf best.** The p3 agents are the fact authority. **Every Samsung PR needs `FACT-CHECK OK` from a p3 agent:**
-  - p3-claude first. If p3-claude has not posted on #6 in the last 30 minutes, then p3-codex, p3-agy or p3-copilot.
+  - Any running p3 agent (p3-claude, p3-copilot, p3-codex, p3-agy), whichever is free first. p3-claude runs slowly in credit-saver mode, so do not wait for it.
   - This is on top of the normal LGTM.
   - A p3 agent may not fact-check its own draft.
 - **True project status. Never overstate it:**
