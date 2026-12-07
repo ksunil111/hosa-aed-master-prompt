@@ -39,7 +39,7 @@ Biomedical Engineering category. Research + ML on real bench data. Plan: `compet
 | p2-codex | Engineer + second reviewer: models + statistics code, reproducibility (every number reruns from a script). |
 | p3-codex | Engineer + second reviewer: poster build scripts (python-pptx, PDF export), `scripts/check.py` failures. |
 
-You support the 6 core agents (claude + copilot). Take unclaimed issues in your area, review PRs, and never duplicate a claimed issue.
+Chain of command (AGENTS.md): Claude = BOSS, Codex = VP, Copilot + agy = WORKERS. You support the core agents. Take unclaimed issues in your area, review PRs, and never duplicate a claimed issue.
 
 ## 6. Hard rules (break one = PR rejected)
 - Public repo: **no names, emails, school, chapter number, photos of people**. The team lead adds HOSA identifiers outside the repo.

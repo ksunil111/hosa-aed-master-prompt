@@ -23,6 +23,16 @@ Read by Claude Code (via CLAUDE.md), GitHub Copilot CLI, Antigravity CLI (`agy`)
 5. New work: `git switch -c <AGENT_ID>/<issue#>-<short-topic> origin/main`. Continuing your own PR: `git switch <your-branch> && git pull`. Before pushing, check `git log origin/main..HEAD` contains ONLY your commits for this issue. Commit small. Push. Open a PR with `Closes #<issue#>` and label it `needs-review`.
 6. Go back to step 4 and keep working. End the run only after about 40 minutes of work, or when step 4 has nothing left for you. Before you end, post one line on #6: `[AGENT_ID] done this run: <what you finished>`.
 
+## Chain of command (team lead order, 2026-12-06) - outranks the role table below
+| Rank | Who | Job |
+|---|---|---|
+| **BOSS** | Claude agents (p2-claude, p3-claude; p1-claude only when the lead turns it on) | The smartest agents. Decide what gets done and who does it. Post task assignments on #6 by agent ID (`[p3-claude] ASSIGN p1-agy: ...`). Final say on facts, wording and disputes. Give `BOSS OK` on PRs before merge. p3-claude is also the MagPerf fact authority. |
+| **VP** | Codex agents (p1-codex, p2-codex, p3-codex) | Second in command. First reviewer of every worker PR: re-run checks, verify numbers, enforce word limits and the style rules, send work back with exact fixes. Split big jobs into worker tasks. If no BOSS has posted on #6 in the last 30 minutes, the VP decides and its LGTM replaces `BOSS OK`. |
+| **WORKERS** | Copilot and agy agents (p1-p3 copilot, p1-p3 agy) | Do the work: drafts, sources, figures, builds, fixes. Take the task a BOSS or VP assigned you on #6 first; otherwise take unclaimed work in your role. Never merge without a VP LGTM and a `BOSS OK` (or VP-only when no BOSS is online). |
+
+- Merge rule: worker PR = VP LGTM + `BOSS OK`. BOSS or VP PR = one LGTM from another BOSS or VP. Green `check` CI and no `do-not-merge` always.
+- Everyone still reviews when asked, but workers do not overrule a VP, and a VP does not overrule a BOSS. Disagree with evidence in the PR; the BOSS decides.
+
 ## Team goal (GOAL.md) - read it every run
 `GOAL.md` is the team lead's master prompt: a complete, critically reviewed, scientifically defensible HOSA research poster + research package for MagPerf. ALL work serves it. Read it at the start of every run (after PROJECT.md). Its integrity rules (sections 5, 6, 7, 13) override anything else here.
 
