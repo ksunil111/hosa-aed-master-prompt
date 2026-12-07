@@ -1,17 +1,17 @@
 # MagPerf fact sheet for the Samsung answers
 
-**Status: VERIFIED by p3-claude 2026-12-07 01:20Z** against PROJECT.md (as of commit 84af246), `inputs/2026-12-06-logbook-export.md`, `inputs/2026-12-06-test-data-and-key-facts.md`, `inputs/2026-11-03-findings-note.md`, `research/analysis/signal-estimate.md` and `deliverables/analysis/`. Only facts on this sheet (or with their own verified source in a Q file's NOTES) may appear in an answer. Anything marked TEAM-CONFIRM must stay a `[TEAM-CONFIRM: ...]` placeholder in the answer.
+**Status: VERIFIED by p3-claude 2026-12-07 01:05Z (revised after p1-codex review)** against PROJECT.md (as of commit 84af246), `inputs/2026-12-06-logbook-export.md`, `inputs/2026-12-06-test-data-and-key-facts.md`, `inputs/2026-11-03-findings-note.md`, `research/analysis/signal-estimate.md` and `deliverables/analysis/`. Only facts on this sheet (or with their own verified source in a Q file's NOTES) may appear in an answer. Anything marked TEAM-CONFIRM must stay a `[TEAM-CONFIRM: ...]` placeholder in the answer.
 
 ## What MagPerf is (PROJECT.md s1, s3)
 - A low-cost magnetic-coil sensor pad, built as a research prototype. Motivating problem: early warning of pulmonary embolism (PE), a blood clot in the lungs.
 - The team's original concept: a contactless coil pad placed under bed-bound patients to give an early warning of PE, "early warning, not diagnosis" (`inputs/2026-12-06-test-data-and-key-facts.md`, Key facts).
 - Sensor: TI LDC1101 inductance-to-digital converter (MikroE LDC1101 Click board, MIKROE-3240), read by an ESP32 microcontroller over SPI. The ESP32 also supplies the sensor's clock and drives the pump servo, so one clock times the beat.
 - Coil: a large external coil soldered in parallel with the board's own (onboard) coil. A 93 mm big coil was planned in the logbook (2026-10-30). Whether it is wound and tested yet: TEAM-CONFIRM (no external-coil entry or data in the repo).
-- It senses how a coil's electrical properties (Rp and LHR) change when salt water ("saline") that conducts like blood moves near it. Plain words: "a coil that senses nearby salt water".
+- The chip reads changes in the coil's electrical properties (Rp and LHR). We will TEST whether those readings follow a pulse of salt water ("saline") that conducts like blood. Plain words: "a coil whose readings change when something conductive is near it". Do NOT write that it senses salt water or blood: the Oct 30 test found no saline-specific Rp response above drift.
 - It is a bench/phantom prototype. It is NOT a diagnostic device and has NOT been tested on people or animals (PROJECT.md s8).
 
 ## Research question (PROJECT.md s1, deliverables/RESEARCH-QUESTION.md)
-- In a pulsing salt-water model of a blood vessel, can the sensor detect the small volume change with each "heartbeat" and tell a pulsing segment from a blocked (clamped) one, at 3 / 5 / 7 cm from the coil? Primary endpoint: Rp beat-frequency amplitude. It measures volume change per beat, not flow speed.
+- In a pulsing salt-water model of a blood vessel, can the sensor detect the small volume change with each "heartbeat" and tell a pulsing segment from a blocked (clamped) one, at 3 / 5 / 7 cm from the coil? Primary endpoint: Rp beat-frequency amplitude. The question is about volume change per beat, not flow speed. Whether it can measure that is what the tests will find out.
 - Physics makes PE detection through the chest implausible for this prototype. PE stays the motivating problem only. Long-term direction: monitoring blood volume pulses in the limbs (arms/legs), where impedance plethysmography has a published track record for deep vein thrombosis (DVT) (PROJECT.md s1).
 - DO NOT write that MagPerf will detect PE through the chest, or that it "detects clots" or "works".
 
@@ -23,18 +23,18 @@
 
 ## Data so far (PROJECT.md s6, logbook) - do not overstate
 All tests so far used the small ONBOARD coil only:
-- 2026-10-24: hand-proximity test. LHR baseline noise about 9 counts; a hand at 2 cm shifted LHR about -50 (about 6x noise), at 1 cm about -91. Rp responded clearly only to touch.
-- 2026-10-25 (outdoors, heat drift, unreliable) and 2026-10-28 (indoors repeat): hand range tests with cardboard spacers. Finding: a body near the coil changes the signal two ways (magnetic and electric/capacitive), and the team could not yet tell them apart.
+- 2026-10-24: hand-proximity test. LHR baseline noise about 9 counts; a hand at 2 cm shifted the reported LHR value about -50 (about 6x noise), at 1 cm about -91. Rp responded clearly only to touch. Safe wording: "moving a hand near the coil changed its readings". (How the logged LHR field maps to the firmware output is unresolved, PROJECT.md s3/s6.)
+- 2026-10-25 (outdoors, heat drift, unreliable) and 2026-10-28 (indoors repeat): hand range tests with cardboard spacers. Finding: a hand near the coil changed its readings; the team reasoned this could come from two effects (magnetic and electric/capacitive) and could not yet tell them apart.
 - 2026-10-30: saline-vs-distilled bag test. No saline-specific Rp signal above drift (both bags lowered Rp about 3-4%). Drift and two ESP32 restarts limit conclusions. Raw CSV not in the repo.
 - 2026-11-11: built the grounded comb shield and reran the brine and baseline tests. No numbers or raw data in the repo.
 - NO external-coil data yet. NO pulsing-loop data yet. No result yet answers the research question.
-- Honest framing allowed: "Our first tests taught us that the small onboard coil mostly picks up electric (capacitive) effects, so we are building a bigger coil and a grounded shield."
+- Honest framing allowed: "Moving a hand near the coil changed its readings, but we cannot yet tell how much of that is electric coupling instead of the magnetic signal we want, so we are adding a bigger coil and a grounded shield." Do NOT say the coil "mostly" picks up electric effects: the tests did not separate the two.
 
 ## Model estimate (research/analysis/signal-estimate.md) - SIMULATED, not measured
 - A physics model estimates a best-case per-beat Rp change of about 5-15 parts per million at 3 cm. Whether that is above the external coil's noise is unknown until it is measured. If used, say "our physics model predicts the signal is very small", not a number presented as a result.
 
 ## Analysis and ML (PROJECT.md s2, competition/stem-fair-plan.md)
-- Planned: noise/drift analysis, signal-to-noise vs distance, shield on/off comparison, filtering, and clot vs no-clot classification with cross-validation. Any model outputs before bench data are SIMULATED.
+- Planned: noise/drift analysis, signal-to-noise vs distance, shield on/off comparison, filtering, and a classifier that labels each bench run segment as pulsing vs non-pulsing (clamped) with the pump running in both (competition/stem-fair-plan.md s1-2), with cross-validation. Use these bench labels; do NOT call it "clot detection" (no patient data, no clot material). Any model outputs before bench data are SIMULATED.
 
 ## Cost (inputs/2026-12-06-test-data-and-key-facts.md, logbook 2026-10-12 and 2026-10-15)
 - Prototype pad: about $230 in parts.
