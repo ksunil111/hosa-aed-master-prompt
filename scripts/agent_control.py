@@ -2,7 +2,7 @@
 
 Run from anywhere:  python scripts/agent_control.py
 Opens http://127.0.0.1:8798 in your browser. Python 3 standard library only.
-Needs: gh (signed in), plus any of the claude, copilot, gemini, agy (Antigravity) and codex CLIs on PATH.
+Needs: gh (signed in), plus any of the claude, copilot, agy (Antigravity) and codex CLIs on PATH.
 """
 import base64
 import datetime as dt
@@ -25,7 +25,7 @@ STATE_DIR = REPO_DIR / ".agent-control"          # local only, gitignored
 LOG_DIR = STATE_DIR / "logs"
 CONFIG = STATE_DIR / "config.json"
 REPO = "ksunil111/magperf"
-TOOLS = ("claude", "copilot", "gemini", "agy", "codex")
+TOOLS = ("claude", "copilot", "agy", "codex")  # gemini dropped 2026-12-06 (new terms)
 EXTRA_LABELS = ("research", "data", "ml", "poster", "bench", "competition", "priority")
 LEAD_DIR = STATE_DIR / "lead-repo"   # separate clone: dashboard commits never touch the agents' working tree
 AGENT_IDS = [f"{p}-{t}" for p in ("p1", "p2", "p3") for t in TOOLS]
@@ -389,7 +389,6 @@ a{color:var(--fg);text-decoration:none}a:hover{color:var(--acc)}
  </section>
  <section class="card" id="claude"></section>
  <section class="card" id="copilot"></section>
- <section class="card" id="gemini"></section>
  <section class="card" id="agy"></section>
  <section class="card" id="codex"></section>
  <section class="card"><h2>Open issues</h2><ul id="issues"></ul></section>
@@ -439,8 +438,8 @@ async function sendFiles(){const fs=[...ifile.files];if(!fs.length){imsg.textCon
   const r=await post('/api/input',{title:ititle.value||f.name.replace(/\.[^.]+$/,''),filename:f.name,b64});
   if(r.error){imsg.innerHTML='<span class=err>'+esc(f.name)+': '+esc(r.error)+'</span>';return}}
  imsg.textContent='uploaded '+fs.length+' file(s) to inputs/';ifile.value='';ititle.value=''}
-function lastSeen(status){const seen={};for(const c of status){const m=/^\s*\[(p[1-3]-(?:claude|copilot|gemini|agy|codex))\]/.exec(c.body||'');if(m)seen[m[1]]=c.createdAt}
- agents6.innerHTML=['p1','p2','p3'].flatMap(p=>['claude','copilot','gemini','agy','codex'].map(t=>p+'-'+t)).map(id=>{const t=seen[id];
+function lastSeen(status){const seen={};for(const c of status){const m=/^\s*\[(p[1-3]-(?:claude|copilot|agy|codex))\]/.exec(c.body||'');if(m)seen[m[1]]=c.createdAt}
+ agents6.innerHTML=['p1','p2','p3'].flatMap(p=>['claude','copilot','agy','codex'].map(t=>p+'-'+t)).map(id=>{const t=seen[id];
   const mins=t?((Date.now()-new Date(t))/60000|0):null;const cls=mins===null?'':mins<45?'live':'idle';
   return `<span class="chip ${cls}">${id} ${mins===null?'never seen':mins<60?mins+'m ago':(mins/60|0)+'h ago'}</span>`}).join('')}
 function act(tool,action){post('/api/agent',{tool,action}).then(load)}

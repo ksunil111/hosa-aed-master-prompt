@@ -28,7 +28,6 @@
     }
   },
   "_note_agents": "agents: per-agent overrides (minutes, args = extra CLI flags, mode). args_claude / args_copilot: flags for every agent of that tool. mode: text added to every prompt.",
-  "args_gemini": [],
   "args_agy": [],
   "args_codex": [
     "-c",

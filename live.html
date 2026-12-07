@@ -43,8 +43,7 @@ h1 b{font-weight:600;color:var(--go)}
 const REPO='ksunil111/magperf', API='https://api.github.com/repos/'+REPO;
 const AGENTS=[['p1-claude','Biomedical literature'],['p1-copilot','Dataset discovery'],['p2-claude','Statistics & modeling'],
  ['p2-copilot','Clinical & demographics'],['p3-claude','Scientific validator'],['p3-copilot','Poster designer'],
- ['p1-gemini','Scout: literature'],['p2-gemini','Scout: datasets + clinical'],['p3-gemini','Scout: rules + judging'],
- ['p1-agy','Builder: poster content'],['p2-agy','Builder: figures'],['p3-agy','Builder: STEM board + slides'],
+ ['p1-agy','Scout+builder: lit + poster text'],['p2-agy','Scout+builder: figures + numbers'],['p3-agy','Scout+builder: rules, board, talk'],
  ['p1-codex','Engineer: bench pipeline'],['p2-codex','Engineer: models + stats'],['p3-codex','Engineer: poster scripts']];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cache={};
@@ -63,7 +62,7 @@ async function refresh(){
     const since=new Date(Date.now()-8*3600e3).toISOString();
     const [com,prs,commits]=await Promise.all([gh(`/issues/6/comments?since=${since}&per_page=100`),gh('/pulls?state=open&per_page=50'),gh('/commits?per_page=12')]);
     const by={};
-    for(const c of com){const m=/^\s*\[(p[1-3]-(?:claude|copilot|gemini|agy|codex))\]\s*([\s\S]*)/.exec(c.body||'');if(m)(by[m[1]]=by[m[1]]||[]).push({t:c.created_at,txt:m[2].split('\n')[0]})}
+    for(const c of com){const m=/^\s*\[(p[1-3]-(?:claude|copilot|agy|codex))\]\s*([\s\S]*)/.exec(c.body||'');if(m)(by[m[1]]=by[m[1]]||[]).push({t:c.created_at,txt:m[2].split('\n')[0]})}
     let working=0;
     grid.innerHTML=AGENTS.map(([id,role])=>{
       const posts=(by[id]||[]).slice(-6), last=posts[posts.length-1];

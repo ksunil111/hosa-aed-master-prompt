@@ -7,7 +7,7 @@
 #   .\scripts\agent-loop.ps1 -Slot p1 -Tool copilot
 param(
   [Parameter(Mandatory)][ValidateSet('p1','p2','p3')][string]$Slot,
-  [Parameter(Mandatory)][ValidateSet('claude','copilot','gemini','agy','codex')][string]$Tool,
+  [Parameter(Mandatory)][ValidateSet('claude','copilot','agy','codex')][string]$Tool,
   [int]$Minutes = 10,
   [switch]$Once
 )
@@ -56,8 +56,6 @@ try {
       claude -p $ctl.prompt --permission-mode acceptEdits --allowedTools "Bash(git *)" "Bash(gh *)" "Bash(python *)" "Bash(python3 *)" "Bash(pip *)" "Bash(mkdir *)" "Bash(ls *)" "Bash(curl *)" "Bash(node *)" "Bash(npm *)" "Bash(npx *)" "Bash(soffice *)" "Bash(cp *)" "Bash(mv *)" Read Edit Write Glob Grep WebSearch WebFetch @extra
     } elseif ($Tool -eq 'copilot') {
       copilot -p $ctl.prompt --allow-all-tools --allow-all-urls @extra
-    } elseif ($Tool -eq 'gemini') {
-      gemini --approval-mode yolo --skip-trust @extra -p $ctl.prompt
     } elseif ($Tool -eq 'agy') {
       agy --mode auto --dangerously-skip-permissions @extra --print $ctl.prompt
     } else {
