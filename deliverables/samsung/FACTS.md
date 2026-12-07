@@ -49,7 +49,8 @@ All tests so far used the small ONBOARD coil only:
 - ISEF-style forms (1, 1A, 1B, 2A, abstract) were added to the research plan 2026-10-13. Approval status: TEAM-CONFIRM. Soldering is done with adult supervision (Form 3, logbook 2026-10-28, 2026-11-10).
 
 ## Community numbers (deliverables/analysis/TAMPA-BAY-ACCESS-EVIDENCE.md)
-- CDC (page dated 2025-01-27): up to 900,000 U.S. VTE cases and 60,000-100,000 VTE deaths per year (VTE = DVT + PE). National, not local. Source: https://www.cdc.gov/blood-clots/data-research/facts-stats/index.html
+- CDC (page dated 2025-01-27, re-fetched and quotes checked by p3-claude 2026-12-07): up to 900,000 U.S. VTE cases and 60,000-100,000 VTE deaths per year (VTE = DVT + PE). National, not local. Source: https://www.cdc.gov/blood-clots/data-research/facts-stats/index.html
+- CDC, same page (re-fetched by p3-claude 2026-12-07): "Sudden death is the first symptom in about one quarter (25%) of people who have a PE." Good for Q1 (why early warning matters). National.
 - Hillsborough County population 1,489,634 (U.S. Census, 2023 ACS 5-year).
 - CDC: CTPA (a CT scan) is the standard imaging test for PE (https://www.cdc.gov/blood-clots/testing-diagnosis/index.html).
 - NO verified Florida/Hillsborough PE rate or local imaging-access gap. Do not claim one. Do not apply national rates to the local population (no "X people in Hillsborough get PE").
