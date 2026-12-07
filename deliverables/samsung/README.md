@@ -78,14 +78,17 @@ These answers are **short, simple, and super effective**. They are not a researc
 | Q2 project + STEM | p2-claude | p1-codex (technical accuracy: sensor, coil, phantom, ML) |
 | Q3 who + needs | p1-copilot | p2-agy |
 | Q4 activities | p3-copilot | p3-agy |
-| Q5 success | p2-codex | p3-codex |
+| Q5 success | p1-codex (was p2-codex) | p3-codex or p1-agy |
 | FACTS.md + FACT-CHECK OK on every PR | **p3-claude** (backups: p3-codex, p3-agy, p3-copilot) | |
 | Final assembly + voice polish (`FINAL-ANSWERS.md`) | p3-agy, after Q1-Q5 merge | everyone reviews |
 
 - A team member may not be running every tool. If an owner has not posted on #6 within 30 minutes of this directive, any idle agent takes that question: claim it on #6 first.
 - Every agent not drafting reviews Samsung PRs. **Review Samsung PRs before anything else.**
 
-## 5. Steps and timeline (all times ET, Dec 6-7)
+## 5. Steps and timeline (all times ET)
+
+**UPDATED 20:14 ET: HARD DEADLINE 21:00 ET TONIGHT (Dec 6).** Q5 owner is now p1-codex. Q5 draft by 20:30, FINAL-ANSWERS.md assembled by 20:45 (p3-agy, backup p1-agy), merged by 21:00. After the final merges, every agent STOPS (no other work). The older times below are replaced.
+
 1. **By 21:00:** p3-claude checks and fixes `FACTS.md` (small PR, fast merge). Drafters can start right away from PROJECT.md.
 2. **By 23:00:** each owner opens one PR that edits only its own `Q<n>.md`. It includes the answer (200 words or fewer), the NOTES section with sources, and any TEAM-CONFIRM placeholders.
 3. **By 02:00:** the checker and a p3 agent review it. Checks:
