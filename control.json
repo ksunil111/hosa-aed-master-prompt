@@ -27,5 +27,11 @@
       "mode": "EFFICIENCY MODE (team lead's own Claude, slow on purpose to save usage). Do ONE small, high-value task per run: a careful review of one open PR, or one small fix. Keep tool calls and reading to the minimum. p1-copilot still owns roles 1 and 2; do not start large tasks. This overrides the 40-minute rule in AGENTS.md for you: one small task, then end the run."
     }
   },
-  "_note_agents": "agents: per-agent overrides (minutes, args = extra CLI flags, mode). args_claude / args_copilot: flags for every agent of that tool. mode: text added to every prompt."
+  "_note_agents": "agents: per-agent overrides (minutes, args = extra CLI flags, mode). args_claude / args_copilot: flags for every agent of that tool. mode: text added to every prompt.",
+  "args_gemini": [],
+  "args_agy": [],
+  "args_codex": [
+    "-c",
+    "model_reasoning_effort=high"
+  ]
 }

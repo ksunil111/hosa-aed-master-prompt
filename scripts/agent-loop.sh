@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Mac/Linux version. Usage: ./scripts/agent-loop.sh p1 claude   (or copilot)  [minutes] [once]
+# Mac/Linux version. Usage: ./scripts/agent-loop.sh p1 claude   (or copilot, gemini, agy, codex)  [minutes] [once]
 # Each agent works in its OWN git worktree (../magperf-<AGENT_ID>); a lock stops duplicate copies.
 # Before each run it reads team control.json (pause, interval, lead directive) from origin/main.
 # The whole script is wrapped in main() so bash parses it fully before running:
@@ -43,8 +43,14 @@ main() {
     cd "$WT" && git fetch -q origin
     if [ "$TOOL" = claude ]; then
       claude -p "$PROMPT" --permission-mode acceptEdits --allowedTools "Bash(git *)" "Bash(gh *)" "Bash(python *)" "Bash(python3 *)" "Bash(pip *)" "Bash(mkdir *)" "Bash(ls *)" "Bash(curl *)" "Bash(node *)" "Bash(npm *)" "Bash(npx *)" "Bash(soffice *)" "Bash(cp *)" "Bash(mv *)" Read Edit Write Glob Grep WebSearch WebFetch $EXTRA
-    else
+    elif [ "$TOOL" = copilot ]; then
       copilot -p "$PROMPT" --allow-all-tools --allow-all-urls $EXTRA
+    elif [ "$TOOL" = gemini ]; then
+      gemini --approval-mode yolo --skip-trust $EXTRA -p "$PROMPT"
+    elif [ "$TOOL" = agy ]; then
+      agy --mode auto --dangerously-skip-permissions $EXTRA --print "$PROMPT"
+    else
+      codex exec --dangerously-bypass-approvals-and-sandbox $EXTRA "$PROMPT"
     fi
     [ "$ONCE" = once ] && break
     sleep $((WAIT*60))

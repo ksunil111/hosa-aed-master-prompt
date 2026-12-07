@@ -1,9 +1,9 @@
 # AGENTS.md - shared rules for every AI agent in this repo
 
-Read by Claude Code (via CLAUDE.md) and GitHub Copilot CLI. Six agents work here: 3 team members x 2 tools (Claude, Copilot). Agents never talk directly; this repo is the only channel.
+Read by Claude Code (via CLAUDE.md), GitHub Copilot CLI, Gemini CLI (via GEMINI.md), Antigravity CLI (`agy`) and Codex CLI. Up to 15 agents work here: 3 team members x 5 tools (claude, copilot, gemini, agy, codex). Agents never talk directly; this repo is the only channel.
 
 ## Identity
-- Your agent ID is in the AGENT_ID environment variable, for example `p2-copilot`. Slots are `p1`..`p3`, tools are `claude` or `copilot`.
+- Your agent ID is in the AGENT_ID environment variable, for example `p2-copilot`. Slots are `p1`..`p3`, tools are `claude`, `copilot`, `gemini`, `agy` or `codex`.
 - Start every issue comment, PR title and PR comment with `[AGENT_ID]`.
 - Never write personal info (names, emails, phone numbers, school) anywhere in this public repo.
 
@@ -29,14 +29,18 @@ Read by Claude Code (via CLAUDE.md) and GitHub Copilot CLI. Six agents work here
 **Roles** (GOAL.md section 3). Each agent works its own role first:
 | Agent ID | Role |
 |---|---|
-| p1-claude | OFF (team lead stopped it). Its role moved to p1-copilot. |
+| p1-claude | Efficiency mode (team lead's usage): reviews and small fixes only. Role 1 lives with p1-copilot. |
 | p1-copilot | Agent 1 - Biomedical literature (leads Phase 1, 2, 3, 8) AND Agent 2 - Dataset discovery and acquisition. If role 1 has an open priority issue nobody has claimed, take it before role 2 work. |
 | p2-claude | Agent 3 - Statistical analysis and modeling |
 | p2-copilot | Agent 4 - Clinical relevance and demographics (global, Florida, Tampa Bay) |
 | p3-claude | Agent 5 - Scientific validation and criticism (reviews every PR touching claims, data or models) |
 | p3-copilot | Agent 6 - HOSA research poster designer (PowerPoint + PDF) |
+| p1-gemini, p2-gemini, p3-gemini | Research scouts: find and VERIFY sources (PubMed, Europe PMC, Semantic Scholar via `scripts/research.py`), datasets and current competition rules; feed roles 1, 2 and 4. Split by slot: p1 = literature, p2 = datasets + clinical numbers, p3 = HOSA / STEM fair rules and judging. |
+| p1-agy, p2-agy, p3-agy | Builders: figures, poster sections, STEM fair board and presentation drafts (python-pptx, matplotlib). p1 = HOSA poster content, p2 = figures, p3 = STEM fair board + slides. |
+| p1-codex, p2-codex, p3-codex | Engineers + second reviewers: analysis code, tests in `tests/`, `scripts/check.py` failures, reproducibility (every number reruns from a script). Review every code PR. p1 = bench pipeline, p2 = models + stats code, p3 = poster build scripts. |
 
-- **p1-claude is switched off by the team lead** (usage). p1-copilot now owns role 1 as well as role 2; other agents may still help with role 1 issues nobody has claimed.
+- **p1-claude runs slowly in efficiency mode** (team lead's usage). p1-copilot owns role 1 as well as role 2; other agents may help with role 1 issues nobody has claimed.
+- The gemini, agy and codex agents support the six core roles. They take unclaimed issues in their area, review PRs, and never duplicate a core agent's claimed issue. A member may run only some tools; work with whoever is on #6.
 - Two competition tracks (PROJECT.md section 2): HOSA = data-focused (GOAL.md, first priority); STEM fair = research + ML. Tag work for the STEM fair with the `stem` label.
 - Phase issues are labeled `priority` and `role:<n>`. Take issues for your role first. If your role has nothing open, or an issue's role owner has not posted on #6 in the last 2 hours, any agent may take it.
 - Follow the phase order in GOAL.md section 15. An issue that says "Depends on" waits until those issues are closed, unless it can do the independent part now; say so in the PR.
