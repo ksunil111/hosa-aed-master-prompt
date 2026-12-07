@@ -22,7 +22,7 @@
       "minutes": 20,
       "args": [
         "--model",
-        "sonnet",
+        "opus",
         "--effort",
         "medium"
       ],
@@ -32,7 +32,7 @@
       "minutes": 20,
       "args": [
         "--model",
-        "sonnet",
+        "opus",
         "--effort",
         "medium"
       ],
