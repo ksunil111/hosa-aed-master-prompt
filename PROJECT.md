@@ -36,7 +36,8 @@ Schedule (team lead, 2026-12-06): most of the work for both happens over **winte
 - Pulsatile loop (build plan 2026-12-04): syringe + **MG996R servo**, saline loop with **2 balloons** and a **Y bypass** acting as the fake clot.
 
 ## 5. Planned bench tests
-- Tests **A-D** compare pulsing vs non-pulsing at **3 / 5 / 7 cm**; the separate shield-on/off comparison is at **3 cm only**. Use **beat-synced averaging**. See `deliverables/RESEARCH-QUESTION.md` and `competition/stem-fair-plan.md` for the detailed matrix.
+- Tests **A-D** at **3 / 5 / 7 cm**, with the **shield on and off**, using **beat-synced averaging**.
+- Agents' proposed run matrix (DERIVED and provisional; not mapped to Tests A-D): pulsing vs non-pulsing at 3 / 5 / 7 cm, with shield on/off at 3 cm only and shield off at 5 / 7 cm. See `deliverables/RESEARCH-QUESTION.md` and `competition/stem-fair-plan.md` sections 3.1-3.2; confirm the intended shield matrix with the team (NEEDS #18).
 - Details per test: to be filled in from the research plan (in `inputs/`).
 
 ## 6. Data so far

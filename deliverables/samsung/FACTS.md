@@ -18,7 +18,7 @@
 ## Phantom and tests (PROJECT.md s4, s5)
 - Salt-water concentrations: 0.45% (blood), 0.35% (muscle), 0.1% (lung).
 - Pulsing loop (build plan dated 2026-12-04): a syringe pushed by an MG996R servo, a saline loop with 2 balloons, and a Y bypass acting as the fake clot. Whether the loop is fully built yet: TEAM-CONFIRM (no logbook entry after 2026-11-11).
-- Planned pulsing vs non-pulsing tests at 3 / 5 / 7 cm, with beat-synced averaging (averaging many beats lined up to the servo). The separate shield-on/off comparison is at 3 cm only; do not imply shield-on tests at 5 or 7 cm (`deliverables/RESEARCH-QUESTION.md`, H1/H2/H4; `competition/stem-fair-plan.md`, section 3.1).
+- The team's planned Tests A-D are described as 3 / 5 / 7 cm with the shield on and off; the details of each test remain undocumented (NEEDS #2). The agents' proposed run matrix (DERIVED, provisional) compares pulsing vs non-pulsing at 3 / 5 / 7 cm, with shield on/off at 3 cm only and shield off at 5 / 7 cm (`competition/stem-fair-plan.md`, sections 3.1-3.2). This proposal is not a confirmed change to Tests A-D; confirm the intended shield matrix with the team (NEEDS #18). Use beat-synced averaging (averaging many beats lined up to the servo).
 - Shield: team lead decision 2026-12-06 is a SOLID, GROUNDED shield. It replaces the grounded comb shield built 2026-11-11. Its material and thickness are unconfirmed (issue #52).
 
 ## Data so far (PROJECT.md s6, logbook) - do not overstate
