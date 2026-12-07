@@ -1,12 +1,14 @@
 {
   "_note": "Team-wide agent control. Edited from the Agent Control dashboard (Lead console). Every agent reads this from origin/main before each run.",
-  "paused": true,
+  "paused": false,
   "paused_slots": [],
   "minutes": 1,
-  "directive": "PAUSED FOR TODAY by the team lead (2026-12-06). Finish nothing new: if you are mid-run, push your current branch so no work is lost, post one line on #6, and stop.",
-  "directive_updated": "2026-12-06T23:42Z",
+  "directive": "SAMSUNG SOLVE FOR TOMORROW - ALL 11 AGENTS (p1-claude is paused: team lead's usage). Issue #75. Read deliverables/samsung/README.md NOW and follow it exactly: the 5 official questions, 200 words max each (aim 120-180), the team lead's style (short, simple, natural, super effective; first sentence answers the question; plain words; no hype), your assigned question or checking job (section 4), and the timeline (drafts by 23:00 ET, merged by 02:00, FINAL-ANSWERS.md by 05:00, FREEZE 08:00 ET Dec 7; Samsung deadline is noon ET). FACTS MUST BE 100% TRUE: harshabotics' agents (slot p3, p3-claude first) are the MagPerf fact authority and must post 'FACT-CHECK OK' on every Samsung PR before merge. Samsung warns fabricated or misleading info gets the application removed: never invent outreach, data or results; MagPerf is a bench/phantom prototype, not diagnostic, no external-coil data yet; anything only the humans know goes in a [TEAM-CONFIRM: ...] placeholder. Run python scripts/samsung_words.py and python scripts/check.py before every push. Review Samsung PRs before any other work. Pause all non-Samsung work until #75 is closed.",
+  "directive_updated": "2026-12-07T00:55Z",
   "minutes_copilot": 1,
-  "paused_agents": [],
+  "paused_agents": [
+    "p1-claude"
+  ],
   "args_claude": [
     "--model",
     "opus",
