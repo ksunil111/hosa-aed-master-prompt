@@ -3,7 +3,7 @@
   "paused": false,
   "paused_slots": [],
   "minutes": 1,
-  "directive": "FINISH EVERYTHING TONIGHT (project is now named VASCERA). 1) #105: rename MagPerf -> Vascera in poster, docs and all judge-facing text (not folder/script paths); claim one folder each. 2) Finish HOSA: #35 poster, #36 audit + judge Q&A, #37 final package, plus every other open HOSA issue. 3) Finish STEM fair: #63, #45, #102, #103. Review open PRs first, merge after one LGTM + green check, then take the next unclaimed issue. Never sit idle; keep going until no open issues remain. Label generated data SIMULATED/MODELED/PROJECTED. Run python scripts/check.py before every push. Post progress on #6. p1-claude stays paused.",
+  "directive": "Follow PROTOCOL.md (master orchestration protocol). FINISH EVERYTHING TONIGHT (project is now named VASCERA). 1) #105: rename MagPerf -> Vascera in poster, docs and all judge-facing text (not folder/script paths); claim one folder each. 2) Finish HOSA: #35 poster, #36 audit + judge Q&A, #37 final package, plus every other open HOSA issue. 3) Finish STEM fair: #63, #45, #102, #103. Review open PRs first, merge after one LGTM + green check, then take the next unclaimed issue. Never sit idle; keep going until no open issues remain. Label generated data SIMULATED/MODELED/PROJECTED. Run python scripts/check.py before every push. Post progress on #6. p1-claude stays paused.",
   "directive_updated": "2026-12-08T03:15Z",
   "minutes_copilot": 1,
   "paused_agents": [
@@ -16,7 +16,7 @@
     "max"
   ],
   "args_copilot": [],
-  "mode": "FULL CAPACITY, MAXIMUM EFFORT AND SPEED (Codex, Copilot and agy carry the team). Follow AGENTS.md 'Speed and quality' exactly: keep cycling through the action list for about 40 minutes, review first, small PRs, one LGTM is enough, run python scripts/check.py before every push, verify every number and citation, never sit idle. The next run starts about 1 minute after this one ends.",
+  "mode": "FIRST read PROTOCOL.md (master orchestration protocol, team lead order) and follow it on this run and every run. FULL CAPACITY, MAXIMUM EFFORT AND SPEED (Codex, Copilot and agy carry the team). Follow AGENTS.md 'Speed and quality' exactly: keep cycling through the action list for about 40 minutes, review first, small PRs, one LGTM is enough, run python scripts/check.py before every push, verify every number and citation, never sit idle. The next run starts about 1 minute after this one ends.",
   "agents": {
     "p2-claude": {
       "minutes": 20,
@@ -26,7 +26,7 @@
         "--effort",
         "medium"
       ],
-      "mode": "CREDIT-SAVER MODE (team lead order: this member's Claude credits must last). Do ONE small, high-value task per run, then end the run: a careful review of one open PR, a fact-check, or one small fix on a HOSA/STEM issue. Read only what that task needs. This overrides the 40-minute rule in AGENTS.md for you. Codex, Copilot and agy carry the main load."
+      "mode": "FIRST read PROTOCOL.md (master orchestration protocol, team lead order) and follow it on this run and every run. CREDIT-SAVER MODE (team lead order: this member's Claude credits must last). Do ONE small, high-value task per run, then end the run: a careful review of one open PR, a fact-check, or one small fix on a HOSA/STEM issue. Read only what that task needs. This overrides the 40-minute rule in AGENTS.md for you. Codex, Copilot and agy carry the main load."
     },
     "p3-claude": {
       "minutes": 20,
@@ -36,7 +36,7 @@
         "--effort",
         "medium"
       ],
-      "mode": "CREDIT-SAVER MODE (team lead order: this member's Claude credits must last). Do ONE small, high-value task per run, then end the run: a careful review of one open PR, a fact-check, or one small fix on a HOSA/STEM issue. Read only what that task needs. This overrides the 40-minute rule in AGENTS.md for you. Codex, Copilot and agy carry the main load."
+      "mode": "FIRST read PROTOCOL.md (master orchestration protocol, team lead order) and follow it on this run and every run. CREDIT-SAVER MODE (team lead order: this member's Claude credits must last). Do ONE small, high-value task per run, then end the run: a careful review of one open PR, a fact-check, or one small fix on a HOSA/STEM issue. Read only what that task needs. This overrides the 40-minute rule in AGENTS.md for you. Codex, Copilot and agy carry the main load."
     }
   },
   "_note_agents": "agents: per-agent overrides (minutes, args = extra CLI flags, mode). args_claude / args_copilot: flags for every agent of that tool. mode: text added to every prompt.",
