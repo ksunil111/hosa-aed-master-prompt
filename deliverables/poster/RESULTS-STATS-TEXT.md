@@ -6,13 +6,15 @@ Labels on the poster: **MEASURED** = our sensor; **MODELED** = physics formula; 
 
 ## Methods sub-box: "Statistical analysis" (about 75 words)
 
-> Primary endpoint (chosen before data): the size of the Rp signal at the pump's beat frequency, in ppm of baseline. Each run is one data point; beats within a run are not independent. Pulsing vs non-pulsing flow at 3 cm: one-sided Welch t-test (Mann-Whitney if not normal), with Hedges g and a 95% confidence interval. Secondary tests (LHR, depth, saline vs distilled, shield) use Holm correction. Power analysis: 80% power at p < 0.05 needs 26 runs per group for g = 0.8, 12 for g = 1.2, and 6 for g = 2.0 (PLANNING).
+> Primary endpoint (chosen before data): the size of the Rp signal at the pump's beat frequency, in ppm of baseline. Each run is one data point; beats within a run are not independent. Pulsing vs non-pulsing flow at 3 cm: one-sided Welch t-test (Mann-Whitney if not normal), with Hedges g and a 95% confidence interval for the mean difference. Secondary tests (LHR, depth, saline vs distilled, shield) use Holm correction. Power analysis (two-sided test, so conservative for our one-sided test): 80% power at p < 0.05 needs 26 runs per group for g = 0.8, 12 for g = 1.2, and 6 for g = 2.0 (PLANNING).
 
 Source: RESEARCH-QUESTION.md s.3 (endpoint, tests); POSTER-NUMBERS.md (power).
 
+Note for the team: the preregistered test above is **not run yet** (no external-coil data, #52). Today `bench_analysis.py` (via `benchlib.compare_groups`) reports **two-sided** Welch and Mann-Whitney p-values, Hedges g (no CI), and a bootstrap 95% CI for the **mean difference**. See step 3 at the bottom for how to get the one-sided p.
+
 ## Results box (about 150 words, 4 blocks)
 
-> **R1. The sensor responds to a nearby hand (MEASURED, onboard coil, 1 session).** Five baseline readings: LHR 382,554.1 +/- 8.75 counts (mean +/- SD). A hand at 2 cm moved LHR by -46.6 counts (5.3 SD) and at 1 cm by -81.7 (9.3 SD). Both fall outside the 95% prediction interval for a new baseline reading (+/- 26.6). The frequency went *down*, the opposite of what eddy currents cause, so this points to capacitive coupling. One reading per condition: a sanity check, not a detection limit.
+> **R1. The sensor responds to a nearby hand (MEASURED, onboard coil, 1 session).** Five baseline readings: LHR 382,554.1 +/- 8.75 counts (mean +/- SD). A hand at 2 cm moved LHR by -46.6 counts (5.3 SD) and at 1 cm by -81.7 (9.3 SD). Both fall outside the 95% prediction interval for a new baseline reading (+/- 26.6). The reported LHR count went *down*. What that means physically (inductance up or down, eddy currents or capacitive coupling) is not settled, because how this reported field maps to the firmware output is unresolved (PROJECT.md s.2). One reading per condition: a sanity check, not a detection limit, and not proof of cause.
 >
 > **R2. The target signal is tiny and falls fast with depth (MODELED).** Best case (balloon, 2-6 MHz): a 4.9-14.8 ppm Rp change per heartbeat at 3 cm and 0.6-1.7 ppm at 5 cm. For comparison, Rp drifted by 6,800 ppm (SD) between baseline steps. That is drift, not per-beat noise, so detectability is still unknown.
 >
@@ -34,7 +36,7 @@ Optional fifth line, if space allows (SIMULATED, from MODEL-DOCS M4): *If the ve
 | R3 metal | 3.3e-07 to 8.8e-04 (0.9-6 MHz, 3-7 cm) | MODELED | `shield_attenuation.py` (PR #59) |
 | R3 film | 0.977 to 1.0 | MODELED | same |
 | Optional M4 line | downstream 0.6-3.7% of open; upstream 2.0-3.9x | SIMULATED | `phase6_models.py` (MODEL-DOCS M4) |
-| Power | 26 / 12 / 6 runs per group for g = 0.8 / 1.2 / 2.0 | PLANNING | `benchlib.runs_needed` |
+| Power | 26 / 12 / 6 runs per group for g = 0.8 / 1.2 / 2.0 (two-sided t-test) | PLANNING | `benchlib.runs_needed` |
 
 Wording rules for this box: say "responds", not "detects". Never write "detects PE" or "diagnoses". Keep "one session, onboard coil" next to R1. Keep "drift, not per-beat noise" next to the 6,800 ppm.
 
@@ -54,5 +56,5 @@ The SIMULATED bench figures (`research/figures/SIMULATED-bench-*.png`) show the 
 
 1. Put the CSVs in `data/bench/` (format: `research/analysis/benchlib.py`) and add rows to `data/bench/RUNS.md`.
 2. `python research/analysis/bench_analysis.py` writes the MEASURED tables to `research/analysis/results/` and the figures to `research/figures/`.
-3. Replace R4 with: the Rp beat amplitude, pulsing vs non-pulsing at 3 cm (mean, Hedges g, 95% CI, one-sided p), and say whether it passes the detection rule (RESEARCH-QUESTION.md s.3: significant **and** more than 3 x the noise floor). A negative result is reported as a result.
+3. Replace R4 with: the Rp beat amplitude, pulsing vs non-pulsing at 3 cm (means, Hedges g, bootstrap 95% CI for the mean difference, and the preregistered **one-sided** Welch p). The pipeline prints a two-sided p. If the difference is in the predicted direction (pulsing > non-pulsing), one-sided p = two-sided p / 2; if it is in the other direction, one-sided p = 1 - two-sided p / 2. Write "one-sided" or "two-sided" next to every p on the poster. Then say whether it passes the detection rule (RESEARCH-QUESTION.md s.3: significant **and** more than 3 x the noise floor). A negative result is reported as a result.
 4. Rerun `poster_numbers.py` and the poster build.

@@ -15,4 +15,4 @@ Made by `python research/analysis/poster_numbers.py`. Every number in the poster
 | Eddy signal kept with grounded resistive film (10-1000 ohm/sq) between coil and phantom | 9.8e-01 to 1.0e+00 of unshielded (0.9-6 MHz, 3-7 cm) | MODELED | shield_attenuation.py |
 | Blood conductivity vs hematocrit (M1) | -2.2% per hematocrit point at 45% | SIMULATED | phase6_models.py / MODEL-DOCS.md M1 |
 | Full block (M4): downstream balloon pulse | 0.6%-3.7% of open; upstream balloon 2.0-3.9x | SIMULATED | phase6_models.py / MODEL-DOCS.md M4 |
-| Runs needed per group (80% power, p < 0.05) | g = 0.8: 26, g = 1.2: 12, g = 2.0: 6 | PLANNING (no data) | benchlib.runs_needed |
+| Runs needed per group (80% power, p < 0.05, two-sided t-test) | g = 0.8: 26, g = 1.2: 12, g = 2.0: 6 | PLANNING (no data) | benchlib.runs_needed |

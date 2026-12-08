@@ -7,13 +7,16 @@ Plain-language guide (for the team and judges):
     - MEASURED = read from our own sensor. Today that is only the 2026-10-24 onboard-coil hand test
       (PROJECT.md section 6). We compute the baseline mean and standard deviation (SD) of the five
       "no hand" readings, how far each hand reading moved, and the 95% *prediction interval*: the
-      range a NEW baseline reading should fall in 95% of the time. A hand reading outside it is a
-      real change, not noise. Formula: mean +/- t(0.975, n-1) x SD x sqrt(1 + 1/n), with n = 5.
+      range a NEW baseline reading should fall in 95% of the time, IF the baselines are independent
+      and taken under the same conditions as the new reading. A hand reading outside it is unlikely to
+      be ordinary baseline scatter, but one reading cannot prove the hand caused it (drift or a
+      changed setup could too). Formula: mean +/- t(0.975, n-1) x SD x sqrt(1 + 1/n), with n = 5.
     - MODELED = physics formulas (signal_estimate.py, shield_attenuation.py). They predict sizes;
       they are not measurements.
     - SIMULATED = model outputs from made-up but physically reasonable inputs (Phase 6 models M1, M4).
     - Power analysis (PLANNING) = how many bench runs per group we need to detect a difference of a
-      given size with 80% power at p < 0.05 (two-sample t-test). It uses no data at all.
+      given size with 80% power at p < 0.05 (TWO-sided two-sample t-test, so it slightly overestimates
+      the runs our preregistered one-sided test needs). It uses no data at all.
 
 When real external-coil CSVs arrive (issue #52), the bench pipeline (bench_analysis.py) produces the
 MEASURED results table; this script's hand-test block stays as the onboard-coil sanity check.
@@ -116,7 +119,8 @@ def build() -> list:
                  "phase6_models.py / MODEL-DOCS.md M4"))
     import benchlib as bl
     need = ", ".join(f"g = {g}: {bl.runs_needed(g):.0f}" for g in (0.8, 1.2, 2.0))
-    rows.append(("Runs needed per group (80% power, p < 0.05)", need, "PLANNING (no data)", "benchlib.runs_needed"))
+    rows.append(("Runs needed per group (80% power, p < 0.05, two-sided t-test)", need, "PLANNING (no data)",
+                 "benchlib.runs_needed"))
     return rows
 
 
