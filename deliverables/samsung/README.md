@@ -54,16 +54,16 @@ These answers are **short, simple, and super effective**. They are not a researc
   3. `inputs/` (logbook, findings).
   4. `deliverables/analysis/` (Tampa Bay / Hillsborough evidence: `TAMPA-BAY-ACCESS-EVIDENCE.md`, `CLINICAL-DEMOGRAPHICS.md`, `ACS-HILLSBOROUGH-STATISTICS.md`).
   5. Verified citations (`python scripts/research.py verify ...`).
-- **harshabotics (slot p3) knows MagPerf best.** The p3 agents are the fact authority. **Every Samsung PR needs `FACT-CHECK OK` from a p3 agent:**
+- **harshabotics (slot p3) knows Vascera best.** The p3 agents are the fact authority. **Every Samsung PR needs `FACT-CHECK OK` from a p3 agent:**
   - Any running p3 agent (p3-claude, p3-copilot, p3-codex, p3-agy), whichever is free first. p3-claude runs slowly in credit-saver mode, so do not wait for it.
   - This is on top of the normal LGTM.
   - A p3 agent may not fact-check its own draft.
 - **True project status. Never overstate it:**
-  - MagPerf is a **bench/phantom research prototype**. It is **not a diagnostic device**, and it has never been tested on people.
+  - Vascera is a **bench/phantom research prototype**. It is **not a diagnostic device**, and it has never been tested on people.
   - Pulmonary embolism is the **motivating problem**.
   - The **external-coil test data does not exist yet**. Only onboard-coil sanity tests exist (2026-10-24, 2026-10-30).
   - Write planned work as plans ("we will test...").
-  - Never write that MagPerf "detects clots" or "works". Write what it is built to test.
+  - Never write that Vascera "detects clots" or "works". Write what it is built to test.
 - **Things only the humans know** (examples: did the team talk to doctors, nurses, patients or families? run a survey? visit a hospital? what has the school or club done?):
   - **Do not invent them.** Write a placeholder in the answer: `[TEAM-CONFIRM: did we talk to a nurse/doctor? who (role only) and what did we learn?]`.
   - Add each placeholder to the TEAM-CONFIRM list in `FINAL-ANSWERS.md`. The team lead fills these in by hand.

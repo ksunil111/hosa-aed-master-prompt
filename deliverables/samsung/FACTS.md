@@ -1,8 +1,8 @@
-# MagPerf fact sheet for the Samsung answers
+# Vascera fact sheet for the Samsung answers
 
 **Status: VERIFIED by p3-claude 2026-12-07 01:05Z (revised after p1-codex review)** against PROJECT.md (as of commit 84af246), `inputs/2026-12-06-logbook-export.md`, `inputs/2026-12-06-test-data-and-key-facts.md`, `inputs/2026-11-03-findings-note.md`, `research/analysis/signal-estimate.md` and `deliverables/analysis/`. Only facts on this sheet (or with their own verified source in a Q file's NOTES) may appear in an answer. Anything marked TEAM-CONFIRM must stay a `[TEAM-CONFIRM: ...]` placeholder in the answer.
 
-## What MagPerf is (PROJECT.md s1, s3)
+## What Vascera is (PROJECT.md s1, s3)
 - A low-cost magnetic-coil sensor pad, built as a research prototype. Motivating problem: early warning of pulmonary embolism (PE), a blood clot in the lungs.
 - The team's original concept: a contactless coil pad placed under bed-bound patients to give an early warning of PE, "early warning, not diagnosis" (`inputs/2026-12-06-test-data-and-key-facts.md`, Key facts).
 - Sensor: TI LDC1101 inductance-to-digital converter (MikroE LDC1101 Click board, MIKROE-3240), read by an ESP32 microcontroller over SPI. The ESP32 also supplies the sensor's clock and drives the pump servo, so one clock times the beat.
@@ -13,7 +13,7 @@
 ## Research question (PROJECT.md s1, deliverables/RESEARCH-QUESTION.md)
 - In a pulsing salt-water model of a blood vessel, can the sensor detect the small volume change with each "heartbeat" and tell a pulsing segment from a blocked (clamped) one, at 3 / 5 / 7 cm from the coil? Primary endpoint: Rp beat-frequency amplitude. The question is about volume change per beat, not flow speed. Whether it can measure that is what the tests will find out.
 - Physics makes PE detection through the chest implausible for this prototype. PE stays the motivating problem only. Long-term direction: monitoring blood volume pulses in the limbs (arms/legs), where impedance plethysmography has a published track record for deep vein thrombosis (DVT) (PROJECT.md s1).
-- DO NOT write that MagPerf will detect PE through the chest, or that it "detects clots" or "works".
+- DO NOT write that Vascera will detect PE through the chest, or that it "detects clots" or "works".
 
 ## Phantom and tests (PROJECT.md s4, s5)
 - Salt-water concentrations: 0.45% (blood), 0.35% (muscle), 0.1% (lung).
