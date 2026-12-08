@@ -159,9 +159,10 @@ Follow-up code changes for the analysis owner (Agent 3 / p2-claude), to be track
 7. **Limitations:** phantom only, known geometry, small n, volume not flow, no diagnostic claim.
 8. **Next steps:** better coil (Q, size, frequency), limb-depth phantom, approvals before any human work.
 
-## 6. Safety and approvals (UNCONFIRMED until #23 is done)
-- Bench and saline phantom only; no human or animal subjects, no human tissue. Under typical ISEF-style rules this usually avoids human-subject (IRB) and vertebrate-animal review, but the exact forms and any SRC review for the electrical device are **UNCONFIRMED**: check against the fair's actual rules in #23.
-- Low-voltage USB/ESP32 electronics; servo pinch points. Note saline near electronics in the risk assessment.
+## 6. Safety and approvals (2027 ISEF baseline documented; actual fair requirements unconfirmed)
+- Bench and saline phantom only; no human or animal subjects, no human tissue. The 2027 ISEF baseline requires SRC review for all projects and a research plan before experimentation; the Adult Sponsor and fair SRC determine whether this apparatus needs additional forms or pre-approval. See `competition/stem-fair.md`.
+- The existing runs must be documented honestly. Do not backdate approvals; consult the Adult Sponsor/SRC before any further experimentation.
+- Low-voltage USB/ESP32 electronics; servo pinch points. Record exact electrical specifications and address enclosure, pinch-point protection, and saline near electronics in the risk assessment.
 - MagPerf is a research prototype, not a diagnostic device.
 
 ## 7. What is missing (blocks the fair track)
