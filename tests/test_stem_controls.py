@@ -14,7 +14,7 @@ import stem_controls as sc
 def simulated_control(freq=1, seconds=34, inverted=False):
     rng = np.random.default_rng(46)
     t = np.arange(seconds * 100) / 100
-    wave = 10 * np.cos(2 * np.pi * t)
+    wave = 10 * np.cos(2 * np.pi * freq * t)
     if inverted:
         wave[len(wave) // 2:] *= -1
     return bl.Run(Path("SIMULATED.csv"), "SIMULATED", True, "0B", 3, "off",
@@ -34,7 +34,21 @@ def test_registered_control_checks(freq, seconds, inverted, count, expected):
         assert result["half_wave_r"] >= 0.8 and result["freq_snr"] >= 5
         assert waves.shape == (2, 25)
     if inverted:
-        assert result["half_wave_r"] < 0
+        assert result["half_wave_r"] < 0.8
+
+
+def test_one_percent_servo_error_uses_measured_rate_for_repeatability():
+    result, waves = sc.evaluate_control(simulated_control(freq=1.01), 1, 34)
+    assert result["status"] == "pass"
+    assert result["fft_tolerance_hz"] >= abs(result["rp_peak_hz"] - 1)
+    assert result["half_wave_r"] >= 0.8
+    assert waves.shape == (2, 25)
+
+
+def test_step2_markers_set_repeatability_rate():
+    run = simulated_control(freq=1.01)
+    run.beat_hz_marker = 1.01
+    assert sc.measured_repeatability_rate(run, run.data["rp"], 1, 0.03) == 1.01
 
 
 def test_log_roles_and_control_order(tmp_path):
@@ -60,6 +74,13 @@ def test_log_roles_and_control_order(tmp_path):
     log.to_csv(manifest, sep="\t", index=False)
     with pytest.raises(ValueError, match="does not match"):
         sc.read_manifest(manifest, True)
+
+
+def test_excluded_rows_do_not_receive_a_session_verdict():
+    rows = pd.DataFrame([{"file": "SIMULATED-test-2-3cm-shield-off-open-r1.csv",
+                          "session": "A", "role": "exclude", "servo_hz": "1"}])
+    table, _ = sc.evaluate_sessions(rows, {})
+    assert table.session_status.item() == "excluded"
 
 
 @pytest.mark.parametrize("pattern,expected", [

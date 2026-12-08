@@ -61,6 +61,17 @@ def phase_mean(signal, times, hz, bins=25):
     return np.divide(total, count, out=np.full(bins, np.nan), where=count > 0)
 
 
+def measured_repeatability_rate(run, rp, set_hz, tolerance):
+    """Use servo markers, or tune the Rp lock-in within the registered FFT window."""
+    marker_hz = run.beat_hz_marker
+    if marker_hz is not None and np.isfinite(marker_hz) and marker_hz > 0:
+        return float(marker_hz)
+    lo, hi = max(0.3, set_hz - tolerance), min(5.0, set_hz + tolerance)
+    candidates = np.linspace(lo, hi, 101)
+    amplitudes = [bl.lockin_amplitude(rp, run.t, freq) for freq in candidates]
+    return float(candidates[int(np.argmax(amplitudes))])
+
+
 def evaluate_control(run, hz, observed_beats=None):
     """Return the four registered checks, raw numeric evidence, and both Rp waveforms."""
     observed = run.qc.get("servo_beats", observed_beats)
@@ -91,7 +102,8 @@ def evaluate_control(run, hz, observed_beats=None):
         passed = passed and snr >= 5 and abs(peak - hz) <= tolerance
         if ch == "rp":
             halves = (slice(0, n // 2), slice(n // 2, n))
-            waves = np.array([phase_mean(x[h], run.t[h], hz) for h in halves])
+            fold_hz = measured_repeatability_rate(run, x, hz, tolerance)
+            waves = np.array([phase_mean(x[h], run.t[h], fold_hz) for h in halves])
     corr = np.nan
     if np.isfinite(waves).all() and np.all(waves.std(axis=1) > 0):
         corr = np.corrcoef(waves)[0, 1]
@@ -135,6 +147,7 @@ def evaluate_sessions(manifest, runs):
     table = pd.DataFrame(rows)
     for _, group in table.groupby("session", sort=False):
         table.loc[group.index, "session_status"] = session_status(group)
+    table.loc[table.role == "exclude", "session_status"] = "excluded"
     return table, waves
 
 
