@@ -1,4 +1,4 @@
-# MagPerf Bibliography (verified)
+# Vascera Bibliography (verified)
 
 One numbered list of **every paper cited anywhere in `deliverables/`, `research/analysis/`, `competition/` and PROJECT.md**. The poster and the research package cite by these numbers.
 
@@ -14,7 +14,7 @@ Two DOIs were rejected in Phase 1 as wrong (10.1002/mrm.23150, 10.1109/TBME.1979
 ## A. Pulmonary embolism: clinical context and diagnosis
 
 1. Konstantinides SV, Meyer G, Becattini C, Bueno H, Geersing GJ, Harjola VP, et al. 2019 ESC Guidelines for the diagnosis and management of acute pulmonary embolism. *Eur Heart J*. 2019. doi:10.1093/eurheartj/ehz405.
-   Cited for: standard PE workup (clinical probability, D-dimer, CTPA); MagPerf replaces none of it. **C.** Before the poster, check the exact wording against the guideline's diagnosis section.
+   Cited for: standard PE workup (clinical probability, D-dimer, CTPA); Vascera replaces none of it. **B** (DOI/title and guideline scope verified; exact diagnosis-section wording remains to be checked against the full guideline).
 2. van der Hulle T, van Es N, den Exter PL, van Es J, Mos ICM, Douma RA, et al. Is a normal computed tomography pulmonary angiography safe to rule out acute pulmonary embolism in patients with a likely clinical probability? A patient-level meta-analysis. *Thromb Haemost*. 2017. PMID 28569924.
    Cited for: CTPA as the reference imaging test (LITERATURE-REVIEW.md). **B** (reviewed in PR #38).
 3. van der Pol LM, Bistervels IM, van Mens TE, van der Hulle T, Beenen LFM, den Exter PL, et al. Lower prevalence of subsegmental pulmonary embolism after application of the YEARS diagnostic algorithm. *Br J Haematol*. 2018. PMID 30198551.
@@ -43,7 +43,7 @@ Two DOIs were rejected in Phase 1 as wrong (10.1002/mrm.23150, 10.1109/TBME.1979
 ## C. Magnetic induction and eddy-current sensing
 
 14. Griffiths H. Magnetic induction tomography. *Meas Sci Technol*. 2001;12:1126. doi:10.1088/0957-0233/12/8/319.
-    Cited for: a coil's field induces eddy currents; in weak coupling the loss signal scales with conductivity; the conductivity, permittivity and permeability terms. **C** (standard theory; full text not re-read).
+    Cited for: a coil's field induces eddy currents; in weak coupling the loss signal scales with conductivity; the conductivity, permittivity and permeability terms. **B** (DOI and abstract verified; Vascera-specific signal size remains an assumption).
 15. Netz J, Forner E, Haagemann S. Contactless impedance measurement by magnetic induction - a possible method for investigation of brain impedance. *Physiol Meas*. 1993. doi:10.1088/0967-3334/14/4/007. **B** (title).
 16. Steffen M, Leonhardt S. Non-contact monitoring of heart and lung activity by magnetic induction measurement. *Acta Polytechnica*. 2008. doi:10.14311/1021.
     Cited for: magnetic induction has picked up heart and lung activity without contact. **B** (title).
@@ -59,9 +59,9 @@ Two DOIs were rejected in Phase 1 as wrong (10.1002/mrm.23150, 10.1109/TBME.1979
 
 21. Gabriel C, Gabriel S, Corthout E. The dielectric properties of biological tissues: I. Literature survey. *Phys Med Biol*. 1996;41:2231. doi:10.1088/0031-9155/41/11/001. **C.**
 22. Gabriel S, Lau R, Gabriel C. The dielectric properties of biological tissues: II. Measurements in the frequency range 10 Hz to 20 GHz. *Phys Med Biol*. 1996;41:2251. doi:10.1088/0031-9155/41/11/002.
-    Cited for: blood is about 1 S/m near 10 MHz; lung is a poor conductor. **C**: the "about 1 S/m" value is **TO VERIFY** against the paper's blood data before the poster quotes it.
+    Cited for: measured dielectric properties vary across biological tissues over 10 Hz to 20 GHz. The "blood is about 1 S/m near 10 MHz" and "lung is a poor conductor" values are **TO VERIFY** against the paper's tables before the poster quotes them. **C** (DOI and title/abstract verified).
 23. Gabriel S, Lau R, Gabriel C. The dielectric properties of biological tissues: III. Parametric models for the dielectric spectrum of tissues. *Phys Med Biol*. 1996;41:2271. doi:10.1088/0031-9155/41/11/003.
-    Cited for: hematocrit effect shrinks at MHz (beta dispersion). **C** (TO VERIFY).
+    Cited for: parametric tissue-dielectric models. The claim that the hematocrit effect shrinks at MHz (beta dispersion) is **TO VERIFY** against the full paper. **C** (DOI/title/abstract verified).
 24. Fricke H. A mathematical treatment of the electric conductivity and capacity of disperse systems I. *Phys Rev*. 1924;24:575. doi:10.1103/PhysRev.24.575.
     Cited for: model M1 formula (conductivity of a suspension of non-conducting particles). **C** (classic formula; full text not re-read).
 25. Zhao TX. Electrical impedance and haematocrit of human blood with various anticoagulants. *Physiol Meas*. 1993;14(3):299-307. PMID 8401269. doi:10.1088/0967-3334/14/3/008.
@@ -72,9 +72,9 @@ Two DOIs were rejected in Phase 1 as wrong (10.1002/mrm.23150, 10.1109/TBME.1979
 28. Pauling L, Coryell CD. The magnetic properties and structure of hemoglobin, oxyhemoglobin and carbonmonoxyhemoglobin. *PNAS*. 1936;22(4):210-6. doi:10.1073/pnas.22.4.210.
     Cited for: deoxyhemoglobin is paramagnetic, oxyhemoglobin is not. **B** (title and classic result).
 29. Schenck JF. The role of magnetic susceptibility in magnetic resonance imaging: MRI magnetic compatibility of the first and second kinds. *Med Phys*. 1996. doi:10.1118/1.597854.
-    Cited for: tissue susceptibility about -9 x 10^-6 (SI). **C** (value TO VERIFY).
+    Cited for: magnetic-susceptibility concepts in MRI compatibility. The tissue susceptibility value about -9 x 10^-6 (SI) is **TO VERIFY** against the full paper. **C** (DOI/title verified).
 30. Spees WM, Yablonskiy DA, Oswood MC, Ackerman JJ. Water proton MR properties of human blood at 1.5 Tesla: magnetic susceptibility, T1, T2, T2*, and non-Lorentzian signal behavior. *Magn Reson Med*. 2001. doi:10.1002/mrm.1072.
-    Cited for: oxygenation shifts blood susceptibility by well under 10^-5. **C** (value TO VERIFY).
+    Cited for: blood magnetic-susceptibility and relaxation properties at 1.5 T. The oxygenation shift "well under 10^-5" is **TO VERIFY** against the full paper. **C** (DOI/title verified).
 31. Eldeniz C, Binkley M, Fields M, Guilliams K, Ragan D, Chen Y. Bulk volume susceptibility difference between deoxyhemoglobin and oxyhemoglobin for HbA and HbS: a comparative study. *Magn Reson Med*. 2021. doi:10.1002/mrm.28668. **B** (PR #38).
 
 ## E. Circulation model and hardware
@@ -92,4 +92,4 @@ Web sources without a DOI (CDC, US Census ACS, county data) are listed with URLs
 
 ## Poster shortlist (suggested; poster owners decide)
 
-HOSA posters have little space. These cover background, prior work, mechanism and controls: [1] ESC 2019, [6] Heijboer 1993, [7] Wells 1995, [11] Li 2025, [14] Griffiths 2001, [16] Steffen 2008, [17] Mahdavi 2013, [22] Gabriel 1996 II. Before printing, finish the TO VERIFY checks on [1] and [22]; they are level C.
+HOSA posters have little space. These cover background, prior work, mechanism and controls: [1] ESC 2019, [6] Heijboer 1993, [7] Wells 1995, [11] Li 2025, [14] Griffiths 2001, [16] Steffen 2008, [17] Mahdavi 2013, [22] Gabriel 1996 II. Before printing, finish the specific-value TO VERIFY checks on [22], [23], [29], and [30].
