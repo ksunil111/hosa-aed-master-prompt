@@ -4,7 +4,6 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-import pytest
 from sklearn.metrics import roc_auc_score
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "analysis"))
@@ -32,6 +31,7 @@ def test_run_folds_and_paired_scores():
     assert metrics.runs.eq(6).all()
     assert metrics[metrics.model == stem.PRIMARY].auc_minus_rule.eq(0).all()
     assert metrics[metrics.model == stem.RULE].auc.eq(1).all()
+    assert metrics[metrics.model == stem.RULE].sensitivity_low.between(0.43, 0.45).all()
     assert metrics[metrics.model.isin(["Random forest", "SVM"])].role.eq("EXPLORATORY").all()
     rule = predictions[predictions.model == stem.RULE].set_index("run")
     expected = -data.groupby("run").rp_snr.mean()

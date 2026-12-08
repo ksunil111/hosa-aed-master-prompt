@@ -9,6 +9,7 @@ runs of each class together for every model. They describe this small sample.
 """
 import numpy as np
 import pandas as pd
+from scipy.stats import binomtest
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_curve
@@ -64,6 +65,10 @@ def score_folds(windows, folds, models=ROLES, seed=0):
             fp, tp, thresholds = roc_curve(calibration.positive, calibration.score)
             # Equal weight for sensitivity and specificity. Exclude the no-calls sentinel.
             cutoff = thresholds[1 + np.argmax((tp - fp)[1:])]
+            below = calibration.score[calibration.score < cutoff]
+            if not below.empty:
+                # The whole gap gives identical training calls. Use its midpoint.
+                cutoff = (cutoff + below.max()) / 2
             held = test.assign(score=test_scores).groupby("run").agg(
                 score=("score", "mean"), positive=("positive", "first"), windows=("score", "size"))
             rows.append(held.reset_index().assign(model=name, role=ROLES[name], fold=fold,
@@ -100,6 +105,9 @@ def summarize(scores, seed=0):
         row = dict(model=name, role=ROLES[name], runs=len(g), folds=g.fold.nunique(),
                    windows=g.windows.sum(), auc=auc[name], auc_low=lo, auc_high=hi,
                    accuracy=hit.mean(), sensitivity=hit[pos].mean(), specificity=hit[~pos].mean())
+        for metric, mask in (("sensitivity", pos), ("specificity", ~pos)):
+            interval = binomtest(int(hit[mask].sum()), int(mask.sum())).proportion_ci(method="wilson")
+            row[f"{metric}_low"], row[f"{metric}_high"] = interval.low, interval.high
         if name == PRIMARY:
             diff = draws[name] - draws[RULE]
             row.update(auc_minus_rule=auc[name] - auc[RULE],
