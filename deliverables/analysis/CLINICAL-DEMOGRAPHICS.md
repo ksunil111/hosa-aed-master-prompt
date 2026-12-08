@@ -14,10 +14,13 @@
 
 ### Evidence gap
 
-The repository has no Florida or Tampa Bay VTE/PE dataset and no team-approved US incidence file. Therefore, the following are not asserted:
+No Florida or Tampa Bay PE/VTE results have been extracted for this package, and no team-approved US incidence file is available. CDC WONDER's 2018-2024 Multiple Cause of Death data is a candidate for a county- or state-level PE mortality query, but no query was run and no local mortality result is reported here. It contains death-certificate outcomes, not PE incidence or hospitalization data.
+
+Therefore, the following are not asserted:
 
 - A Tampa Bay PE incidence rate;
-- A Florida PE hospitalization or mortality rate;
+- A Florida or Tampa Bay PE mortality rate (CDC WONDER query pending);
+- A Florida PE hospitalization rate;
 - A Florida CT scanner or CTPA access estimate;
 - A local treatment-delay estimate.
 
@@ -56,7 +59,7 @@ The defensible access-gap claim is narrower than "MagPerf can close an access ga
 
 **Regional services:** Tampa General Hospital describes a regional network of hospital-based and freestanding emergency departments, on-site specialists, and air/ground transport. Its public service page does not state local CTPA or ultrasound capacity, utilization, wait times, or countywide coverage; this does not establish equitable or timely access. See `deliverables/analysis/TAMPA-BAY-ACCESS-EVIDENCE.md`.
 
-**UNDOCUMENTED:** Florida/Tampa Bay PE/VTE rates or counts, PE-specific hospitalizations and deaths, CTPA/ultrasound capacity and availability, imaging wait times, insurance coverage, transport time, diagnosis delays, and disparities. The national CDC VTE estimates are not local rates. These variables require documented public sources such as CDC WONDER, FLHealthCHARTS, AHRQ HCUP, Florida Hospital Inpatient data, CMS, or another documented source in `research/data/SOURCES.md`.
+**UNDOCUMENTED:** Florida/Tampa Bay PE/VTE rates or counts, PE-specific hospitalizations and deaths, CTPA/ultrasound capacity and availability, imaging wait times, insurance coverage, transport time, diagnosis delays, and disparities. The national CDC VTE estimates are not local rates. CDC WONDER has a relevant mortality dataset, but the query has not been run; FLHealthCHARTS and AHCA source pages reviewed to date have not yielded a confirmed PE-specific result. See the candidate-source record and limitations in `research/data/SOURCES.md` and `deliverables/analysis/TAMPA-BAY-ACCESS-EVIDENCE.md`.
 
 ## 4. Feasible role for MagPerf
 
