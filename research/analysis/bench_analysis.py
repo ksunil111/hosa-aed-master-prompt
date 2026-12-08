@@ -16,7 +16,8 @@ Inputs
     Run facts come from the file name, e.g. 2027-01-10-test-B-5cm-shield-on-clot-r2.csv.
     Real and SIMULATED files are never mixed: real files by default, or --simulated.
 
-Outputs (prefix "SIMULATED-" when run with --simulated, then "step2-" for Step 2 logs)
+Outputs (prefix "SIMULATED-" with --simulated, otherwise "MEASURED-" (check.py requires a data label);
+    then "step2-" for Step 2 logs)
     research/analysis/results/<prefix>bench-*.csv and <prefix>bench-report.md
     research/figures/<prefix>bench-*.png (300 dpi; simulated figures are stamped)
 
@@ -86,7 +87,7 @@ def style():
 
 
 def save(fig, name, simulated):
-    prefix = ("SIMULATED-" if simulated else "") + TAG
+    prefix = ("SIMULATED-" if simulated else "MEASURED-") + TAG
     if simulated:
         fig.text(0.5, 0.995, "SIMULATED DATA - NOT MEASURED - pipeline test only",
                  ha="center", va="top", fontsize=10, fontweight="bold", color=INK)
@@ -294,7 +295,7 @@ def main(argv=None):
     global FREQ, TAG
     FREQ = runs[0].freq_label
     TAG = "step2-" if runs[0].fmt == "step2" else ""
-    prefix = ("SIMULATED-" if sim else "") + TAG
+    prefix = ("SIMULATED-" if sim else "MEASURED-") + TAG
     beat = choose_beat_hz(runs, args.beat_hz)
     results, rows, wins = {}, [], []
     for run in runs:
