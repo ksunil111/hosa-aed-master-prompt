@@ -63,3 +63,23 @@ def test_complete_and_drifting_sessions_through_bench_command(tmp_path, monkeypa
     assert set(importance.model) == {"Random forest", "SVM"}
     assert set(importance.feature) == set(stem.FEATURES)
 
+
+def test_independent_simulated_features_have_chance_null_auc():
+    rng = np.random.default_rng(104)
+    rows = []
+    for session in ("A", "B"):
+        for i in range(12):
+            run = f"{session}-{i:02d}"
+            positive = i < 6
+            for window in range(3):
+                rows.append(dict(run=run, session=session, positive=positive,
+                                 rp_snr=rng.normal(), freq_snr=rng.normal()))
+    windows = pd.DataFrame(rows)
+    labels = windows.drop_duplicates("run").set_index("run").positive.sort_index()
+    folds = list(stem.run_folds(labels, seed=7))
+    scored = stem.score_folds(windows, folds, models=[stem.PRIMARY, stem.RULE], seed=7)
+    observed_auc = stem.summarize(scored, seed=7).set_index("model").loc[stem.PRIMARY, "auc"]
+    null = val.permutation_test(windows, observed_auc, limit=100, seed=7)
+    assert not null["exact"] and null["permutations"] == 100
+    assert abs(null["null_mean_auc"] - 0.5) < 0.1
+
