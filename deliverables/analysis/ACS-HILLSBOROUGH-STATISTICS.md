@@ -4,7 +4,7 @@ Status date: 2026-12-06
 
 ## Scope
 
-This report analyzes the 335-record 2023 ACS 5-Year tract pull in `research/sources/census-20261206-163001.json` and the direct county estimate in `research/sources/census-20261206-163015.json`. It is a demographic baseline. It is **not** an analysis of MagPerf accuracy, PE prevalence, CT access, diagnosis delay, or a comparison with measured bench data.
+This report analyzes the 335-record 2023 ACS 5-Year tract pull in `research/sources/census-20261206-163001.json` and the direct county estimate in `research/sources/census-20261206-163015.json`. It is a demographic baseline. It is **not** an analysis of Vascera accuracy, PE prevalence, CT access, diagnosis delay, or a comparison with measured bench data.
 
 ## Methods
 
@@ -37,6 +37,6 @@ python research/analysis/analyze_census_hillsborough.py
 ## Interpretive limits
 
 - The population and income data do not establish healthcare access or PE outcomes.
-- The analysis should not be used to assign a MagPerf risk score or diagnosis probability.
+- The analysis should not be used to assign a Vascera risk score or diagnosis probability.
 - Negative income sentinels were excluded after an explicit count of 10 records.
 - The tract statistics describe the tract distribution and weighted tract medians; they do not replace the direct county median estimate.

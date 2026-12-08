@@ -1,6 +1,6 @@
 # Tampa Bay and Hillsborough PE/access evidence
 
-**Status:** REAL-WORLD BASELINE only. This note summarizes documented regional population and health-system context; it does not establish a local PE burden, diagnostic-access gap, or MagPerf benefit.
+**Status:** REAL-WORLD BASELINE only. This note summarizes documented regional population and health-system context; it does not establish a local PE burden, diagnostic-access gap, or Vascera benefit.
 
 ## Evidence
 
@@ -21,7 +21,7 @@ CDC WONDER's Multiple Cause of Death dataset for 2018-2024 provides county-level
 
 The FLHealthCHARTS dashboard opened to its default Births by Mothers' Age indicator. Guessed report identifiers for [mortality](https://www.flhealthcharts.gov/ChartsDashboards/rdPage.aspx?rdReport=Mortality.Dataviewer) and [acute-care hospitalizations](https://www.flhealthcharts.gov/ChartsDashboards/rdPage.aspx?rdReport=AcuteCareHospitalizations.Dataviewer) returned a site error; those failed URLs are inconclusive and do not show that the measures are unavailable. AHCA's public dashboard overview lists Medicaid quality, licensed-bed, and hospital financial dashboards, but the page reviewed did not identify a PE-specific discharge dataset. These checks do not establish that no such Florida data exist.
 
-Do not infer local disease counts by applying national rates to the ACS population, or infer an access disparity from income or population alone. Do not claim that underserved communities lack imaging or that MagPerf could replace CTPA, ultrasound, D-dimer, clinical assessment, or emergency care. Local rates require a documented Florida or county dataset with year, case definition, numerator, denominator, and suppression rules; access claims require facility/capacity and travel or wait-time data.
+Do not infer local disease counts by applying national rates to the ACS population, or infer an access disparity from income or population alone. Do not claim that underserved communities lack imaging or that Vascera could replace CTPA, ultrasound, D-dimer, clinical assessment, or emergency care. Local rates require a documented Florida or county dataset with year, case definition, numerator, denominator, and suppression rules; access claims require facility/capacity and travel or wait-time data.
 
 ## Sources
 

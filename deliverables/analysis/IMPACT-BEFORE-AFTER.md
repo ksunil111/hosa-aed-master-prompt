@@ -1,6 +1,6 @@
 # Impact before and after
 
-This document separates what is known about the current diagnostic setting, what MagPerf could hypothetically change, and what has actually been measured.
+This document separates what is known about the current diagnostic setting, what Vascera could hypothetically change, and what has actually been measured.
 
 ## REAL-WORLD BASELINE
 
@@ -25,7 +25,7 @@ PE can occur without DVT symptoms and can be fatal. VTE is associated with preve
 
 The following are possible effects of a validated device, not forecasts or evidence of current effectiveness.
 
-### A hypothetical MagPerf workflow
+### A hypothetical Vascera workflow
 
 - The device could be used beside a clinical or approved research workflow.
 - A stable signal could prompt faster clinician review.
@@ -37,7 +37,7 @@ The following are possible effects of a validated device, not forecasts or evide
 | Potential statement | Required evidence |
 |---|---|
 | May flag a change in vascular/perfusion signal | External-coil bench measurements with known open/blocked conditions |
-| May reduce time to clinician escalation | Workflow study comparing MagPerf-assisted and usual decision times |
+| May reduce time to clinician escalation | Workflow study comparing Vascera-assisted and usual decision times |
 | May improve access in underserved settings | Evidence of portability, cost, clinical validity, usability, and local need |
 | May support PE research | Repeatable, reproducible signal and an ethically approved study |
 
@@ -45,14 +45,14 @@ No statement in the table is established by the current repository.
 
 ### Explicit non-benefits
 
-- MagPerf should not be presented as a PE diagnosis.
-- MagPerf should not be presented as a replacement for CTPA, ultrasound, D-dimer, clinical judgment, or emergency care.
+- Vascera should not be presented as a PE diagnosis.
+- Vascera should not be presented as a replacement for CTPA, ultrasound, D-dimer, clinical judgment, or emergency care.
 - A saline-phantom result should not be converted into a patient-level sensitivity or mortality claim.
 - A human-imperceptible or bench-only signal should not be called life-saving.
 
-## MEASURED (MagPerf bench)
+## MEASURED (Vascera bench)
 
-**No external-coil MagPerf measurements are available in the repository.**
+**No external-coil Vascera measurements are available in the repository.**
 
 Current measured evidence is limited to the historical onboard-coil hand-proximity sanity test:
 
@@ -67,10 +67,10 @@ The external-coil test plan should report open/blocked flow, shield on/off, 3/5/
 
 | Domain | Before: documented baseline | After: future target | Status |
 |---|---|---|---|
-| PE diagnosis | CTPA, D-dimer, ultrasound, clinical assessment | Adjunctive signal under future evidence | REAL-WORLD BASELINE; no MagPerf result |
+| PE diagnosis | CTPA, D-dimer, ultrasound, clinical assessment | Adjunctive signal under future evidence | REAL-WORLD BASELINE; no Vascera result |
 | Time to diagnosis | No local Tampa Bay/Florida measurement | Could reduce escalation delay if validated | UNDOCUMENTED locally |
 | Access | No local access dataset in repository | Hypothetical portable adjunct | PROJECTED |
-| Sensitivity/specificity | Not applicable to MagPerf | Must be measured | UNDOCUMENTED; no claims |
+| Sensitivity/specificity | Not applicable to Vascera | Must be measured | UNDOCUMENTED; no claims |
 | Patient outcomes | Standard care outcomes require local evidence | Unknown | UNDOCUMENTED |
 | Bench obstruction signal | No external-coil data | Reproducible open/blocked phantom result | MEASURED result required |
 
@@ -79,5 +79,5 @@ The external-coil test plan should report open/blocked flow, shield on/off, 3/5/
 1. Florida and Hillsborough County PE/VTE rates or hospital counts with denominator and year.
 2. Florida CT/CTPA capacity and transport or referral context.
 3. Patient and clinician burden: imaging delays, rural access, insurance, and follow-up.
-4. External-coil MagPerf replicate data.
+4. External-coil Vascera replicate data.
 5. Blind, predefined, external test sets for any later classification claim.
