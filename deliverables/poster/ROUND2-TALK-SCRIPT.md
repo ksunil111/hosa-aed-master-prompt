@@ -7,15 +7,15 @@
 
 ---
 
-## 1. Speaking Split and Timing Overview (5:00 total, 645 spoken words)
+## 1. Speaking Split and Timing Overview (5:00 total, 596 spoken words)
 
-HOSA Round Two gives qualifying teams **5 minutes** for a prepared presentation in which **every team member** takes an active role, and rewards complementing the poster rather than reading boxes verbatim. At 645 spoken words (~129 words/minute), the script leaves comfortable time for pauses while pointing to each figure.
+HOSA Round Two gives qualifying teams **5 minutes** for a prepared presentation in which **every team member** takes an active role, and rewards complementing the poster rather than reading boxes verbatim. The script has 596 spoken words (cue lines in brackets not counted). Read at a typical 130 words/minute, that is about 4:35 of speech, leaving about 25 seconds for handoffs and the pauses at each figure; each slot below needs 115–123 words/minute. These are word-count estimates only: **time one full read-through before competing** and trim further if any speaker runs over their slot.
 
 | Time | Speaker | Poster Zone & Visual Cue | Rubric Target | Spoken Words |
 |---|---|---|---|---|
-| 0:00 – 1:30 | **Member A** | Top banner + Left column (`PUBLIC HEALTH CONTEXT`, `QUESTION + ENDPOINT`, `PLANNED METHODS`) | A1 Elevator pitch, A2 Question/methods, A3 Left column, B4 Role 1 | 213 |
-| 1:30 – 3:20 | **Member B** | Middle column (`MEASURED: ONBOARD COIL` + Figure 1, `MODELED: SIGNAL VS DEPTH` + Figure 2) | A2 Results/uncertainty, A3 Visual walk-through of Figs. 1–2, B4 Role 2 | 218 |
-| 3:20 – 5:00 | **Member C** | Right column (`MODELED: SHIELD EFFECT` + Figure 3, `WHAT THE EVIDENCE SAYS`, `NEXT STEPS + REFERENCES`) | A2 Mechanism/limits/conclusions, A3 Fig. 3 + synthesis, B4 Role 3 | 214 |
+| 0:00 – 1:30 | **Member A** | Top banner + Left column (`PUBLIC HEALTH CONTEXT`, `QUESTION + ENDPOINT`, `PLANNED METHODS`) | A1 Elevator pitch, A2 Question/methods, A3 Left column, B4 Role 1 | 184 |
+| 1:30 – 3:20 | **Member B** | Middle column (`MEASURED: ONBOARD COIL` + Figure 1, `MODELED: SIGNAL VS DEPTH` + Figure 2) | A2 Results/uncertainty, A3 Visual walk-through of Figs. 1–2, B4 Role 2 | 210 |
+| 3:20 – 5:00 | **Member C** | Right column (`MODELED: SHIELD EFFECT` + Figure 3, `WHAT THE EVIDENCE SAYS`, `NEXT STEPS + REFERENCES`) | A2 Mechanism/limits/conclusions, A3 Fig. 3 + synthesis, B4 Role 3 | 202 |
 
 ---
 
@@ -24,38 +24,38 @@ HOSA Round Two gives qualifying teams **5 minutes** for a prepared presentation 
 ### Part 1 — Opening, Motivation, and Planned Methods (0:00 – 1:30, Member A)
 
 > **[0:00 | Stand beside left column; gesture to Title + `PUBLIC HEALTH CONTEXT`]**  
-> "Good morning, judges. Venous thromboembolism—deep-vein thrombosis and pulmonary embolism—affects up to 900,000 Americans and causes 60,000 to 100,000 deaths each year according to the CDC. While our project lives in Hillsborough County—1.49 million residents in the 2023 ACS—public county data do not measure local PE rates or diagnostic delays, so we never claim a local gap we have not measured.
+> "Good morning, judges. According to the CDC, venous thromboembolism—deep-vein thrombosis and pulmonary embolism—affects up to 900,000 Americans and kills 60,000 to 100,000 each year. For Hillsborough County, 1.49 million residents in the 2023 ACS, public data do not measure local PE rates or diagnostic delays, so we claim no local gap.
 >
 > **[0:30 | Point to `QUESTION + ENDPOINT`]**  
-> Our team initially wondered whether a low-cost magnetic-coil sensor could give an early warning for pulmonary embolism. When we checked the physics, deep chest arteries behind air-filled lung were out of reach for our prototype. Vascera is **not** a diagnostic device and does not detect clots. Instead, we narrowed our bench question: in a 0.45% blood-conductivity saline flow phantom, can a TI LDC1101 with an external coil measure the per-beat **volume pulse**—our primary endpoint, Rp beat-frequency amplitude in ppm—and separate a pulsing segment from a clamped, non-pulsing segment downstream at 3, 5, and 7 centimeters?
+> We first asked whether a low-cost magnetic coil could warn of pulmonary embolism, but deep chest arteries behind air-filled lung are out of reach for our prototype. Vascera is **not** a diagnostic device and does not detect clots. Our bench question: in a 0.45% saline flow phantom matching blood conductivity, can a TI LDC1101 with an external coil measure the per-beat **volume pulse**—our primary endpoint, Rp beat-frequency amplitude in ppm—and tell pulsing from clamped, non-pulsing flow at 3, 5, and 7 centimeters?
 >
 > **[1:05 | Point to `PLANNED METHODS`, then hand off to Member B]**  
-> Every run is one independent data point. Our pre-registered plan tests pulsing versus non-pulsing flow with a one-sided Welch test, Holm correction on secondary checks, and three built-in controls: distilled water for conductivity, an air-pulsed balloon for motion, and a moving metal positive control. Member B will walk through what our sensor and physics models show so far."
+> Each run is one independent data point. Our pre-registered plan uses a one-sided Welch test, Holm correction on secondary checks, and three controls: distilled water for conductivity, an air-pulsed balloon for motion, and a moving metal positive control. Member B will show what we have so far."
 
 ---
 
 ### Part 2 — Measured Onboard Data and Modeled Depth Limit (1:30 – 3:20, Member B)
 
 > **[1:30 | Step toward middle column; point to Figure 1 `MEASURED: ONBOARD COIL`]**  
-> "Thank you, Member A. Right now, no external-coil phantom CSVs are in our dataset yet, so every claim on this poster separates **measured** onboard-coil data from **modeled** physics.
+> "Thank you, Member A. No external-coil phantom data exist yet, so this poster separates **measured** onboard-coil data from **modeled** physics.
 >
 > Looking at our top figure—our October 24 onboard-coil hand-proximity sanity check—five baseline LHR readings averaged 382,554.1 counts with a standard deviation of 8.75, giving a 95% prediction band of plus or minus 26.6 counts for a new baseline. One reading with a hand at 2 centimeters dropped 46.6 counts, and at 1 centimeter dropped 81.7 counts—both well outside that band—while touch shifted off-scale by roughly 2,350 counts. Crucially, this was one session with one reading per distance, and the firmware mapping from the 16-bit register to that reported LHR field is unresolved. So this is a proximity sanity check, not saline evidence or a detection limit.
 >
 > **[2:30 | Point to Figure 2 `MODELED: SIGNAL VS DEPTH` and pause briefly]**  
-> Our second figure shows why depth is the hardest physical wall. Across 2-to-6-megahertz scenarios, our fixed-Q physics model estimates a per-beat Rp pulse of only 4.94 to 14.83 parts per million at 3 centimeters, dropping roughly tenfold to 0.57 to 1.72 ppm at 5 centimeters. Meanwhile, separate onboard-coil Rp baselines spread by 6,821 ppm—which is step-to-step **drift**, not per-beat noise. Because external-coil per-beat noise is still unmeasured, feasibility is not yet established. Member C will explain our shield modeling and what the evidence means."
+> Our second figure shows why depth is the hardest physical wall. Across 2-to-6-megahertz scenarios, our fixed-Q physics model estimates a per-beat Rp pulse of only 4.94 to 14.83 parts per million at 3 centimeters, dropping almost ninefold to 0.57 to 1.72 ppm at 5 centimeters. Meanwhile, separate onboard-coil Rp baselines spread by 6,821 ppm—which is step-to-step **drift**, not per-beat noise. Because external-coil per-beat noise is still unmeasured, feasibility is not yet established. Member C covers shielding and the evidence."
 
 ---
 
 ### Part 3 — Shield Risk, Evidence Limits, and Next Steps (3:20 – 5:00, Member C)
 
 > **[3:20 | Point to Figure 3 `MODELED: SHIELD EFFECT`]**  
-> "Thank you, Member B. Our team selected a solid, grounded shield to cut capacitive coupling, though its material, thickness, and placement remain undocumented. Our third figure models a key risk: *if* a solid metal foil sits between the coil and the phantom, it blocks the magnetic signal too—retaining only 3.3 times 10 to the minus 7 up to 8.8 times 10 to the minus 4 of the signal. By contrast, a grounded resistive film of 10 to 1,000 ohms per square keeps 98 to 100 percent of the magnetic signal, or metal placed behind the coil stays out of the path.
+> "Thank you, Member B. We chose a solid, grounded shield to cut capacitive coupling; its material, thickness, and placement are still undocumented. Figure 3 models the risk: *if* solid metal foil sits between coil and phantom, it blocks the magnetic signal too, keeping only 3.3 times 10 to the minus 7 up to 8.8 times 10 to the minus 4 of it. A grounded resistive film of 10 to 1,000 ohms per square keeps 98 to 100 percent, and metal placed behind the coil stays out of the path.
 >
 > **[4:00 | Point to `WHAT THE EVIDENCE SAYS`]**  
-> Pulling the evidence together: in an October 30 onboard-coil logbook test without raw CSVs, saline and distilled-water bags produced similar 3-to-4 percent Rp drops, showing no conductivity-specific Rp signal above drift, so the bag-test mechanism remains unconfirmed. Historically, contact impedance plethysmography—shown in Heijboer 1993 and Wells 1995—detected leg DVT with 77% sensitivity versus 90% for ultrasound, pointing to non-contact limb-pulse monitoring as a realistic long-term direction rather than chest PE diagnosis.
+> In an October 30 onboard-coil logbook test without raw data, saline and distilled-water bags gave similar 3-to-4 percent Rp drops, so no conductivity-specific signal was shown above drift. Older contact impedance plethysmography trailed compression ultrasound for leg clots: Wells 1995 measured 77% versus 90% sensitivity for proximal DVT, and Heijboer 1993 found ultrasound had the higher positive predictive value, 94% versus 83%. So limb-pulse monitoring, not chest PE diagnosis, is the realistic long-term direction.
 >
 > **[4:35 | Point to `NEXT STEPS + REFERENCES`]**  
-> Our immediate next steps are measuring tank frequency, coil Q, and shield placement; recording a 5-to-10-minute external-coil noise floor; and running the pre-registered phantom and control comparisons—reporting negative results just as honestly as positive ones. Thank you, and we welcome your questions."
+> Next, we will measure tank frequency, coil Q, and shield placement; record a 5-to-10-minute external-coil noise floor; and run the pre-registered phantom and control comparisons, reporting negative results as honestly as positive ones. Thank you; we welcome your questions."
 
 ---
 
