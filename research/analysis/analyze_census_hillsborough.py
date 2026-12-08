@@ -1,7 +1,7 @@
 """Analyze the acquired Hillsborough County ACS baseline.
 
 This script summarizes real county and census-tract observations. It does not
-infer MagPerf accuracy, pulmonary embolism prevalence, diagnosis delay, or care
+infer Vascera performance, pulmonary embolism prevalence, diagnosis delay, or care
 access.
 
 Plain-language methods:
@@ -21,6 +21,10 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
 
 
 def weighted_median(values: np.ndarray, weights: np.ndarray) -> float:
@@ -115,6 +119,7 @@ def write_outputs(
 
     output_dir.mkdir(parents=True, exist_ok=True)
     frame.to_csv(output_dir / "hillsborough-acs-tracts.csv", index=False)
+    plot_hillsborough_summary(frame, county_metrics, median_ci, Path("research/figures/REAL-hillsborough-acs-income.png"))
 
     with (output_dir / "hillsborough-acs-summary.csv").open(
         "w", newline="", encoding="utf-8"
@@ -129,6 +134,62 @@ def write_outputs(
             writer.writerow([key, value])
 
     return metrics
+
+
+def plot_hillsborough_summary(
+    frame: pd.DataFrame,
+    county_metrics: dict[str, object],
+    bootstrap_ci: tuple[float, float],
+    output_path: Path,
+) -> None:
+    """Plot tract-weighted income summary against the ACS county estimate.
+
+    The bootstrap interval describes resampling of tract records and is not an
+    ACS design-based confidence interval. The county margin of error is shown
+    separately as reported by ACS.
+    """
+    tract_estimate = weighted_median(
+        frame["median_household_income"].to_numpy(dtype=float),
+        frame["population"].to_numpy(dtype=float),
+    )
+    county = float(county_metrics["county_median_household_income"])
+    county_moe = float(county_metrics["county_median_household_income_moe"])
+    fig, ax = plt.subplots(figsize=(9, 4.8))
+    y = [1, 0]
+    ax.errorbar(
+        tract_estimate,
+        y[0],
+        xerr=[[tract_estimate - bootstrap_ci[0]], [bootstrap_ci[1] - tract_estimate]],
+        fmt="o",
+        capsize=5,
+        color="#116466",
+    )
+    ax.errorbar(
+        county,
+        y[1],
+        xerr=county_moe,
+        fmt="s",
+        capsize=5,
+        color="#d17b0f",
+    )
+    ax.set_yticks(y, [f"Population-weighted tract median ({len(frame)} tracts)", "Hillsborough County ACS"])
+    ax.set_xlabel("Median household income (2023 dollars)")
+    ax.set_title("REAL DATA — Hillsborough County community demographics")
+    ax.text(
+        0.01,
+        -0.30,
+        "U.S. Census Bureau ACS 2023 5-year estimates (retrieved 2026-12-06). Community demographics only; not PE rates or healthcare access.\n"
+        f"Tracts: ${tract_estimate:,.0f} (bootstrap 95% interval ${bootstrap_ci[0]:,.0f}–${bootstrap_ci[1]:,.0f}); "
+        f"county: ${county:,.0f} ± ${county_moe:,.0f} ACS MOE.",
+        transform=ax.transAxes,
+        fontsize=8.5,
+        va="top",
+    )
+    ax.grid(axis="x", alpha=0.25)
+    fig.tight_layout()
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(output_path, dpi=300, bbox_inches="tight")
+    plt.close(fig)
 
 
 def main() -> None:
