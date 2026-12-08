@@ -91,10 +91,10 @@ ASSUMPTIONS = {
     # Per-beat SNR of the open-vessel Rp pulse (pulse amplitude / per-beat noise sd). Rp channel only:
     # the eddy-current part of an LHR pulse is ~1e-4 counts (signal-estimate.md item 6), so any LHR
     # pulse is capacitive/motion and M2 does not apply to it (see MODEL-DOCS M5 field 9).
-    # 0.0037 is ILLUSTRATIVE ONLY = best-case 25 ppm pulse (10 MHz upper-limit case, signal-estimate.md, SIMULATED) /
+    # 0.00217 is ILLUSTRATIVE ONLY = 6 MHz 14.83 ppm pulse at 3 cm (signal-estimate.md, SIMULATED) /
     #          6,828 ppm (380/55,650 counts, PROJECT.md s.6, onboard coil). The 6,828 ppm is the
     #          spread BETWEEN baselines (drift), not per-beat noise. True per-beat noise is UNMEASURED.
-    "snr_per_beat_values": (0.0037, 0.1, 0.5, 1.0, 3.0),
+    "snr_per_beat_values": (0.00217, 0.1, 0.5, 1.0, 3.0),
     "beat_hz": 1.0,                     # 60 bpm servo beat, BEAT_BPM in inputs/2026-10-17-firmware-MagPerfStep2.ino
 }
 
