@@ -254,7 +254,32 @@ def make_figures(directory):
     return paths
 
 
+def add_section(slide, x, y, width, height, title, icon_path=None, fill=WHITE):
+    """Add a poster card and a 48-point heading, with optional section icon."""
+    card = slide.shapes.add_shape(
+        MSO_SHAPE.ROUNDED_RECTANGLE, x, y, width, height
+    )
+    card.fill.solid()
+    card.fill.fore_color.rgb = fill
+    card.line.color.rgb = RGBColor(216, 226, 232)
+    if icon_path:
+        add_picture(
+            slide, icon_path, x + Inches(0.28), y + Inches(0.19),
+            Inches(0.64), Inches(0.64), f"{title} section icon",
+        )
+        title_x = x + Inches(1.02)
+    else:
+        title_x = x + Inches(0.28)
+    add_text(
+        slide, title, title_x, y + Inches(0.18),
+        x + width - Inches(0.24) - title_x, Inches(0.72),
+        48, NAVY, bold=True,
+    )
+    return card
+
+
 def build_poster(width_in, height_in, output, figures_dir=None):
+    """Build the evidence-labeled, self-contained HOSA poster from repo sources."""
     if not math.isfinite(width_in) or not math.isfinite(height_in):
         raise ValueError("Poster width and height must be finite numbers.")
     if (width_in, height_in) != (48, 36):
@@ -262,230 +287,218 @@ def build_poster(width_in, height_in, output, figures_dir=None):
     if output.suffix.lower() != ".pptx":
         raise ValueError("Poster output path must use the .pptx extension.")
 
+    from build_design_assets import main as build_design_assets
+
+    build_design_assets()
     figures = make_figures(figures_dir or ROOT / "research" / "figures")
+    assets = ROOT / "deliverables" / "poster" / "figures"
     presentation = Presentation()
     presentation.slide_width = Inches(48)
     presentation.slide_height = Inches(36)
-    presentation.core_properties.title = (
-        "Inductive sensing of pulsatile saline volume change"
-    )
+    presentation.core_properties.title = "A Pulse Beneath the Surface"
     presentation.core_properties.subject = (
-        "Evidence-labeled bench and phantom research poster"
+        "Evidence-labeled Vascera bench and saline-phantom research poster"
     )
-    presentation.core_properties.author = "Vascera research team"
+    presentation.core_properties.author = ""
     slide = presentation.slides.add_slide(presentation.slide_layouts[6])
     slide.background.fill.solid()
     slide.background.fill.fore_color.rgb = PAPER
 
-    add_text(
-        slide,
-        "Can inductive sensing resolve a beat-linked pulse in a saline phantom?",
-        Inches(0.58),
-        Inches(0.28),
-        Inches(46.8),
-        Inches(1.48),
-        78,
-        NAVY,
-        bold=True,
+    # Full-width title banner; ECG line and lung art are decorative only.
+    banner = slide.shapes.add_shape(
+        MSO_SHAPE.RECTANGLE, 0, 0, Inches(48), Inches(3.55)
     )
-    add_text(
-        slide,
-        "Vascera bench study | Pulsatile volume change, not flow speed or PE diagnosis",
-        Inches(0.62),
-        Inches(1.8),
-        Inches(46.6),
-        Inches(0.55),
-        30,
-        TEAL,
-        bold=True,
-    )
-    status_shape = slide.shapes.add_shape(
-        MSO_SHAPE.ROUNDED_RECTANGLE,
-        Inches(0.56),
-        Inches(2.48),
-        Inches(46.9),
-        Inches(1.13),
-    )
-    status_shape.fill.solid()
-    status_shape.fill.fore_color.rgb = PALE_TEAL
-    status_shape.line.fill.background()
-    add_text(
-        slide,
-        "ABSTRACT - This bench-only study asks whether an inductive sensor can measure per-beat volume change in a saline phantom. A prior onboard-coil hand test showed a proximity response; no external-coil phantom run or per-beat noise floor is available. Modeled signal is small and depth-sensitive. Current feasibility is not established.",
-        Inches(0.82),
-        Inches(2.58),
-        Inches(46.3),
-        Inches(0.96),
-        24,
-        NAVY,
-        bold=True,
-    )
-    add_text(
-        slide,
-        "HOSA RESEARCH POSTER | EVIDENCE TYPES: MEASURED, PUBLIC DATA, MODELED, PLANNING",
-        Inches(0.62),
-        Inches(3.75),
-        Inches(46.5),
-        Inches(0.38),
-        18,
-        MUTED,
-        bold=True,
-    )
-
-    margin = Inches(0.56)
-    gap = Inches(0.34)
-    column_width = Inches(15.4)
-    x_left = margin
-    x_middle = margin + column_width + gap
-    x_right = margin + 2 * (column_width + gap)
-    body_y = Inches(4.32)
-
-    add_card(slide, x_left, body_y, column_width, Inches(7.1),
-             "PUBLIC HEALTH CONTEXT", PALE_BLUE)
-    add_text(
-        slide,
-        "Venous thromboembolism (VTE) includes deep-vein thrombosis and pulmonary embolism. The CDC estimates up to 900,000 U.S. VTE cases and 60,000-100,000 VTE-related deaths each year [1]. These are national estimates, not PE-only or Tampa Bay counts. Clinical PE assessment may use CT pulmonary angiography [3]; Vascera is not a diagnostic alternative.\n\nHillsborough County's 2023 ACS 5-year population estimate was 1,489,634 [2]. The reviewed sources do not quantify local PE rates, imaging access, or diagnostic delays. No local-burden inference is made.",
-        x_left + Inches(0.32), body_y + Inches(1.02),
-        column_width - Inches(0.64), Inches(5.75), 24, INK,
-    )
-
-    question_y = body_y + Inches(7.4)
-    add_card(slide, x_left, question_y, column_width, Inches(6.4),
-             "QUESTION + ENDPOINT")
-    add_text(
-        slide,
-        "Can a TI LDC1101 with an external coil measure per-beat volume change in a saline phantom and distinguish a pulsing segment from a non-pulsing segment downstream of a clamp at 3, 5, and 7 cm?\n\nPrimary endpoint: Rp beat-frequency amplitude (parts per million of baseline). The sensor does not measure flow speed or detect clot material.",
-        x_left + Inches(0.32), question_y + Inches(1.02),
-        column_width - Inches(0.64), Inches(5.15), 24, INK,
-    )
-
-    methods_y = question_y + Inches(6.7)
-    add_card(slide, x_left, methods_y, column_width, Inches(17.0),
-             "PLANNED METHODS")
-    add_text(
-        slide,
-        "PLANNED, NOT COMPLETED\n"
-        "- Proposed 0.45% saline phantom; its conductivity is not independently verified.\n"
-        "- Compare pulsing and non-pulsing downstream-of-clamp segments at 3/5/7 cm, measured from coil face to vessel center.\n"
-        "- Proposed controls: distilled water, air-driven motion, and a moving-target positive control.\n"
-        "- One run is one data point. The preregistered 3-cm comparison uses a one-sided Welch test and Hedges g with a 95% confidence interval; secondary tests use Holm correction.\n"
-        "- Exact phantom geometry and shield comparison matrix still need team confirmation; external-coil data are absent.\n\n"
-        "- Risks include baseline drift, servo/motion coupling, and unmeasured saline conductivity. Source data and analysis scripts are in the repository; no external-coil raw CSV is available.\n\n"
-        "PLANNING ONLY: two-sided 80% power calculations suggest 26, 12, or 6 runs per group for assumed Hedges g values of 0.8, 1.2, or 2.0. No observed effect was used.\n\n"
-        "Sources: RESEARCH-QUESTION.md; poster_numbers.py; benchlib.runs_needed.",
-        x_left + Inches(0.32), methods_y + Inches(1.02),
-        column_width - Inches(0.64), Inches(15.4), 24, INK,
-    )
-
-    add_card(slide, x_middle, body_y, column_width, Inches(14.8),
-             "MEASURED: ONBOARD COIL")
-    add_text(
-        slide,
-        "2026-10-24 hand-proximity check: five baseline LHR readings averaged 382,554.1 +/- 8.75 counts. One hand reading at 2 cm shifted -46.6 counts (-5.3 baseline SD); one at 1 cm shifted -81.7 (-9.3 SD). The 95% prediction band for a new baseline was +/-26.6 counts (n=5).\n"
-        "One session, one reading per hand condition. The reported LHR field mapping is unresolved; this is a proximity sanity check, not saline evidence or a detection limit.",
-        x_middle + Inches(0.32), body_y + Inches(1.02),
-        column_width - Inches(0.64), Inches(3.45), 24, INK,
+    banner.fill.solid()
+    banner.fill.fore_color.rgb = NAVY
+    banner.line.fill.background()
+    add_picture(
+        slide, assets / "REAL-DECOR-ECG-title-line.png",
+        Inches(0.5), Inches(1.03), Inches(46.5), Inches(1.55),
+        "Decorative ECG line; not measured data.",
     )
     add_picture(
-        slide,
-        figures["hand"],
-        x_middle + Inches(0.48),
-        body_y + Inches(4.57),
-        column_width - Inches(0.96),
-        Inches(8.9),
-        "MEASURED onboard-coil LHR changes from the five-baseline mean; touch value is called out off scale.",
+        slide, assets / "REAL-DECOR-lung-vessel-line-art-banner.png",
+        Inches(42.3), Inches(0.28), Inches(4.9), Inches(2.95),
+        "Decorative lung and vessel line art; not clinical evidence.",
+    )
+    add_text(
+        slide, "A Pulse Beneath the Surface",
+        Inches(0.82), Inches(0.28), Inches(40.8), Inches(1.15),
+        78, WHITE, bold=True,
+    )
+    add_text(
+        slide, "Can an external coil measure each beat in a saline phantom?",
+        Inches(0.86), Inches(1.72), Inches(40.4), Inches(0.62),
+        30, WHITE, bold=True,
     )
     add_text(
         slide,
-        "Source: PROJECT.md section 6; prediction interval computed by poster_numbers.py. Hand readings are not independent repeats.",
-        x_middle + Inches(0.34), body_y + Inches(13.45),
-        column_width - Inches(0.68), Inches(0.9), 18, MUTED,
+        "[TEAM NAMES]   |   [DIVISION]   |   [CHAPTER #]   |   [SCHOOL]   |   [FLORIDA HOSA]",
+        Inches(0.86), Inches(2.83), Inches(40.3), Inches(0.35),
+        18, WHITE,
     )
 
-    model_y = body_y + Inches(15.1)
-    add_card(slide, x_middle, model_y, column_width, Inches(15.98),
-             "MODELED: SIGNAL VS DEPTH", PALE_BLUE)
+    # The abstract stays concise and reports the main evidence and its limit.
+    add_section(
+        slide, Inches(0.58), Inches(3.78), Inches(46.84), Inches(2.52),
+        "ABSTRACT", fill=PALE_TEAL,
+    )
+    abstract = (
+        "This bench study asks whether an inductive sensor can measure each beat's volume pulse in saline and distinguish open from blocked flow. "
+        "An onboard-coil hand check showed a proximity response, while a logbook summary found no saline-specific Rp change above drift. "
+        "The external-coil phantom experiment has not been run. Physics models predict a small, depth-sensitive signal, but feasibility remains unknown."
+    )
+    add_text(
+        slide, abstract, Inches(0.9), Inches(4.72), Inches(46.15), Inches(1.3),
+        24, INK,
+    )
+
+    col_w = Inches(15.35)
+    x1, x2, x3 = Inches(0.58), Inches(16.34), Inches(32.10)
+    y0 = Inches(6.55)
+
+    # Left column: why the question matters, what is planned, and how it is tested.
+    add_section(slide, x1, y0, col_w, Inches(5.0), "TAMPA BAY CONTEXT")
     add_text(
         slide,
-        "Physics scenarios at 2-6 MHz estimate a per-beat Rp change of 4.94-14.83 ppm at 3 cm and 0.57-1.72 ppm at 5 cm. These are modeled values, not measurements or detection limits. Coil Q and actual tank frequency remain unmeasured.",
-        x_middle + Inches(0.32), model_y + Inches(1.02),
-        column_width - Inches(0.64), Inches(2.55), 24, INK,
+        "PUBLIC DATA: Venous thromboembolism (VTE) includes deep-vein thrombosis and pulmonary embolism (PE). The CDC estimates up to 900,000 U.S. VTE cases and 60,000-100,000 related deaths each year [1]. These are national VTE estimates, not local PE counts. Hillsborough County's 2023 population estimate was 1,489,634 [2]; reviewed sources do not give a local PE rate or care-access gap.\n\n"
+        "This project tests a health-sensing idea with a bench phantom; it does not study patients.",
+        x1 + Inches(0.32), y0 + Inches(1.02), col_w - Inches(0.64), Inches(3.65),
+        24, INK,
+    )
+
+    yq = Inches(11.78)
+    add_section(
+        slide, x1, yq, col_w, Inches(4.15), "RESEARCH QUESTION",
+        assets / "REAL-ICON-question.png", PALE_BLUE,
+    )
+    add_text(
+        slide,
+        "Can a TI LDC1101 with an external coil measure per-beat volume change in a saline phantom and distinguish pulsing from non-pulsing flow at 3, 5, and 7 cm?\n\n"
+        "Primary endpoint: Rp amplitude at the beat frequency, as parts per million of baseline.",
+        x1 + Inches(0.32), yq + Inches(1.02), col_w - Inches(0.64), Inches(2.92),
+        24, INK,
+    )
+
+    ym = Inches(16.15)
+    add_section(
+        slide, x1, ym, col_w, Inches(15.18), "METHODS",
+        assets / "REAL-ICON-method.png",
+    )
+    methods = (
+        "The research target is a bench sensor and saline-flow phantom; no people or animals were tested.\n\n"
+        "MEASURED check: on 2026-10-24, the onboard coil recorded five baseline readings and one reading each with a hand at 2 cm, 1 cm, and touch. We compared each hand reading with the baseline mean.\n\n"
+        "PLANNED phantom test: use a TI LDC1101, external coil, and proposed 0.45% saline loop; compare pulsing and non-pulsing segments at 3/5/7 cm. One run is one data point. The planned 3-cm test uses a one-sided Welch test; secondary comparisons use Holm correction.\n\n"
+        "Risks: baseline drift, motion coupling, unverified saline conductivity, and missing external-coil raw data. Source notes and analysis scripts are in this repository."
+    )
+    add_text(
+        slide, methods, x1 + Inches(0.32), ym + Inches(1.02),
+        col_w - Inches(0.64), Inches(13.72), 24, INK,
+    )
+
+    # Middle column: conceptual setup and the only available measured plot.
+    add_section(
+        slide, x2, y0, col_w, Inches(9.2), "RESEARCH SETUP",
+        assets / "REAL-ICON-method.png", PALE_BLUE,
     )
     add_picture(
-        slide,
-        figures["signal"],
-        x_middle + Inches(0.48),
-        model_y + Inches(3.58),
-        column_width - Inches(0.96),
-        Inches(8.9),
-        "MODELED per-beat Rp signal across three distance and frequency scenarios.",
+        slide, assets / "REAL-SCHEMATIC-device-pad-coils.png",
+        x2 + Inches(0.38), y0 + Inches(1.02), col_w - Inches(0.76), Inches(7.15),
+        "Conceptual setup: saline phantom above a mattress, external coil pad below, connected to LDC1101 and ESP32. Not to scale.",
     )
     add_text(
-        slide,
-        "The 6,821 ppm Rp spread between separate onboard-coil baselines is drift, NOT per-beat noise. External-coil noise and detectability remain unmeasured.\n"
-        "Source: signal_estimate.py; PROJECT.md section 6; poster_numbers.py.",
-        x_middle + Inches(0.34), model_y + Inches(12.55),
-        column_width - Inches(0.68), Inches(2.9), 20, MUTED,
+        slide, "CONCEPTUAL SCHEMATIC • NOT TO SCALE",
+        x2 + Inches(0.35), y0 + Inches(8.25), col_w - Inches(0.7), Inches(0.52),
+        18, MUTED, bold=True,
     )
 
-    add_card(slide, x_right, body_y, column_width, Inches(11.25),
-             "MODELED: SHIELD EFFECT", PALE_BLUE)
+    yr = Inches(16.0)
+    add_section(
+        slide, x2, yr, col_w, Inches(15.33), "RESULTS",
+        assets / "REAL-ICON-results.png",
+    )
     add_text(
         slide,
-        "Conditional model: if a solid metal sheet lies between coil and phantom, only 3.3e-7 to 8.8e-4 of the unshielded signal is retained. The modeled grounded resistive-film range is 0.98-1.00. This does not describe the team's hardware: shield material, thickness, and placement are undocumented.",
-        x_right + Inches(0.32), body_y + Inches(1.02),
-        column_width - Inches(0.64), Inches(2.85), 24, INK,
+        "MEASURED, onboard coil: the hand at 2 cm shifted LHR by -46.6 counts; at 1 cm, -81.7 counts. Each hand condition was read once in one session, so this is a proximity check, not a detection limit.\n\n"
+        "MEASURED, logbook summary: saline and distilled-water bags showed similar 3-4% Rp reductions; no saline-specific change rose above drift. Raw CSV is unavailable.\n\n"
+        "MODELED: the estimated beat-linked Rp change is 4.9-14.8 ppm at 3 cm and 0.6-1.7 ppm at 5 cm. These estimates are not measurements or proof of detectability.",
+        x2 + Inches(0.32), yr + Inches(1.02), col_w - Inches(0.64), Inches(6.05),
+        24, INK,
     )
     add_picture(
-        slide,
-        figures["shield"],
-        x_right + Inches(0.5),
-        body_y + Inches(3.9),
-        column_width - Inches(1.0),
-        Inches(6.15),
-        "MODELED signal-retention ranges for in-path metal foil and grounded resistive-film scenarios.",
+        slide, figures["hand"],
+        x2 + Inches(0.45), yr + Inches(7.18), col_w - Inches(0.9), Inches(7.25),
+        "MEASURED onboard-coil LHR changes relative to five baseline readings. One hand reading per distance.",
     )
     add_text(
         slide,
-        "Source: shield_attenuation.py; NEEDS-FROM-TEAM.md items 8 and 15.",
-        x_right + Inches(0.34), body_y + Inches(10.2),
-        column_width - Inches(0.68), Inches(0.65), 18, MUTED,
+        "MEASURED • onboard coil, one session. Source: PROJECT.md §6; calculations: poster_numbers.py.",
+        x2 + Inches(0.35), yr + Inches(14.48), col_w - Inches(0.7), Inches(0.6),
+        18, MUTED,
     )
 
-    interpretation_y = body_y + Inches(11.55)
-    add_card(slide, x_right, interpretation_y, column_width, Inches(8.0),
-             "WHAT THE EVIDENCE SAYS")
+    # Right column: a transparent model and conclusions with the diagnostic boundary.
+    add_section(
+        slide, x3, y0, col_w, Inches(14.0), "MODELED SIGNAL",
+        assets / "REAL-ICON-results.png", PALE_BLUE,
+    )
     add_text(
         slide,
-        "2026-10-30 onboard-coil logbook summary: saline and distilled-water bags had similar 3-4% Rp reductions; no saline-specific Rp change was seen above drift. Raw CSV is absent, so the bag-test mechanism is unconfirmed. The reported 2.3x LHR difference also lacks raw data and resolved firmware mapping.\n\nNo conductivity-specific induction response has been established. Related impedance plethysmography (IPG) was studied for leg DVT [4,5], but that history does not validate Vascera. Vascera is not a PE diagnostic device; future limb-monitoring relevance is only a research direction.",
-        x_right + Inches(0.32), interpretation_y + Inches(1.02),
-        column_width - Inches(0.64), Inches(6.65), 24, INK,
+        "MODELED physics scenarios estimate that the per-beat Rp signal gets smaller as coil-to-vessel distance increases. Coil Q and actual tank frequency are unmeasured. MEASURED: the 6,821 ppm spread between onboard-coil Rp baselines is drift, not per-beat noise; detectability is unknown.",
+        x3 + Inches(0.32), y0 + Inches(1.02), col_w - Inches(0.64), Inches(3.5),
+        24, INK,
+    )
+    add_picture(
+        slide, figures["signal"],
+        x3 + Inches(0.45), y0 + Inches(4.7), col_w - Inches(0.9), Inches(8.1),
+        "MODELED per-beat Rp signal across three distance and frequency scenarios; not measured performance.",
+    )
+    add_text(
+        slide,
+        "MODELED • physics estimate, not a detection limit. Source: signal_estimate.py.",
+        x3 + Inches(0.35), y0 + Inches(12.85), col_w - Inches(0.7), Inches(0.75),
+        18, MUTED,
     )
 
-    future_y = interpretation_y + Inches(8.3)
-    add_card(slide, x_right, future_y, column_width, Inches(11.0),
-             "NEXT STEPS + REFERENCES", PALE_TEAL)
+    yc = Inches(20.85)
+    add_section(
+        slide, x3, yc, col_w, Inches(10.63), "CONCLUSIONS",
+        assets / "REAL-ICON-conclusion.png",
+    )
+    conclusions = (
+        "The available checks show that the onboard coil responds to nearby objects, but they do not answer whether an external coil can measure a saline heartbeat. The core phantom experiment and its noise floor are still missing.\n\n"
+        "For Tampa Bay, the result is a research question—not a clinical finding. Vascera cannot diagnose pulmonary embolism. It is designed as an early-warning indicator that alerts caregivers to check further, such as ordering a CT scan. This concept is unvalidated; no patient data support it."
+    )
     add_text(
-        slide,
-        "Next: characterize coil frequency/Q and shield; document phantom geometry; measure 5-10 min external-coil baseline and positive control; then run the saline, distilled-water, air, and pulsing comparisons with repeats. Report uncertainty and treat negative results honestly. No human or animal testing.",
-        x_right + Inches(0.32), future_y + Inches(1.02),
-        column_width - Inches(0.64), Inches(3.2), 24, INK,
+        slide, conclusions, x3 + Inches(0.32), yc + Inches(1.02),
+        col_w - Inches(0.64), Inches(8.7), 24, INK,
+    )
+
+    # Narrow footer keeps sources and acknowledgements traceable and private-safe.
+    footer = slide.shapes.add_shape(
+        MSO_SHAPE.RECTANGLE, 0, Inches(32.0), Inches(48), Inches(4.0)
+    )
+    footer.fill.solid()
+    footer.fill.fore_color.rgb = NAVY
+    footer.line.fill.background()
+    add_text(
+        slide, "REFERENCES",
+        Inches(0.72), Inches(32.14), Inches(5.0), Inches(0.72),
+        48, WHITE, bold=True,
+    )
+    refs = (
+        "[1] CDC. Data and Statistics on Venous Thromboembolism (2025).  [2] U.S. Census Bureau. 2023 ACS 5-year estimate, Hillsborough County.\n"
+        "[3] CDC. Testing and Diagnosis for Venous Thromboembolism (2024).  [4] Heijboer et al. N Engl J Med. 1993; PMID 8413431.  [5] Wells et al. Thromb Haemost. 1995; PMID 8772213."
+    )
+    add_text(
+        slide, refs, Inches(5.55), Inches(32.2), Inches(41.8), Inches(1.55),
+        18, WHITE,
     )
     add_text(
         slide,
-        "1. CDC. Data and Statistics on VTE (2025); cdc.gov/blood-clots/data-research/facts-stats/.\n"
-        "2. U.S. Census Bureau. 2023 ACS 5-year, Hillsborough County; api.census.gov/data/2023/acs/acs5.html.\n"
-        "3. CDC. Testing and Diagnosis for VTE (2024); cdc.gov/blood-clots/testing-diagnosis/.\n"
-        "4. Heijboer et al. N Engl J Med (1993); PMID 8413431.\n"
-        "5. Wells et al. Thromb Haemost (1995); PMID 8772213.",
-        x_right + Inches(0.32), future_y + Inches(4.28),
-        column_width - Inches(0.64), Inches(3.65), 18, INK,
-    )
-    add_text(
-        slide,
-        "Team identifiers and acknowledgements require private confirmation; none are invented in this public file.",
-        x_right + Inches(0.32), future_y + Inches(8.08),
-        column_width - Inches(0.64), Inches(1.55), 18, MUTED,
+        "Acknowledgement: project team and mentor (identities held outside this public repository).  |  Evidence labels: MEASURED / PUBLIC DATA / MODELED / PLANNED.",
+        Inches(0.76), Inches(34.2), Inches(46.5), Inches(0.72),
+        18, WHITE,
     )
 
     output.parent.mkdir(parents=True, exist_ok=True)

@@ -152,6 +152,19 @@ def lungs() -> None:
     d.line((S(450), S(690), S(530), S(765), S(585), S(820)), fill=CORAL, width=S(8), joint="curve")
     d.line((S(530), S(765), S(520), S(835)), fill=CORAL, width=S(6))
     save(image, "REAL-DECOR-lung-vessel-line-art.png")
+    # Recolor dark navy strokes for the dark title banner while keeping the
+    # coral vessel motif and transparent background intact.
+    banner = image.copy()
+    recolored = []
+    for red, green, blue, alpha in banner.getdata():
+        if alpha and (red, green, blue) == (16, 39, 68):
+            recolored.append((255, 255, 255, alpha))
+        elif alpha and (red, green, blue) == (102, 128, 154):
+            recolored.append((220, 231, 241, alpha))
+        else:
+            recolored.append((red, green, blue, alpha))
+    banner.putdata(recolored)
+    save(banner, "REAL-DECOR-lung-vessel-line-art-banner.png")
 
 
 def main() -> None:
