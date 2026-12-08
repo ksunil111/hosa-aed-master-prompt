@@ -39,11 +39,18 @@ These are ISEF display rules, not confirmed rules for the team's unidentified fa
 - A project data book and research paper are not required by ISEF but are strongly recommended; regional and local fairs may require them. Keep dated notes, raw CSVs, apparatus/settings, changes, failures, and analysis versions. For continuation work, the current-year display must not include raw data from previous years.
 - Check the actual fair's rules for display size, physical prototype demonstrations, powered equipment, photographs, personal identifiers, and any required display forms before building the board.
 
+## Generative AI (ISEF baseline; actual fair policy unconfirmed)
+
+The 2027 Rules for All Projects state that AI may be used as a project resource but must be cited and acknowledged, and that project materials must be the students' own work and words. They prohibit generative AI from writing the research plan, abstract, poster, or citations. This is an ISEF / Society-affiliated-fair baseline, not a confirmed rule for the team's unidentified fair. The repository contains AI-assisted working drafts; do not treat them as ready-to-submit student-authored material.
+
+Before submission, check the selected fair's AI policy with the Adult Sponsor, follow its disclosure and acknowledgment requirements, and have students independently develop the research plan, abstract, poster text, and citations in their own words. Verify every citation against its source; do not use generated references. Source: Society for Science, [Rules for All Projects](https://www.societyforscience.org/isef/international-rules/rules-for-all-projects/) (2027 rules; reviewed 2026-12-08).
+
 ## MagPerf readiness checklist
 
 | Requirement | Current repository evidence | Still needed |
 |---|---|---|
 | Fair, affiliation, category, deadlines | `PROJECT.md`, section 7 | Identify the fair and category; confirm local/affiliated status and obtain its current rules and calendar from the advisor. |
+| Generative AI and authorship | AI-assisted working drafts are present in this repository; the applicable fair's AI policy is unconfirmed. | Confirm local rules and disclosures. If the ISEF baseline applies, students must write the research plan, abstract, poster, and citations themselves; cite/acknowledge AI used as a resource and verify all references. |
 | Research question and plan | `deliverables/RESEARCH-QUESTION.md`; `competition/stem-fair-plan.md` | Obtain the team's original research plan (`NEEDS #2`); reconcile the plan with work already completed before any new runs. |
 | Risk assessment and approvals | `competition/stem-fair-plan.md`, section 6 | Adult Sponsor and fair SRC to classify the electronics, servo, saline setup, and any display/demo; complete required forms without backdating. Record exact voltage/current, enclosure, pinch-point protection, and spill controls. |
 | Data and reproducibility | `data/bench/`; `research/analysis/`; `competition/stem-fair-plan.md` | The external-coil dataset is not yet in the repository. Use only measured, documented runs for results; keep simulated/modelled data labelled and separate. Finish the planned pipeline and validation before making claims. |
