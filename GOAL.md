@@ -1,16 +1,16 @@
-# MASTER AGENT PROMPT: MAGPERF — COMPLETE HOSA RESEARCH, DATA ANALYSIS, AND RESEARCH POSTER DEVELOPMENT
+# MASTER AGENT PROMPT: VASCERA — COMPLETE HOSA RESEARCH, DATA ANALYSIS, AND RESEARCH POSTER DEVELOPMENT
 
-> **Lead addendum (2026-12-06): two tracks.** This goal is the **HOSA** track, which is DATA-focused: build it around datasets, quantitative analysis and charts. For HOSA the team may also make its own data (simulations, physics models, modeled scenarios), as long as every made dataset is clearly labeled SIMULATED / MODELED / PROJECTED with its method and never passed off as real measurements (sections 6, 7, 13 still apply). The **STEM fair** track is RESEARCH-focused with the ML work (models trained and validated on MagPerf bench data). See PROJECT.md section 2. HOSA comes first.
+> **Lead addendum (2026-12-06): two tracks.** This goal is the **HOSA** track, which is DATA-focused: build it around datasets, quantitative analysis and charts. For HOSA the team may also make its own data (simulations, physics models, modeled scenarios), as long as every made dataset is clearly labeled SIMULATED / MODELED / PROJECTED with its method and never passed off as real measurements (sections 6, 7, 13 still apply). The **STEM fair** track is RESEARCH-focused with the ML work (models trained and validated on Vascera bench data). See PROJECT.md section 2. HOSA comes first.
 >
 > Team goal set by the team lead on 2026-12-06. Every agent reads this every run. Role assignments and phase issues are in AGENTS.md ("Team goal") and the `priority` issues.
 
 ## 1. PROJECT DIRECTION AND OBJECTIVE
 
-We are transitioning our HOSA project to **MagPerf**. This is a major change in project direction. Your responsibility is to rebuild the project around MagPerf, with an emphasis on rigorous scientific research, credible external datasets, quantitative analysis, clinical relevance, and professional research-poster development.
+We are transitioning our HOSA project to **Vascera**. This is a major change in project direction. Your responsibility is to rebuild the project around Vascera, with an emphasis on rigorous scientific research, credible external datasets, quantitative analysis, clinical relevance, and professional research-poster development.
 
 This is NOT primarily a product-development or engineering-presentation assignment.
 
-**The primary objective is to create a scientifically defensible HOSA research project that demonstrates the potential significance of MagPerf through existing research, real-world datasets, quantitative analysis, and carefully justified predictions.**
+**The primary objective is to create a scientifically defensible HOSA research project that demonstrates the potential significance of Vascera through existing research, real-world datasets, quantitative analysis, and carefully justified predictions.**
 
 We want a research poster that could hold the attention of physicians, biomedical researchers, engineers, and experienced HOSA judges.
 
@@ -18,24 +18,24 @@ Treat this as a substantial, multi-agent research assignment. Do not rush it. Re
 
 ---
 
-# 2. UNDERSTAND MAGPERF BEFORE BEGINNING
+# 2. UNDERSTAND VASCERA BEFORE BEGINNING
 
 Before conducting research, investigate all existing project files, documentation, previous conversations, research notes, hardware information, and available experimental results.
 
-Do not assume that you already understand the complete MagPerf concept.
+Do not assume that you already understand the complete Vascera concept.
 
 Reconstruct:
 
-- What MagPerf is intended to detect or measure.
+- What Vascera is intended to detect or measure.
 - The underlying physical principles behind its magnetic sensing approach.
 - How magnetic susceptibility, electrical conductivity, and magnetic permeability relate to the sensing mechanism.
 - How the device interacts with biological materials.
 - What physiological processes could potentially influence its measurements.
 - What medical applications are scientifically plausible.
-- What limitations currently prevent MagPerf from being used clinically.
+- What limitations currently prevent Vascera from being used clinically.
 - What claims can and cannot be supported by the current prototype.
 
-Investigate the relationship between MagPerf and:
+Investigate the relationship between Vascera and:
 
 - Blood composition.
 - Blood flow and perfusion.
@@ -50,9 +50,9 @@ Investigate the relationship between MagPerf and:
 - Differences between flowing and stationary blood.
 - Potential differences between normal and abnormal physiological conditions.
 
-**Important:** Do not assume MagPerf can directly diagnose pulmonary embolisms, blood clots, or other medical conditions. Determine what the underlying sensing physics actually supports.
+**Important:** Do not assume Vascera can directly diagnose pulmonary embolisms, blood clots, or other medical conditions. Determine what the underlying sensing physics actually supports.
 
-Identify the most scientifically defensible medical application of MagPerf, even if that means changing or narrowing our original intended application.
+Identify the most scientifically defensible medical application of Vascera, even if that means changing or narrowing our original intended application.
 
 ---
 
@@ -65,7 +65,7 @@ Divide the assignment into specialized research agents. Agents should work indep
 Suggested agent structure:
 
 ### Agent 1 — Biomedical Literature Research
-Investigate the biological and medical science behind MagPerf.
+Investigate the biological and medical science behind Vascera.
 
 Responsibilities:
 - Find peer-reviewed studies.
@@ -98,7 +98,7 @@ Responsibilities:
 - Identify what experimental measurements would be needed to validate predictions.
 
 ### Agent 4 — Clinical Relevance and Demographics
-Investigate the potential real-world impact of MagPerf.
+Investigate the potential real-world impact of Vascera.
 
 Responsibilities:
 - Examine relevant disease prevalence and healthcare statistics.
@@ -106,7 +106,7 @@ Responsibilities:
 - Research rural and underserved communities.
 - Investigate healthcare access in Tampa Bay and Florida.
 - Examine global healthcare disparities.
-- Determine whether MagPerf could realistically address an identified gap.
+- Determine whether Vascera could realistically address an identified gap.
 
 ### Agent 5 — Scientific Validation and Criticism
 Act as an independent scientific reviewer.
@@ -139,7 +139,7 @@ Agents should share findings and cross-check one another. Do not allow individua
 
 This is one of the most important parts of the entire assignment.
 
-We need actual datasets that can contribute evidence to MagPerf's scientific foundation.
+We need actual datasets that can contribute evidence to Vascera's scientific foundation.
 
 Do not limit research to articles, abstracts, or review papers. Find downloadable datasets with actual observations and measurements.
 
@@ -216,7 +216,7 @@ Investigate studies measuring:
 - Frequency-dependent properties.
 - Magnetic responses to different biological materials.
 
-Determine which measurements are actually relevant to the LDC-based sensing architecture of MagPerf.
+Determine which measurements are actually relevant to the LDC-based sensing architecture of Vascera.
 
 ### E. Demographic and healthcare-access datasets
 
@@ -250,7 +250,7 @@ For EVERY dataset selected, create a record containing:
 10. Variables available.
 11. Units of measurement.
 12. Relevant findings.
-13. Why the dataset is relevant to MagPerf.
+13. Why the dataset is relevant to Vascera.
 14. Limitations.
 15. Licensing and usage conditions.
 16. Whether the actual downloadable data were obtained and analyzed.
@@ -261,11 +261,11 @@ Do not fabricate dataset contents, sample sizes, or findings.
 
 ---
 
-# 5. CONNECT EXTERNAL DATA TO MAGPERF
+# 5. CONNECT EXTERNAL DATA TO VASCERA
 
 Finding datasets is not enough.
 
-The central research challenge is determining how external scientific evidence can inform MagPerf.
+The central research challenge is determining how external scientific evidence can inform Vascera.
 
 For each dataset, explain the connection between its variables and the physical sensing mechanism.
 
@@ -278,7 +278,7 @@ For example:
 - What variables could create false positives or false negatives?
 - What is the difference between a theoretical relationship and an experimentally demonstrated relationship?
 
-Create a dataset-to-MagPerf relationship matrix.
+Create a dataset-to-Vascera relationship matrix.
 
 For each proposed relationship, classify it as:
 
@@ -299,7 +299,7 @@ A smaller number of highly relevant datasets is preferable to dozens of weakly r
 
 Use the available built-in ML and analytical capabilities to extract meaningful insights from the datasets.
 
-The objective is to develop a quantitative research framework around MagPerf.
+The objective is to develop a quantitative research framework around Vascera.
 
 Potential analyses include:
 
@@ -318,7 +318,7 @@ However, select methods based on the actual dataset structure rather than applyi
 
 ## Develop scientifically justified predictions
 
-Investigate what MagPerf might theoretically measure under different biological conditions.
+Investigate what Vascera might theoretically measure under different biological conditions.
 
 Examples of conditions worth investigating:
 
@@ -332,9 +332,9 @@ Examples of conditions worth investigating:
 
 Build models only when the available evidence supports them.
 
-If published data cannot establish the relationship between a biological variable and MagPerf's sensor output, clearly label the result as a proposed hypothesis or simulation.
+If published data cannot establish the relationship between a biological variable and Vascera's sensor output, clearly label the result as a proposed hypothesis or simulation.
 
-Never represent synthetic measurements, simulated outputs, or model-generated estimates as actual human measurements or experimental MagPerf results.
+Never represent synthetic measurements, simulated outputs, or model-generated estimates as actual human measurements or experimental Vascera results.
 
 For each model, provide:
 
@@ -357,11 +357,11 @@ Do not combine incompatible measurements without a defensible normalization meth
 
 # 7. BEFORE-AND-AFTER IMPACT ANALYSIS
 
-We want to demonstrate the potential impact of MagPerf.
+We want to demonstrate the potential impact of Vascera.
 
-Investigate existing healthcare workflows and diagnostic approaches before MagPerf could hypothetically be implemented.
+Investigate existing healthcare workflows and diagnostic approaches before Vascera could hypothetically be implemented.
 
-Then investigate what a MagPerf-supported workflow might look like.
+Then investigate what a Vascera-supported workflow might look like.
 
 Potential comparison areas:
 
@@ -380,15 +380,15 @@ However, distinguish carefully between:
 
 **REAL-WORLD BASELINE DATA:** Existing published measurements of healthcare systems and diagnostic practices.
 
-**PROJECTED MAGPERF SCENARIOS:** Hypothetical estimates based on explicitly stated assumptions.
+**PROJECTED VASCERA SCENARIOS:** Hypothetical estimates based on explicitly stated assumptions.
 
-**MEASURED MAGPERF RESULTS:** Actual experimental results produced by our team.
+**MEASURED VASCERA RESULTS:** Actual experimental results produced by our team.
 
 Do not invent post-implementation outcomes. We do not have clinical deployment data unless a legitimate study establishes otherwise.
 
 If there are no real post-implementation datasets, construct clearly labeled hypothetical scenarios rather than presenting them as actual clinical improvements.
 
-Show what additional research would be necessary to establish whether MagPerf could improve:
+Show what additional research would be necessary to establish whether Vascera could improve:
 
 - Diagnostic accessibility.
 - Screening opportunities.
@@ -427,20 +427,20 @@ Explain:
 2. What evidence demonstrates the problem?
 3. What existing diagnostic resources are available?
 4. Where are gaps in accessibility?
-5. Could MagPerf realistically address any portion of that gap?
+5. Could Vascera realistically address any portion of that gap?
 6. What limitations would remain?
 
-Do not claim MagPerf replaces CT scanners, ultrasound, laboratory testing, or physician assessment.
+Do not claim Vascera replaces CT scanners, ultrasound, laboratory testing, or physician assessment.
 
 A realistic and defensible application is more impressive than an exaggerated medical claim.
 
 ---
 
-# 9. DOCUMENT THE JOURNEY: HOW WE DEVELOPED MAGPERF
+# 9. DOCUMENT THE JOURNEY: HOW WE DEVELOPED VASCERA
 
 The poster must also communicate how the research developed.
 
-We need to establish the intellectual journey that led to the MagPerf concept.
+We need to establish the intellectual journey that led to the Vascera concept.
 
 Reconstruct the development process from actual project documentation and previous research.
 
@@ -466,7 +466,7 @@ Use actual dates from our records and logbook.
 
 If the documentation does not establish a particular event, label it as undocumented instead of guessing.
 
-The purpose is to demonstrate a legitimate scientific research process rather than presenting MagPerf as an idea that appeared without investigation.
+The purpose is to demonstrate a legitimate scientific research process rather than presenting Vascera as an idea that appeared without investigation.
 
 ---
 
@@ -561,7 +561,7 @@ The poster should immediately communicate:
 
 1. The medical problem.
 2. The scientific research question.
-3. Why MagPerf is relevant.
+3. Why Vascera is relevant.
 4. What evidence was investigated.
 5. What the data demonstrate.
 6. What remains uncertain.
@@ -593,7 +593,7 @@ Also generate:
 - Statistical analysis outputs.
 - Reproducible analysis scripts.
 - Model documentation.
-- Dataset-to-MagPerf relationship matrix.
+- Dataset-to-Vascera relationship matrix.
 - HOSA rubric compliance checklist.
 - Research-development timeline.
 - Scientific limitations and validation requirements.
@@ -640,7 +640,7 @@ Do not invent:
 - Clinical outcomes.
 - Dataset contents.
 - Research participants.
-- MagPerf performance metrics.
+- Vascera performance metrics.
 
 Distinguish correlation from causation.
 
@@ -648,7 +648,7 @@ Distinguish established medical evidence from theoretical engineering applicatio
 
 If evidence is insufficient, explicitly state that it is insufficient.
 
-Scientific credibility is more important than making MagPerf appear successful.
+Scientific credibility is more important than making Vascera appear successful.
 
 ---
 
@@ -684,7 +684,7 @@ Do not hide weaknesses. Address them directly.
 Complete the project in the following sequence:
 
 **PHASE 1 — PROJECT RECONSTRUCTION**
-Examine all existing MagPerf files, notes, previous research, hardware documentation, and experimental observations.
+Examine all existing Vascera files, notes, previous research, hardware documentation, and experimental observations.
 
 **PHASE 2 — RESEARCH QUESTION**
 Establish the most defensible scientific research question and define the scope of the project.
@@ -705,7 +705,7 @@ Develop justified models and clearly distinguish estimates from actual experimen
 Establish global and Tampa Bay relevance using reliable evidence.
 
 **PHASE 8 — PROJECT DEVELOPMENT TIMELINE**
-Reconstruct the actual process that led to MagPerf.
+Reconstruct the actual process that led to Vascera.
 
 **PHASE 9 — HOSA RUBRIC MAPPING**
 Ensure all judging requirements are addressed.
@@ -730,7 +730,7 @@ We want a deep, evidence-driven biomedical research project that demonstrates ge
 The most important priorities are:
 
 1. Scientifically relevant and verifiable data.
-2. A defensible connection between published biological evidence and MagPerf.
+2. A defensible connection between published biological evidence and Vascera.
 3. Meaningful statistical analysis.
 4. Honest and clearly labeled predictive modeling.
 5. Demonstrated clinical and demographic relevance.
