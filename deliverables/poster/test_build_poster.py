@@ -64,6 +64,7 @@ class BuildPosterTests(unittest.TestCase):
                 "382,554.1 +/- 8.75",
                 "6,821 ppm",
                 "not a PE diagnostic device",
+                "Vascera bench study",
                 "PMID 8413431",
                 "PMID 8772213",
             ):
@@ -71,6 +72,7 @@ class BuildPosterTests(unittest.TestCase):
                     self.assertIn(required, poster_text)
             self.assertNotIn("DRAFT TEMPLATE", poster_text)
             self.assertNotIn("Lorem ipsum", poster_text)
+            self.assertNotIn("MagPerf", poster_text)
 
             pictures = [
                 shape for shape in slide.shapes

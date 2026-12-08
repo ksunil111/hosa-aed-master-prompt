@@ -31,7 +31,7 @@ This matrix paraphrases every scored criterion; it does not replace the official
 | **B2. Stage presence (5):** use poised posture, eye contact, purposeful movement, and engaged expression. | Oral presentation | Not assessable from repository materials. | Not assessed | Rehearse as a team and ensure gestures support rather than distract from the explanation. |
 | **B3. Diction, pronunciation, and grammar (5):** communicate clearly with effective word choice and few distracting errors/fillers. | Oral presentation | Not assessable from repository materials. | Not assessed | Practice technical terms and a plain-language explanation; edit the script for clarity. |
 | **B4. Team participation (5):** collaborate and share speaking roles. | Oral presentation | The official event is a 2-4 person team event; no speaking plan is documented. | No | Assign balanced speaking sections and rehearse transitions so every competitor has an active role. |
-| **C1. Poster size (5):** 48 x 36 inches, landscape. | `deliverables/poster/MagPerf-poster.pdf` | The current PDF is a single 48 x 36-inch landscape page; its dimensions were checked from the PDF page box. | Yes | Recheck page dimensions after any final edits or private export. |
+| **C1. Poster size (5):** 48 x 36 inches, landscape. | `deliverables/poster/Vascera-poster.pdf` | The current PDF is a single 48 x 36-inch landscape page; its dimensions were checked from the PDF page box. | Yes | Recheck page dimensions after any final edits or private export. |
 
 ## Event-level checks outside the scored criteria
 

@@ -272,7 +272,7 @@ def build_poster(width_in, height_in, output, figures_dir=None):
     presentation.core_properties.subject = (
         "Evidence-labeled bench and phantom research poster"
     )
-    presentation.core_properties.author = "MagPerf research team"
+    presentation.core_properties.author = "Vascera research team"
     slide = presentation.slides.add_slide(presentation.slide_layouts[6])
     slide.background.fill.solid()
     slide.background.fill.fore_color.rgb = PAPER
@@ -290,7 +290,7 @@ def build_poster(width_in, height_in, output, figures_dir=None):
     )
     add_text(
         slide,
-        "MagPerf bench study | Pulsatile volume change, not flow speed or PE diagnosis",
+        "Vascera bench study | Pulsatile volume change, not flow speed or PE diagnosis",
         Inches(0.62),
         Inches(1.8),
         Inches(46.6),
@@ -344,7 +344,7 @@ def build_poster(width_in, height_in, output, figures_dir=None):
              "PUBLIC HEALTH CONTEXT", PALE_BLUE)
     add_text(
         slide,
-        "Venous thromboembolism (VTE) includes deep-vein thrombosis and pulmonary embolism. The CDC estimates up to 900,000 U.S. VTE cases and 60,000-100,000 VTE-related deaths each year [1]. These are national estimates, not PE-only or Tampa Bay counts. Clinical PE assessment may use CT pulmonary angiography [3]; MagPerf is not a diagnostic alternative.\n\nHillsborough County's 2023 ACS 5-year population estimate was 1,489,634 [2]. The reviewed sources do not quantify local PE rates, imaging access, or diagnostic delays. No local-burden inference is made.",
+        "Venous thromboembolism (VTE) includes deep-vein thrombosis and pulmonary embolism. The CDC estimates up to 900,000 U.S. VTE cases and 60,000-100,000 VTE-related deaths each year [1]. These are national estimates, not PE-only or Tampa Bay counts. Clinical PE assessment may use CT pulmonary angiography [3]; Vascera is not a diagnostic alternative.\n\nHillsborough County's 2023 ACS 5-year population estimate was 1,489,634 [2]. The reviewed sources do not quantify local PE rates, imaging access, or diagnostic delays. No local-burden inference is made.",
         x_left + Inches(0.32), body_y + Inches(1.02),
         column_width - Inches(0.64), Inches(5.75), 24, INK,
     )
@@ -457,7 +457,7 @@ def build_poster(width_in, height_in, output, figures_dir=None):
              "WHAT THE EVIDENCE SAYS")
     add_text(
         slide,
-        "2026-10-30 onboard-coil logbook summary: saline and distilled-water bags had similar 3-4% Rp reductions; no saline-specific Rp change was seen above drift. Raw CSV is absent, so the bag-test mechanism is unconfirmed. The reported 2.3x LHR difference also lacks raw data and resolved firmware mapping.\n\nNo conductivity-specific induction response has been established. Related impedance plethysmography (IPG) was studied for leg DVT [4,5], but that history does not validate MagPerf. MagPerf is not a PE diagnostic device; future limb-monitoring relevance is only a research direction.",
+        "2026-10-30 onboard-coil logbook summary: saline and distilled-water bags had similar 3-4% Rp reductions; no saline-specific Rp change was seen above drift. Raw CSV is absent, so the bag-test mechanism is unconfirmed. The reported 2.3x LHR difference also lacks raw data and resolved firmware mapping.\n\nNo conductivity-specific induction response has been established. Related impedance plethysmography (IPG) was studied for leg DVT [4,5], but that history does not validate Vascera. Vascera is not a PE diagnostic device; future limb-monitoring relevance is only a research direction.",
         x_right + Inches(0.32), interpretation_y + Inches(1.02),
         column_width - Inches(0.64), Inches(6.65), 24, INK,
     )
