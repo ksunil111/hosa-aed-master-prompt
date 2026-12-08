@@ -182,6 +182,7 @@ def load_run(path: str | Path) -> Run:
     if starts is not None:
         beat_hz_marker = 1e6 / float(np.median(np.diff(starts)))
         first = starts[starts >= df["timestamp_us"].iloc[0]]
+        qc["servo_beats"] = int(np.count_nonzero(first <= df["timestamp_us"].iloc[-1]))
         if len(first):
             df = df[df["timestamp_us"] >= first[0]]
     if len(df) < 10:
