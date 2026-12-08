@@ -58,6 +58,7 @@ from scipy import stats  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import benchlib as bl  # noqa: E402
+import stem_classifier as stem  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 BENCH = ROOT / "data" / "bench"
@@ -70,8 +71,8 @@ COND_COLOR = {"open": "#257de0", "clot": "#f47230"}
 COND_MARK = {"open": "o", "clot": "s"}
 SHIELD_COLOR = {"off": "#666666", "on": "#00b894"}
 SHIELD_LS = {"off": "-", "on": "--"}
-MODEL_COLOR = ["#257de0", "#f47230", "#00b894"]
-MODEL_LS = ["-", "--", ":"]
+MODEL_COLOR = ["#257de0", "#444444", "#f47230", "#008f70"]
+MODEL_LS = ["-", "--", ":", "-."]
 INK, INK2 = "#191919", "#666666"
 CONF_PROMINENCE = 4.0          # FFT peak must be 4x the median to trust an auto beat rate
 
@@ -233,18 +234,21 @@ def fig_shield_noise(win, simulated):
     return save(fig, "shield-noise", simulated)
 
 
-def fig_roc(probs, y, metrics, simulated):
+def fig_roc(predictions, simulated):
     from sklearn.metrics import roc_curve
-    fig, ax = plt.subplots(figsize=(4.6, 4.4))
-    for k, (name, p) in enumerate(probs.items()):
-        fpr, tpr, _ = roc_curve(y, p)
-        auc = metrics.loc[metrics.model == name, "auc"].iloc[0]
-        ax.plot(fpr, tpr, color=MODEL_COLOR[k], ls=MODEL_LS[k], label=f"{name} (AUC {auc:.2f})")
-    ax.plot([0, 1], [0, 1], color=INK2, ls=":", lw=1, label="coin flip")
-    ax.set(xlabel="1 - specificity (false alarms)", ylabel="sensitivity (clots caught)",
-           title="Clot vs open: ROC, tested on unseen runs", xlim=(0, 1), ylim=(0, 1.02))
-    ax.legend(loc="lower right", fontsize=8)
-    fig.tight_layout(rect=(0, 0, 1, 0.93))
+    groups = list(predictions.groupby("distance_cm"))
+    fig, axes = plt.subplots(1, len(groups), figsize=(4 * len(groups), 4), squeeze=False)
+    for ax, (depth, scores) in zip(axes[0], groups):
+        for k, (name, g) in enumerate(scores.groupby("model", sort=False)):
+            fp, tp, _ = roc_curve(g.positive, g.score)
+            label = name + (" (exploratory)" if stem.ROLES[name] == "EXPLORATORY" else "")
+            ax.plot(fp, tp, color=MODEL_COLOR[k], ls=MODEL_LS[k], label=label)
+        ax.plot([0, 1], [0, 1], color=INK2, ls=":", lw=1)
+        ax.set(title=f"{depth:g} cm", xlabel="False-positive rate", ylabel="Sensitivity")
+    axes[0, -1].legend(loc="lower right", fontsize=8)
+    evidence = "SIMULATED" if simulated else "MEASURED"
+    fig.suptitle(f"{evidence}: pulsing vs non-pulsing on held-out runs", y=0.92)
+    fig.tight_layout(rect=(0, 0, 1, 0.85))
     return save(fig, "roc", simulated)
 
 
@@ -365,20 +369,25 @@ def main(argv=None):
                                 "kruskal_p": float(stats.kruskal(*groups).pvalue)})
     kw_df = pd.DataFrame(kw_rows)
 
-    # ---- classifier
-    try:
-        metrics, probs, y, _ = bl.classify(win)
+    # The STEM design requires Test 0b eligibility before reporting measured H5 scores.
+    metrics, predictions = pd.DataFrame(), pd.DataFrame()
+    if not sim:
+        notes = ["Measured H5 scores await documented session controls (Test 0b)."]
+    elif any(src not in {"given", "servo markers"} for _, _, src in beat.values()):
+        notes = ["H5 needs the set servo rate (--beat-hz) or recorded beat markers."]
+    else:
+        metrics, predictions, notes = stem.classify(win)
+    if not metrics.empty:
         metrics.to_csv(RESULTS / f"{prefix}bench-classifier.csv", index=False)
-        clf_note = None
-    except ValueError as e:
-        metrics, probs, y, clf_note = None, None, None, str(e)
+        predictions.to_csv(RESULTS / f"{prefix}bench-classifier-runs.csv", index=False)
+    clf_note = " ".join(notes)
 
     # ---- figures
     figs = [fig_allan(runs, results, sim)]
     if has_meta:
         figs += [fig_amp_vs_distance(run_df, sim), fig_templates(runs, results, sim), fig_shield_noise(win, sim)]
-    if metrics is not None:
-        figs.append(fig_roc(probs, y, metrics, sim))
+    if not predictions.empty:
+        figs.append(fig_roc(predictions, sim))
     for run in (runs if args.per_run else runs[:1]):
         figs.append(fig_run_overview(run, results[run.name], beat[run.name][0], sim))
     figs = [f for f in figs if f is not None]
@@ -471,11 +480,16 @@ def write_report(prefix, sim, run_df, comp_df, kw_df, metrics, clf_note, figs, p
         L.append("Computed on windows, so the same pseudoreplication caution applies: p-values are "
                  "optimistic.\n")
         L.append(md(kw_df))
-    L.append("## 6. Clot vs open classifier (grouped cross-validation, clot = positive)\n")
-    L.append("Scope: features include the known coil distance and the absolute beat amplitude, so this "
-             "only shows the model can tell clot from open at a known, fixed bench setup. In a patient, "
-             "distance and coupling are unknown and there is no 'open' reference. Bench-only result.\n")
-    L.append(md(metrics) if metrics is not None else f"Not run: {clf_note}\n")
+    L.append("## 6. Pulsing vs non-pulsing by distance (held-out runs)\n")
+    L.append(f"Positive = non-pulsing. The two inputs are Rp and {FREQ} beat SNR. Each run contributes "
+             "one mean score. AUC intervals resample runs within each class and are descriptive. "
+             "Decision thresholds use training runs only.\n")
+    if clf_note:
+        L.append(clf_note + "\n")
+    if not metrics.empty:
+        for exploratory in (False, True):
+            L.append("### Exploratory models\n" if exploratory else "### Primary model and baseline\n")
+            L.append(md(metrics[(metrics.role == "EXPLORATORY") == exploratory]))
     L.append("## Figures\n")
     for f in figs:
         rel = Path(f).relative_to(ROOT).as_posix()
