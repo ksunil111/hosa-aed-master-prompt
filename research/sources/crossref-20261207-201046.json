@@ -1,0 +1,77 @@
+{
+  "source": "crossref",
+  "query": "blood conductivity saline tissue phantom impedance",
+  "date": "2026-12-07",
+  "results": [
+    {
+      "title": "An Agar and Saline Phantom for Perfused Tissue",
+      "year": 2003,
+      "journal": "Advances in Bioengineering",
+      "id": "10.1115/imece2003-42900",
+      "url": "https://doi.org/10.1115/imece2003-42900"
+    },
+    {
+      "title": "Quantification of blood volume by electrical impedance tomography using a tissue-equivalent phantom",
+      "year": 1998,
+      "journal": "Physiological Measurement",
+      "id": "10.1088/0967-3334/19/4/005",
+      "url": "https://doi.org/10.1088/0967-3334/19/4/005"
+    },
+    {
+      "title": "2D Reconstruction of Hollow Cone",
+      "year": null,
+      "journal": "",
+      "id": "10.1088/2631-8695/aebe9e/data3",
+      "url": "https://doi.org/10.1088/2631-8695/aebe9e/data3"
+    },
+    {
+      "title": "A constant-perturbation saline phantom for electrical impedance tomography",
+      "year": 1989,
+      "journal": "Physics in Medicine and Biology",
+      "id": "10.1088/0031-9155/34/8/008",
+      "url": "https://doi.org/10.1088/0031-9155/34/8/008"
+    },
+    {
+      "title": "Electric Impedance Measurement of Tissue Phantom Materials for Development of Medical Diagnostic Systems",
+      "year": 2016,
+      "journal": "Progress Reports on Impedance Spectroscopy",
+      "id": "10.1515/9783110449822-013",
+      "url": "https://doi.org/10.1515/9783110449822-013"
+    },
+    {
+      "title": "3D Hollow Cone",
+      "year": null,
+      "journal": "",
+      "id": "10.1088/2631-8695/aebe9e/data8",
+      "url": "https://doi.org/10.1088/2631-8695/aebe9e/data8"
+    },
+    {
+      "title": "Impedance of tissue-mimicking phantom material under compression",
+      "year": 2013,
+      "journal": "Journal of Electrical Bioimpedance",
+      "id": "10.5617/jeb.443",
+      "url": "https://doi.org/10.5617/jeb.443"
+    },
+    {
+      "title": "The relation between saline solution ingested and tissue conductivity",
+      "year": 1966,
+      "journal": "Physiology &amp; Behavior",
+      "id": "10.1016/0031-9384(66)90063-1",
+      "url": "https://doi.org/10.1016/0031-9384(66)90063-1"
+    },
+    {
+      "title": "Photoacoustic tomography of micro-blood vessels in tissue mimicking phantom",
+      "year": 2010,
+      "journal": "2010 3rd International Conference on Biomedical Engineering and Informatics",
+      "id": "10.1109/bmei.2010.5639232",
+      "url": "https://doi.org/10.1109/bmei.2010.5639232"
+    },
+    {
+      "title": "Complex Conductivity Spectra of Seven Materials and Phantom Design for EIT",
+      "year": null,
+      "journal": "IFMBE Proceedings",
+      "id": "10.1007/978-3-540-73841-1_90",
+      "url": "https://doi.org/10.1007/978-3-540-73841-1_90"
+    }
+  ]
+}
