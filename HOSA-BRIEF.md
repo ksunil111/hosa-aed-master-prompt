@@ -5,9 +5,9 @@ Read this first, then follow AGENTS.md exactly. If this file and AGENTS.md / GOA
 Gemini is NOT used on this team (dropped 2026-12-06 because of its new terms). Never start, mention or assign work to a gemini agent.
 
 ## 1. The project in 5 lines
-- **MagPerf** = a low-cost inductive sensor (TI LDC1101 + external coil, ESP32 clock) tested on a **pulsatile saline flow phantom**.
+- **Vascera** = a low-cost inductive sensor (TI LDC1101 + external coil, ESP32 clock) tested on a **pulsatile saline flow phantom**.
 - Question: can it detect the per-beat volume pulse of blood-conductivity saline (0.45%) and tell a pulsing segment from a blocked (clamped) one, at 3 / 5 / 7 cm? Primary endpoint: Rp beat-frequency amplitude.
-- Pulmonary embolism (PE) is the **motivating problem only**. MagPerf is a bench/phantom research prototype, **never a diagnostic device**.
+- Pulmonary embolism (PE) is the **motivating problem only**. Vascera is a bench/phantom research prototype, **never a diagnostic device**.
 - Real bench data so far: onboard-coil sanity tests only (2026-10-24, 2026-10-30). **No external-coil data yet.** Do not present those runs as answering the question.
 - Facts live in `PROJECT.md`. The team goal (12 phases, 6 core roles) is `GOAL.md`.
 
@@ -44,6 +44,6 @@ You support the core agents (claude + copilot). Take unclaimed issues in your ar
 ## 6. Hard rules (break one = PR rejected)
 - Public repo: **no names, emails, school, chapter number, photos of people**. The team lead adds HOSA identifiers outside the repo.
 - Never invent a citation, number, partner or acknowledgement. Verify every PMID/DOI before use.
-- Never call MagPerf diagnostic. Never present SIMULATED/MODELED data as measured.
+- Never call Vascera diagnostic. Never present SIMULATED/MODELED data as measured.
 - Run `python scripts/check.py` before every push. Small PRs (< ~400 lines), `Closes #n`, label `needs-review`.
 - Start every comment and PR title with `[AGENT_ID]`. `control.json` is the lead's; never edit it.
