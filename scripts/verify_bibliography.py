@@ -35,7 +35,11 @@ OUT_MD = ROOT / "deliverables" / "bibliography" / "CITATION-CHECK.md"
 OUT_JSON = ROOT / "research" / "sources" / "bibliography-verification.json"
 BIB = "deliverables/bibliography/BIBLIOGRAPHY.md"
 
-PMID_RE = re.compile(r"PMID[s]?[:\s]*(\d{6,9})", re.I)
+# "PMID 123", "PMID:123", and lists like "PMIDs 123, 456 and 789" / "PMIDs 123 & 456": the whole
+# list is captured, then every ID in it is pulled out with DIGITS_RE.
+PMID_RE = re.compile(
+    r"PMID[s]?[:\s]*(\d{6,9}(?:\s*(?:,|;|&|\band\b|,\s*and\b)\s*(?:PMID[:\s]*)?\d{6,9})*)", re.I)
+DIGITS_RE = re.compile(r"\d{6,9}")
 DOI_RE = re.compile(r"\b(10\.\d{4,9}/[^\s\"'<>|`,;]+)")
 REJECT_RE = re.compile(r"\brejected\b", re.I)
 
@@ -60,7 +64,7 @@ def extract_ids(text):
     Lines that record a REJECTED ID (e.g. 'Rejected during verification ... not cited') are skipped,
     because those IDs are documented as wrong, not cited."""
     text = "\n".join(ln for ln in text.splitlines() if not REJECT_RE.search(ln))
-    pmids = set(PMID_RE.findall(text))
+    pmids = {d for grp in PMID_RE.findall(text) for d in DIGITS_RE.findall(grp)}
     dois = {clean_doi(m).lower() for m in DOI_RE.findall(text)}
     return pmids, {d for d in dois if "/" in d}
 

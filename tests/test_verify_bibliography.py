@@ -21,6 +21,17 @@ def test_extract_ids_finds_pmids_and_dois():
     assert dois == {"10.1088/0957-0233/12/8/319", "10.1088/0031-9155/41/11/002"}
 
 
+def test_pmid_lists_with_and_or_commas_find_every_id():
+    # the exact form used in LITERATURE-REVIEW.md (p1-codex review on #71)
+    pmids, _ = vb.extract_ids("see PMIDs 28569924 and 30198551.")
+    assert pmids == {"28569924", "30198551"}
+    pmids, _ = vb.extract_ids("PMIDs 1297019, 8772213, and 39759425; unrelated year 2019.")
+    assert pmids == {"1297019", "8772213", "39759425"}
+    # a bare number not tied to a PMID label is not picked up
+    pmids, _ = vb.extract_ids("PMID 8772213 and n = 1234567 runs")
+    assert pmids == {"8772213"}
+
+
 def test_rejected_ids_are_not_counted_as_citations():
     text = "Cited: doi:10.1002/mrm.1072\nRejected during verification (not cited): 10.1002/mrm.23150."
     _, dois = vb.extract_ids(text)
