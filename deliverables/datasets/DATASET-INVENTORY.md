@@ -49,13 +49,13 @@ Both Zenodo records list CC-BY-4.0. They may be considered for the literature re
 | 7. Sample size | Two animals |
 | 8. Population studied | In-vivo tissue measurements from two male Yorkshire pigs |
 | 9. Geographic location | Not stated |
-| 10. Variables available | Electrical bioimpedance measurements from different tissues using a custom analyzer and multiple electrode types/modalities; file schemas not yet inspected |
-| 11. Units | Not verified from the uninspected data files |
-| 12. Relevant findings | The record describes the collection methods; no results have been extracted from the data |
+| 10. Variables available | `Device State`, `Scan Frequency (kHz)`, `Magnitude (Ohm)`, `Phase (degrees)`, `Resistance (Ohm)`, `Reactance (Ohm)`, scaled time, and tissue name |
+| 11. Units | Frequency kHz; magnitude/resistance/reactance ohm; phase degrees; time is explicitly scaled; tissue is categorical |
+| 12. Relevant findings | No clinical or MagPerf-performance result is claimed; `PreparedData.zip` was opened read-only and its README and sample schema were inspected |
 | 13. Relevance to MagPerf | Context for contact bioimpedance only; it does not demonstrate tissue loading or a signal change in a non-contact inductive coil |
-| 14. Limitations | Electrode-based bioimpedance differs from magnetic induction sensing; the data have not been opened or analyzed, and two-animal scope limits generalization |
+| 14. Limitations | Electrode-based bioimpedance differs from magnetic induction sensing; two-animal scope limits generalization; no clinical or MagPerf claims are derived |
 | 15. License / usage | CC-BY-4.0 |
-| 16. Download / analysis status | **Identified, not obtained**; metadata lists `PreparedData.zip` (2.36 MB), `Supplementary.zip` (35.58 MB), and `Tissue Analysis Scripts.zip` (76.8 kB) |
+| 16. Download / analysis status | **Obtained and read-only inspected**: `data/external/PreparedData.zip` matches Zenodo MD5 `8689563fa249a46c9aec7f2ff717040c`; the 158 `.txt` files and README schema are documented. Supplementary and script archives were not obtained or executed |
 
 ## 3. MIMIC-IV Clinical Database
 
