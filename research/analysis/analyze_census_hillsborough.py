@@ -21,6 +21,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import matplotlib.pyplot as plt
 
 
 def weighted_median(values: np.ndarray, weights: np.ndarray) -> float:
@@ -127,6 +128,52 @@ def write_outputs(
             elif isinstance(value, float):
                 value = f"{value:.6f}"
             writer.writerow([key, value])
+
+    figures_dir = Path("research/figures")
+    figures_dir.mkdir(parents=True, exist_ok=True)
+    fig, ax = plt.subplots(figsize=(8, 5), dpi=100)
+    weighted_median_ci = median_ci
+    labels = ["Population-weighted\ntract median", "County median"]
+    values = [income_weighted_median, county_metrics["county_median_household_income"]]
+    y_positions = np.arange(len(labels))
+    ax.errorbar(
+        [values[0]],
+        [y_positions[0]],
+        xerr=[[
+            income_weighted_median - weighted_median_ci[0],
+        ], [
+            weighted_median_ci[1] - income_weighted_median,
+        ]],
+        fmt="o",
+        capsize=5,
+        color="#1f77b4",
+        label="Bootstrap 95% interval",
+    )
+    ax.errorbar(
+        [values[1]],
+        [y_positions[1]],
+        xerr=[county_metrics["county_median_household_income_moe"]],
+        fmt="o",
+        capsize=5,
+        color="#d55e00",
+        label="ACS +/- MOE",
+    )
+    ax.set_yticks(y_positions, labels)
+    ax.invert_yaxis()
+    ax.xaxis.set_major_formatter(lambda x, _: f"${x/1000:.0f}k")
+    ax.set_xlabel("Median household income (2024 dollars)")
+    ax.set_title("REAL-DATA Hillsborough ACS: tract median and county median")
+    ax.text(
+        0.01,
+        -0.16,
+        "Community demographics only; 325 retained tracts; not PE rates or care access",
+        transform=ax.transAxes,
+        fontsize=9,
+    )
+    ax.legend(loc="lower right")
+    fig.tight_layout()
+    fig.savefig(figures_dir / "REAL-hillsborough-acs-income.png", dpi=300)
+    plt.close(fig)
 
     return metrics
 

@@ -10,6 +10,9 @@ import zipfile
 from collections import Counter
 from pathlib import Path
 
+import numpy as np
+import matplotlib.pyplot as plt
+
 
 DEFAULT_ARCHIVE = Path("data/external/PreparedData.zip")
 
@@ -63,8 +66,61 @@ def summarize(archive: Path) -> dict:
     }
 
 
+def summarize_resistance_by_frequency(
+    archive: Path,
+) -> tuple[list[float], list[float], list[float], list[float], list[int]]:
+    """Summarize median tissue resistance at each 10-100 kHz frequency."""
+    resistance_by_frequency: dict[float, list[float]] = {}
+    with zipfile.ZipFile(archive) as zf:
+        for member in text_members(archive):
+            text = zf.read(member).decode("utf-8")
+            for line in text.splitlines():
+                if not line or line.startswith("%"):
+                    continue
+                parts = [field.strip() for field in (line.split(";") if ";" in line else line.split("\t"))]
+                if len(parts) != 8:
+                    continue
+                try:
+                    frequency = float(parts[1])
+                    resistance = float(parts[4])
+                except ValueError:
+                    continue
+                resistance_by_frequency.setdefault(frequency, []).append(resistance)
+
+    frequencies = sorted(resistance_by_frequency)
+    medians = [float(np.median(resistance_by_frequency[f])) for f in frequencies]
+    p25 = [float(np.quantile(resistance_by_frequency[f], 0.25)) for f in frequencies]
+    p75 = [float(np.quantile(resistance_by_frequency[f], 0.75)) for f in frequencies]
+    counts = [len(resistance_by_frequency[f]) for f in frequencies]
+    return frequencies, medians, p25, p75, counts
+
+
+def write_figure(archive: Path, output: Path) -> None:
+    frequencies, medians, p25, p75, counts = summarize_resistance_by_frequency(archive)
+    fig, ax = plt.subplots(figsize=(8, 5), dpi=100)
+    ax.plot(frequencies, medians, marker="o", color="#1f77b4", label="Median resistance")
+    ax.fill_between(frequencies, p25, p75, alpha=0.25, color="#1f77b4", label="25th-75th percentile")
+    ax.set_xlabel("Frequency (kHz)")
+    ax.set_ylabel("Resistance (ohm)")
+    ax.set_title("REAL-DATA Zenodo bioimpedance: prepared tissue measurements")
+    ax.text(
+        0.01,
+        -0.16,
+        f"106,967 rows; contact bioimpedance context only; not MagPerf coil sensing",
+        transform=ax.transAxes,
+        fontsize=9,
+    )
+    ax.legend(loc="best")
+    fig.tight_layout()
+    output.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(output, dpi=300)
+    plt.close(fig)
+
+
 def main() -> None:
-    print(summarize(DEFAULT_ARCHIVE))
+    summary = summarize(DEFAULT_ARCHIVE)
+    print(summary)
+    write_figure(DEFAULT_ARCHIVE, Path("research/figures/REAL-zenodo-bioimpedance-summary.png"))
 
 
 if __name__ == "__main__":

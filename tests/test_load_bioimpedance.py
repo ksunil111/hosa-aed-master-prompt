@@ -38,3 +38,17 @@ def test_loader_rejects_bad_row_width(tmp_path: Path):
         zf.writestr("PreparedData/sample.txt", "1;10;6830\n")
     with pytest.raises(ValueError, match="expected 8 columns"):
         loader.summarize(archive)
+
+
+def test_write_real_data_figure(tmp_path: Path):
+    archive = tmp_path / "PreparedData.zip"
+    with zipfile.ZipFile(archive, "w") as zf:
+        zf.writestr(
+            "PreparedData/sample.txt",
+            "1;10;6830.2318;-54.964;3921.1554;-5592.5492;0.85517241;skin\n"
+            "1;100;5781.863692;-11.173;1120.390863;-1120.390863;0.2249858677;vein\n",
+        )
+    output = tmp_path / "REAL-zenodo-bioimpedance-summary.png"
+    loader.write_figure(archive, output)
+    assert output.exists()
+    assert output.stat().st_size > 1000
