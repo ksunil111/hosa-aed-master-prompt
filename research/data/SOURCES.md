@@ -19,7 +19,7 @@
 
 | Source | Type and URL | License / access | Record or publication date | Status / use |
 |---|---|---|---|---|
-| In-vivo tissue bioimpedance dataset, Zenodo 20408128 | Dataset; https://zenodo.org/records/20408128 | CC-BY-4.0 | 2026-05-27 | Metadata reviewed 2026-12-06; not downloaded or analyzed; contact bioimpedance context only |
+| In-vivo tissue bioimpedance dataset, Zenodo 20408128 | Dataset; https://zenodo.org/records/20408128 | CC-BY-4.0 | 2026-05-27 | Downloaded and inspected 2026-12-07; `data/external/PreparedData.zip` (MD5 `8689563fa249a46c9aec7f2ff717040c`, 2,360,198 bytes); 158 semicolon-delimited text data files, contact bioimpedance context only |
 | MIMIC-IV | Clinical dataset; https://physionet.org/content/mimiciv/ | PhysioNet credentialed access and data-use agreement | Associated dataset paper published 2023; dataset version dates vary | Not obtained; clinical context only. Paper DOI 10.1038/s41597-022-01899-x verified 2026-12-06 |
 | Cortical microvasculature flow, Zenodo 1306230 | Dataset; https://zenodo.org/records/1306230 | CC-BY-4.0 | 2018-07-05 | Metadata reviewed 2026-12-06; screened out as mouse capillary-flow data with no inductive sensing. Record includes a `.pkl`; do not unpickle untrusted data |
 | CDC MIS-C National Surveillance | CDC Socrata dataset; https://data.cdc.gov/d/qgfq-p8ib | CDC/Socrata portal terms | Record last updated 2026-12-04 | Discovery metadata reviewed 2026-12-06; screened out as wrong disease domain |
