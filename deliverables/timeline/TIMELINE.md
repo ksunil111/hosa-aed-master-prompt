@@ -1,4 +1,4 @@
-# MagPerf Research-Development Timeline
+# Vascera Research-Development Timeline
 
 This timeline uses dated records in the repository, the team logbook export, and GitHub issue/PR history. It does not infer undocumented experiments or results. The logbook export ends on 2026-11-11; later team activity is not covered.
 
@@ -7,7 +7,7 @@ This timeline uses dated records in the repository, the team logbook export, and
 | Date | Evidence | Verified milestone |
 |---|---|---|
 | 2026-09-01 | `inputs/2026-12-06-logbook-export.md` | The logbook records the project kickoff. The entry says no September Notion record exists and does not describe the kickoff activities. |
-| 2026-10-05 to 2026-10-06 | `inputs/2026-12-06-logbook-export.md` | The team brainstormed and reviewed the initial concept; the logbook dates the creation of the MagPerf Research Plan to Oct 6. |
+| 2026-10-05 to 2026-10-06 | `inputs/2026-12-06-logbook-export.md` | The team brainstormed and reviewed the initial concept; the logbook dates the creation of the Vascera Research Plan to Oct 6. |
 | 2026-10-10 to 2026-10-12 | `inputs/2026-12-06-logbook-export.md` | The research plan was organized into phases, the LDC1101 Click was selected, and the saline phantom, servo/syringe pulse, Y-bypass concept, and initial bench-test plan were documented. These are plans, not proof the tests were completed. |
 | 2026-10-14 | `inputs/2026-12-06-logbook-export.md` | A logbook entry records study of inductive sensing; it does not document a completed literature review. |
 | 2026-10-15 | `inputs/2026-12-06-logbook-export.md`; `inputs/2026-12-06-test-data-and-key-facts.md` | The team recorded a budget estimate: $547.88 buy-now and $684.44 for the full listed plan before tax/shipping. These are list-price estimates, not verified paid amounts. The early-November status note separately gives a projected $65-115 parts cost per production pad. |
@@ -21,10 +21,10 @@ This timeline uses dated records in the repository, the team logbook export, and
 | 2026-11-10 | `inputs/2026-12-06-logbook-export.md` | A research-only entry covered soldering safety and the planned comb-shield test; no build or test is recorded for this date. |
 | 2026-11-11 | `inputs/2026-12-06-logbook-export.md` | The team logged building a grounded comb shield and rerunning brine and baseline tests. No numerical results or raw data are provided. This is distinct from the team lead's 2026-12-06 decision to use a solid, grounded shield. |
 | 2026-12-04 | `PROJECT.md`, Sections 3-5 | The current hardware/phantom plan and 3/5/7 cm test plan were recorded. Planned concentrations are 0.45%, 0.35%, and 0.1% saline; the planned loop uses a servo/syringe, balloons, and a Y-bypass. |
-| 2026-12-05 | Git commits, PRs #1-#14 (created 2026-12-05; #14 merged 2026-12-06), and issue #6 | Coordination, planning, and the earlier project workflow were established. These records predate the verified MagPerf transition. |
-| 2026-12-06 | Git commit `8569f20` | Project direction was switched to MagPerf and the AED-specific work was archived. |
+| 2026-12-05 | Git commits, PRs #1-#14 (created 2026-12-05; #14 merged 2026-12-06), and issue #6 | Coordination, planning, and the earlier project workflow were established. These records predate the verified Vascera transition. |
+| 2026-12-06 | Git commit `8569f20` | Project direction was switched to Vascera and the AED-specific work was archived. |
 | 2026-12-06 | Git commits `619503a`, `6dbd43d` (AGENT_ID workflow, loop scripts, Agent Control), `9a7acb8`, `80dc8df` (research toolkit, shared API keys) and `fa3483b` (team setup instructions) | Shared AGENT_ID-based workflow, team setup, and repository research tools were added. |
-| 2026-12-06 | `GOAL.md` and team GitHub issues | The master MagPerf research goal and numbered Phase 1-12 work plan were established. |
+| 2026-12-06 | `GOAL.md` and team GitHub issues | The master Vascera research goal and numbered Phase 1-12 work plan were established. |
 | 2026-12-06 | Issue #24 and PR #25 | A simulated 3/5/7 cm open-versus-blocked-vessel signal estimate was added and merged. It is explicitly labeled SIMULATED, not measured. |
 | 2026-12-06 | Issue #26 and PR #40 | The project reconstruction deliverable was completed and merged. |
 | 2026-12-06 | Issue #29 and PR #41 | A dataset inventory and relationship matrix were completed and merged. |
@@ -57,7 +57,7 @@ The records establish some planning and onboard-coil tests, but do not establish
 
 ## 3. Evidence labels
 
-- **MEASURED (MagPerf bench):** The logbook summarizes an onboard-coil hand-proximity test (2026-10-24) and a saline-versus-distilled bag test (2026-10-30). Raw CSVs are not present, and neither is external-coil evidence.
+- **MEASURED (Vascera bench):** The logbook summarizes an onboard-coil hand-proximity test (2026-10-24) and a saline-versus-distilled bag test (2026-10-30). Raw CSVs are not present, and neither is external-coil evidence.
 - **SIMULATED:** The blocked-versus-open vessel estimate in PR #25 is a model result.
 - **REAL-WORLD BASELINE:** Public-dataset or clinical findings acquired by later research phases.
 - **PROJECTED (hypothetical):** Future impact estimates that have not been measured in the team's bench.
