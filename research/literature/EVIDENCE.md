@@ -1,6 +1,6 @@
 # Verified literature evidence map
 
-This is a screening-stage map for MagPerf, not a claim that the cited methods validate the prototype. All identifiers below were checked with `python scripts/research.py pmid <id>` or `python scripts/research.py doi <doi>` on 2026-12-07. Seven PMID records and three DOI records (Griffiths 2001, Sadleir and Fox 1998, Griffiths et al. 1989) have abstract-level summaries; the other 20 records have verified bibliographic metadata but need abstract/full-text extraction before supporting specific numerical claims. See the linked per-paper notes for scope and transfer limits. Representative saved searches are retained in `research/sources/openalex-20261207-200702.json` and `research/sources/crossref-20261207-201046.json`; all cited identifiers were also verified individually.
+This is a screening-stage map for MagPerf, not a claim that the cited methods validate the prototype. All identifiers below were checked with `python scripts/research.py pmid <id>` or `python scripts/research.py doi <doi>` on 2026-12-07. Fifteen records have abstract-level summaries; the other 15 records have verified bibliographic metadata but need abstract/full-text extraction before supporting specific numerical claims. See the linked per-paper notes for scope and transfer limits. Representative saved searches are retained in `research/sources/openalex-20261207-200702.json` and `research/sources/crossref-20261207-201046.json`; all cited identifiers were also verified individually.
 
 | Paper | Evidence focus | What it can support | Transfer limit |
 |---|---|---|---|
@@ -12,10 +12,10 @@ This is a screening-stage map for MagPerf, not a claim that the cited methods va
 | [PMID 39352240](PMID-39352240.md) | MIT hemorrhage simulation and phantom | Magnetic-induction phantom context | Abdominal bleed geometry, not PE or flow |
 | [PMID 41438080](PMID-41438080.md) | Portable eddy-current stroke sensor | Related eddy-current sensing motivation | Different target; abstract-level results lack numerical accuracy |
 | [Griffiths 2001](DOI-griffiths-2001-mit.md) | MIT overview | Background on MIT approach | No MagPerf-specific performance |
-| [Scharfetter 2001](DOI-scharfetter-2001-mit-hardware.md) | Multifrequency biological-tissue MIT hardware | Instrumentation background | Multi-coil tomography differs from one coil |
+| [Scharfetter 2001](DOI-scharfetter-2001-mit-hardware.md) | Multifrequency biological-tissue MIT hardware | 20–370 kHz system; SCR 2.5 × 10^-5 at 150 kHz in the abstract | Multi-coil tomography differs from one coil |
 | [Zakaria 2012](DOI-zakaria-2012-mit-sensors.md) | MIT transmitter/sensor review | Sensor architecture background | Does not validate the LDC1101 setup |
-| [Watson 2008](DOI-watson-2008-mit-low-conductivity.md) | MIT for low-conductivity samples | Relevant measurement-system scope | Need full text before comparing performance |
-| [Zolgharni 2009](DOI-zolgharni-2009-mit-haemorrhage.md) | Cerebral hemorrhage MIT modeling | Conductivity-contrast modeling | Numerical model, not PE or bench validation |
+| [Watson 2008](DOI-watson-2008-mit-low-conductivity.md) | MIT for low-conductivity samples | 16-channel 10 MHz system; 17 millidegree average phase precision | Imaging metric; not a MagPerf detection limit |
+| [Zolgharni 2009](DOI-zolgharni-2009-mit-haemorrhage.md) | Cerebral hemorrhage MIT modeling | Simulated 49 cm^3 peripheral target detected above modeled instrument noise in 70/256 channels | Numerical model, not PE or bench validation |
 | [Heller 2009](DOI-heller-2009-induction-coil-tissue.md) | Auto-tuned induction-coil tissue sensor | A related sensor-class precedent | Different frequency, coil, geometry, and endpoint must be compared |
 | [Riedel 2003](DOI-riedel-2003-liver-mit.md) | Contact-free liver conductivity sensing | Tissue-conductivity measurement context | Post-mortem liver, not flowing blood |
 | [Kreel 1985](DOI-kreel-1985-impedance-phlebogram.md) | Impedance phlebography and DVT | Historical venous bioimpedance context | Not magnetic sensing; no result values extracted |
@@ -25,8 +25,8 @@ This is a screening-stage map for MagPerf, not a claim that the cited methods va
 | [CTPA meta-analysis](PMID-28569924.md) | Normal CTPA in likely clinical probability | Diagnostic-pathway context | Numerical estimates need full-text review |
 | [YEARS study](PMID-30198551.md) | PE algorithm and subsegmental PE | Structured diagnostic-pathway context | Does not support wearable monitoring claims |
 | [Gabriel I](DOI-gabriel-1996-dielectric-survey.md) | Tissue dielectric literature survey | Background for frequency-dependent tissue properties | Not a direct MagPerf measurement |
-| [Gabriel II](DOI-gabriel-1996-dielectric-measurements.md) | Tissue dielectric measurements, 10 Hz–20 GHz | Frequency-relevant tissue-property source | Values must be matched to tissue and frequency |
-| [Gabriel III](DOI-gabriel-1996-dielectric-models.md) | Tissue dielectric parametric models | Model input context | Modeled properties are not bench observations |
+| [Gabriel II](DOI-gabriel-1996-dielectric-measurements.md) | Tissue dielectric measurements, 10 Hz–20 GHz | Three measurement methods compared across human and animal tissue | Values must be matched to tissue and frequency |
+| [Gabriel III](DOI-gabriel-1996-dielectric-models.md) | Tissue dielectric parametric models | Four dispersion regions modeled for 17 tissue types | Modeled properties are not bench observations |
 | [Eldeniz 2021](DOI-eldeniz-2021-blood-susceptibility.md) | Hemoglobin susceptibility comparison | Blood magnetic-property background | MRI-frequency results do not directly predict MHz sensor response |
 | [PMID 39931710](PMID-39931710.md) | Bioelectrical plethysmography for peripheral arterial disease | Contemporary peripheral-flow comparator | Electrical-contact modality, not inductive sensing |
 | [PMID 23157144](PMID-23157144.md) | DVT/PE diagnostic review | General clinical background | Prefer current guideline for current pathways |
