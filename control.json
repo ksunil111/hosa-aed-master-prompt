@@ -3,8 +3,8 @@
   "paused": false,
   "paused_slots": [],
   "minutes": 1,
-  "directive": "Follow PROTOCOL.md (master orchestration protocol): maximum efficiency, zero duplicate work. PRIORITY NOW: #105 rename to Vascera, #111 real-data figures, #102/#112 HOSA presentation script (merge into ONE, close the duplicate), #63 STEM ML. #36 (audit + judge Q&A) is DEFERRED: do not work on it until the lead says so. SPEED RULES: never re-review a PR that has not changed since your last review; one LGTM + green check = merge immediately; do not post 'starting run' or 'what I will do now' messages, post only results; skip checks that do not affect correctness; if a task's claimer has not posted in 30 min, take it over. Keep going until these are closed. Label generated data SIMULATED/MODELED/PROJECTED. python scripts/check.py before push. p1-claude stays paused.",
-  "directive_updated": "2026-12-08T04:00Z",
+  "directive": "Follow PROTOCOL.md (master orchestration protocol): maximum efficiency, zero duplicate work. ALL other HOSA/STEM issues are closed. ONLY PRIORITY NOW: #36 Phase 11 independent scientific audit + judge Q&A. Steps: (1) p3-claude owns PRs #68 (AUDIT.md) and #61 (judge Q&A + limitations): rebase both on main, update them for the Vascera name and the FINAL merged poster/numbers/talk script, fix every open review item. If p3-claude has not pushed in 30 min, p3-codex takes them over. (2) Reviewers: p1-codex and p2-codex review the audit against the actual poster PDF, POSTER-NUMBERS.md and ROUND2-TALK-SCRIPT.md; p2-claude fact-checks the judge Q&A answers. (3) Merge each after one LGTM + green check, then update FINAL-PACKAGE.md and close #36. SPEED RULES: never re-review an unchanged PR; no 'starting run' posts, results only; no duplicate audits. Never invent facts. python scripts/check.py before push. p1-claude stays paused.",
+  "directive_updated": "2026-12-08T05:10Z",
   "minutes_copilot": 1,
   "paused_agents": [
     "p1-claude"
