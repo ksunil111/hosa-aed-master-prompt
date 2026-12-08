@@ -1,0 +1,87 @@
+{
+  "source": "openalex",
+  "query": "bioimpedance pulmonary perfusion pulmonary embolism",
+  "date": "2026-12-07",
+  "results": [
+    {
+      "title": "An efficient and fast multi-band focused bioimpedance solution with EIT-based reconstruction for pulmonary embolism assessment: a simulation study from massive to segmental blockage",
+      "year": 2022,
+      "cited_by": 6,
+      "open_access": false,
+      "id": "https://doi.org/10.1088/1361-6579/ac4830",
+      "url": "https://doi.org/10.1088/1361-6579/ac4830"
+    },
+    {
+      "title": "Imaging Pulmonary Blood Vessels and Ventilation-Perfusion Mismatch in COVID-19",
+      "year": 2022,
+      "cited_by": 36,
+      "open_access": true,
+      "id": "https://doi.org/10.1007/s11307-021-01700-2",
+      "url": "https://link.springer.com/content/pdf/10.1007/s11307-021-01700-2.pdf"
+    },
+    {
+      "title": "Research progress on electrical impedance tomography in pulmonary perfusion",
+      "year": 2023,
+      "cited_by": 4,
+      "open_access": true,
+      "id": "https://doi.org/10.7507/1001-5515.202302025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10753299/pdf/swyxgcxzz-40-6-1249.pdf"
+    },
+    {
+      "title": "Assessing Pulmonary Function Parameters Non-invasively by Electrical Bioimpedance Tomography",
+      "year": 2023,
+      "cited_by": 5,
+      "open_access": true,
+      "id": "https://doi.org/10.1007/s40846-023-00842-8",
+      "url": "https://upcommons.upc.edu/bitstreams/5ff15671-7a80-4682-9b96-f41ff4c5bad4/download"
+    },
+    {
+      "title": "Real-time non-invasive monitoring of pulmonary embolism based on dynamic EIT technology: a new method",
+      "year": 2024,
+      "cited_by": 0,
+      "open_access": true,
+      "id": "https://doi.org/10.21203/rs.3.rs-4586260/v1",
+      "url": "https://www.researchsquare.com/article/rs-4586260/latest.pdf"
+    },
+    {
+      "title": "Dynamic EIT technology for real-time non-invasive monitoring of acute pulmonary embolism: a porcine model experiment",
+      "year": 2025,
+      "cited_by": 12,
+      "open_access": true,
+      "id": "https://doi.org/10.1186/s12931-024-03090-9",
+      "url": "https://respiratory-research.biomedcentral.com/counter/pdf/10.1186/s12931-024-03090-9"
+    },
+    {
+      "title": "Complications Associated with Pulmonary Artery Catheters: A Comprehensive Clinical Review",
+      "year": 2009,
+      "cited_by": 236,
+      "open_access": true,
+      "id": "https://doi.org/10.1177/145749690909800402",
+      "url": "https://journals.sagepub.com/doi/pdf/10.1177/145749690909800402"
+    },
+    {
+      "title": "Electrical impedance tomography in congenital heart disease: advancing non-invasive pulmonary perfusion assessment at bedside",
+      "year": 2025,
+      "cited_by": 5,
+      "open_access": true,
+      "id": "https://doi.org/10.1186/s40635-025-00783-3",
+      "url": "https://icm-experimental.springeropen.com/counter/pdf/10.1186/s40635-025-00783-3"
+    },
+    {
+      "title": "Pulmonary artery catheters for adult patients in intensive care",
+      "year": 2013,
+      "cited_by": 428,
+      "open_access": true,
+      "id": "https://doi.org/10.1002/14651858.cd003408.pub3",
+      "url": "https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD003408.pub3/pdf/full"
+    },
+    {
+      "title": "Technical Principles and Clinical Applications of Electrical Impedance Tomography in Pulmonary Monitoring",
+      "year": 2024,
+      "cited_by": 33,
+      "open_access": true,
+      "id": "https://doi.org/10.3390/s24144539",
+      "url": "https://www.mdpi.com/1424-8220/24/14/4539/pdf?version=1721800300"
+    }
+  ]
+}
