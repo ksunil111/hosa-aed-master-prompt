@@ -397,11 +397,26 @@ def build_poster(width_in, height_in, output, figures_dir=None):
 
     add_card(slide, x_left, body_y, column_width, Inches(7.1),
              "PUBLIC HEALTH CONTEXT", PALE_BLUE)
+    hook = slide.shapes.add_shape(
+        MSO_SHAPE.ROUNDED_RECTANGLE,
+        x_left + Inches(0.32), body_y + Inches(0.94),
+        column_width - Inches(0.64), Inches(0.78),
+    )
+    hook.fill.solid()
+    hook.fill.fore_color.rgb = CORAL
+    hook.line.fill.background()
+    add_text(
+        slide,
+        "UP TO 900,000 U.S. VTE CASES/YEAR [1]",
+        x_left + Inches(0.48), body_y + Inches(1.04),
+        column_width - Inches(0.96), Inches(0.58), 30, WHITE,
+        bold=True,
+    )
     add_text(
         slide,
         "Venous thromboembolism (VTE) includes deep-vein thrombosis and pulmonary embolism. The CDC estimates up to 900,000 U.S. VTE cases and 60,000-100,000 VTE-related deaths each year [1]. These are national estimates, not PE-only or Tampa Bay counts. CT pulmonary angiography (CT) is used in PE assessment [3]. Vascera cannot diagnose pulmonary embolism. It is designed as an early-warning indicator that alerts caregivers to check further, such as ordering a CT scan.\n\nHillsborough County's 2023 ACS 5-year population estimate was 1,489,634 [2]. The reviewed sources do not quantify local PE rates, imaging access, or diagnostic delays. No local-burden inference is made.",
-        x_left + Inches(0.32), body_y + Inches(1.02),
-        column_width - Inches(0.64), Inches(5.75), 24, INK,
+        x_left + Inches(0.32), body_y + Inches(1.82),
+        column_width - Inches(0.64), Inches(4.95), 24, INK,
     )
 
     question_y = body_y + Inches(7.4)
