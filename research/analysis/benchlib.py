@@ -541,13 +541,14 @@ def window_features(run: Run, beat_hz: float, beats_per_window: int = 5) -> pd.D
     of a patient), not the whole run. Features per slice:
     - lhr_amp, rp_amp: size of the beat (lock-in amplitude) in each channel
     - lhr_noise, rp_noise: leftover jitter in each channel
-    - distance_cm, shield_on: known setup facts
+    - rp_snr, freq_snr: beat size divided by off-beat lock-in noise in the same window
+    - distance_cm, shield_on: setup facts for reporting
     """
     win_s = beats_per_window / beat_hz
     xd = {ch: detrend(run.data[ch], run.fs) for ch in CHANNELS}
     t = run.t
     rows = []
-    n_win = int(t[-1] // win_s)
+    n_win = int(np.floor((t[-1] + 1 / run.fs) / win_s + 1e-10))
     for w in range(n_win):
         sel = (t >= w * win_s) & (t < (w + 1) * win_s)
         row = {"run": run.name, "window": w, "distance_cm": run.distance_cm,
@@ -558,67 +559,12 @@ def window_features(run: Run, beat_hz: float, beats_per_window: int = 5) -> pd.D
             row[f"{ch}_amp"] = amp
             # Noise = total variance minus the variance of the beat-rate sine (amp^2 / 2).
             row[f"{ch}_noise"] = float(np.sqrt(max(np.var(seg) - amp ** 2 / 2, 0)))
+            # Remove the fitted fundamental so it cannot leak into nearby noise frequencies.
+            angle = 2 * np.pi * beat_hz * ts
+            basis = np.column_stack((np.ones(len(ts)), np.cos(angle), np.sin(angle)))
+            residual = seg - basis @ np.linalg.lstsq(basis, seg, rcond=None)[0]
+            noise, _ = lockin_noise(residual, ts, beat_hz, run.fs)
+            key = "rp_snr" if ch == "rp" else "freq_snr"
+            row[key] = amp / noise if noise > 0 else np.nan
         rows.append(row)
     return pd.DataFrame(rows)
-
-
-FEATURES = ["lhr_amp", "rp_amp", "lhr_noise", "rp_noise", "distance_cm", "shield_on"]
-
-
-def classify(windows: pd.DataFrame, seed: int = 0):
-    """Clot vs open classifier with cross-validation grouped by run.
-
-    In plain words: we train a model on some runs and test it on runs it has NEVER
-    seen (all windows of a run stay together, so the model cannot cheat by
-    memorising one run). Repeat until every run has been tested once.
-    - Logistic regression: draws a straight dividing line through the features.
-    - Random forest: many small yes/no decision trees that vote.
-    - SVM: finds the widest possible gap between the two groups.
-    Metrics (clot = positive):
-    - sensitivity: of the real clots, how many did we catch?
-    - specificity: of the open vessels, how many did we correctly call open?
-    - AUC: 0.5 = coin flip, 1.0 = perfect ranking of clot vs open.
-    Returns (metrics table, dict of out-of-fold clot scores per model, y_true).
-    """
-    from sklearn.ensemble import RandomForestClassifier
-    from sklearn.linear_model import LogisticRegression
-    from sklearn.metrics import accuracy_score, confusion_matrix, roc_auc_score
-    from sklearn.model_selection import StratifiedGroupKFold
-    from sklearn.pipeline import make_pipeline
-    from sklearn.preprocessing import StandardScaler
-    from sklearn.svm import SVC
-
-    df = windows.dropna(subset=["condition"]).reset_index(drop=True)
-    y = (df["condition"] == "clot").astype(int).to_numpy()
-    X = df[FEATURES].to_numpy(float)
-    groups = df["run"].to_numpy()
-    runs_per_class = df.groupby("condition")["run"].nunique()
-    if len(runs_per_class) < 2 or runs_per_class.min() < 2:
-        raise ValueError("Need at least 2 runs of each condition (open and clot) to cross-validate.")
-    k = int(min(5, runs_per_class.min()))
-    cv = StratifiedGroupKFold(n_splits=k, shuffle=True, random_state=seed)
-
-    models = {
-        "Logistic regression": make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)),
-        "Random forest": RandomForestClassifier(n_estimators=300, random_state=seed),
-        "SVM": make_pipeline(StandardScaler(), SVC(random_state=seed)),
-    }
-    rows, probs = [], {}
-    for name, model in models.items():
-        p = np.zeros(len(y))          # score: higher = more clot-like (used for ROC / AUC)
-        pred = np.zeros(len(y), int)  # yes/no call (used for accuracy, sensitivity, specificity)
-        for tr, te in cv.split(X, y, groups):
-            model.fit(X[tr], y[tr])
-            if hasattr(model, "predict_proba"):
-                p[te] = model.predict_proba(X[te])[:, 1]
-            else:
-                p[te] = model.decision_function(X[te])
-            pred[te] = model.predict(X[te])
-        tn, fp, fn, tp = confusion_matrix(y, pred, labels=[0, 1]).ravel()
-        rows.append({"model": name, "folds": k, "windows": len(y), "runs": len(set(groups)),
-                     "accuracy": accuracy_score(y, pred),
-                     "sensitivity": tp / (tp + fn) if tp + fn else np.nan,
-                     "specificity": tn / (tn + fp) if tn + fp else np.nan,
-                     "auc": roc_auc_score(y, p)})
-        probs[name] = p
-    return pd.DataFrame(rows), probs, y, df
