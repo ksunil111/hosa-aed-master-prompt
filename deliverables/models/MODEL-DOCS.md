@@ -1,6 +1,6 @@
 # MODEL-DOCS - Phase 6 models (issue #31)
 
-**Every number in this file is SIMULATED (a model prediction). None of it is a MagPerf measurement or a human measurement.**
+**Every number in this file is SIMULATED (a model prediction). None of it is a Vascera measurement or a human measurement.**
 
 - Script: `research/analysis/phase6_models.py` (runs from a clean clone, seeded, about 2 s).
 - Tables: `deliverables/models/*-SIMULATED.csv`. Figures: `research/figures/phase6-m1-m2-SIMULATED.png`, `research/figures/phase6-m4-m5-SIMULATED.png`.
@@ -33,10 +33,10 @@
 | 6. Training/testing | None. No fitted parameters. |
 | 7. Performance | Not yet measurable. Planned metric: error between predicted and measured relative conductivity in a bead-suspension phantom (see 10). |
 | 8. Uncertainty | The gamma range has little effect: at h = 20%, ratio 1.62 (95% range 1.62-1.67); at 60%, 0.685 (0.676-0.685). Local slope: about **-1.7% to -2.9% conductivity per hematocrit point** (-2.2% at 45%). The larger, unquantified uncertainty is frequency (see 9). |
-| 9. Limitations | **Upper bound for MagPerf.** The coil runs in the MHz range (about 2-6 MHz with the external coil is the current scenario range, `deliverables/PROJECT-RECONSTRUCTION.md` s.3; the logbook tank capacitor C4 = 330 pF does not fix the frequency without the measured coil inductance, NEEDS-FROM-TEAM #6, #9). At those frequencies cell membranes start to pass current (beta dispersion), so the cells block less and the hematocrit effect is **smaller** than M1 says. We have not quantified how much smaller (that needs the Gabriel 1996 parametric data or a measurement). Anticoagulant type changes the values (Zhao 1993). Not valid for clotted blood: a clot is packed cells plus fibrin, a different structure. |
-| 10. Validation needed | Saline plus insulating beads (glass or polystyrene) at volume fractions 0, 10, 20, 30, 40%, kept suspended (stirring). Measure each with a conductivity meter (tests M1 itself) and with the MagPerf coil (tests M1 + M2). Prediction for gamma = 2: 30% beads gives 0.61x the bead-free conductivity. No blood is needed for this. |
+| 9. Limitations | **Upper bound for Vascera.** The coil runs in the MHz range (about 2-6 MHz with the external coil is the current scenario range, `deliverables/PROJECT-RECONSTRUCTION.md` s.3; the logbook tank capacitor C4 = 330 pF does not fix the frequency without the measured coil inductance, NEEDS-FROM-TEAM #6, #9). At those frequencies cell membranes start to pass current (beta dispersion), so the cells block less and the hematocrit effect is **smaller** than M1 says. We have not quantified how much smaller (that needs the Gabriel 1996 parametric data or a measurement). Anticoagulant type changes the values (Zhao 1993). Not valid for clotted blood: a clot is packed cells plus fibrin, a different structure. |
+| 10. Validation needed | Saline plus insulating beads (glass or polystyrene) at volume fractions 0, 10, 20, 30, 40%, kept suspended (stirring). Measure each with a conductivity meter (tests M1 itself) and with the Vascera coil (tests M1 + M2). Prediction for gamma = 2: 30% beads gives 0.61x the bead-free conductivity. No blood is needed for this. |
 
-**Relationship class (GOAL sec. 5):** hematocrit -> conductivity is **Class 1** at low frequency (Zhao 1993). Hematocrit -> MagPerf output is **Class 3** (hypothesis needing validation).
+**Relationship class (GOAL sec. 5):** hematocrit -> conductivity is **Class 1** at low frequency (Zhao 1993). Hematocrit -> Vascera output is **Class 3** (hypothesis needing validation).
 
 ## M2 - Conductivity contrast -> pulse-signal scale (contrast amplification)
 
@@ -55,7 +55,7 @@
 
 **Practical meaning:** what the coil sees is the **contrast** between the vessel and its surroundings, not the vessel's conductivity alone. A small contrast gives a small signal **and** makes it very sensitive to mixing error. A clinician would ask: "Would anemia or dehydration change the reading?" Physics says yes, by changing the size of the pulse. That is a gain change, not a pulse appearing or disappearing, so on its own it should not look like an open/blocked switch. But any classifier that uses absolute amplitude (as in PR #39) could confuse the two.
 
-**Relationship class:** conductivity -> eddy loss is **Class 2** (established principle). Contrast amplification in the MagPerf phantom is **Class 3**.
+**Relationship class:** conductivity -> eddy loss is **Class 2** (established principle). Contrast amplification in the Vascera phantom is **Class 3**.
 
 ## M3 - Flow -> blood conductivity (qualitative only; no numbers computed)
 
@@ -68,10 +68,10 @@
 | 5. Method | None run. We did not take a magnitude from a paper we have not read. |
 | 6-7. Training / performance | Not applicable. |
 | 8. Uncertainty | Size of the effect: **unknown in this repo**. |
-| 9. Limitations | (a) Shown below 1 MHz; the MagPerf coil is probably about 2-6 MHz with the external coil (scenario range, not measured). (b) Eddy currents loop in planes, so only part of their path runs along the flow. (c) **Saline has no cells, so the phantom cannot show this mechanism at all.** Any pulse seen on the bench must come from volume change (or motion, or capacitive pickup), not from this effect. That point matters when we explain bench results to judges. |
+| 9. Limitations | (a) Shown below 1 MHz; the Vascera coil is probably about 2-6 MHz with the external coil (scenario range, not measured). (b) Eddy currents loop in planes, so only part of their path runs along the flow. (c) **Saline has no cells, so the phantom cannot show this mechanism at all.** Any pulse seen on the bench must come from volume change (or motion, or capacitive pickup), not from this effect. That point matters when we explain bench results to judges. |
 | 10. Validation needed | Read Visser 1992 for the size of the effect. A cell-free phantom cannot test it; a bead suspension is a possible rough analog (beads do not deform). Out of scope for the current bench. |
 
-**Relationship class:** flow -> blood conductivity is **Class 1** (low frequency, published measurements and theory). Flow -> MagPerf output is **Class 3**, and **not testable with the current saline phantom**.
+**Relationship class:** flow -> blood conductivity is **Class 1** (low frequency, published measurements and theory). Flow -> Vascera output is **Class 3**, and **not testable with the current saline phantom**.
 
 ## M4 - Clot -> pulse in each balloon (two-balloon Windkessel model of the bench loop)
 
@@ -90,7 +90,7 @@
 
 **Key consequence for the research question:** "blocked = smaller pulse" is true only **downstream** of the clot. Upstream, the pulse grows. Coil placement relative to the clot must be fixed and reported (this agrees with p3-claude's review of PR #42: the sensor measures pulsatile volume, not flow, and the clamp position must be defined).
 
-**Relationship class:** the Windkessel principle is **Class 2**. Its predictions for the MagPerf loop are **Class 3**.
+**Relationship class:** the Windkessel principle is **Class 2**. Its predictions for the Vascera loop are **Class 3**.
 
 ## M5 - Beats needed to detect a change in pulse amplitude
 
@@ -116,7 +116,7 @@
 - Quantify M1's frequency correction (beta dispersion) at the real coil frequency (NEEDS-FROM-TEAM #6, #9).
 - Add M1-M4 rows to `deliverables/datasets/RELATIONSHIP-MATRIX.md` together with role 2 (#30 asks for this).
 
-## What MagPerf can and cannot claim from these models
+## What Vascera can and cannot claim from these models
 
 - Can say: "Physics predicts that the coil's pulse signal depends on the conductivity contrast between the vessel and its surroundings, and that a downstream blockage removes the pulse while an upstream position sees it grow. We designed bench tests to check both."
 - Cannot say: anything about detecting PE in patients, or any accuracy or sensitivity figure. No model here has been validated against measured data.
