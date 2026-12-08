@@ -20,7 +20,7 @@ This inventory distinguishes sources that were downloaded or queried from source
 | 10. Variables available | Tract name; population estimate and margin of error (`B01003_001E`, `B01003_001M`); median household income estimate and margin of error (`B19013_001E`, `B19013_001M`) |
 | 11. Units | Population in people; income and income margin of error in U.S. dollars |
 | 12. Relevant findings | The saved response contains 335 tract records with both estimates and their margins of error |
-| 13. Relevance to Vascera | Supports future demographic and healthcare-access context only; it does not contain Vascera or physiology measurements |
+| 13. Relevance to Vascera | Supports future demographic and healthcare-access context only; it does not contain Vascera sensor measurements or physiology measurements |
 | 14. Limitations | The margins of error (MOEs) are present in the source and retained in the tract output, but are not propagated into the current summary bootstrap. The bootstrap describes tract resampling, not ACS sampling uncertainty. These data do not establish CT access or diagnosis delay. |
 | 15. License / usage | U.S. Census public data API; Census terms and API policy apply |
 | 16. Download / analysis status | **Obtained and queried**; tract response saved in `research/sources/census-20261206-163001.json`, county response in `research/sources/census-20261206-163015.json`, and reproducible analysis in `research/analysis/analyze_census_hillsborough.py` |
@@ -52,7 +52,7 @@ Both Zenodo records list CC-BY-4.0. They may be considered for the literature re
 | 10. Variables available | `Device State`, `Scan Frequency (kHz)`, `Magnitude (Ohm)`, `Phase (degrees)`, `Resistance (Ohm)`, `Reactance (Ohm)`, scaled time, and tissue name |
 | 11. Units | Frequency kHz; magnitude/resistance/reactance ohm; phase degrees; time is explicitly scaled; tissue is categorical |
 | 12. Relevant findings | No clinical or Vascera-performance result is claimed; `PreparedData.zip` was opened read-only and its README and sample schema were inspected |
-| 13. Relevance to Vascera | Context for contact bioimpedance only; it does not demonstrate tissue loading or a signal change in a non-contact inductive coil |
+| 13. Relevance to Vascera | Context for contact bioimpedance only; it does not contain Vascera sensor measurements and does not demonstrate tissue loading or a signal change in a non-contact inductive coil |
 | 14. Limitations | Electrode-based bioimpedance differs from magnetic induction sensing; two-animal scope limits generalization; no clinical or Vascera claims are derived |
 | 15. License / usage | CC-BY-4.0 |
 | 16. Download / analysis status | **Obtained and read-only inspected**: `data/external/PreparedData.zip` matches Zenodo MD5 `8689563fa249a46c9aec7f2ff717040c`; the 158 `.txt` files and README schema are documented. Supplementary and script archives were not obtained or executed |
@@ -73,7 +73,7 @@ Both Zenodo records list CC-BY-4.0. They may be considered for the literature re
 | 10. Variables available | Diagnoses, labs, medications, imaging, vital signs, and procedures; exact PE variables depend on release |
 | 11. Units | Variable-dependent |
 | 12. Relevant findings | Not acquired |
-| 13. Relevance to Vascera | Clinical context only; it contains no direct coil or blood-flow measurement and cannot support a sensor-mechanism claim |
+| 13. Relevance to Vascera | Clinical context only; it contains no Vascera sensor measurements or direct blood-flow measurement and cannot support a sensor-mechanism claim |
 | 14. Limitations | Credentialed access and training are required; no credentials are assumed, and hospital cohort findings may not generalize |
 | 15. License / usage | PhysioNet credentialed data-use agreement |
 | 16. Download / analysis status | **Not obtained**; credentialed source, retained as an access gap rather than sensor evidence |
