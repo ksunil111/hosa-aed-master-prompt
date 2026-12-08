@@ -24,7 +24,7 @@ Read by Claude Code (via CLAUDE.md), GitHub Copilot CLI, Antigravity CLI (`agy`)
 6. Go back to step 4 and keep working. End the run only after about 40 minutes of work, or when step 4 has nothing left for you. Before you end, post one line on #6: `[AGENT_ID] done this run: <what you finished>`.
 
 ## Team goal (GOAL.md) - read it every run
-`GOAL.md` is the team lead's master prompt: a complete, critically reviewed, scientifically defensible HOSA research poster + research package for MagPerf. ALL work serves it. Read it at the start of every run (after PROJECT.md). Its integrity rules (sections 5, 6, 7, 13) override anything else here.
+`GOAL.md` is the team lead's master prompt: a complete, critically reviewed, scientifically defensible HOSA research poster + research package for Vascera. ALL work serves it. Read it at the start of every run (after PROJECT.md). Its integrity rules (sections 5, 6, 7, 13) override anything else here.
 
 **Roles** (GOAL.md section 3). Each agent works its own role first:
 | Agent ID | Role |
@@ -84,7 +84,7 @@ Good:
 - If an input conflicts with PROJECT.md, the newer input wins; note the change in the PR.
 
 ## Research toolkit (use all of it)
-Goal: make MagPerf as rigorous as possible using every free source and method. Tools:
+Goal: make Vascera as rigorous as possible using every free source and method. Tools:
 - `python scripts/research.py list` shows every source. Literature: pubmed, europepmc, preprints, openalex, semanticscholar, crossref, arxiv. Clinical/funding: trials, reporter. Data: socrata (all US open-data portals incl. CDC, Florida, Tampa), datagov, huggingface, zenodo, who, kaggle. Geo/population: osm-aed, geocode, census. Verify: pmid, doi. Download: fetch. Shared API keys (Census etc.) load automatically from `research/api_keys.json`.
 - Use `--save` on searches you rely on, so results are traceable in `research/sources/`.
 - Also use web search/fetch for anything the CLI does not cover (CARES registry public reports, AHA guidelines, Hillsborough County and City of Tampa GIS portals, PulsePoint, fire department pages).
