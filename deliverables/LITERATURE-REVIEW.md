@@ -27,7 +27,7 @@ Numbers are from the abstracts. Rows without numbers have none in the abstract.
 
 ## Clinical relevance and current pathway
 
-PE can be life-threatening and diagnosis depends on clinical probability assessment, D-dimer testing in selected low-to-intermediate-probability patients, and imaging when indicated; computed tomography pulmonary angiography (CTPA) is a central diagnostic tool (doi:10.1093/eurheartj/ehz405). A normal CTPA can safely rule out PE in patients with likely clinical probability according to a patient-level meta-analysis, while the YEARS algorithm reduces imaging without losing safety in the investigated pathway (PMIDs 28569924 and 30198551). These sources establish why timely diagnosis matters and define the current diagnostic context, but they do not establish a role for MagPerf.
+PE can be life-threatening and diagnosis depends on clinical probability assessment, D-dimer testing in selected low-to-intermediate-probability patients, and imaging when indicated; computed tomography pulmonary angiography (CTPA) is a central diagnostic tool (doi:10.1093/eurheartj/ehz405). A patient-level meta-analysis found that after a normal CTPA, patients with likely clinical probability had 3-month VTE and fatal PE incidences of 2.0% and 0.48%; VTE incidence was 6.3% in the subgroup with a Wells score above 6 (PMID 28569924). In the YEARS cohort comparison, CTPA was avoided in 52% versus 32% of Wells-score controls, with 3-month diagnostic failure of 0.35% versus 0.73% (PMID 30198551). These sources describe established diagnostic pathways and residual uncertainty; they do not establish a role for MagPerf.
 
 ## Tissue properties and magnetic susceptibility
 
