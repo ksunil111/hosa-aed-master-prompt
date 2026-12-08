@@ -6,8 +6,8 @@
 |---|---|---|
 | Project scope and prototype reconstruction | `PROJECT.md`; `deliverables/PROJECT-RECONSTRUCTION.md` | Present; claims remain limited to the documented bench/phantom scope. |
 | Research question and hypotheses | `deliverables/RESEARCH-QUESTION.md` | Present; retain its stated scope and open team-confirmation items. |
-| Literature review and bibliography | `deliverables/bibliography/LITERATURE-REVIEW.md`; `deliverables/bibliography/BIBLIOGRAPHY.md` | Present; bibliography verification report and reproducible verifier are included. Recheck citations if the cited material changes. |
-| Source verification | `deliverables/bibliography/SOURCE-VERIFICATION.md`; `deliverables/bibliography/CITATION-CHECK.md` | Present; confirm current citation coverage during the final audit. |
+| Literature review and bibliography | `deliverables/LITERATURE-REVIEW.md`; `deliverables/bibliography/BIBLIOGRAPHY.md` | Present; bibliography verification report and reproducible verifier are included. Recheck citations if the cited material changes. |
+| Source verification | `deliverables/SOURCE-VERIFICATION.md`; `deliverables/bibliography/CITATION-CHECK.md` | Present; confirm current citation coverage during the final audit. |
 | Dataset inventory and relationship matrix | `deliverables/datasets/DATASET-INVENTORY.md`; `deliverables/datasets/RELATIONSHIP-MATRIX.md` | Present; dataset relevance and access limits must remain explicit. |
 | Organized source data | `research/data/SOURCES.md`; `data/` | Present where documented; confirm licenses, provenance, and included files before redistribution. |
 | Statistical analysis outputs | `deliverables/analysis/`; `research/figures/` | Present for the analyses documented there. `REAL-hillsborough-acs-income.png` and `REAL-zenodo-bioimpedance-summary.png` are public-data context figures, not Vascera sensor measurements. No external-coil bench result is available in the repository. |
