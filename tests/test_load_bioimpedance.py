@@ -38,3 +38,22 @@ def test_loader_rejects_bad_row_width(tmp_path: Path):
         zf.writestr("PreparedData/sample.txt", "1;10;6830\n")
     with pytest.raises(ValueError, match="expected 8 columns"):
         loader.summarize(archive)
+
+
+def test_write_figure_counts_rows_and_exports_300_dpi(tmp_path: Path):
+    from PIL import Image
+
+    archive = tmp_path / "PreparedData.zip"
+    with zipfile.ZipFile(archive, "w") as zf:
+        zf.writestr(
+            "PreparedData/sample.txt",
+            "mat_blood1,mat_blood2,mat_blood3,mat_blood4,mat_blood5,mat_blood6,mat_blood7,Tissue\n"
+            "1;10;6830;-54;3921;-5592;0.8;skin\n"
+            "1;20;7000;-50;4000;-6000;1.0;skin\n"
+            "2;100;25902;-15;24923;-7056;0.0;vein\n",
+        )
+    output = tmp_path / "bioimpedance.png"
+    loader.write_figure(archive, output)
+    with Image.open(output) as image:
+        assert image.size[0] >= 900
+        assert image.info["dpi"][0] == pytest.approx(300, abs=1)
