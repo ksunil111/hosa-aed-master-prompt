@@ -7,15 +7,15 @@
 
 ---
 
-## 1. Speaking Split and Timing Overview (5:00 total, 645 spoken words)
+## 1. Speaking Split and Timing Overview (5:00 total, 650 spoken words)
 
-HOSA Round Two gives qualifying teams **5 minutes** for a prepared presentation in which **every team member** takes an active role, and rewards complementing the poster rather than reading boxes verbatim. At 645 spoken words (~129 words/minute), the script leaves comfortable time for pauses while pointing to each figure.
+HOSA Round Two gives qualifying teams **5 minutes** for a prepared presentation in which **every team member** takes an active role, and rewards complementing the poster rather than reading boxes verbatim. At 650 spoken words (~130 words/minute), the script leaves comfortable time for pauses while pointing to each figure.
 
 | Time | Speaker | Poster Zone & Visual Cue | Rubric Target | Spoken Words |
 |---|---|---|---|---|
 | 0:00 – 1:30 | **Member A** | Top banner + Left column (`PUBLIC HEALTH CONTEXT`, `QUESTION + ENDPOINT`, `PLANNED METHODS`) | A1 Elevator pitch, A2 Question/methods, A3 Left column, B4 Role 1 | 213 |
 | 1:30 – 3:20 | **Member B** | Middle column (`MEASURED: ONBOARD COIL` + Figure 1, `MODELED: SIGNAL VS DEPTH` + Figure 2) | A2 Results/uncertainty, A3 Visual walk-through of Figs. 1–2, B4 Role 2 | 218 |
-| 3:20 – 5:00 | **Member C** | Right column (`MODELED: SHIELD EFFECT` + Figure 3, `WHAT THE EVIDENCE SAYS`, `NEXT STEPS + REFERENCES`) | A2 Mechanism/limits/conclusions, A3 Fig. 3 + synthesis, B4 Role 3 | 214 |
+| 3:20 – 5:00 | **Member C** | Right column (`MODELED: SHIELD EFFECT` + Figure 3, `WHAT THE EVIDENCE SAYS`, `NEXT STEPS + REFERENCES`) | A2 Mechanism/limits/conclusions, A3 Fig. 3 + synthesis, B4 Role 3 | 219 |
 
 ---
 
@@ -42,7 +42,7 @@ HOSA Round Two gives qualifying teams **5 minutes** for a prepared presentation 
 > Looking at our top figure—our October 24 onboard-coil hand-proximity sanity check—five baseline LHR readings averaged 382,554.1 counts with a standard deviation of 8.75, giving a 95% prediction band of plus or minus 26.6 counts for a new baseline. One reading with a hand at 2 centimeters dropped 46.6 counts, and at 1 centimeter dropped 81.7 counts—both well outside that band—while touch shifted off-scale by roughly 2,350 counts. Crucially, this was one session with one reading per distance, and the firmware mapping from the 16-bit register to that reported LHR field is unresolved. So this is a proximity sanity check, not saline evidence or a detection limit.
 >
 > **[2:30 | Point to Figure 2 `MODELED: SIGNAL VS DEPTH` and pause briefly]**  
-> Our second figure shows why depth is the hardest physical wall. Across 2-to-6-megahertz scenarios, our fixed-Q physics model estimates a per-beat Rp pulse of only 4.94 to 14.83 parts per million at 3 centimeters, dropping roughly tenfold to 0.57 to 1.72 ppm at 5 centimeters. Meanwhile, separate onboard-coil Rp baselines spread by 6,821 ppm—which is step-to-step **drift**, not per-beat noise. Because external-coil per-beat noise is still unmeasured, feasibility is not yet established. Member C will explain our shield modeling and what the evidence means."
+> Our second figure shows why depth is the hardest physical wall. Across 2-to-6-megahertz scenarios, our fixed-Q physics model estimates a per-beat Rp pulse of only 4.94 to 14.83 parts per million at 3 centimeters, dropping almost ninefold to 0.57 to 1.72 ppm at 5 centimeters. Meanwhile, separate onboard-coil Rp baselines spread by 6,821 ppm—which is step-to-step **drift**, not per-beat noise. Because external-coil per-beat noise is still unmeasured, feasibility is not yet established. Member C will explain our shield modeling and what the evidence means."
 
 ---
 
@@ -52,7 +52,7 @@ HOSA Round Two gives qualifying teams **5 minutes** for a prepared presentation 
 > "Thank you, Member B. Our team selected a solid, grounded shield to cut capacitive coupling, though its material, thickness, and placement remain undocumented. Our third figure models a key risk: *if* a solid metal foil sits between the coil and the phantom, it blocks the magnetic signal too—retaining only 3.3 times 10 to the minus 7 up to 8.8 times 10 to the minus 4 of the signal. By contrast, a grounded resistive film of 10 to 1,000 ohms per square keeps 98 to 100 percent of the magnetic signal, or metal placed behind the coil stays out of the path.
 >
 > **[4:00 | Point to `WHAT THE EVIDENCE SAYS`]**  
-> Pulling the evidence together: in an October 30 onboard-coil logbook test without raw CSVs, saline and distilled-water bags produced similar 3-to-4 percent Rp drops, showing no conductivity-specific Rp signal above drift, so the bag-test mechanism remains unconfirmed. Historically, contact impedance plethysmography—shown in Heijboer 1993 and Wells 1995—detected leg DVT with 77% sensitivity versus 90% for ultrasound, pointing to non-contact limb-pulse monitoring as a realistic long-term direction rather than chest PE diagnosis.
+> Pulling the evidence together: in an October 30 onboard-coil logbook test without raw CSVs, saline and distilled-water bags produced similar 3-to-4 percent Rp drops, showing no conductivity-specific Rp signal above drift, so the bag-test mechanism remains unconfirmed. Historically, contact impedance plethysmography was less accurate than ultrasound for leg DVT—Wells 1995 measured 77% versus 90% sensitivity for proximal clots, consistent with Heijboer 1993—pointing to non-contact limb-pulse monitoring as a realistic long-term direction rather than chest PE diagnosis.
 >
 > **[4:35 | Point to `NEXT STEPS + REFERENCES`]**  
 > Our immediate next steps are measuring tank frequency, coil Q, and shield placement; recording a 5-to-10-minute external-coil noise floor; and running the pre-registered phantom and control comparisons—reporting negative results just as honestly as positive ones. Thank you, and we welcome your questions."
