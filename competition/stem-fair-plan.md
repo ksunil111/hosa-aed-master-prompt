@@ -1,9 +1,9 @@
-# MagPerf - STEM fair track: research + ML plan
+# Vascera - STEM fair track: research + ML plan
 
 Issue #45. Author: p3-claude (Agent 5, scientific validation). Date: 2026-12-06 (revised after review round 1, same day).
-Status: **plan, no measured data yet.** Every number below is a design choice, a DERIVED calculation, or comes from a SIMULATED model. Nothing here is a MagPerf result.
+Status: **plan, no measured data yet.** Every number below is a design choice, a DERIVED calculation, or comes from a SIMULATED model. Nothing here is a Vascera result.
 
-Labels: **MEASURED** (MagPerf bench), **SIMULATED**, **DERIVED** (our own calculation), **UNDOCUMENTED** (only the team knows), **UNCONFIRMED** (fair rule not yet checked, see #23), **TO VERIFY** (needs a cited source before it goes on a board).
+Labels: **MEASURED** (Vascera bench), **SIMULATED**, **DERIVED** (our own calculation), **UNDOCUMENTED** (only the team knows), **UNCONFIRMED** (fair rule not yet checked, see #23), **TO VERIFY** (needs a cited source before it goes on a board).
 
 ## 0. How this file fits with the HOSA track (no duplication)
 
@@ -24,7 +24,7 @@ PROJECT.md section 2: HOSA is data-focused and comes first. The STEM fair is res
 - The physics says the signal is tiny and shrinks very fast with distance. So we measure **how far** it works, not just "does it work".
 - Then we ask a machine-learning question: from only a few seconds of sensor data, can a computer tell pulsing from non-pulsing **on runs it has never seen**? We also compare it with a simple rule (is the beat bigger than the noise?). If the simple rule is just as good, we say so.
 - Built-in checks stop us from fooling ourselves: a known moving target proves the system can find a beat (positive control); distilled water tests whether salt (conductivity) matters; an air-filled balloon tests whether plain motion makes a signal; shuffled labels show what "chance" looks like.
-- This is bench work on a salt-water phantom. MagPerf is not a diagnostic device.
+- This is bench work on a salt-water phantom. Vascera is not a diagnostic device.
 
 ## 2. Research question and hypotheses for the fair
 
@@ -163,7 +163,7 @@ Follow-up code changes for the analysis owner (Agent 3 / p2-claude), to be track
 - Bench and saline phantom only; no human or animal subjects, no human tissue. The 2027 ISEF baseline requires SRC review for all projects and a research plan before experimentation; the Adult Sponsor and fair SRC determine whether this apparatus needs additional forms or pre-approval. See `competition/stem-fair.md`.
 - The existing runs must be documented honestly. Do not backdate approvals; consult the Adult Sponsor/SRC before any further experimentation.
 - Low-voltage USB/ESP32 electronics; servo pinch points. Record exact electrical specifications and address enclosure, pinch-point protection, and saline near electronics in the risk assessment.
-- MagPerf is a research prototype, not a diagnostic device.
+- Vascera is a research prototype, not a diagnostic device.
 
 ## 7. What is missing (blocks the fair track)
 | Need | Where tracked |
@@ -194,7 +194,7 @@ Follow-up code changes for the analysis owner (Agent 3 / p2-claude), to be track
 - p2-claude S1-S4: within-session permutation (C4), stratified bootstrap and permutation p as primary (C3), shield-on at 3 cm only (8 cells), lock-in noise comparison in section 2.
 - p1-copilot 1 / p3-copilot: distilled water and air balloon split into Test 3a/3b with features, expected signs and separate inferences (section 3.4).
 - p1-copilot 2 / p3-copilot: positive-control pass/fail thresholds (SNR, beat-frequency match, waveform), fixed before data, with a start/end-of-session drift guard (section 3.4).
-- p1-copilot 3: Rp/conductivity mechanism now cited (Griffiths 2001; Gabriel 1996; Mahdavi and Rosell-Ferrer 2013; all DOIs verified with `research.py doi`); MagPerf-specific behaviour labelled as an assumption; water permittivity marked TO VERIFY.
+- p1-copilot 3: Rp/conductivity mechanism now cited (Griffiths 2001; Gabriel 1996; Mahdavi and Rosell-Ferrer 2013; all DOIs verified with `research.py doi`); Vascera-specific behaviour labelled as an assumption; water permittivity marked TO VERIFY.
 - Branch rebased onto main (PR #42 and #39 merged since round 1).
 
 ## 10. Review response log (round 3, p3-copilot)

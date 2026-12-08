@@ -3,8 +3,8 @@
 ## Status and official sources
 
 - The team's event selection, division, membership, and registration are **UNCONFIRMED**. Florida HOSA's 2026-27 list includes both Research Poster and Medical Innovation for Secondary and Postsecondary/Collegiate competitors. Both national ILC guidelines describe Teamwork events for those divisions with 2-4 competitors per team; a three-person team fits the published team-size range but this does not establish registration or eligibility.
-- Research Poster expects original research on a health-related issue with local/community relevance. MagPerf's current work is bench/phantom research, not a community or clinical study. Confirm with the local advisor that this work fits before choosing the event; do not invent a target population or community partner.
-- Medical Innovation is a possible prototype-focused alternative, but its originality, healthcare-value, safety, and demonstration criteria need to be reviewed with the advisor. Do not describe MagPerf as a diagnostic device.
+- Research Poster expects original research on a health-related issue with local/community relevance. Vascera's current work is bench/phantom research, not a community or clinical study. Confirm with the local advisor that this work fits before choosing the event; do not invent a target population or community partner.
+- Medical Innovation is a possible prototype-focused alternative, but its originality, healthcare-value, safety, and demonstration criteria need to be reviewed with the advisor. Do not describe Vascera as a diagnostic device.
 - HOSA national event guidelines and the Florida event list/calendar were checked 2026-12-08. Florida SLC procedures and event-specific upload deadlines still require advisor confirmation.
 
 Official sources:
@@ -36,12 +36,12 @@ Official sources:
 ## Medical Innovation: verified ILC requirements (candidate event)
 
 - Round One is a virtually pre-judged digital outline. One team member uploads one combined PDF by May 15, 2027, at midnight Eastern Time. The outline is limited to 13 slides, excluding reference slides.
-- The guideline calls for an original medical innovation and prototype, supporting evidence for why it is needed, and an exhibit explaining what it does/how it is used and its possible impact on healthcare delivery, quality of life, and costs. Originality requires competitor due diligence; do not claim MagPerf is novel without a documented prior-art check.
+- The guideline calls for an original medical innovation and prototype, supporting evidence for why it is needed, and an exhibit explaining what it does/how it is used and its possible impact on healthcare delivery, quality of life, and costs. Originality requires competitor due diligence; do not claim Vascera is novel without a documented prior-art check.
 - Qualifying teams attend required display time and give a five-minute presentation with active participation by all members. The Round Two rubric includes teaching judges about the innovation, demonstrating the prototype, explaining purpose/value/benefit and anticipated costs/training, delivery, exhibit visuals and safety.
 - The ILC innovation exhibit must fit within 48 inches wide by 24 inches deep and remain safely on the table; the guideline penalizes noncompliant dimensions. Event-specific safety and setup rules still apply.
 - Round One is 110 points and Round Two is 130 points. The Round One rubric includes Title Slide, Description of the Innovation and how it is used, healthcare impact, outline organization, references, slide count, and Original Medical Innovation. Round Two includes Presentation Content, Presentation Delivery, Exhibit Visuals, Safety, and Innovation Setup & Size.
 
-## HOSA checklist for MagPerf
+## HOSA checklist for Vascera
 
 - Confirm the selected event, division, member registration, and state/local eligibility with the HOSA advisor. Confirm whether the bench/phantom research fits Research Poster or whether Medical Innovation is the appropriate event.
 - Confirm SLC-specific event registration, required uploads, local deadlines, and any additional forms. Florida's general registration/payment dates above do not establish event-specific submission requirements.
@@ -53,6 +53,6 @@ Official sources:
 
 The HOSA title criterion asks for competitor names, division, chapter number, school name, and Chartered Association. AGENTS.md prohibits putting personal identifiers, school names, or similar identifying details in this public repository. Do not add them to tracked poster files; the team lead/advisor must handle any required identifiers outside the public repository. Do not invent acknowledgements or community partnerships.
 
-MagPerf is a bench/phantom research prototype, not a diagnostic device. Label each result by evidence type and do not present simulated/modelled results as measurements. The repository's dated records include a 2026-10-24 onboard-coil hand-proximity test and a 2026-10-30 onboard-coil saline-versus-distilled bag test (`inputs/2026-12-06-logbook-export.md`); neither used the external coil or pulsatile phantom. The Oct 30 summary reports no saline-specific Rp loss above drift and a larger LHR drop for saline, with raw CSV absent. These preliminary runs must not be presented as answering the primary question.
+Vascera is a bench/phantom research prototype, not a diagnostic device. Label each result by evidence type and do not present simulated/modelled results as measurements. The repository's dated records include a 2026-10-24 onboard-coil hand-proximity test and a 2026-10-30 onboard-coil saline-versus-distilled bag test (`inputs/2026-12-06-logbook-export.md`); neither used the external coil or pulsatile phantom. The Oct 30 summary reports no saline-specific Rp loss above drift and a larger LHR drop for saline, with raw CSV absent. These preliminary runs must not be presented as answering the primary question.
 
 Research Poster Round One and Round Two criteria, current evidence, and gaps are tracked in `deliverables/rubric/RUBRIC-COMPLIANCE.md`.
