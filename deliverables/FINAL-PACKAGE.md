@@ -16,7 +16,7 @@
 | Clinical and demographic evidence | `deliverables/analysis/CLINICAL-DEMOGRAPHICS.md`; `deliverables/analysis/TAMPA-BAY-ACCESS-EVIDENCE.md`; `research/data/SOURCES.md` | Present with local PE mortality and access measures explicitly unreported where not analyzed or verified. |
 | Impact and research-development timeline | `deliverables/analysis/IMPACT-BEFORE-AFTER.md`; `deliverables/timeline/TIMELINE.md` | Present; projected, measured, and undocumented items must stay distinguished. |
 | HOSA rubric compliance | `deliverables/rubric/RUBRIC-COMPLIANCE.md` | Present; several criteria depend on the final poster, PDF proof, and presentation. |
-| Editable poster and PDF | `deliverables/poster/` | **Pending.** The current builder and tests create a placeholder scaffold; no final editable PPTX or matching PDF is included. Export and inspect the final 48 x 36 in PDF before submission. |
+| Editable poster and PDF | `deliverables/poster/MagPerf-poster.pptx`; `deliverables/poster/MagPerf-poster.pdf`; `deliverables/poster/build_poster.py` | **Public evidence-first v1 present.** The editable deck and matching one-page 48 x 36 in PDF are built from source data and figures. External-coil results, private title fields, and confirmed acknowledgements remain pending, so this is not a final submission copy. |
 | Independent audit, judge Q&A, and limitations | `deliverables/review/AUDIT.md`; `deliverables/review/JUDGE-QA.md`; `deliverables/review/LIMITATIONS.md` | **Pending merge and final review.** Revisit the audit after the final poster and available bench evidence are incorporated. |
 | Open scientific disputes and team-supplied information | `deliverables/review/OPEN-DISPUTES.md`; `deliverables/NEEDS-FROM-TEAM.md` | Present; resolve or retain unresolved items as explicit limitations, never as assumed facts. |
 | Final package index | `deliverables/FINAL-PACKAGE.md` | This file; update statuses only after checking the corresponding deliverables. |
@@ -30,7 +30,7 @@ Use **MEASURED** only for MagPerf bench observations, **PUBLIC DATA** for docume
 Before calling the package ready:
 
 1. Complete and independently review the final poster and Phase 11 audit; update this index from the merged repository contents.
-2. Confirm the final PPTX is editable, exports to a 48 x 36 in landscape PDF, and that the PDF matches the PPTX and is readable at print size.
+2. The current v1 PPTX is editable and exports to a matching 48 x 36 in landscape PDF; add private title fields and confirmed acknowledgements before submission, then recheck the final export at print size.
 3. From a clean clone, run `python scripts/check.py` and the relevant analysis and test commands; verify that documented outputs reproduce and that no generated data is presented as measured.
 4. Confirm remaining team-dependent details are supplied or marked UNDOCUMENTED, and that no personal identifiers are included in public files.
 
