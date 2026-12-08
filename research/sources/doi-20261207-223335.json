@@ -1,0 +1,16 @@
+{
+  "source": "doi",
+  "query": "10.1002/mrm.1072",
+  "date": "2026-12-07",
+  "results": [
+    {
+      "title": "Water proton MR properties of human blood at 1.5 Tesla: Magnetic susceptibility,\n                    <i>T</i>\n                    <sub>1</sub>\n                    ,\n                    <i>T</i>\n                    <sub>2</sub>\n                    ,\n                    <i>T</i>\n                    , and non\u2010Lorentzian signal behavior",
+      "journal": "Magnetic Resonance in Medicine",
+      "year": 2001,
+      "authors": "Spees W, Yablonskiy D, Oswood M, Ackerman J",
+      "id": "10.1002/mrm.1072",
+      "url": "https://doi.org/10.1002/mrm.1072",
+      "verified": true
+    }
+  ]
+}

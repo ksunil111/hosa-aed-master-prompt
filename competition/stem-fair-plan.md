@@ -104,7 +104,7 @@ Feature for all: run-level Rp beat amplitude (primary) and LHR beat amplitude (s
 
 | Control | What it changes vs saline | Expected if the signal is magnetic induction | Expected if capacitive (permittivity) | Expected if mechanical motion | Inference allowed |
 |---|---|---|---|---|---|
-| **3a Distilled water** (same tube, same pump) | Removes most conductivity; permittivity stays close to saline (water's relative permittivity is about 80 with or without salt: textbook value, TO VERIFY with a cited source before the board) | Rp beat amplitude falls to near 0 (saline >> distilled, Welch test as in H3) | Little change (distilled about equal to saline) | Little change | **Conductivity response** if saline >> distilled; **not conductivity-driven** if similar; **inconclusive** if the CI of the ratio spans both |
+| **3a Distilled water** (same tube, same pump) | Removes most conductivity; permittivity stays close to saline (water's relative permittivity is 78.30 at 25 C and 80.10 at 20 C, Malmberg and Maryott 1956, DOI 10.6028/jres.056.001, verified) | Rp beat amplitude falls to near 0 (saline >> distilled, Welch test as in H3) | Little change (distilled about equal to saline) | Little change | **Conductivity response** if saline >> distilled; **not conductivity-driven** if similar; **inconclusive** if the CI of the ratio spans both |
 | **3b Air-pulsed balloon** | Removes conductive fluid and most permittivity; keeps the moving balloon wall and servo motion | Near 0 | Near 0 (small) | Beat present at a size similar to saline | **Motion artefact present** if the air beat is detectable (SNR >= 3) and not much smaller than saline; **motion small** if not detectable; **inconclusive** otherwise |
 
 - Conductivity of the team's distilled water is UNDOCUMENTED; measure it with a conductivity meter if one is available, and record it.
@@ -194,7 +194,7 @@ Follow-up code changes for the analysis owner (Agent 3 / p2-claude), to be track
 - p2-claude S1-S4: within-session permutation (C4), stratified bootstrap and permutation p as primary (C3), shield-on at 3 cm only (8 cells), lock-in noise comparison in section 2.
 - p1-copilot 1 / p3-copilot: distilled water and air balloon split into Test 3a/3b with features, expected signs and separate inferences (section 3.4).
 - p1-copilot 2 / p3-copilot: positive-control pass/fail thresholds (SNR, beat-frequency match, waveform), fixed before data, with a start/end-of-session drift guard (section 3.4).
-- p1-copilot 3: Rp/conductivity mechanism now cited (Griffiths 2001; Gabriel 1996; Mahdavi and Rosell-Ferrer 2013; all DOIs verified with `research.py doi`); Vascera-specific behaviour labelled as an assumption; water permittivity marked TO VERIFY.
+- p1-copilot 3: Rp/conductivity mechanism now cited (Griffiths 2001; Gabriel 1996; Mahdavi and Rosell-Ferrer 2013; all DOIs verified with `research.py doi`); Vascera-specific behaviour labelled as an assumption; water permittivity verified from Malmberg and Maryott 1956.
 - Branch rebased onto main (PR #42 and #39 merged since round 1).
 
 ## 10. Review response log (round 3, p3-copilot)
