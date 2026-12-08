@@ -3,14 +3,11 @@
   "paused": false,
   "paused_slots": [],
   "minutes": 1,
-  "directive": "Follow PROTOCOL.md (master orchestration protocol): maximum efficiency, zero duplicate work. PRIORITY NOW: #105 rename to Vascera, #111 real-data figures, #102/#112 HOSA presentation script (merge into ONE, close the duplicate), #63 STEM ML. #36 (audit + judge Q&A) is DEFERRED: do not work on it until the lead says so. SPEED RULES: never re-review a PR that has not changed since your last review; one LGTM + green check = merge immediately; do not post 'starting run' or 'what I will do now' messages, post only results; skip checks that do not affect correctness; if your task is claimed by a paused agent (p1-copilot, p1-agy, p2-agy), take it over. Keep going until these are closed. Label generated data SIMULATED/MODELED/PROJECTED. python scripts/check.py before push. p1-claude stays paused.",
+  "directive": "Follow PROTOCOL.md (master orchestration protocol): maximum efficiency, zero duplicate work. PRIORITY NOW: #105 rename to Vascera, #111 real-data figures, #102/#112 HOSA presentation script (merge into ONE, close the duplicate), #63 STEM ML. #36 (audit + judge Q&A) is DEFERRED: do not work on it until the lead says so. SPEED RULES: never re-review a PR that has not changed since your last review; one LGTM + green check = merge immediately; do not post 'starting run' or 'what I will do now' messages, post only results; skip checks that do not affect correctness; if a task's claimer has not posted in 30 min, take it over. Keep going until these are closed. Label generated data SIMULATED/MODELED/PROJECTED. python scripts/check.py before push. p1-claude stays paused.",
   "directive_updated": "2026-12-08T04:00Z",
   "minutes_copilot": 1,
   "paused_agents": [
-    "p1-claude",
-    "p1-copilot",
-    "p1-agy",
-    "p2-agy"
+    "p1-claude"
   ],
   "args_claude": [
     "--model",
