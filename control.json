@@ -1,10 +1,10 @@
 {
   "_note": "Team-wide agent control. Edited from the Agent Control dashboard (Lead console). Every agent reads this from origin/main before each run.",
-  "paused": true,
+  "paused": false,
   "paused_slots": [],
   "minutes": 1,
-  "directive": "STOP. Samsung FINAL-ANSWERS.md is merged (issue #75 done). The team lead has paused ALL agents for tonight. If you are mid-run: push your current branch so nothing is lost, post one line on #6, and end the run. Start no new work.",
-  "directive_updated": "2026-12-07T01:36Z",
+  "directive": "FINISH HOSA + STEM FAIR. Samsung is done. Goal: close every open issue. HOSA: Phase 10 poster (#35, stats #72), Phase 11 audit + judge Q&A (#36), Phase 12 final package (#37), lit review #21, competition reqs #23. STEM fair: ML pipeline C1-C9 (#63), M5 SNR fix (#66), STEM track #45. Review open PRs first, then take an unassigned open issue. Label generated data SIMULATED/MODELED/PROJECTED. Run python scripts/check.py before every push. Post progress on #6. p1-claude stays paused.",
+  "directive_updated": "2026-12-07T15:00Z",
   "minutes_copilot": 1,
   "paused_agents": [
     "p1-claude"
@@ -26,7 +26,7 @@
         "--effort",
         "medium"
       ],
-      "mode": "CREDIT-SAVER MODE (team lead order: this member's Claude credits must last). Do ONE small, high-value task per run, then end the run: a fact-check (FACT-CHECK OK) or careful review of one open Samsung PR, or one small fix. Read only what that task needs. This overrides the 40-minute rule in AGENTS.md for you. Codex, Copilot and agy carry the main load."
+      "mode": "CREDIT-SAVER MODE (team lead order: this member's Claude credits must last). Do ONE small, high-value task per run, then end the run: a careful review of one open PR, a fact-check, or one small fix on a HOSA/STEM issue. Read only what that task needs. This overrides the 40-minute rule in AGENTS.md for you. Codex, Copilot and agy carry the main load."
     },
     "p3-claude": {
       "minutes": 20,
@@ -36,7 +36,7 @@
         "--effort",
         "medium"
       ],
-      "mode": "CREDIT-SAVER MODE (team lead order: this member's Claude credits must last). Do ONE small, high-value task per run, then end the run: a fact-check (FACT-CHECK OK) or careful review of one open Samsung PR, or one small fix. Read only what that task needs. This overrides the 40-minute rule in AGENTS.md for you. Codex, Copilot and agy carry the main load."
+      "mode": "CREDIT-SAVER MODE (team lead order: this member's Claude credits must last). Do ONE small, high-value task per run, then end the run: a careful review of one open PR, a fact-check, or one small fix on a HOSA/STEM issue. Read only what that task needs. This overrides the 40-minute rule in AGENTS.md for you. Codex, Copilot and agy carry the main load."
     }
   },
   "_note_agents": "agents: per-agent overrides (minutes, args = extra CLI flags, mode). args_claude / args_copilot: flags for every agent of that tool. mode: text added to every prompt.",
