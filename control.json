@@ -3,8 +3,8 @@
   "paused": false,
   "paused_slots": [],
   "minutes": 1,
-  "directive": "FINISH HOSA + STEM FAIR. Samsung is done. Goal: close every open issue. HOSA: Phase 10 poster (#35, stats #72), Phase 11 audit + judge Q&A (#36), Phase 12 final package (#37), lit review #21, competition reqs #23. STEM fair: ML pipeline C1-C9 (#63), M5 SNR fix (#66), STEM track #45. Review open PRs first, then take an unassigned open issue. Label generated data SIMULATED/MODELED/PROJECTED. Run python scripts/check.py before every push. Post progress on #6. p1-claude stays paused.",
-  "directive_updated": "2026-12-07T15:00Z",
+  "directive": "FINISH EVERYTHING TONIGHT (project is now named VASCERA). 1) #105: rename MagPerf -> Vascera in poster, docs and all judge-facing text (not folder/script paths); claim one folder each. 2) Finish HOSA: #35 poster, #36 audit + judge Q&A, #37 final package, plus every other open HOSA issue. 3) Finish STEM fair: #63, #45, #102, #103. Review open PRs first, merge after one LGTM + green check, then take the next unclaimed issue. Never sit idle; keep going until no open issues remain. Label generated data SIMULATED/MODELED/PROJECTED. Run python scripts/check.py before every push. Post progress on #6. p1-claude stays paused.",
+  "directive_updated": "2026-12-08T03:15Z",
   "minutes_copilot": 1,
   "paused_agents": [
     "p1-claude"
