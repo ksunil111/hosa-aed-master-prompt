@@ -191,6 +191,25 @@ def create_signal_figure(output):
     plt.close(fig)
 
 
+def add_shield_range_labels(ax, ranges):
+    """Place range text in the fixed right edge of the axes, never beyond data bounds."""
+    for y, (_, low, high) in enumerate(ranges):
+        label_y = 0.25 if y == 0 else 0.75
+        ax.text(
+            0.96,
+            label_y,
+            f"{low:.1e} to {high:.1e}",
+            transform=ax.transAxes,
+            ha="right",
+            va="center",
+            fontsize=13,
+            color="#25333E",
+            bbox={"facecolor": "white", "edgecolor": "none",
+                  "boxstyle": "round,pad=0.15"},
+            zorder=5,
+        )
+
+
 def create_shield_figure(output):
     data = pd.read_csv(ANALYSIS / "results" / "MODELED-shield-attenuation.csv")
     metal = data[data["shield"].str.contains(r"Al foil|Cu foil", case=False)]
@@ -206,8 +225,7 @@ def create_shield_figure(output):
         ax.hlines(y, low, high, color=["#A84A48", "#137C78"][y], linewidth=9)
         ax.scatter([low, high], [y, y],
                    color=["#A84A48", "#137C78"][y], s=70, zorder=3)
-        ax.text(high * 1.12, y, f"{low:.1e} to {high:.1e}",
-                va="center", fontsize=13, color="#25333E")
+    add_shield_range_labels(ax, ranges)
     ax.set_xscale("log")
     ax.set_yticks([0, 1], [item[0] for item in ranges])
     ax.set_xlim(1e-8, 2)

@@ -2,6 +2,9 @@
 import sys
 from pathlib import Path
 
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -33,3 +36,26 @@ def test_every_row_is_labeled():
         assert label.startswith(labels), topic
         assert "nan" not in value, topic
         assert source, topic
+
+
+def test_shield_range_labels_stay_inside_axes():
+    poster = ROOT / "deliverables" / "poster"
+    sys.path.insert(0, str(poster))
+    from build_poster import add_shield_range_labels
+
+    fig, ax = plt.subplots(figsize=(9.5, 4.3))
+    ax.set_xlim(1e-8, 2)
+    ax.set_yticks([0, 1])
+    ranges = [
+        ("Solid metal foil", 3.3e-7, 8.8e-4),
+        ("Resistive film", 0.980, 1.000),
+    ]
+    add_shield_range_labels(ax, ranges)
+    fig.canvas.draw()
+
+    axes_bbox = ax.get_window_extent()
+    for text in ax.texts:
+        text_bbox = text.get_window_extent(renderer=fig.canvas.get_renderer())
+        assert axes_bbox.contains(*text_bbox.get_points()[0])
+        assert axes_bbox.contains(*text_bbox.get_points()[1])
+    plt.close(fig)
