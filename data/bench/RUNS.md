@@ -17,6 +17,25 @@ Source: `competition/stem-fair-plan.md` section 3.4. Any change after the first 
 - Session: 3 runs at start (all must pass), 1 run at end. Start pass + end fail = Test 2 runs from that session flagged "setup drift".
 - A fail is reported as "setup or pipeline failure", never as "no signal from saline".
 
+### Machine-readable session log
+
+Keep `sessions.tsv` beside the raw CSV files. Enter one row per run in acquisition
+order with columns `file`, `session`, `role`, `servo_hz`, and `servo_beats`.
+Use the recorded servo set rate. For a DAQ control, enter the observed servo beat
+count. Step 2 uses its logged beat markers when available. Use a non-identifying
+session code shared by runs from the same setup session.
+
+| Role | Record represented |
+|---|---|
+| start / end | Test 0b moving metal disc before / after the session's study runs |
+| saline | Main Test 2 saline run over the downstream segment, pump running |
+| distilled / air / no-phantom | Transfer controls, Tests 3a / 3b / 0 respectively |
+| exclude | Pilot, upstream-segment run, or other run outside the registered H5 design |
+
+Run `python research/analysis/stem_controls.py --manifest data/bench/sessions.tsv`
+for the per-control measurements, session verdicts and overlaid Rp waveforms.
+Use a separate manifest and `--simulated` for pipeline tests.
+
 ### To fill in before the main runs (UNDOCUMENTED now)
 | Item | Value | Date written |
 |---|---|---|

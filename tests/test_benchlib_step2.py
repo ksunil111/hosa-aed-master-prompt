@@ -3,6 +3,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,6 +38,16 @@ def test_step2_loads_as_l_data_with_markers(tmp_path):
     assert run.qc["temp_drift_c_per_min"] == pytest.approx(0.05, abs=0.02)
     assert np.all(run.data["lhr"] > 0)           # osc_ok = 0 zeros were removed
     assert (run.distance_cm, run.shield, run.condition, run.repeat) == (3.0, "off", "open", 1)
+
+
+def test_step2_beat_count_ignores_partial_last_cycle(tmp_path):
+    source = write_step2(tmp_path)
+    raw = pd.read_csv(source, comment="#")
+    raw = raw[raw.t_us <= raw.t_us.iloc[0] + 29_500_000]
+    path = tmp_path / "SIMULATED-test-X-3cm-shield-off-open-r2.csv"
+    raw.to_csv(path, index=False)
+    run = bl.load_run(path)
+    assert run.qc["servo_beats"] == 28
 
 
 def test_step2_trimmed_to_first_beat_so_phase_lines_up(tmp_path):
