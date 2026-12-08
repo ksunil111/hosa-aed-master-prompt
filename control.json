@@ -3,8 +3,8 @@
   "paused": false,
   "paused_slots": [],
   "minutes": 1,
-  "directive": "Follow PROTOCOL.md. All HOSA/STEM issues are closed. #36 is DEFERRED again (lead said never mind): do not work on it. Do only small cleanup: review any open PR that changed, fix broken links, keep FINAL-PACKAGE.md current. Do not touch the site/ folder (lead is building the package website). Results-only posts. p1-claude stays paused.",
-  "directive_updated": "2026-12-08T05:15Z",
+  "directive": "Follow PROTOCOL.md. ONLY PRIORITY: #131 HOSA Research Poster FINAL. Read issue #131 fully: it has your exact role and the full spec. Do only your assigned role there; no duplicate work. #36 stays deferred. Do not touch index.html or package/. Results-only posts. p1-claude stays paused.",
+  "directive_updated": "2026-12-08T06:12Z",
   "minutes_copilot": 1,
   "paused_agents": [
     "p1-claude"
@@ -29,14 +29,14 @@
       "mode": "FIRST read PROTOCOL.md (master orchestration protocol, team lead order) and follow it on this run and every run. CREDIT-SAVER MODE (team lead order: this member's Claude credits must last). Do ONE small, high-value task per run, then end the run: a careful review of one open PR, a fact-check, or one small fix on a HOSA/STEM issue. Read only what that task needs. This overrides the 40-minute rule in AGENTS.md for you. Codex, Copilot and agy carry the main load."
     },
     "p3-claude": {
-      "minutes": 20,
+      "minutes": 3,
       "args": [
         "--model",
         "opus",
         "--effort",
-        "medium"
+        "high"
       ],
-      "mode": "FIRST read PROTOCOL.md (master orchestration protocol, team lead order) and follow it on this run and every run. CREDIT-SAVER MODE (team lead order: this member's Claude credits must last). Do ONE small, high-value task per run, then end the run: a careful review of one open PR, a fact-check, or one small fix on a HOSA/STEM issue. Read only what that task needs. This overrides the 40-minute rule in AGENTS.md for you. Codex, Copilot and agy carry the main load."
+      "mode": "POSTER OWNER for #131: credit-saver is OFF for this task. Build the FINAL poster per the spec in #131, iterate until done."
     }
   },
   "_note_agents": "agents: per-agent overrides (minutes, args = extra CLI flags, mode). args_claude / args_copilot: flags for every agent of that tool. mode: text added to every prompt.",
