@@ -34,10 +34,10 @@ def run_folds(labels, seed):
         yield labels.index[train], labels.index[test]
 
 
-def window_scores(train, test, model_name, seed):
-    """Fit a rule on training windows and return continuous scores on both sets."""
+def fit_scorer(train, model_name, seed):
+    """Learn from training windows and return the same scoring rule for any held-out windows."""
     if model_name == RULE:
-        return -train.rp_snr.to_numpy(), -test.rp_snr.to_numpy()
+        return lambda data: -data.rp_snr.to_numpy()
     if model_name == PRIMARY:
         model = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))
     elif model_name == "Random forest":
@@ -48,8 +48,8 @@ def window_scores(train, test, model_name, seed):
         raise ValueError(f"unknown model: {model_name}")
     model.fit(train[FEATURES], train.positive)
     if hasattr(model, "predict_proba"):
-        return model.predict_proba(train[FEATURES])[:, 1], model.predict_proba(test[FEATURES])[:, 1]
-    return model.decision_function(train[FEATURES]), model.decision_function(test[FEATURES])
+        return lambda data: model.predict_proba(data[FEATURES])[:, 1]
+    return lambda data: model.decision_function(data[FEATURES])
 
 
 def score_folds(windows, folds, models=ROLES, seed=0):
@@ -59,7 +59,8 @@ def score_folds(windows, folds, models=ROLES, seed=0):
         train = windows[windows.run.isin(train_runs)]
         test = windows[windows.run.isin(test_runs)]
         for name in models:
-            train_scores, test_scores = window_scores(train, test, name, seed)
+            predict = fit_scorer(train, name, seed)
+            train_scores, test_scores = predict(train), predict(test)
             calibration = train.assign(score=train_scores).groupby("run").agg(
                 score=("score", "mean"), positive=("positive", "first"))
             fp, tp, thresholds = roc_curve(calibration.positive, calibration.score)

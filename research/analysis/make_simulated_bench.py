@@ -43,6 +43,7 @@ Run
     python research/analysis/make_simulated_bench.py --format step2 --out <folder>
 """
 import argparse
+import csv
 from pathlib import Path
 
 import numpy as np
@@ -159,16 +160,51 @@ def make_step2_run(rng, distance_cm, shield, condition):
     return lines
 
 
+def make_stem_sessions(out_dir):
+    """Plant passing metal controls and balanced saline runs to exercise the session workflow.
+    The three sessions, planted signals and control responses are entirely SIMULATED.
+    """
+    rng = np.random.default_rng(63)
+    records = []
+    for session in ("A", "B", "C"):
+        schedule = [("start", "0B", 3, "disc")] * 3
+        schedule += [("saline", "2", d, c) for d in DISTANCES_CM for c in ("open", "clot")]
+        schedule += [("distilled", "3a", 3, "open"), ("air", "3b", 3, "open"),
+                     ("no-phantom", "0", None, "empty"), ("end", "0B", 3, "disc")]
+        for i, (role, test, depth, condition) in enumerate(schedule, 1):
+            dist = f"-{depth}cm" if depth else ""
+            name = f"SIMULATED-{session}-test-{test}{dist}-shield-off-{condition}-r{i}.csv"
+            t_us, rp, freq = make_run(rng, depth or 3, "off", condition)
+            if role in ("start", "end"):
+                known = np.sin(2 * np.pi * t_us / 1e6 * BEAT_HZ)
+                rp = RP_BASE + 100 * known + rng.normal(size=len(known))
+                freq = LHR_BASE + 50 * known + rng.normal(size=len(known))
+            np.savetxt(out_dir / name, np.column_stack((t_us, rp, freq)), delimiter=",",
+                       fmt=["%d", "%.4f", "%.4f"], header="timestamp_us,rp_raw,lhr_raw", comments="")
+            records.append([name, session, role, BEAT_HZ, int(DURATION_S * BEAT_HZ)])
+    with (out_dir / "SIMULATED-sessions.tsv").open("w", newline="") as fh:
+        writer = csv.writer(fh, delimiter="\t")
+        writer.writerow(["file", "session", "role", "servo_hz", "servo_beats"])
+        writer.writerows(records)
+    print(f"Wrote {len(records)} SIMULATED runs and session log to {out_dir}")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Write SIMULATED bench CSVs (fake data for pipeline tests).")
     ap.add_argument("--format", choices=("daq", "step2"), default="daq")
     ap.add_argument("--out", default=None, help="output folder (default data/bench for daq)")
+    ap.add_argument("--stem-sessions", action="store_true", help="generate the labeled H5 session example")
     args = ap.parse_args(argv)
     if args.format == "step2" and args.out is None:
         ap.error("--format step2 needs --out <folder>: one analysis folder must hold one format")
     out_dir = Path(args.out) if args.out else OUT_DIR
     rng = np.random.default_rng(20261206)
     out_dir.mkdir(parents=True, exist_ok=True)
+    if args.stem_sessions:
+        if args.format != "daq":
+            ap.error("--stem-sessions generates DAQ-format examples")
+        make_stem_sessions(out_dir)
+        return
     count = 0
     for d in DISTANCES_CM:
         for shield in ("off", "on"):

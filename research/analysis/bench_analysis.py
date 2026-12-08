@@ -42,6 +42,7 @@ Run
     python research/analysis/bench_analysis.py --simulated --bench-dir <folder>
     python research/analysis/bench_analysis.py                 # real data
     python research/analysis/bench_analysis.py --per-run       # also one figure per run
+    python research/analysis/bench_analysis.py --manifest data/bench/sessions.tsv  # STEM H5
 """
 from __future__ import annotations
 
@@ -280,9 +281,18 @@ def main(argv=None):
     ap.add_argument("--beat-hz", type=float, help="beat rate set on the servo (recommended)")
     ap.add_argument("--per-run", action="store_true", help="save an overview figure for every run")
     ap.add_argument("--bench-dir", default=str(BENCH))
+    ap.add_argument("--manifest", type=Path, help="chronological STEM session TSV (RUNS.md)")
     args = ap.parse_args(argv)
 
+    manifest = args.manifest or Path(args.bench_dir) / ("SIMULATED-sessions.tsv" if args.simulated else "sessions.tsv")
+    if args.manifest or manifest.is_file():
+        from stem_validation import run_analysis
+        outputs = run_analysis(manifest, args.simulated, RESULTS, FIGS)
+        print(outputs["permutation"].to_string(index=False))
+        return 0
     files = bl.find_runs(args.bench_dir, args.simulated)
+    if not args.simulated and any(bl.parse_name(f.stem)["test"] == "2" for f in files):
+        ap.error("measured Test 2 requires the session manifest in RUNS.md for the Test 0b gate")
     if not files:
         print(f"No {'SIMULATED ' if args.simulated else ''}CSVs in {args.bench_dir}.")
         return 0
