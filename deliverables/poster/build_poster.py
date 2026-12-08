@@ -359,7 +359,7 @@ def build_poster(width_in, height_in, output, figures_dir=None):
     status_shape.line.fill.background()
     add_text(
         slide,
-        "ABSTRACT - This bench-only study asks whether an inductive sensor can measure per-beat volume change in a saline phantom. A prior onboard-coil hand test showed a proximity response; no external-coil phantom run or per-beat noise floor is available. Modeled signal is small and depth-sensitive. Current feasibility is not established.",
+        "ABSTRACT - This Vascera bench study asks whether an inductive sensor can measure per-beat volume change in a saline phantom. A prior onboard-coil hand test showed a proximity response; no external-coil phantom run or per-beat noise floor is available. Modeled signal is small and depth-sensitive. Current feasibility is not established.",
         Inches(0.82),
         Inches(2.58),
         Inches(46.3),
