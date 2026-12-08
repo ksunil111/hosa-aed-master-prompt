@@ -1,12 +1,12 @@
 # STEM Fair Board and Presentation
 
 **Status: DRAFT; PENDING REAL BENCH DATA.** This outline is for the
-MagPerf bench/phantom project. It does not present predictions or simulations
+Vascera bench/phantom project. It does not present predictions or simulations
 as experimental results.
 
 ## 1. Problem
 
-Pulmonary embolism is the clinical motivation. MagPerf is a research
+Pulmonary embolism is the clinical motivation. Vascera is a research
 prototype that does not detect PE or clots. The bench question is whether an
 inductive coil can detect the per-beat volume pulse in a pulsatile saline
 phantom at 3, 5, and 7 cm.

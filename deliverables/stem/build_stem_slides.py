@@ -9,7 +9,7 @@ from pptx.util import Inches, Pt
 
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "deliverables" / "stem" / "MagPerf-stem-slides.pptx"
+OUT = ROOT / "deliverables" / "stem" / "Vascera-stem-slides.pptx"
 
 NAVY = RGBColor(20, 45, 70)
 TEAL = RGBColor(0, 115, 125)
@@ -21,7 +21,7 @@ GOLD = RGBColor(181, 126, 48)
 PANELS = [
     ("1. Problem", "PE is the clinical motivation.",
      "PENDING REAL BENCH DATA",
-     "MagPerf is a bench research prototype. It does not detect PE or clots."),
+     "Vascera is a bench research prototype. It does not detect PE or clots."),
     ("2. Question and hypotheses", "Can Rp see per-beat volume change?",
      "PLAN",
      "H1 detectability; H2 depth; H3 mechanism; H4 shield; H5a/H5b classifier questions."),

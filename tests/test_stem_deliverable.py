@@ -21,7 +21,7 @@ def test_board_outline_covers_all_eight_sections():
 
 
 def test_slide_builder_is_editable_and_evidence_labeled(tmp_path):
-    output = tmp_path / "MagPerf-stem-slides.pptx"
+    output = tmp_path / "Vascera-stem-slides.pptx"
     result = builder.build(output)
     presentation = Presentation(result)
     assert len(presentation.slides) == 8
@@ -34,3 +34,5 @@ def test_slide_builder_is_editable_and_evidence_labeled(tmp_path):
     assert "PENDING REAL BENCH DATA" in text
     assert "MODELED" in text
     assert "UNCONFIRMED RULES" in text
+    assert "Vascera" in text
+    assert "MagPerf" not in text
