@@ -16,7 +16,7 @@ Team lead's words (2026-12-06): "HOSA is more data focused, can be more as in da
 | Focus | **Data.** Datasets, numbers, charts, demographics, clinical relevance. The full plan is GOAL.md. | **Research + ML.** Scientific method, experiments, and the machine-learning / modeling work. |
 | Data | Public datasets AND data the team generates itself (simulations, physics models, modeled scenarios, bench measurements, surveys). Generated data is allowed and encouraged here, but every generated dataset is labeled SIMULATED / MODELED / PROJECTED with how it was made, and is never presented as real patient or clinical measurements. | Real bench measurements from the MagPerf prototype are the core; ML models (signal processing, clot vs no-clot classification, prediction) trained and validated on them, with simulated data only for testing pipelines. |
 | Output | HOSA research poster (PPTX + PDF) + research package in `deliverables/` | Fair board/paper + ML analysis in `research/analysis/`; requirements in `competition/stem-fair.md` |
-| Event | **HOSA Research Poster** | **Biomedical Engineering** category |
+| Event | **Research Poster or Medical Innovation** are official 2026-27 options; selected event/registration is **UNCONFIRMED** | **Biomedical Engineering** is proposed; actual fair/category is **UNCONFIRMED** |
 | Deadline | **Finished by 2027-01-01** | **Whole project finished by end of January 2027, including the display board and the presentation** |
 
 Schedule (team lead, 2026-12-06): most of the work for both happens over **winter break**. HOSA comes first because it is due first.
@@ -63,7 +63,8 @@ On 2026-11-11, the logbook records a brine and baseline rerun after building the
 External-coil data: none in the repo yet. Goes in `data/bench/`. The Oct 24 hand test, Oct 30 bag test, and Nov 11 brine rerun used the onboard coil per the logbook.
 
 ## 7. Open questions (agents: help answer these)
-- Which HOSA event, and which STEM fair (rules, forms, deadlines)?
+- HOSA event selection, division, membership, and registration are **UNCONFIRMED**. Florida HOSA lists Research Poster and Medical Innovation for 2026-27; confirm the team's choice and whether its bench/phantom work fits the event with the advisor.
+- The STEM fair, ISEF-affiliated status, category, forms, approvals, display rules, and deadlines are **UNCONFIRMED**. `competition/stem-fair.md` records the 2027 ISEF baseline only; obtain the actual fair's rules from the advisor/SRC before further experimentation or display.
 - Exact research question and hypothesis wording: proposed in `deliverables/RESEARCH-QUESTION.md` (H1 detection, H2 depth, H3 mechanism, H4 shield); final after Agent 5 review. Team's original wording still UNDOCUMENTED (NEEDS #2).
 - External-coil noise floor (Test 0, continuous time series) and a positive control (Test 0b): decide whether pulsing-vs-non-pulsing detection is testable at all.
 - Phantom geometry: which segment is under the coil and where the clamp sits (NEEDS #10).
