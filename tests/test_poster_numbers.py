@@ -59,3 +59,43 @@ def test_shield_range_labels_stay_inside_axes():
         assert axes_bbox.contains(*text_bbox.get_points()[0])
         assert axes_bbox.contains(*text_bbox.get_points()[1])
     plt.close(fig)
+
+
+def test_hosa_poster_word_guides_and_font_targets():
+    """Verify v1 poster copy stays within HOSA word limits and readability font targets."""
+    from pptx import Presentation
+
+    prs = Presentation(ROOT / "deliverables" / "poster" / "Vascera-poster.pptx")
+    slide = prs.slides[0]
+    by_prefix = {}
+    for shape in slide.shapes:
+        if not shape.has_text_frame or not shape.text.strip():
+            continue
+        runs = [r for p in shape.text_frame.paragraphs for r in p.runs if r.font.size]
+        size_pt = runs[0].font.size.pt if runs else 0
+        by_prefix[shape.text[:25]] = (len(shape.text.split()), size_pt)
+
+    def lookup(prefix):
+        matches = [v for k, v in by_prefix.items() if k.startswith(prefix)]
+        assert len(matches) == 1, prefix
+        return matches[0]
+
+    title_words, title_pt = lookup("Can inductive sensing")
+    abstract_words, abstract_pt = lookup("ABSTRACT -")
+    methods_words, methods_pt = lookup("PLANNED, NOT COMPLETED")
+    hand_words, hand_pt = lookup("2026-10-24 hand-proximity")
+    depth_words, depth_pt = lookup("Physics scenarios at")
+    shield_words, shield_pt = lookup("Conditional model: if")
+    evidence_words, evidence_pt = lookup("2026-10-30 onboard-coil")
+    next_words, next_pt = lookup("Next: characterize coil")
+    refs_words, refs_pt = lookup("1. CDC. Data and Stat")
+
+    assert title_words <= 100 and title_pt >= 65
+    assert abstract_words <= 250 and abstract_pt >= 24
+    assert methods_words <= 200 and methods_pt >= 24
+    assert hand_words + depth_words + shield_words <= 200
+    assert min(hand_pt, depth_pt, shield_pt) >= 24
+    assert evidence_words + next_words <= 200
+    assert min(evidence_pt, next_pt) >= 24
+    assert refs_words <= 100 and refs_pt >= 18
+
