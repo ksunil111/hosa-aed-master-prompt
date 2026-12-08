@@ -31,6 +31,7 @@ import poster_numbers as poster_numbers  # noqa: E402
 
 NAVY = RGBColor(20, 45, 70)
 TEAL = RGBColor(0, 115, 125)
+CORAL = RGBColor(232, 93, 93)
 PAPER = RGBColor(248, 251, 252)
 WHITE = RGBColor(255, 255, 255)
 INK = RGBColor(37, 51, 62)
@@ -71,12 +72,27 @@ def add_card(slide, x, y, width, height, title, fill=WHITE):
     card.fill.solid()
     card.fill.fore_color.rgb = fill
     card.line.color.rgb = RGBColor(216, 226, 232)
+    icon_name = (
+        "question" if "QUESTION" in title or "PUBLIC HEALTH" in title else
+        "method" if "METHOD" in title else
+        "conclusion" if "EVIDENCE" in title or "CONCLUSION" in title else
+        "references" if "REFERENCES" in title else
+        "results"
+    )
+    icon_path = (
+        ROOT / "deliverables" / "poster" / "figures"
+        / f"REAL-ICON-{icon_name}.png"
+    )
+    add_picture(
+        slide, icon_path, x + Inches(0.25), y + Inches(0.18),
+        Inches(0.52), Inches(0.52), f"Decorative {icon_name} section icon.",
+    )
     add_text(
         slide,
         title,
-        x + Inches(0.28),
+        x + Inches(0.9),
         y + Inches(0.19),
-        width - Inches(0.56),
+        width - Inches(1.18),
         Inches(0.75),
         48,
         NAVY,
@@ -277,27 +293,59 @@ def build_poster(width_in, height_in, output, figures_dir=None):
     slide.background.fill.solid()
     slide.background.fill.fore_color.rgb = PAPER
 
+    # Decorative ECG and lung art frame the title without implying clinical
+    # validation; neither is research data.
+    banner = slide.shapes.add_shape(
+        MSO_SHAPE.RECTANGLE, 0, 0, Inches(48), Inches(2.42)
+    )
+    banner.fill.solid()
+    banner.fill.fore_color.rgb = NAVY
+    banner.line.fill.background()
+    header_art = ROOT / "deliverables" / "poster" / "figures"
+    add_picture(
+        slide, header_art / "REAL-DECOR-ECG-title-line.png",
+        Inches(0.6), Inches(0.1), Inches(46.5), Inches(0.22),
+        "Decorative heartbeat line; not measured data.",
+    )
+    accent_rule = slide.shapes.add_shape(
+        MSO_SHAPE.RECTANGLE, 0, Inches(2.39), Inches(48), Inches(0.035)
+    )
+    accent_rule.fill.solid()
+    accent_rule.fill.fore_color.rgb = CORAL
+    accent_rule.line.fill.background()
+
     add_text(
         slide,
         "Can inductive sensing resolve a beat-linked pulse in a saline phantom?",
         Inches(0.58),
         Inches(0.28),
-        Inches(46.8),
-        Inches(1.48),
-        78,
-        NAVY,
+        Inches(43.7),
+        Inches(1.22),
+        72,
+        WHITE,
         bold=True,
     )
     add_text(
         slide,
-        "Vascera bench study | Pulsatile volume change, not flow speed or PE diagnosis",
+        "A quiet pulse is hard to measure. This bench study asks whether we can.",
         Inches(0.62),
-        Inches(1.8),
-        Inches(46.6),
-        Inches(0.55),
-        30,
-        TEAL,
+        Inches(1.52),
+        Inches(43.7),
+        Inches(0.42),
+        24,
+        RGBColor(226, 242, 242),
         bold=True,
+    )
+    add_text(
+        slide,
+        "[TEAM NAMES]  |  [DIVISION]  |  [CHAPTER #]  |  [SCHOOL]  |  [FLORIDA HOSA]",
+        Inches(0.62), Inches(2.0), Inches(45.8), Inches(0.32), 18,
+        WHITE, bold=True,
+    )
+    add_picture(
+        slide, header_art / "REAL-DECOR-lung-vessel-line-art.png",
+        Inches(45.0), Inches(0.35), Inches(2.4), Inches(1.72),
+        "Decorative lung and vessel line art; not a clinical image.",
     )
     status_shape = slide.shapes.add_shape(
         MSO_SHAPE.ROUNDED_RECTANGLE,
@@ -339,12 +387,19 @@ def build_poster(width_in, height_in, output, figures_dir=None):
     x_middle = margin + column_width + gap
     x_right = margin + 2 * (column_width + gap)
     body_y = Inches(4.32)
+    for divider_x in (Inches(16.12), Inches(31.86)):
+        divider = slide.shapes.add_shape(
+            MSO_SHAPE.RECTANGLE, divider_x, body_y, Inches(0.035), Inches(30.9)
+        )
+        divider.fill.solid()
+        divider.fill.fore_color.rgb = CORAL
+        divider.line.fill.background()
 
     add_card(slide, x_left, body_y, column_width, Inches(7.1),
              "PUBLIC HEALTH CONTEXT", PALE_BLUE)
     add_text(
         slide,
-        "Venous thromboembolism (VTE) includes deep-vein thrombosis and pulmonary embolism. The CDC estimates up to 900,000 U.S. VTE cases and 60,000-100,000 VTE-related deaths each year [1]. These are national estimates, not PE-only or Tampa Bay counts. Clinical PE assessment may use CT pulmonary angiography [3]; Vascera is not a diagnostic alternative.\n\nHillsborough County's 2023 ACS 5-year population estimate was 1,489,634 [2]. The reviewed sources do not quantify local PE rates, imaging access, or diagnostic delays. No local-burden inference is made.",
+        "Venous thromboembolism (VTE) includes deep-vein thrombosis and pulmonary embolism. The CDC estimates up to 900,000 U.S. VTE cases and 60,000-100,000 VTE-related deaths each year [1]. These are national estimates, not PE-only or Tampa Bay counts. CT pulmonary angiography (CT) is used in PE assessment [3]. Vascera cannot diagnose pulmonary embolism. It is designed as an early-warning indicator that alerts caregivers to check further, such as ordering a CT scan.\n\nHillsborough County's 2023 ACS 5-year population estimate was 1,489,634 [2]. The reviewed sources do not quantify local PE rates, imaging access, or diagnostic delays. No local-burden inference is made.",
         x_left + Inches(0.32), body_y + Inches(1.02),
         column_width - Inches(0.64), Inches(5.75), 24, INK,
     )
@@ -374,14 +429,27 @@ def build_poster(width_in, height_in, output, figures_dir=None):
         "PLANNING ONLY: two-sided 80% power calculations suggest 26, 12, or 6 runs per group for assumed Hedges g values of 0.8, 1.2, or 2.0. No observed effect was used.\n\n"
         "Sources: RESEARCH-QUESTION.md; poster_numbers.py; benchlib.runs_needed.",
         x_left + Inches(0.32), methods_y + Inches(1.02),
-        column_width - Inches(0.64), Inches(15.4), 24, INK,
+        column_width - Inches(0.64), Inches(8.0), 24, INK,
+    )
+    add_picture(
+        slide,
+        ROOT / "deliverables" / "poster" / "figures"
+        / "REAL-SCHEMATIC-device-pad-coils.png",
+        x_left + Inches(1.2), methods_y + Inches(9.0),
+        column_width - Inches(2.4), Inches(6.2),
+        "Conceptual, not-to-scale diagram of a coil pad below a mattress and a saline phantom tube.",
+    )
+    add_text(
+        slide, "RESEARCH SETUP (CONCEPTUAL; NOT TO SCALE)",
+        x_left + Inches(0.5), methods_y + Inches(15.35),
+        column_width - Inches(1.0), Inches(0.5), 18, MUTED, bold=True,
     )
 
     add_card(slide, x_middle, body_y, column_width, Inches(14.8),
-             "MEASURED: ONBOARD COIL")
+             "RESULTS: MEASURED")
     add_text(
         slide,
-        "2026-10-24 hand-proximity check: five baseline LHR readings averaged 382,554.1 +/- 8.75 counts. One hand reading at 2 cm shifted -46.6 counts (-5.3 baseline SD); one at 1 cm shifted -81.7 (-9.3 SD). The 95% prediction band for a new baseline was +/-26.6 counts (n=5).\n"
+        "ONBOARD COIL, 2026-10-24 hand-proximity check: five baseline LHR readings averaged 382,554.1 +/- 8.75 counts. One hand reading at 2 cm shifted -46.6 counts (-5.3 baseline SD); one at 1 cm shifted -81.7 (-9.3 SD). The 95% prediction band for a new baseline was +/-26.6 counts (n=5).\n"
         "One session, one reading per hand condition. The reported LHR field mapping is unresolved; this is a proximity sanity check, not saline evidence or a detection limit.",
         x_middle + Inches(0.32), body_y + Inches(1.02),
         column_width - Inches(0.64), Inches(3.45), 24, INK,
@@ -454,10 +522,10 @@ def build_poster(width_in, height_in, output, figures_dir=None):
 
     interpretation_y = body_y + Inches(11.55)
     add_card(slide, x_right, interpretation_y, column_width, Inches(8.0),
-             "WHAT THE EVIDENCE SAYS")
+             "CONCLUSION")
     add_text(
         slide,
-        "2026-10-30 onboard-coil logbook summary: saline and distilled-water bags had similar 3-4% Rp reductions; no saline-specific Rp change was seen above drift. Raw CSV is absent, so the bag-test mechanism is unconfirmed. The reported 2.3x LHR difference also lacks raw data and resolved firmware mapping.\n\nNo conductivity-specific induction response has been established. Related impedance plethysmography (IPG) was studied for leg DVT [4,5], but that history does not validate Vascera. Vascera is not a PE diagnostic device; future limb-monitoring relevance is only a research direction.",
+        "Feasibility is not established. The 2026-10-30 onboard-coil logbook summary reports similar 3-4% Rp reductions for saline and distilled-water bags; no saline-specific Rp change was seen above drift. Raw CSV is absent, so the result and mechanism cannot be checked. The reported 2.3x LHR difference also lacks raw data and resolved firmware mapping.\n\nNo conductivity-specific induction response has been established. Related impedance plethysmography (IPG) was studied for leg DVT [4,5], but that history does not validate Vascera. Vascera cannot diagnose pulmonary embolism. It is designed as an early-warning indicator that alerts caregivers to check further, such as ordering a CT scan. Future limb-monitoring relevance is only a research direction.",
         x_right + Inches(0.32), interpretation_y + Inches(1.02),
         column_width - Inches(0.64), Inches(6.65), 24, INK,
     )
@@ -483,7 +551,7 @@ def build_poster(width_in, height_in, output, figures_dir=None):
     )
     add_text(
         slide,
-        "Team identifiers and acknowledgements require private confirmation; none are invented in this public file.",
+        "Acknowledgements: [TEAM NAMES] | [EXTERNAL CONTRIBUTIONS: CONFIRM PRIVATELY BEFORE SUBMISSION]. Public identifier fields remain placeholders.",
         x_right + Inches(0.32), future_y + Inches(8.08),
         column_width - Inches(0.64), Inches(1.55), 18, MUTED,
     )

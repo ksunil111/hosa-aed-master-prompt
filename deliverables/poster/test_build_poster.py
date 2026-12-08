@@ -58,12 +58,15 @@ class BuildPosterTests(unittest.TestCase):
                 "PUBLIC HEALTH CONTEXT",
                 "QUESTION + ENDPOINT",
                 "PLANNED METHODS",
-                "MEASURED: ONBOARD COIL",
+                "RESULTS: MEASURED",
+                "ONBOARD COIL",
                 "MODELED: SIGNAL VS DEPTH",
                 "MODELED: SHIELD EFFECT",
                 "382,554.1 +/- 8.75",
                 "6,821 ppm",
-                "not a PE diagnostic device",
+                "Vascera cannot diagnose pulmonary embolism.",
+                "alerts caregivers to check further, such as ordering a CT scan",
+                "[TEAM NAMES]",
                 "Vascera bench study",
                 "PMID 8413431",
                 "PMID 8772213",
@@ -78,7 +81,7 @@ class BuildPosterTests(unittest.TestCase):
                 shape for shape in slide.shapes
                 if shape.shape_type == MSO_SHAPE_TYPE.PICTURE
             ]
-            self.assertEqual(len(pictures), 3)
+            self.assertGreaterEqual(len(pictures), 10)
             self.assertTrue(all(
                 picture._element.nvPicPr.cNvPr.get("descr")
                 for picture in pictures
