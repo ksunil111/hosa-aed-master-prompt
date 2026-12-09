@@ -78,10 +78,12 @@ Physics notes for the next modules (M-12 sensitivity, M-14 signals, F17):
   unit conductivity. Multiplying by `sigma(r)` and cylindrical voxel volume
   `2*pi*rho*drho*dz` gives modeled average loss power for the supplied peak
   coil current. The model uses the mission's `E = -j*omega*A` approximation.
-- **Grid:** the coil is axisymmetric, so its sensitivity is cached over radial
-  distance and depth. A later anatomy grid can sample this map by
-  `rho = sqrt(x^2 + y^2)` and multiply it by the frequency-dependent `sigma_grid`.
-  This map is MODELED and is not an LDC1101 code prediction.
+- **Grid:** the coil is axisymmetric, so the compact map is cached over radial
+  distance and depth. `build_voxel_sensitivity_map()` evaluates the same coil
+  kernel at Cartesian voxel centres using `rho = hypot(x - x_coil, y - y_coil)`;
+  the result is combined with conductivity and uniform voxel volume by
+  `integrate_voxel_loss_power_w()`. This centre-sampled map is MODELED and is
+  not an LDC1101 code prediction.
 - **Legacy-model consistency check:** `tests/test_twin_sensitivity.py` compares
   the exact vector-potential integral against `research/analysis/signal_estimate.py`
   using that script's own 25 mm single-loop geometry and 15 mm sphere. The
@@ -92,5 +94,5 @@ Physics notes for the next modules (M-12 sensitivity, M-14 signals, F17):
   geometry; it does not validate the 93 mm spiral, tissue-weighted F02 map, or
   sensor. Those remain future integration work.
 - **Still dependent on tissue-grid integration:** PR #204 adds per-material
-  tissue properties and a lung-mixture rule, but not the voxel phantom or
-  `sigma_grid(f_hz)`. Saving the tissue-weighted F02 map waits for that follow-up.
+  tissue properties and a lung-mixture rule. The voxel phantom is in PR #214;
+  saving the tissue-weighted F02 map waits for that PR to merge.
