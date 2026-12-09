@@ -41,7 +41,8 @@ def _patient_index(groups, strata=None):
         s = np.unique(strata[rows])
         if len(s) != 1:
             raise ValueError(f"patient {g!r} has rows in more than one stratum")
-        out.setdefault(s[0].item(), []).append(rows)
+        key = s[0].item() if isinstance(s[0], np.generic) else s[0]  # pandas gives plain str objects
+        out.setdefault(key, []).append(rows)
     return out
 
 

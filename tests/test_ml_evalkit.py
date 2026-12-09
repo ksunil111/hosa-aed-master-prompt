@@ -48,6 +48,18 @@ def test_patient_in_two_strata_is_rejected():
         ek.patient_bootstrap(roc_auc_score, [1, 0], [0.9, 0.1], groups=[7, 7], strata=["a", "b"], B=10)
 
 
+def test_string_strata_and_ids_from_pandas_work():
+    """pandas .to_numpy() gives object arrays of plain Python str; numpy gives np.str_. Both must work
+    and give the same answer."""
+    y, s, g = synthetic(n_patients=60)
+    kinds = np.where(g % 2 == 0, "normal", "perfusion_loss")
+    ids = np.array([f"p{i}" for i in g])
+    as_numpy = ek.patient_bootstrap(roc_auc_score, y, s, ids, strata=kinds, B=50, seed=3)
+    as_object = ek.patient_bootstrap(roc_auc_score, y, s, ids.astype(object), strata=kinds.astype(object),
+                                     B=50, seed=3)
+    assert as_numpy == as_object
+
+
 def test_single_class_data_gives_a_clear_error():
     with pytest.raises(ValueError, match="single class"):
         ek.patient_bootstrap(lambda yy, ss: 0.5, [1, 1], [0.9, 0.1], groups=[1, 2], B=10)
