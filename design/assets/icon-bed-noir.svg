@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="72pt" height="72pt" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 72 
+L 72 72 
+L 72 0 
+L 0 0 
+L 0 72 
+z
+" style="fill: none; opacity: 0"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 15.12 36 
+L 22.32 36 
+Q 25.92 36 25.92 32.4 
+L 25.92 30.96 
+Q 25.92 27.36 22.32 27.36 
+L 15.12 27.36 
+Q 11.52 27.36 11.52 30.96 
+L 11.52 32.4 
+Q 11.52 36 15.12 36 
+L 15.12 36 
+z
+" clip-path="url(#pb8b9a9d5cc)" style="fill: none; stroke: #a9b8ce; stroke-width: 4.32; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 5.76 57.6 
+L 5.76 20.16 
+L 66.24 20.16 
+L 66.24 57.6 
+" clip-path="url(#pb8b9a9d5cc)" style="fill: none; stroke: #a9b8ce; stroke-width: 4.32; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 5.76 38.88 
+L 66.24 38.88 
+" clip-path="url(#pb8b9a9d5cc)" style="fill: none; stroke: #a9b8ce; stroke-width: 4.32; stroke-linecap: round"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pb8b9a9d5cc">
+   <rect x="0" y="0" width="72" height="72"/>
+  </clipPath>
+ </defs>
+</svg>
