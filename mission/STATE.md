@@ -20,6 +20,10 @@ Decisions, progress, blockers and what changed, newest first. Any agent appends 
 
 ## Log
 
+### 2026-12-09 - NUMBERS.json pipeline (p2-claude, M-28 #158)
+- `scripts/build_numbers.py` writes `mission/NUMBERS.json`. Before writing, it checks the schema (MISSION.md 5.2) and that every `display` string really rounds from its `value`. `python scripts/check.py` now runs `build_numbers.py --check`, so a stale or hand-edited file fails CI.
+- Seeded with 12 entries that existing scripts already compute: 8 MEASURED (`bench.onboard.*`, the 2026-10-24 onboard hand test) and 4 MODELED (`model.signal.*`, `model.shield.*`). TWIN/ML/COMMUNITY add their numbers by writing a producer in `PRODUCERS`.
+
 ### 2026-12-08 - Wave 0 bootstrap (lead)
 - `MISSION.md` is on `main`. It is the mission and sits on top of `PROTOCOL.md` and `AGENTS.md`. Agents never edit it.
 - Hub #135 created and pinned. Labels created: `mission-v2`, `ws:A`...`ws:H`, `hosa`, `isef`, `qa`, `help-wanted`, `visual` (`ml`, `priority`, `todo` already existed).
