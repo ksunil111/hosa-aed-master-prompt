@@ -41,3 +41,13 @@
 | Nguyen Minh et al., 2022, PMID 34986471 | Peer-reviewed simulation | https://pubmed.ncbi.nlm.nih.gov/34986471/ | Publication access varies; PMID verified | 2026-12-06 | Evidence that bioimpedance/PE obstruction concepts are being explored |
 | Li et al., 2025, PMID 39780173 | Peer-reviewed porcine experiment | https://pubmed.ncbi.nlm.nih.gov/39780173/ | Publication access varies; PMID verified | 2026-12-06 | Animal evidence only |
 | Deng et al., 2025, PMID 41684371 | Peer-reviewed narrative review | https://pubmed.ncbi.nlm.nih.gov/41684371/ | Publication access varies; PMID verified | 2026-12-06 | Adjacent methodology; not MagPerf validation |
+
+## Model parameter tables (VasceraTwin)
+
+### Gabriel 1996 tissue dielectric parameters (IFAC-CNR web application)
+
+- **What:** four-term Cole-Cole parameters for body tissues (Gabriel C, Gabriel S, Report AL/OE-TR-1996-0037, Brooks AFB, 1996, Appendix C; model of Gabriel et al. 1996 part III, doi:10.1088/0031-9155/41/11/003), and the calculator that evaluates them.
+- **URL:** https://webnir.eu/04-Dosimetry/01-webapp.php (IFAC-CNR; the former niremf.ifac.cnr.it tissue-property pages redirect here).
+- **License:** website content CC BY 4.0 (IFAC-CNR). The underlying report is marked "Approved for public release, distribution unlimited".
+- **Retrieved:** 2026-12-09. 11 tissue rows typed into `research/ml/twin/tissue.py` (`GABRIEL_1996`); 27 calculator outputs at 1, 4 and 10 MHz typed into `tests/test_twin_tissue.py` as reference values. No raw file is stored.
+- **Use:** MODELED tissue conductivity and permittivity for the twin (M-11). Not patient data.
