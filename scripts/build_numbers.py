@@ -246,8 +246,9 @@ def public_table() -> list[dict]:
     """PUBLIC DATA: third-party numbers we quote, each with its verbatim source sentence.
 
     research/data/PUBLIC-NUMBERS.csv holds one row per number: value, display, citation key, URL, the
-    date we checked the page, and the exact sentence it came from. The build refuses any row whose
-    displayed numbers do not appear in that sentence, so a value cannot drift away from its quote.
+    date we checked the page, its scope (whose rate it is: national, one county, one cohort...) and the
+    exact sentence it came from. The build refuses any row whose displayed numbers are not written,
+    digit for digit, in that sentence, so a value cannot drift away from its quote.
     """
     import csv  # noqa: PLC0415
 
@@ -255,10 +256,13 @@ def public_table() -> list[dict]:
     with PUBLIC_TABLE.open(encoding="utf-8", newline="") as fh:
         for row in csv.DictReader(fh):
             quote = row["quote"].replace("−", "-")
-            for num, _tol in display_numbers(row["display"]):
-                written = f"{abs(num):,.0f}" if float(num).is_integer() else f"{abs(num):,}"
-                if written not in quote:
+            for m in DISPLAY_NUM_RE.finditer(row["display"]):
+                written = m.group("mant")
+                # "11.0" must not match "110" or "11.05": the digits around the match must stop there.
+                if not re.search(rf"(?<![\d.,]){re.escape(written)}(?![\d]|[.,]\d)", quote):
                     raise ValueError(f"{row['id']}: {written} is not in its source quote")
+            if not row.get("scope"):
+                raise ValueError(f"{row['id']}: scope is empty (say whose rate this is)")
             def num(text):
                 v = float(text)
                 return int(v) if v.is_integer() else v
@@ -266,7 +270,7 @@ def public_table() -> list[dict]:
             out.append(entry(
                 row["id"], value, row["unit"], row["display"], "PUBLIC DATA",
                 f"{row['source_key']} {row['url']} (accessed {row['accessed']})",
-                note=f'National estimate, not a Florida or Tampa Bay rate. Source sentence: "{row["quote"]}"'))
+                note=f'{row["scope"]}. Source sentence: "{row["quote"]}"'))
     return out
 
 

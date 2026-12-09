@@ -168,6 +168,48 @@ def test_public_row_whose_display_is_not_in_its_quote_is_refused(tmp_path, monke
         bn.public_table()
 
 
+def _public_table_with(tmp_path, monkeypatch, display, quote, scope="One test cohort"):
+    table = tmp_path / "PUBLIC-NUMBERS.csv"
+    header = "id,value_low,value_high,unit,display,source_key,url,accessed,scope,quote\n"
+    value = display.replace(",", "")
+    row = f'community.x.y,{value},,%,"{display}",K,https://example.org,2026-12-09,"{scope}","{quote}"\n'
+    table.write_text(header + row, encoding="utf-8")
+    monkeypatch.setattr(bn, "PUBLIC_TABLE", table)
+    return bn.public_table
+
+
+@pytest.mark.parametrize("display, quote", [
+    ("11.0", "in 31 of the 283 (110%) who did not"),     # same digits, different number
+    ("11.0", "in 31 of the 283 (11.05%) who did not"),   # longer decimal
+    ("0.3", "two of the 711 (10.3%) low-risk patients"),  # digit before the match
+    ("000", "Up to 900,000 people"),                      # a fragment of a bigger number
+])
+def test_public_quote_check_needs_the_exact_number(tmp_path, monkeypatch, display, quote):
+    with pytest.raises(ValueError, match="not in its source quote"):
+        _public_table_with(tmp_path, monkeypatch, display, quote)()
+
+
+def test_public_row_without_scope_is_refused(tmp_path, monkeypatch):
+    build = _public_table_with(tmp_path, monkeypatch, "11.0", "in 31 of the 283 (11.0%) who did not", scope="")
+    with pytest.raises(ValueError, match="scope is empty"):
+        build()
+
+
+def test_hospital_vte_ranges_carry_their_scope():
+    """M-40: cohort rates are VTE (DVT or PE), from one cohort or trial, never a US or Florida PE rate."""
+    by_id = {e["id"]: e for e in bn.build_entries()}
+    padua = "community.hospital.medical.vte_90d_"
+    assert by_id[padua + "high_risk_no_prophylaxis_pct"]["value"] == 11
+    assert by_id[padua + "high_risk_no_prophylaxis_pct"]["display"] == "11.0"
+    assert by_id[padua + "high_risk_with_prophylaxis_pct"]["value"] == 2.2
+    assert by_id[padua + "low_risk_pct"]["value"] == 0.3
+    assert by_id["community.hospital.medical.vte_14d_placebo_pct"]["value"] == 14.9
+    for i, e in by_id.items():
+        if i.startswith("community.hospital."):
+            assert "not PE alone" in e["note"] and "pubmed.ncbi.nlm.nih.gov" in e["source"]
+    assert by_id["community.us.vte_deaths_per_year"]["note"].startswith("National estimate")
+
+
 def test_nearby_baseline_shifts_match_the_team_spreadsheet():
     """The team spreadsheet and PROJECT.md quote -50.2 and -90.75 ('dLHR vs nearby baselines')."""
     by_id = {e["id"]: e for e in bn.build_entries()}
