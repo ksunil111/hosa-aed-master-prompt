@@ -15,7 +15,14 @@
   ],
   "args_copilot": [],
   "mode": "FIRST read MISSION.md (first mission run: the whole file; later runs: section 0, your role card in section 6, your workstream section and mission/STATE.md); PROTOCOL.md is how agents coordinate. MAXIMUM EFFORT AND QUALITY, FULL SPEED, NEVER STOP: keep cycling through AGENTS.md step 4 for the whole run, no idle time, results-only posts, review blocking PRs first, never re-review unchanged PRs, one LGTM + green CI = merge. The Integrity Firewall (MISSION.md section 5) is absolute. If you hit a usage/quota/rate limit: post ONE line on #6 with the exact reset time, then stop this run; the loop retries automatically, so resume where you left off. All Claude agents are ACTIVE again (lead order 2026-12-09): p1-claude = CHIEF-SCI, p2-claude = ML-REVIEW, p3-claude = STORY (MISSION.md 6.1); each takes back its role card this run and posts that on #6.",
-  "agents": {},
+  "agents": {
+    "p1-opencode": {
+      "args": [
+        "--model",
+        "opencode/big-pickle"
+      ]
+    }
+  },
   "_note_agents": "agents: per-agent overrides (minutes, args = extra CLI flags, mode). args_claude / args_copilot: flags for every agent of that tool. mode: text added to every prompt.",
   "args_agy": [
     "--effort",
