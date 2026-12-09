@@ -24,5 +24,6 @@ tabulate
 pyserial
 python-pptx
 Pillow
+PyMuPDF
 kaleido
 PyWavelets
