@@ -288,6 +288,27 @@ def public_census() -> list[dict]:
               "because the estimate is controlled to official population estimates"))]
 
 
+def public_hospitals() -> list[dict]:
+    """PUBLIC DATA: Hillsborough active short-term acute care hospitals and their CMS-reported beds."""
+    community = ROOT / "research" / "community"
+    if str(community) not in sys.path:
+        sys.path.insert(0, str(community))
+    import hospitals_pos  # noqa: PLC0415 - path set above
+
+    s = hospitals_pos.summary()
+    src = "research/community/hospitals_pos.py::summary"
+    why = (f"CMS {s['release']}, data.cms.gov API, retrieved {s['date']}; active (termination code 00) "
+           "short-term acute care hospitals (category 01, subtype 01) in Hillsborough County, FL. Excludes "
+           "long-term acute care, rehab, psychiatric, children's and federal (VA, Air Force) hospitals")
+    return [
+        entry("community.hillsborough.acute_hospitals.count", s["hospitals"], "hospitals",
+              f"{s['hospitals']}", "PUBLIC DATA", src, note=why),
+        entry("community.hillsborough.acute_hospitals.beds", s["beds"], "beds reported to CMS",
+              f"{s['beds']:,}", "PUBLIC DATA", src,
+              note=f"{why}. BED_CNT as reported to CMS: not staffed or occupied beds; includes every unit"),
+    ]
+
+
 def modeled_pulse_signal() -> list[dict]:
     """MODELED: per-beat Rp change of the blood balloon from the fixed-Q physics model."""
     pn = _analysis()
@@ -327,7 +348,8 @@ def modeled_shield() -> list[dict]:
 
 
 # Order does not matter (output is sorted by id). Each producer returns a list of entry() dicts.
-PRODUCERS = [bench_onboard_hand_test, modeled_pulse_signal, modeled_shield, public_table, public_census]
+PRODUCERS = [bench_onboard_hand_test, modeled_pulse_signal, modeled_shield, public_table, public_census,
+             public_hospitals]
 
 
 # ---------------------------------------------------------------- build, stamp, write

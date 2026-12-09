@@ -123,6 +123,28 @@
       "commit": "bb78fef"
     },
     {
+      "id": "community.hillsborough.acute_hospitals.beds",
+      "value": 4716,
+      "unit": "beds reported to CMS",
+      "display": "4,716",
+      "evidence": "PUBLIC DATA",
+      "source": "research/community/hospitals_pos.py::summary",
+      "note": "CMS Provider of Services File - Hospital & Non-Hospital Facilities, 2025-04-02 release, data.cms.gov API, retrieved 2026-12-09; active (termination code 00) short-term acute care hospitals (category 01, subtype 01) in Hillsborough County, FL. Excludes long-term acute care, rehab, psychiatric, children's and federal (VA, Air Force) hospitals. BED_CNT as reported to CMS: not staffed or occupied beds; includes every unit",
+      "generated_at": "2026-12-09T04:31:53Z",
+      "commit": "a199eb4"
+    },
+    {
+      "id": "community.hillsborough.acute_hospitals.count",
+      "value": 10,
+      "unit": "hospitals",
+      "display": "10",
+      "evidence": "PUBLIC DATA",
+      "source": "research/community/hospitals_pos.py::summary",
+      "note": "CMS Provider of Services File - Hospital & Non-Hospital Facilities, 2025-04-02 release, data.cms.gov API, retrieved 2026-12-09; active (termination code 00) short-term acute care hospitals (category 01, subtype 01) in Hillsborough County, FL. Excludes long-term acute care, rehab, psychiatric, children's and federal (VA, Air Force) hospitals",
+      "generated_at": "2026-12-09T04:31:53Z",
+      "commit": "a199eb4"
+    },
+    {
       "id": "community.hillsborough.pop.2023",
       "value": 1489634,
       "unit": "residents",

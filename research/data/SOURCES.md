@@ -15,6 +15,14 @@
 - **Saved original county income response:** `research/sources/census-20261206-163015.json`
 - **Saved county population and income response:** `research/sources/census-20261206-181427.json`
 
+## Hillsborough County acute-care hospitals and beds (CMS Provider of Services, M-40)
+
+- **Dataset:** CMS "Provider of Services File - Hospital & Non-Hospital Facilities", release 2025-04-02 (the newest release listed in the data.cms.gov catalog on 2026-12-09); dataset id `4bdd6342-510f-42fd-9a75-3068e84d80ec`.
+- **Query:** `https://data.cms.gov/data-api/v1/dataset/4bdd6342-510f-42fd-9a75-3068e84d80ec/data?filter[STATE_CD]=FL&filter[FIPS_CNTY_CD]=057&filter[PRVDR_CTGRY_CD]=01&size=500` (34 hospital records). Saved, with 12 kept fields, as `research/sources/cms-pos-hillsborough-hospitals-20261209.json`.
+- **License:** U.S. federal government (CMS) public data. **Retrieved:** 2026-12-09.
+- **Script:** `research/community/hospitals_pos.py`. It counts active (termination code 00) short-term acute care hospitals (subtype 01): **10 hospitals, 4,716 beds**. NUMBERS ids: `community.hillsborough.acute_hospitals.count` and `community.hillsborough.acute_hospitals.beds`.
+- **Caveats:** `BED_CNT` is the count each hospital reports to CMS. It is not staffed or occupied beds, and it covers every unit. Excluded: long-term acute care (2), rehab (3), and the VA and Air Force hospitals (federal, no subtype in this file), plus closed or merged provider numbers.
+
 ## Candidate datasets and screened records
 
 | Source | Type and URL | License / access | Record or publication date | Status / use |
