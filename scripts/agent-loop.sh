@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Mac/Linux version. Usage: ./scripts/agent-loop.sh p1 claude   (or copilot, agy, codex)  [minutes] [once]
+# Mac/Linux version. Usage: ./scripts/agent-loop.sh p1 claude   (or copilot, agy, codex, opencode)  [minutes] [once]
 # Each agent works in its OWN git worktree (../magperf-<AGENT_ID>); a lock stops duplicate copies.
 # Before each run it reads team control.json (pause, interval, lead directive) from origin/main.
 # The whole script is wrapped in main() so bash parses it fully before running:
@@ -47,6 +47,8 @@ main() {
       copilot -p "$PROMPT" --allow-all-tools --allow-all-urls $EXTRA
     elif [ "$TOOL" = agy ]; then
       agy --mode auto --dangerously-skip-permissions $EXTRA --print "$PROMPT"
+    elif [ "$TOOL" = opencode ]; then
+      opencode run --auto --archived $EXTRA "$PROMPT"
     else
       codex exec --dangerously-bypass-approvals-and-sandbox $EXTRA "$PROMPT"
     fi

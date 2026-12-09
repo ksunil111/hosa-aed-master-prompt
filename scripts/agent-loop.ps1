@@ -7,7 +7,7 @@
 #   .\scripts\agent-loop.ps1 -Slot p1 -Tool copilot
 param(
   [Parameter(Mandatory)][ValidateSet('p1','p2','p3')][string]$Slot,
-  [Parameter(Mandatory)][ValidateSet('claude','copilot','agy','codex')][string]$Tool,
+  [Parameter(Mandatory)][ValidateSet('claude','copilot','agy','codex','opencode')][string]$Tool,
   [int]$Minutes = 10,
   [switch]$Once
 )
@@ -58,6 +58,8 @@ try {
       copilot -p $ctl.prompt --allow-all-tools --allow-all-urls @extra
     } elseif ($Tool -eq 'agy') {
       agy --mode auto --dangerously-skip-permissions @extra --print $ctl.prompt
+    } elseif ($Tool -eq 'opencode') {
+      opencode run --auto --archived @extra $ctl.prompt
     } else {
       codex exec --dangerously-bypass-approvals-and-sandbox @extra $ctl.prompt
     }
