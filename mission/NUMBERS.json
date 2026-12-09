@@ -10,9 +10,9 @@
       "evidence": "MEASURED",
       "source": "research/analysis/poster_numbers.py::hand_test_stats",
       "n": 5,
-      "note": "Mean of the 'no hand' LHR readings; onboard PCB coil, 2026-10-24 hand test, raw rows in PROJECT.md s.6",
-      "generated_at": "2026-12-09T03:28:01Z",
-      "commit": "3b2e716"
+      "note": "Mean of the 'no hand' LHR readings; onboard PCB coil, 2026-10-24 hand test, raw file data/bench/onboard/2026-10-24-onboard-hand-test-MEASURED.csv (RUNS.md)",
+      "generated_at": "2026-12-09T04:03:43Z",
+      "commit": "bb78fef"
     },
     {
       "id": "bench.onboard.lhr.baseline_sd",
@@ -22,9 +22,9 @@
       "evidence": "MEASURED",
       "source": "research/analysis/poster_numbers.py::hand_test_stats",
       "n": 5,
-      "note": "Sample SD (ddof 1) of the baseline LHR readings; onboard PCB coil, 2026-10-24 hand test, raw rows in PROJECT.md s.6",
-      "generated_at": "2026-12-09T03:28:39Z",
-      "commit": "3b2e716"
+      "note": "Sample SD (ddof 1) of the baseline LHR readings; onboard PCB coil, 2026-10-24 hand test, raw file data/bench/onboard/2026-10-24-onboard-hand-test-MEASURED.csv (RUNS.md)",
+      "generated_at": "2026-12-09T04:03:43Z",
+      "commit": "bb78fef"
     },
     {
       "id": "bench.onboard.lhr.pi95_halfwidth",
@@ -34,9 +34,9 @@
       "evidence": "MEASURED",
       "source": "research/analysis/poster_numbers.py::hand_test_stats",
       "n": 5,
-      "note": "Half-width of the 95% prediction interval for one new baseline, t(0.975, n-1) x SD x sqrt(1 + 1/n); assumes independent baselines; onboard PCB coil, 2026-10-24 hand test, raw rows in PROJECT.md s.6",
-      "generated_at": "2026-12-09T03:28:39Z",
-      "commit": "3b2e716"
+      "note": "Half-width of the 95% prediction interval for one new baseline, t(0.975, n-1) x SD x sqrt(1 + 1/n); assumes independent baselines; onboard PCB coil, 2026-10-24 hand test, raw file data/bench/onboard/2026-10-24-onboard-hand-test-MEASURED.csv (RUNS.md)",
+      "generated_at": "2026-12-09T04:03:43Z",
+      "commit": "bb78fef"
     },
     {
       "id": "bench.onboard.lhr.shift_1cm",
@@ -46,9 +46,21 @@
       "evidence": "MEASURED",
       "source": "research/analysis/poster_numbers.py::hand_test_stats",
       "n": 1,
-      "note": "Hand at 1 cm minus the baseline mean; one reading; onboard PCB coil, 2026-10-24 hand test, raw rows in PROJECT.md s.6",
-      "generated_at": "2026-12-09T03:28:39Z",
-      "commit": "3b2e716"
+      "note": "Hand at 1 cm minus the mean of all 5 baselines; one reading; onboard PCB coil, 2026-10-24 hand test, raw file data/bench/onboard/2026-10-24-onboard-hand-test-MEASURED.csv (RUNS.md)",
+      "generated_at": "2026-12-09T04:03:43Z",
+      "commit": "bb78fef"
+    },
+    {
+      "id": "bench.onboard.lhr.shift_1cm_nearby",
+      "value": -90.75,
+      "unit": "counts",
+      "display": "-90.8",
+      "evidence": "MEASURED",
+      "source": "research/analysis/poster_numbers.py::hand_test_stats",
+      "n": 1,
+      "note": "Hand at 1 cm minus the mean of the two bracketing baselines (the team spreadsheet's 'dLHR vs nearby baselines'); one reading; onboard PCB coil, 2026-10-24 hand test, raw file data/bench/onboard/2026-10-24-onboard-hand-test-MEASURED.csv (RUNS.md)",
+      "generated_at": "2026-12-09T04:03:43Z",
+      "commit": "bb78fef"
     },
     {
       "id": "bench.onboard.lhr.shift_2cm",
@@ -58,9 +70,21 @@
       "evidence": "MEASURED",
       "source": "research/analysis/poster_numbers.py::hand_test_stats",
       "n": 1,
-      "note": "Hand at 2 cm minus the baseline mean; one reading; onboard PCB coil, 2026-10-24 hand test, raw rows in PROJECT.md s.6",
-      "generated_at": "2026-12-09T03:28:39Z",
-      "commit": "3b2e716"
+      "note": "Hand at 2 cm minus the mean of all 5 baselines; one reading; onboard PCB coil, 2026-10-24 hand test, raw file data/bench/onboard/2026-10-24-onboard-hand-test-MEASURED.csv (RUNS.md)",
+      "generated_at": "2026-12-09T04:03:43Z",
+      "commit": "bb78fef"
+    },
+    {
+      "id": "bench.onboard.lhr.shift_2cm_nearby",
+      "value": -50.2,
+      "unit": "counts",
+      "display": "-50.2",
+      "evidence": "MEASURED",
+      "source": "research/analysis/poster_numbers.py::hand_test_stats",
+      "n": 1,
+      "note": "Hand at 2 cm minus the mean of the two bracketing baselines (the team spreadsheet's 'dLHR vs nearby baselines'); one reading; onboard PCB coil, 2026-10-24 hand test, raw file data/bench/onboard/2026-10-24-onboard-hand-test-MEASURED.csv (RUNS.md)",
+      "generated_at": "2026-12-09T04:03:43Z",
+      "commit": "bb78fef"
     },
     {
       "id": "bench.onboard.lhr.z_1cm",
@@ -70,9 +94,9 @@
       "evidence": "MEASURED",
       "source": "research/analysis/poster_numbers.py::hand_test_stats",
       "n": 1,
-      "note": "Hand at 1 cm shift divided by the baseline SD; one reading; onboard PCB coil, 2026-10-24 hand test, raw rows in PROJECT.md s.6",
-      "generated_at": "2026-12-09T03:28:39Z",
-      "commit": "3b2e716"
+      "note": "Hand at 1 cm shift vs the mean of all 5 baselines, divided by the baseline SD; one reading; onboard PCB coil, 2026-10-24 hand test, raw file data/bench/onboard/2026-10-24-onboard-hand-test-MEASURED.csv (RUNS.md)",
+      "generated_at": "2026-12-09T04:03:43Z",
+      "commit": "bb78fef"
     },
     {
       "id": "bench.onboard.lhr.z_2cm",
@@ -82,9 +106,9 @@
       "evidence": "MEASURED",
       "source": "research/analysis/poster_numbers.py::hand_test_stats",
       "n": 1,
-      "note": "Hand at 2 cm shift divided by the baseline SD; one reading; onboard PCB coil, 2026-10-24 hand test, raw rows in PROJECT.md s.6",
-      "generated_at": "2026-12-09T03:28:39Z",
-      "commit": "3b2e716"
+      "note": "Hand at 2 cm shift vs the mean of all 5 baselines, divided by the baseline SD; one reading; onboard PCB coil, 2026-10-24 hand test, raw file data/bench/onboard/2026-10-24-onboard-hand-test-MEASURED.csv (RUNS.md)",
+      "generated_at": "2026-12-09T04:03:43Z",
+      "commit": "bb78fef"
     },
     {
       "id": "bench.onboard.rp.baseline_sd_ppm",
@@ -94,9 +118,56 @@
       "evidence": "MEASURED",
       "source": "research/analysis/poster_numbers.py::hand_test_stats",
       "n": 5,
-      "note": "Rp spread between baseline steps; this is drift between steps, NOT per-beat noise; onboard PCB coil, 2026-10-24 hand test, raw rows in PROJECT.md s.6",
-      "generated_at": "2026-12-09T03:28:39Z",
-      "commit": "3b2e716"
+      "note": "Rp spread between baseline steps; this is drift between steps, NOT per-beat noise; onboard PCB coil, 2026-10-24 hand test, raw file data/bench/onboard/2026-10-24-onboard-hand-test-MEASURED.csv (RUNS.md)",
+      "generated_at": "2026-12-09T04:03:43Z",
+      "commit": "bb78fef"
+    },
+    {
+      "id": "community.hillsborough.pop.2023",
+      "value": 1489634,
+      "unit": "residents",
+      "display": "1,489,634",
+      "evidence": "PUBLIC DATA",
+      "source": "research/sources/census-20261208-224659.json::B01003_001E",
+      "note": "U.S. Census Bureau, 2023 ACS 5-year estimate, Hillsborough County, FL (B01003_001E); query 'B01003_001E|county:057&in=state:12' saved 2026-12-08 by scripts/research.py census; no MOE because the estimate is controlled to official population estimates",
+      "generated_at": "2026-12-09T03:48:02Z",
+      "commit": "3c311ad"
+    },
+    {
+      "id": "community.us.pe_sudden_death_first_symptom_pct",
+      "value": 25,
+      "unit": "% of people who have a PE",
+      "display": "25",
+      "evidence": "PUBLIC DATA",
+      "source": "CDC-VTE-FACTS-2025 https://www.cdc.gov/blood-clots/data-research/facts-stats/index.html (accessed 2026-12-09)",
+      "note": "National estimate, not a Florida or Tampa Bay rate. Source sentence: \"Sudden death is the first symptom in about one quarter (25%) of people who have a PE.\"",
+      "generated_at": "2026-12-09T03:48:02Z",
+      "commit": "3c311ad"
+    },
+    {
+      "id": "community.us.vte_affected_per_year_max",
+      "value": 900000,
+      "unit": "people in the US per year (estimate)",
+      "display": "900,000",
+      "evidence": "PUBLIC DATA",
+      "source": "CDC-VTE-FACTS-2025 https://www.cdc.gov/blood-clots/data-research/facts-stats/index.html (accessed 2026-12-09)",
+      "note": "National estimate, not a Florida or Tampa Bay rate. Source sentence: \"Up to 900,000 people in the United States are affected by venous thromboembolism (VTE, a blood clot), each year.\"",
+      "generated_at": "2026-12-09T03:48:02Z",
+      "commit": "3c311ad"
+    },
+    {
+      "id": "community.us.vte_deaths_per_year",
+      "value": [
+        60000,
+        100000
+      ],
+      "unit": "deaths in the US per year (estimate)",
+      "display": "60,000–100,000",
+      "evidence": "PUBLIC DATA",
+      "source": "CDC-VTE-FACTS-2025 https://www.cdc.gov/blood-clots/data-research/facts-stats/index.html (accessed 2026-12-09)",
+      "note": "National estimate, not a Florida or Tampa Bay rate. Source sentence: \"An estimated 60,000–100,000 Americans die of VTE each year and many others have long-term complications from a VTE.\"",
+      "generated_at": "2026-12-09T03:48:02Z",
+      "commit": "3c311ad"
     },
     {
       "id": "model.shield.film.kept_min_pct",
