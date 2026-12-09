@@ -1,0 +1,71 @@
+{
+  "source": "openalex",
+  "query": "magnetic induction pulmonary embolism",
+  "date": "2026-12-09",
+  "results": [
+    {
+      "title": "Acute Pulmonary Embolism: Diagnosis with MR Angiography",
+      "year": 1999,
+      "cited_by": 246,
+      "open_access": false,
+      "id": "https://doi.org/10.1148/radiology.210.2.r99fe53353",
+      "url": "https://doi.org/10.1148/radiology.210.2.r99fe53353"
+    },
+    {
+      "title": "Detection of Pulmonary Embolism",
+      "year": 2010,
+      "cited_by": 14,
+      "open_access": false,
+      "id": "https://doi.org/10.1016/j.acra.2010.09.004",
+      "url": "https://doi.org/10.1016/j.acra.2010.09.004"
+    },
+    {
+      "title": "Imaging for the exclusion of pulmonary embolism in pregnancy",
+      "year": 2017,
+      "cited_by": 104,
+      "open_access": true,
+      "id": "https://doi.org/10.1002/14651858.cd011053.pub2",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6464730/"
+    },
+    {
+      "title": "Pulmonary thrombo-embolism in pregnancy: diagnosis and management",
+      "year": 2015,
+      "cited_by": 158,
+      "open_access": true,
+      "id": "https://doi.org/10.1183/20734735.008815",
+      "url": "https://breathe.ersjournals.com/content/breathe/11/4/282.full.pdf"
+    },
+    {
+      "title": "MR Imaging of Pulmonary Embolism: Diagnostic Accuracy of Contrast-enhanced 3D MR Pulmonary Angiography, Contrast-enhanced Low\u2013Flip Angle 3D GRE, and Nonenhanced Free-Induction FISP Sequences",
+      "year": 2012,
+      "cited_by": 103,
+      "open_access": false,
+      "id": "https://doi.org/10.1148/radiol.12110224",
+      "url": "https://doi.org/10.1148/radiol.12110224"
+    },
+    {
+      "title": "Rodent models of pulmonary embolism and chronic thromboembolic pulmonary hypertension",
+      "year": 2022,
+      "cited_by": 38,
+      "open_access": true,
+      "id": "https://doi.org/10.1016/j.heliyon.2022.e09014",
+      "url": "https://www.cell.com/article/S2405844022003024/pdf"
+    },
+    {
+      "title": "Magnetic resonance angiography for the primary diagnosis of pulmonary embolism: A review from the international workshop for pulmonary functional imaging",
+      "year": 2018,
+      "cited_by": 38,
+      "open_access": true,
+      "id": "https://doi.org/10.4329/wjr.v10.i6.52",
+      "url": "https://www.wjgnet.com/1949-8470/full/v10/i6/52.htm"
+    },
+    {
+      "title": "Guidelines on the diagnosis and management of acute pulmonary embolism: The Task Force for the Diagnosis and Management of Acute Pulmonary Embolism of the European Society of Cardiology (ESC)",
+      "year": 2008,
+      "cited_by": 2102,
+      "open_access": true,
+      "id": "https://doi.org/10.1093/eurheartj/ehn310",
+      "url": "https://academic.oup.com/eurheartj/article-pdf/29/18/2276/17889164/ehn310.pdf"
+    }
+  ]
+}

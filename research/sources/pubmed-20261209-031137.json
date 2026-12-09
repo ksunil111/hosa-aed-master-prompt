@@ -1,0 +1,71 @@
+{
+  "source": "pubmed",
+  "query": "\"magnetic induction tomography\"[tiab] AND (hemorrhage[tiab] OR haemorrhage[tiab] OR stroke[tiab] OR bleeding[tiab])",
+  "date": "2026-12-09",
+  "results": [
+    {
+      "title": "Simulation study of abdominal hemorrhage based on magnetic induction tomography.",
+      "year": "2024",
+      "journal": "Rev Sci Instrum",
+      "authors": "Chen R, Du Y, Zhu X",
+      "id": "PMID:39352240",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39352240/"
+    },
+    {
+      "title": "Biplane Enhancement Coil for Magnetic Induction Tomography of Cerebral Hemorrhage.",
+      "year": "2024",
+      "journal": "Biosensors (Basel)",
+      "authors": "Cao Z, Ye B, Cao H",
+      "id": "PMID:38785690",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38785690/"
+    },
+    {
+      "title": "Space-constrained optimized Tikhonov regularization method for 3D hemorrhage reconstruction by open magnetic induction tomography.",
+      "year": "2022",
+      "journal": "Phys Med Biol",
+      "authors": "Chen Y, Dong F, Tan C",
+      "id": "PMID:36317273",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36317273/"
+    },
+    {
+      "title": "Sensitivity Analysis of Circular and Helmet Coil Arrays in Magnetic Induction Tomography for Stroke Detection.",
+      "year": "2022",
+      "journal": "Annu Int Conf IEEE Eng Med Biol Soc",
+      "authors": "Haikka S, Hyttinen J, Dekdouk B",
+      "id": "PMID:36086536",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36086536/"
+    },
+    {
+      "title": "Rapid diagnosis and continuous monitoring of intracerebral hemorrhage with magnetic induction tomography based on stacked autoencoder.",
+      "year": "2021",
+      "journal": "Rev Sci Instrum",
+      "authors": "Chen R, Song Y, Huang J",
+      "id": "PMID:34470442",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34470442/"
+    },
+    {
+      "title": "A New Method of Haemorrhagic Stroke Detection Via Deep Magnetic Induction Tomography.",
+      "year": "2021",
+      "journal": "Front Neurosci",
+      "authors": "Lv Y, Luo H",
+      "id": "PMID:34025343",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34025343/"
+    },
+    {
+      "title": "Deep learning algorithms for brain disease detection with magnetic induction tomography.",
+      "year": "2021",
+      "journal": "Med Phys",
+      "authors": "Chen R, Huang J, Song Y",
+      "id": "PMID:33119126",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33119126/"
+    },
+    {
+      "title": "A bio-impedance quantitative method based on magnetic induction tomography for intracranial hematoma.",
+      "year": "2020",
+      "journal": "Med Biol Eng Comput",
+      "authors": "Ke L, Zu W, Du Q",
+      "id": "PMID:32060798",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32060798/"
+    }
+  ]
+}

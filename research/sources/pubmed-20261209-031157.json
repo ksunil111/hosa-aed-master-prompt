@@ -1,0 +1,15 @@
+{
+  "source": "pubmed",
+  "query": "(contactless[tiab] OR noncontact[tiab] OR \"non-contact\"[tiab]) AND \"pulmonary embolism\"[tiab] AND (monitoring[tiab] OR sensor[tiab])",
+  "date": "2026-12-09",
+  "results": [
+    {
+      "title": "Physical activity for children with deep vein thrombosis and pulmonary embolism on anticoagulation: a scoping review.",
+      "year": "2023",
+      "journal": "Res Pract Thromb Haemost",
+      "authors": "Bastas D, Brand\u00e3o LR, Vincelli J",
+      "id": "PMID:37063770",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37063770/"
+    }
+  ]
+}

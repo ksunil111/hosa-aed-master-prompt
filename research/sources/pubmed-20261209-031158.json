@@ -1,0 +1,47 @@
+{
+  "source": "pubmed",
+  "query": "\"impedance plethysmography\" AND thrombosis",
+  "date": "2026-12-09",
+  "results": [
+    {
+      "title": "ThrombUS+ Project: Toward Wearable Continuous Point-of-Care Monitoring for Deep Vein Thrombosis of the Lower Limb.",
+      "year": "2026",
+      "journal": "Comput Struct Biotechnol J",
+      "authors": "Marozas V, Didaskalou S, Eitminavi\u010dius R",
+      "id": "PMID:42828401",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42828401/"
+    },
+    {
+      "title": "Gravity-Induced Lower-Leg Swelling Can Be Ameliorated by Ingestion of \u03b1-Glucosyl Hesperidin Beverage.",
+      "year": "2021",
+      "journal": "Front Physiol",
+      "authors": "Nishimura N, Iwase S, Takumi H",
+      "id": "PMID:34248662",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34248662/"
+    },
+    {
+      "title": "Recommendations for the medical management of chronic venous disease: The role of Micronized Purified Flavanoid Fraction (MPFF).",
+      "year": "2017",
+      "journal": "Phlebology",
+      "authors": "Bush R, Comerota A, Meissner M",
+      "id": "PMID:28211296",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28211296/"
+    },
+    {
+      "title": "Rheological, hemostaseological changes during immunetherapy for prevention of HELLP-syndrome in a patient with elevated phospholipid antibodies.",
+      "year": "2015",
+      "journal": "Clin Hemorheol Microcirc",
+      "authors": "von Tempelhoff GF, Tsikouras P, Rath W",
+      "id": "PMID:25818156",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25818156/"
+    },
+    {
+      "title": "Diagnosis of deep venous thrombosis and pulmonary embolism.",
+      "year": "2012",
+      "journal": "Am Fam Physician",
+      "authors": "Wilbur J, Shian B",
+      "id": "PMID:23157144",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23157144/"
+    }
+  ]
+}

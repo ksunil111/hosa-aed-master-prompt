@@ -1,0 +1,87 @@
+{
+  "source": "pubmed",
+  "query": "magnetic induction AND (lung OR pulmonary) AND (monitoring OR measurement)",
+  "date": "2026-12-09",
+  "results": [
+    {
+      "title": "Characterization of airway mucus using quantitative MRI: an in vitro proof-of-concept study.",
+      "year": "2026",
+      "journal": "Eur Radiol Exp",
+      "authors": "Sedaghat S, Park JI, Fu E",
+      "id": "PMID:42932007",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42932007/"
+    },
+    {
+      "title": "A Magneto-Electric Synergistic Bioelectronic Suture for Antibacterial Therapy, Wireless Electrical Stimulation, and Biomechanical Monitoring.",
+      "year": "2026",
+      "journal": "Adv Healthc Mater",
+      "authors": "Liu X, Liu H, Wang S",
+      "id": "PMID:42755087",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42755087/"
+    },
+    {
+      "title": "Sequential Changes in Right Ventricular Strain During the Development of Pulmonary Hypertension Assessed With Magnetic Resonance Feature Tracking: An Animal Study.",
+      "year": "2026",
+      "journal": "Korean J Radiol",
+      "authors": "Kim NY, Im DJ, Hong YJ",
+      "id": "PMID:42676173",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42676173/"
+    },
+    {
+      "title": "Bridging Evidence and Practice: International Multidisciplinary Consensus on Non-Metastatic NSCLC.",
+      "year": "2026",
+      "journal": "J Thorac Oncol",
+      "authors": "Meyer ML, Peters S, Borghaei H",
+      "id": "PMID:42532338",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42532338/"
+    },
+    {
+      "title": "Therapeutic Effects Assessment in Acute Lung Injury Using Hyperpolarized (129)Xe Magnetic Resonance.",
+      "year": "2026",
+      "journal": "NMR Biomed",
+      "authors": "Zheng Y, Li H, Zhang M",
+      "id": "PMID:41790004",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41790004/"
+    },
+    {
+      "title": "Ultrasound-Propelled ferroptosis catalytic amplification for Active-targeting sonodynamic anti-tumor therapy with Concurrent Photoacoustic/MRI visualization.",
+      "year": "2026",
+      "journal": "Ultrason Sonochem",
+      "authors": "Chen Q, Xie L, Yao Y",
+      "id": "PMID:41496398",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41496398/"
+    },
+    {
+      "title": "Dynamic RBC-To-Membrane Ratio in (129)Xe MRI: A Biomarker of Decreased Lung Function in Pulmonary and Vascular Diseases.",
+      "year": "2026",
+      "journal": "Magn Reson Med",
+      "authors": "Garc\u00eda Delgado GM, Shammi UA, Thornburgh C",
+      "id": "PMID:41486254",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41486254/"
+    },
+    {
+      "title": "Anesthetic Management of a 32-Year-Old Woman Undergoing Laparoscopic Gynecological Surgery With Prior Fontan Repair for a Complex Congenital Heart Defect.",
+      "year": "2025",
+      "journal": "Am J Case Rep",
+      "authors": "Catarci S, Zanfini BA, Canistro G",
+      "id": "PMID:41472350",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41472350/"
+    },
+    {
+      "title": "Effects of Exposure of PHMG-p, a Humidifier Disinfectant Component, on Eye Dryness: A Study on a Rat Model Based on (1)H-NMR Metabolomics.",
+      "year": "2025",
+      "journal": "Int J Mol Sci",
+      "authors": "Lee JD, Kim HY, Oh SB",
+      "id": "PMID:40943576",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40943576/"
+    },
+    {
+      "title": "Sensitizer-Passivated Magnetic Ferrite/Eu(3+)-Doped Oxide Nanocomposite: A Novel Luminescent Probe for Facile Bioimaging with Superior Magnetic Hyperthermia Performance.",
+      "year": "2025",
+      "journal": "ACS Appl Mater Interfaces",
+      "authors": "Das A, Meena R, Kumar R",
+      "id": "PMID:40164979",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40164979/"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "source": "pubmed",
+  "query": "\"impedance plethysmography\"[tiab] AND (\"deep vein thrombosis\"[tiab] OR \"venous thrombosis\"[tiab])",
+  "date": "2026-12-09",
+  "results": [
+    {
+      "title": "ThrombUS+ Project: Toward Wearable Continuous Point-of-Care Monitoring for Deep Vein Thrombosis of the Lower Limb.",
+      "year": "2026",
+      "journal": "Comput Struct Biotechnol J",
+      "authors": "Marozas V, Didaskalou S, Eitminavi\u010dius R",
+      "id": "PMID:42828401",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42828401/"
+    },
+    {
+      "title": "Gravity-Induced Lower-Leg Swelling Can Be Ameliorated by Ingestion of \u03b1-Glucosyl Hesperidin Beverage.",
+      "year": "2021",
+      "journal": "Front Physiol",
+      "authors": "Nishimura N, Iwase S, Takumi H",
+      "id": "PMID:34248662",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34248662/"
+    },
+    {
+      "title": "Recommendations for the medical management of chronic venous disease: The role of Micronized Purified Flavanoid Fraction (MPFF).",
+      "year": "2017",
+      "journal": "Phlebology",
+      "authors": "Bush R, Comerota A, Meissner M",
+      "id": "PMID:28211296",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28211296/"
+    },
+    {
+      "title": "Diagnosis of deep venous thrombosis and pulmonary embolism.",
+      "year": "2012",
+      "journal": "Am Fam Physician",
+      "authors": "Wilbur J, Shian B",
+      "id": "PMID:23157144",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23157144/"
+    },
+    {
+      "title": "Role of screening tests for deep venous thrombosis in asymptomatic adults with acute spinal cord injury: an evidence-based analysis.",
+      "year": "2007",
+      "journal": "Spine (Phila Pa 1976)",
+      "authors": "Furlan JC, Fehlings MG",
+      "id": "PMID:17762301",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17762301/"
+    },
+    {
+      "title": "Meta-analysis of plethysmography and rheography in the diagnosis of deep vein thrombosis.",
+      "year": "2006",
+      "journal": "Emerg Med J",
+      "authors": "Locker T, Goodacre S, Sampson F",
+      "id": "PMID:16858098",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16858098/"
+    },
+    {
+      "title": "Diagnosis of deep vein thrombosis and pulmonary embolism in pregnancy: a systematic review.",
+      "year": "2006",
+      "journal": "J Thromb Haemost",
+      "authors": "Nijkeuter M, Ginsberg JS, Huisman MV",
+      "id": "PMID:16405518",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16405518/"
+    },
+    {
+      "title": "Pulmonary embolism during and after pregnancy.",
+      "year": "2005",
+      "journal": "Crit Care Med",
+      "authors": "Stone SE, Morris TA",
+      "id": "PMID:16215350",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16215350/"
+    }
+  ]
+}

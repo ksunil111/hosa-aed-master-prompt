@@ -1,0 +1,71 @@
+{
+  "source": "pubmed",
+  "query": "\"electrical impedance tomography\"[tiab] AND \"pulmonary embolism\"[tiab]",
+  "date": "2026-12-09",
+  "results": [
+    {
+      "title": "Perioperative Bedside Electrical Impedance Tomography in Severe Pulmonary Hypertension: A Case Report.",
+      "year": "2026",
+      "journal": "Clin Case Rep",
+      "authors": "Nikmanesh M, Jafari A, Eshaghi F",
+      "id": "PMID:43047397",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43047397/"
+    },
+    {
+      "title": "A multicenter comparative study of saline contrast electrical impedance tomography method versus CTPA for the diagnosis of acute pulmonary embolism: a trial protocol.",
+      "year": "2026",
+      "journal": "BMC Med Imaging",
+      "authors": "Gong C, Yuan S, Xu M",
+      "id": "PMID:42972526",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42972526/"
+    },
+    {
+      "title": "Case Report: Pulmonary reperfusion injury with bilateral bronchial cast thrombosis after VA-ECMO-bridged catheter-based reperfusion for cardiac arrest caused by high-risk pulmonary embolism.",
+      "year": "2026",
+      "journal": "Front Cardiovasc Med",
+      "authors": "Chen G, Chen F, Li R",
+      "id": "PMID:42898548",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42898548/"
+    },
+    {
+      "title": "Safety and Feasibility of Bedside Electrical Impedance Tomography With Hypertonic Saline Contrast for Assessing Pulmonary Perfusion in Mechanically Ventilated Children With Acute Respiratory Distress Syndrome: A Pilot Study.",
+      "year": "2026",
+      "journal": "Crit Care Explor",
+      "authors": "Zhang J, Liu S, Li N",
+      "id": "PMID:42545870",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42545870/"
+    },
+    {
+      "title": "Frequency-domain band-pass filtering enhanced pulsation method for pulmonary embolism diagnosis and risk stratification: a two-center retrospective study.",
+      "year": "2026",
+      "journal": "Crit Care",
+      "authors": "Xu S, Li J, Li Z",
+      "id": "PMID:42432771",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42432771/"
+    },
+    {
+      "title": "Accuracy of electrical impedance tomography to detect perfusion defects in pulmonary embolism.",
+      "year": "2026",
+      "journal": "Crit Care",
+      "authors": "Rodrigues EAP, Pacheco EC, Nakamura MAM",
+      "id": "PMID:42163364",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42163364/"
+    },
+    {
+      "title": "Correction: Bedside detection and monitoring of pulmonary embolism using electrical impedance tomography.",
+      "year": "2026",
+      "journal": "Front Physiol",
+      "authors": "Deng M, Li N, Wang J",
+      "id": "PMID:41788880",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41788880/"
+    },
+    {
+      "title": "Bedside detection and monitoring of pulmonary embolism using electrical impedance tomography.",
+      "year": "2025",
+      "journal": "Front Physiol",
+      "authors": "Deng M, Li N, Wang J",
+      "id": "PMID:41684371",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41684371/"
+    }
+  ]
+}

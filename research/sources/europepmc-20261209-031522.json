@@ -1,0 +1,79 @@
+{
+  "source": "europepmc",
+  "query": "\"magnetic induction\" AND (perfusion OR pulsatile) AND (lung OR pulmonary)",
+  "date": "2026-12-09",
+  "results": [
+    {
+      "title": "Numerical investigation of blood flow effects on temperature distribution in pulmonary tumors during magnetic induction hyperthermia.",
+      "year": "2025",
+      "journal": "Front Bioeng Biotechnol",
+      "authors": "Liu X, Lu M.",
+      "open_access": true,
+      "id": "PMID:41292585",
+      "url": "https://europepmc.org/article/MED/41292585"
+    },
+    {
+      "title": "Recent Developments in Ventricular Assist Device Therapy.",
+      "year": "2025",
+      "journal": "Rev Cardiovasc Med",
+      "authors": "Moctezuma-Ramirez A, Mohammed H, Hughes A, Elgalad A.",
+      "open_access": true,
+      "id": "PMID:39867170",
+      "url": "https://europepmc.org/article/MED/39867170"
+    },
+    {
+      "title": "Imaging-Guided, Immune-Responsive Magnetic Nanoparticles as Theranostic Magnets for Cancer Immunotherapy.",
+      "year": "2026",
+      "journal": "Biomater Res",
+      "authors": "Goo J, Lim H, Cho H, Kim J, Nguyen NT, Koh WG, Kim K.",
+      "open_access": true,
+      "id": "PMID:43101338",
+      "url": "https://europepmc.org/article/MED/43101338"
+    },
+    {
+      "title": "Bioinspired Reinforcement of Magnetic Colloidal Gel for the Embolization of Hepatocellular Carcinoma.",
+      "year": "2026",
+      "journal": "Research (Wash D C)",
+      "authors": "Lu C, Luo G, Yang H, Hu J, Yan X, Dong L, Cao B, Lu Y.",
+      "open_access": true,
+      "id": "PMID:42920933",
+      "url": "https://europepmc.org/article/MED/42920933"
+    },
+    {
+      "title": "Ultrasensitive <sup>129</sup>Xe Magnetic Resonance Imaging: From Clinical Monitoring to Molecular Sensing.",
+      "year": "2025",
+      "journal": "Adv Sci (Weinh)",
+      "authors": "Yang Y, Yue S, Shen L, Dong H, Li H, Zhao X, Guo Q, Zhou X.",
+      "open_access": true,
+      "id": "PMID:39836636",
+      "url": "https://europepmc.org/article/MED/39836636"
+    },
+    {
+      "title": "Research Trends and Hotspots of Medical Electrical Impedance Tomography Algorithms: A Bibliometric Analysis From 1987 to 2021.",
+      "year": "2023",
+      "journal": "Cureus",
+      "authors": "Tan Z, Lu S, Yang L, Xu Y, Qin S, Dai M, Li Z, Zhao Z.",
+      "open_access": true,
+      "id": "PMID:38161896",
+      "url": "https://europepmc.org/article/MED/38161896"
+    },
+    {
+      "title": "The Novel Achievements in Oncological Metabolic Radio-Therapy: Isotope Technologies, Targeted Theranostics, Translational Oncology Research.",
+      "year": "2025",
+      "journal": "Med Sci (Basel)",
+      "authors": "Uspenskaya EV, Safdari A, Antonov DV, Valko IA, Kazimova IV, Timofeev AA, Zubare",
+      "open_access": true,
+      "id": "PMID:40843729",
+      "url": "https://europepmc.org/article/MED/40843729"
+    },
+    {
+      "title": "Pulsed Electromagnetic Field (PEMF) stimulation as an adjunct to exercise: a brief review.",
+      "year": "2024",
+      "journal": "Front Sports Act Living",
+      "authors": "Ghanbari Ghoshchi S, Petroni ML, Piras A, Marcora SM, Raffi M.",
+      "open_access": true,
+      "id": "PMID:39355761",
+      "url": "https://europepmc.org/article/MED/39355761"
+    }
+  ]
+}

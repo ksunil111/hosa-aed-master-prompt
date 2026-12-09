@@ -1,0 +1,79 @@
+{
+  "source": "europepmc",
+  "query": "\"magnetic induction\" AND \"pulmonary embolism\"",
+  "date": "2026-12-09",
+  "results": [
+    {
+      "title": "Inflammatory Signaling and Endothelial Activation Drive Thrombosis in Hodgkin and Non-Hodgkin Lymphoma.",
+      "year": "2026",
+      "journal": "Cells",
+      "authors": "\u017divkovi\u0107 E, Mitrovi\u0107-Ajti\u0107 O, Ivanovi\u0107 J, Djiki\u0107 D, Suboti\u010dki T, Dikli\u0107 M, Vukot",
+      "open_access": true,
+      "id": "PMID:42041535",
+      "url": "https://europepmc.org/article/MED/42041535"
+    },
+    {
+      "title": "Untethered miniature robots for minimally invasive thrombus treatment: From bench to clinical trials.",
+      "year": "2025",
+      "journal": "Innovation (Camb)",
+      "authors": "Wang Q, Zhao F, Wang B, Chan KF, Ip BYM, Leung TWH, Song X, Zhang L, Xie J.",
+      "open_access": true,
+      "id": "PMID:40528888",
+      "url": "https://europepmc.org/article/MED/40528888"
+    },
+    {
+      "title": "Recent Developments in Ventricular Assist Device Therapy.",
+      "year": "2025",
+      "journal": "Rev Cardiovasc Med",
+      "authors": "Moctezuma-Ramirez A, Mohammed H, Hughes A, Elgalad A.",
+      "open_access": true,
+      "id": "PMID:39867170",
+      "url": "https://europepmc.org/article/MED/39867170"
+    },
+    {
+      "title": "Excretion of SARS-CoV-2 RNA in feces has no prognostic benefit in the outcome of COVID-19: A clinical and immunological study.",
+      "year": "2024",
+      "journal": "Biomol Biomed",
+      "authors": "\u0160u\u0161ak B, Dalmatin-Dragi\u0161i\u0107 M, Laura L, Mikuli\u0107 V, Naki\u0107 K, Mikuli\u0107 I, Brizi\u0107 I, ",
+      "open_access": true,
+      "id": "PMID:38340324",
+      "url": "https://europepmc.org/article/MED/38340324"
+    },
+    {
+      "title": "Electroceuticals for Metabolic Syndrome: Historical Milestones, Neuronal Pathways, Challenges, and Technological Advances.",
+      "year": "2026",
+      "journal": "Bioengineering (Basel)",
+      "authors": "Motamedi S, Karimi I, Mohammed LJ, Amshawee AM, Sadeh N, Schi\u00f6th HB.",
+      "open_access": true,
+      "id": "PMID:43087980",
+      "url": "https://europepmc.org/article/MED/43087980"
+    },
+    {
+      "title": "Contact-free sensor signals as a new digital biomarker for cardiovascular disease: chances and challenges.",
+      "year": "2020",
+      "journal": "Eur Heart J Digit Health",
+      "authors": "Saner H, Knobel SEJ, Schuetz N, Nef T.",
+      "open_access": true,
+      "id": "PMID:36713967",
+      "url": "https://europepmc.org/article/MED/36713967"
+    },
+    {
+      "title": "Engineered biomembrane-derived nanoparticles for nanoscale theranostics.",
+      "year": "2023",
+      "journal": "Theranostics",
+      "authors": "Wu Z, Zhang H, Yan J, Wei Y, Su J.",
+      "open_access": true,
+      "id": "PMID:36593970",
+      "url": "https://europepmc.org/article/MED/36593970"
+    },
+    {
+      "title": "Abstract",
+      "year": "2022",
+      "journal": "Res Pract Thromb Haemost",
+      "authors": "",
+      "open_access": true,
+      "id": "PMC9585390",
+      "url": "https://europepmc.org/article/PMC/PMC9585390"
+    }
+  ]
+}

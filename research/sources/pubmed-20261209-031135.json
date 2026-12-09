@@ -1,0 +1,71 @@
+{
+  "source": "pubmed",
+  "query": "(ballistocardiography[tiab] OR ballistocardiogram[tiab]) AND (bed[tiab] OR mattress[tiab]) AND (contactless[tiab] OR unobtrusive[tiab] OR noncontact[tiab])",
+  "date": "2026-12-09",
+  "results": [
+    {
+      "title": "Accuracy improvement for heart rate monitoring from bed-based ballistocardiography signals with motion artifacts.",
+      "year": "2026",
+      "journal": "Technol Health Care",
+      "authors": "Wang Z, Fu Z, Wang H",
+      "id": "PMID:42690896",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42690896/"
+    },
+    {
+      "title": "Seamless vital sign monitoring with fiber optic sensing technology: validating the sitting SMART MAT for community health in static and mobile conditions.",
+      "year": "2026",
+      "journal": "Front Physiol",
+      "authors": "Sim YY, Chan DJQ, Phang YX",
+      "id": "PMID:42564361",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42564361/"
+    },
+    {
+      "title": "A pilot validation study of contactless ballistocardiography versus polysomnography for sleep and respiratory assessment in older adults.",
+      "year": "2026",
+      "journal": "Lung India",
+      "authors": "Soni R, Akhtar N",
+      "id": "PMID:42446317",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42446317/"
+    },
+    {
+      "title": "Continuous blood pressure monitoring via hemodynamic parameter and pulse transit time derived from capacitive sensing pads.",
+      "year": "2026",
+      "journal": "Physiol Meas",
+      "authors": "Cheng YJ, Kim E, Hahn JO",
+      "id": "PMID:41880748",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41880748/"
+    },
+    {
+      "title": "Evaluating a ballistocardiography derived respiratory rate algorithm through comprehensive clinical validation across multiple settings.",
+      "year": "2026",
+      "journal": "Sci Rep",
+      "authors": "Chokalingam K, Saravanan M, Kaushal A",
+      "id": "PMID:41617747",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41617747/"
+    },
+    {
+      "title": "Multi-task non-contact ballistocardiogram-based vital signs monitoring in acupuncture.",
+      "year": "2026",
+      "journal": "Comput Biol Med",
+      "authors": "Vo TT, Le QP, Nguyen TN",
+      "id": "PMID:41548353",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41548353/"
+    },
+    {
+      "title": "Non-Intrusive Sleep Staging with Integration of Ballistocardiography and Audio Signals.",
+      "year": "2025",
+      "journal": "Annu Int Conf IEEE Eng Med Biol Soc",
+      "authors": "Jaworski DJ, Park EJ",
+      "id": "PMID:41336930",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41336930/"
+    },
+    {
+      "title": "Image-free system for non-contact cardiopulmonary monitoring in supine posture.",
+      "year": "2025",
+      "journal": "Annu Int Conf IEEE Eng Med Biol Soc",
+      "authors": "Jaimme Poppen CD, Satyanarayana Margana B, Karthik S",
+      "id": "PMID:41336662",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41336662/"
+    }
+  ]
+}

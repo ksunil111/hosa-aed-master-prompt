@@ -1,0 +1,127 @@
+{
+  "source": "pubmed",
+  "query": "\"magnetic induction\"[tiab] AND (lung[tiab] OR pulmonary[tiab] OR respiration[tiab] OR respiratory[tiab] OR cardiac[tiab] OR heartbeat[tiab]) AND (monitoring[tiab] OR contactless[tiab] OR measurement[tiab])",
+  "date": "2026-12-09",
+  "results": [
+    {
+      "title": "Spider-Inspired Ion Gel Sensor for Dual-Mode Detection of Force and Speed via Magnetic Induction.",
+      "year": "2025",
+      "journal": "ACS Sens",
+      "authors": "Xu B, Xu J, Feng Y",
+      "id": "PMID:40152352",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40152352/"
+    },
+    {
+      "title": "Near-Field Electrochemistry Enables a Wearable Sensor-Embedded Smart Facemask for Personalized Respiratory Assessment.",
+      "year": "2025",
+      "journal": "ACS Sens",
+      "authors": "Xue Y, Zhao X, Wu F",
+      "id": "PMID:40042942",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40042942/"
+    },
+    {
+      "title": "Unobtrusive in-car measurement of physiological signals on the road.",
+      "year": "2024",
+      "journal": "Annu Int Conf IEEE Eng Med Biol Soc",
+      "authors": "Teichmann D, Radomski A, Arai M",
+      "id": "PMID:40039373",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40039373/"
+    },
+    {
+      "title": "Optimizing Magnetic Induction Sensors for Non-Obtrusive Vital Signs Monitoring: Impact of Current Control on Operational Quality.",
+      "year": "2024",
+      "journal": "Annu Int Conf IEEE Eng Med Biol Soc",
+      "authors": "Momeni M, Radomski A, Guler U",
+      "id": "PMID:40039353",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40039353/"
+    },
+    {
+      "title": "Highly Sensitive Near-Field Electrochemical Sensor for In Vivo Monitoring of Respiratory Patterns.",
+      "year": "2024",
+      "journal": "ACS Sens",
+      "authors": "Xue Y, Wu F, Zhao X",
+      "id": "PMID:38579117",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38579117/"
+    },
+    {
+      "title": "Estimation of heart rate and respiratory rate by monitoring cardiopulmonary signals with flexible sensor.",
+      "year": "2024",
+      "journal": "Biomed Tech (Berl)",
+      "authors": "Chen J, Qiu H, Zhou W",
+      "id": "PMID:37965772",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37965772/"
+    },
+    {
+      "title": "A Portable Multi-Modal Cushion for Continuous Monitoring of a Driver's Vital Signs.",
+      "year": "2023",
+      "journal": "Sensors (Basel)",
+      "authors": "Linschmann O, Uguz DU, Romanski B",
+      "id": "PMID:37112341",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37112341/"
+    },
+    {
+      "title": "Three-Dimensional Magnetic Induction Tomography: Practical Implementation for Imaging throughout the Depth of a Low Conductive and Voluminous Body.",
+      "year": "2021",
+      "journal": "Sensors (Basel)",
+      "authors": "Klein M, Erni D, Rueter D",
+      "id": "PMID:34833802",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34833802/"
+    },
+    {
+      "title": "Detection of acute ventilatory problems via magnetic induction in a newborn animal model.",
+      "year": "2022",
+      "journal": "Pediatr Res",
+      "authors": "Behr SC, Platen C, Vetter P",
+      "id": "PMID:34103678",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34103678/"
+    },
+    {
+      "title": "Design of a scanning magnetic induction phase measurement system for respiratory monitoring.",
+      "year": "2020",
+      "journal": "Rev Sci Instrum",
+      "authors": "Chen R, Huang J, Li B",
+      "id": "PMID:32872929",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32872929/"
+    },
+    {
+      "title": "In-bed vital signs monitoring system based on unobtrusive magnetic induction method with a concentric planar gradiometer.",
+      "year": "2017",
+      "journal": "Physiol Meas",
+      "authors": "Mahdavi H, Rosell-Ferrer J",
+      "id": "PMID:28530204",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28530204/"
+    },
+    {
+      "title": "[Simulation research of respiratory monitoring with magnetic detection electrical impedance tomography].",
+      "year": "2017",
+      "journal": "Sheng Wu Yi Xue Gong Cheng Xue Za Zhi",
+      "authors": "Wang H, Yin J, Li G",
+      "id": "PMID:29717583",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29717583/"
+    },
+    {
+      "title": "A bendable and wearable cardiorespiratory monitoring device fusing two noncontact sensor principles.",
+      "year": "2015",
+      "journal": "IEEE J Biomed Health Inform",
+      "authors": "Teichmann D, De Matteis D, Bartelt T",
+      "id": "PMID:25826812",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25826812/"
+    },
+    {
+      "title": "An adaptive Kalman filter approach for cardiorespiratory signal extraction and fusion of non-contacting sensors.",
+      "year": "2014",
+      "journal": "BMC Med Inform Decis Mak",
+      "authors": "Foussier J, Teichmann D, Jia J",
+      "id": "PMID:24886253",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24886253/"
+    },
+    {
+      "title": "The MAIN Shirt: a textile-integrated magnetic induction sensor array.",
+      "year": "2014",
+      "journal": "Sensors (Basel)",
+      "authors": "Teichmann D, Kuhn A, Leonhardt S",
+      "id": "PMID:24412900",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24412900/"
+    }
+  ]
+}

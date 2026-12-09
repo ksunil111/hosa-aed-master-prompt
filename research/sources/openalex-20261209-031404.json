@@ -1,0 +1,71 @@
+{
+  "source": "openalex",
+  "query": "contactless magnetic induction lung perfusion monitoring",
+  "date": "2026-12-09",
+  "results": [
+    {
+      "title": "A contribution to unobtrusive measurement methods for sleep monitoring based on magnetic induction technique",
+      "year": 2017,
+      "cited_by": 0,
+      "open_access": true,
+      "id": "https://doi.org/10.5821/dissertation-2117-110440",
+      "url": "https://upcommons.upc.edu/bitstream/2117/110440/1/THM1de1.pdf"
+    },
+    {
+      "title": "Contactless Thermometry by MRI and MRS: Advanced Methods for Thermotherapy and Biomaterials",
+      "year": 2020,
+      "cited_by": 31,
+      "open_access": true,
+      "id": "https://doi.org/10.1016/j.isci.2020.101561",
+      "url": "https://www.cell.com/article/S2589004220307537/pdf"
+    },
+    {
+      "title": "Detection of acute ventilatory problems via magnetic induction in a newborn animal model",
+      "year": 2021,
+      "cited_by": 1,
+      "open_access": true,
+      "id": "https://doi.org/10.1038/s41390-021-01594-4",
+      "url": "https://www.nature.com/articles/s41390-021-01594-4.pdf"
+    },
+    {
+      "title": "Dynamic Thermal Imaging for Intraoperative Monitoring of Neuronal Activity and Cortical Perfusion",
+      "year": 2016,
+      "cited_by": 0,
+      "open_access": true,
+      "id": "https://openalex.org/W2768320445",
+      "url": "https://tud.qucosa.de/api/qucosa%3A30659/attachment/ATT-0/"
+    },
+    {
+      "title": "Monitoring and Synchronization of Cardiac and Respiratory Traces in Magnetic Resonance Imaging: A Review",
+      "year": 2021,
+      "cited_by": 31,
+      "open_access": true,
+      "id": "https://doi.org/10.1109/rbme.2021.3055550",
+      "url": "https://ieeexplore.ieee.org/ielx7/4664312/9686800/09340311.pdf"
+    },
+    {
+      "title": "Development and Testing of an Implantable Perfusion and Oxygenation Sensor for Liver Transplant Monitoring",
+      "year": 2014,
+      "cited_by": 0,
+      "open_access": true,
+      "id": "https://openalex.org/W2981876246",
+      "url": "https://oaktrust.library.tamu.edu/bitstreams/bcdc33b8-67cf-4923-b023-ee3fc71b1e31/download"
+    },
+    {
+      "title": "Comparison of different coil positions for ventilation monitoring with contact-less magnetic impedance measurements",
+      "year": 2010,
+      "cited_by": 2,
+      "open_access": true,
+      "id": "https://doi.org/10.1088/1742-6596/224/1/012144",
+      "url": "http://iopscience.iop.org/article/10.1088/1742-6596/224/1/012144/pdf"
+    },
+    {
+      "title": "Stimuli-responsive magnetic particles for biomedical applications",
+      "year": 2010,
+      "cited_by": 502,
+      "open_access": true,
+      "id": "https://doi.org/10.1016/j.ijpharm.2010.10.011",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0378517310007738/pdf"
+    }
+  ]
+}

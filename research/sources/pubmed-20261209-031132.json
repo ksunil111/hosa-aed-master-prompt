@@ -1,0 +1,71 @@
+{
+  "source": "pubmed",
+  "query": "\"magnetic induction\"[tiab] AND (\"pulmonary embolism\"[tiab] OR perfusion[tiab] OR \"blood flow\"[tiab] OR pulsatile[tiab])",
+  "date": "2026-12-09",
+  "results": [
+    {
+      "title": "Simulation and experimental study on temperature control in perivascular magnetic induction hyperthermia based on multi-curie-temperature thermal seeds.",
+      "year": "2026",
+      "journal": "J Therm Biol",
+      "authors": "Li Z, Ye Y, Fu X",
+      "id": "PMID:41691787",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41691787/"
+    },
+    {
+      "title": "Numerical investigation of blood flow effects on temperature distribution in pulmonary tumors during magnetic induction hyperthermia.",
+      "year": "2025",
+      "journal": "Front Bioeng Biotechnol",
+      "authors": "Liu X, Lu M",
+      "id": "PMID:41292585",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41292585/"
+    },
+    {
+      "title": "Non-invasive bio-electromagnetic monitoring of cerebrovascular function: a novel conductivity reactivity index (CRx) for optimal cerebral perfusion pressure in acute brain injury models.",
+      "year": "2025",
+      "journal": "Front Bioeng Biotechnol",
+      "authors": "Xu J, Li H, Wang F",
+      "id": "PMID:40704097",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40704097/"
+    },
+    {
+      "title": "Dynamic cerebral blood flow assessment based on electromagnetic coupling sensing and image feature analysis.",
+      "year": "2024",
+      "journal": "Front Bioeng Biotechnol",
+      "authors": "Gong Z, Zeng L, Jiang B",
+      "id": "PMID:38449677",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38449677/"
+    },
+    {
+      "title": "Conductivity reactivity index for monitoring of cerebrovascular autoregulation in early cerebral ischemic rabbits.",
+      "year": "2023",
+      "journal": "Biomed Eng Online",
+      "authors": "Xu J, Li H, Jin G",
+      "id": "PMID:37559130",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37559130/"
+    },
+    {
+      "title": "A noninvasive and comprehensive method for continuous assessment of cerebral blood flow pulsation based on magnetic induction phase shift.",
+      "year": "2022",
+      "journal": "PeerJ",
+      "authors": "Zeng L, Li G, Zhang M",
+      "id": "PMID:35228911",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35228911/"
+    },
+    {
+      "title": "Feasibility of removable balloon implant for simultaneous magnetic nanoparticle heating and HDR brachytherapy of brain tumor resection cavities.",
+      "year": "2020",
+      "journal": "Int J Hyperthermia",
+      "authors": "Stauffer PR, Rodrigues DB, Goldstein R",
+      "id": "PMID:33047639",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33047639/"
+    },
+    {
+      "title": "Noninvasive real-time detection of cerebral blood perfusion in hemorrhagic shock rabbits based on whole-brain magnetic induction phase shift: an experimental study.",
+      "year": "2020",
+      "journal": "Physiol Meas",
+      "authors": "Pan W, Zhuang W, Chong Y",
+      "id": "PMID:32759483",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32759483/"
+    }
+  ]
+}
