@@ -93,4 +93,36 @@ def test_coherence_falls_when_the_region_pulse_is_gone():
 def test_primary_feature_names_match_prereg():
     f = ft.region_features(window(60, 5.0, seed=1), window(120, 5.0, seed=2), FS)
     assert set(ft.PRIMARY_FEATURES) <= set(f)
-    assert len(ft.PRIMARY_FEATURES) == 5
+    assert len(ft.PRIMARY_FEATURES) == 6
+
+
+def test_lockin_phasor_and_refined_heart_rate():
+    ref = coil(60, hb=10, br=4, hr=1.237, noise=0.2)
+    hr = ft.heart_rate_hz(ref, FS)
+    assert hr == pytest.approx(1.237, abs=0.003)
+    assert abs(ft.lockin_phasor(ref, FS, hr)) == pytest.approx(10, rel=0.05)
+
+
+def test_complex_feature_sees_a_loss_hidden_under_bcg():
+    """CHIEF-SCI case (PREREG 3.2 feature 2): BCG phasor 1 in step with the reference, lung pulse 0.3
+    at 90 degrees. A 75% lung loss changes the SIZE by about 4% but the ARROW by about 22%."""
+    t = np.arange(int(60 * FS)) / FS
+    w = 2 * np.pi * 1.2
+
+    def region(lung):
+        return np.sin(w * t) + lung * np.cos(w * t)
+
+    d = np.zeros(len(t))
+    tb = np.arange(int(120 * FS)) / FS
+    base = {"rp": np.sin(w * tb) + 0.3 * np.cos(w * tb), "l": np.sin(w * tb), "other_rp": np.sin(w * tb),
+            "ref_rp": np.sin(w * tb), "drift_rp": np.zeros(len(tb))}
+    now = {"rp": region(0.075), "l": np.sin(w * t), "other_rp": np.sin(w * t), "ref_rp": np.sin(w * t), "drift_rp": d}
+    f = ft.region_features(now, base, FS, use_drift=False)
+    assert abs(f["hb_norm_change_rp"]) < 0.06                 # size barely moves (about -0.04)
+    assert f["hb_complex_change_rp"] == pytest.approx(0.216, abs=0.03)
+
+
+def test_complex_feature_ignores_a_global_gain_change():
+    now = window(60, 2.5, other_hb=2.5, ref_hb=5.0, seed=10)
+    f = ft.region_features(now, window(120, 5.0, seed=20), FS)
+    assert f["hb_complex_change_rp"] < 0.15
