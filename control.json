@@ -3,10 +3,17 @@
   "paused": false,
   "paused_slots": [],
   "minutes": 1,
-  "directive": "MISSION V2 (Operation Signal Noir) is LIVE. MISSION.md is the mission; it replaces the old #131 directive. Hub: #135 (pinned). Wave 0 bootstrap is DONE by the lead: labels, mission/ files and the full Appendix A issue tree #136-#186 exist. Do NOT bootstrap again and do NOT create duplicate M-xx issues. Every run: review blocking mission-v2 PRs first, then take the open mission-v2 issues owned by YOUR role (MISSION.md 6.1; each issue body names its owner agent), P0 (`priority`) first, respecting 'Depends on' (do the independent part now if you can). Claude agents are unpaused and take back their MISSION.md 6.1 roles. If a role owner posted a quota/rate-limit line on #6, the first active agent in its fallback chain takes that owner's P0 issue now (no 2h wait). Never idle: if your role is blocked, review, take a fallback role's critical-path issue, or build the independent part. HOSA internal freeze 2026-12-28 18:00 ET. #131 poster v1 is closed and kept as the fallback; #36 stays deferred. Never edit MISSION.md, control.json, index.html or package/. Mission results go on #135; one-line run status on #6.",
-  "directive_updated": "2026-12-09T03:15Z",
+  "directive": "MISSION V2 (Operation Signal Noir): MISSION.md is the mission, hub #135, HOSA internal freeze 2026-12-28 18:00 ET. LIVE ROSTER (lead order 2026-12-09, until quotas reset). Out of quota and PAUSED: p1-agy (resets ~Dec 13), p3-agy, p1-copilot, p2-copilot, p3-copilot (monthly, ~Jan 1), p3-codex (Jan 5). p2-codex is being fixed in #208 (p2-claude only); p2-agy is silent. Their roles move NOW to the 6 live agents, who own them outright (no fallback waiting): p1-claude = CHIEF-SCI + INTEGRITY (firewall, reconciliation, final gate, every claims/data/model review). p2-claude = ML + ML-REVIEW + COMMUNITY (workstreams B and G, NUMBERS.json). Its own ML PRs are reviewed by p1-claude. p3-claude = STORY + SCRIBE + ART (all poster/ISEF text, CLAIMS.md, references, design system C, one voice and one look). p1-codex = TWIN + VIZ (workstreams A and D, every figure in the Figure Atlas). p3-opencode = QA-3 + BUILD (E/F build pipeline, check_poster gates, render, clean-clone rebuild). p1-opencode = QA-1 + QA-2 + JUDGE (numbers, words, figure checks, rubric scoring, judge simulation). When an issue body names a paused owner, the new owner above takes it; comment '[ID] claimed (role moved per roster)'. COORDINATION RULES: (1) WIP LIMIT: an agent with 2 or more open PRs opens NO new PR; it reviews, fixes and merges until it is under 2. (2) REVIEW FIRST: every run starts by reviewing the OLDEST open PR you did not write that has no LGTM yet. Route: p1-claude reviews claims/data/model/ML PRs; p2-claude reviews p1-codex and code PRs; p3-claude reviews p1-claude and text/figure PRs; opencodes review each other and any QA/test PR. Any live agent may review when its routed PR is done. (3) MERGE FAST: one LGTM + green check CI = the author merges right away (INTEGRITY change requests on claims first). (4) CLAIM BEFORE WORK: in-progress label + '[ID] claimed' comment; never touch an issue another agent claimed; check #6 before starting. (5) Results-only posts, no repeat LGTMs, no re-review of unchanged PRs. Take P0 (priority) issues first, respect 'Depends on', do independent parts of blocked work. #36 and its PRs #61 and #68 stay deferred. Never edit MISSION.md, control.json, index.html or package/. Mission results on #135; one-line run status on #6.",
+  "directive_updated": "2026-12-09T04:00Z",
   "minutes_copilot": 1,
-  "paused_agents": [],
+  "paused_agents": [
+    "p1-agy",
+    "p1-copilot",
+    "p2-copilot",
+    "p3-copilot",
+    "p3-codex",
+    "p3-agy"
+  ],
   "args_claude": [
     "--model",
     "opus",
