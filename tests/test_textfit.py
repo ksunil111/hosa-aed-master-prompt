@@ -53,6 +53,32 @@ def test_check_fit_enforces_five_percent_slack():
         textfit.check_fit(TEXT, "DejaVu Sans", 27, 4.0, need * 1.02, font_path=DEJAVU)
 
 
+def test_pitch_uses_full_line_height():
+    font = textfit.load_font(str(DEJAVU), 27.0, None)
+    ascent, descent = font.getmetrics()
+    one = fit("short", width=6.0, line_spacing=1.0)
+    assert one.line_pitch_pt == pytest.approx(textfit.line_height_px(font) / textfit.PX_PER_PT)
+    assert textfit.line_height_px(font) >= ascent + descent
+
+
+HAS_WINDOWS_FONTS = any((d / "bahnschrift.ttf").is_file() for d in textfit.font_dirs())
+
+
+@pytest.mark.skipif(not HAS_WINDOWS_FONTS, reason="Windows poster fonts not installed")
+@pytest.mark.parametrize("family,bold,em", [("Bahnschrift", False, 1.20), ("Bahnschrift", True, 1.20),
+                                            ("Segoe UI", False, 1.33), ("Consolas", False, 1.17)])
+def test_windows_line_height_matches_font_tables(family, bold, em):
+    """Single spacing = the Windows line height (usWinAscent + usWinDescent), within 1%."""
+    from fontTools.ttLib import TTFont
+
+    path, _ = textfit.font_for(family, bold)
+    table = TTFont(str(path))
+    win_em = (table["OS/2"].usWinAscent + table["OS/2"].usWinDescent) / table["head"].unitsPerEm
+    pitch = textfit.measure("Pulse", family, 112, 40.0, bold=bold, line_spacing=1.0).line_pitch_pt
+    assert pitch == pytest.approx(win_em * 112, rel=0.01)
+    assert pitch == pytest.approx(em * 112, rel=0.01)
+
+
 def test_unknown_family_and_bad_width():
     with pytest.raises(textfit.FontNotFoundError):
         textfit.font_for("Comic Sans MS")
@@ -60,8 +86,7 @@ def test_unknown_family_and_bad_width():
         fit(width=0.1)
 
 
-@pytest.mark.skipif(not any((d / "bahnschrift.ttf").is_file() for d in textfit.font_dirs()),
-                    reason="Bahnschrift (Windows font) not installed")
+@pytest.mark.skipif(not HAS_WINDOWS_FONTS, reason="Bahnschrift (Windows font) not installed")
 def test_bahnschrift_instances():
     regular = textfit.measure("VASCERA 0123", "Bahnschrift", 112, 40.0)
     bold = textfit.measure("VASCERA 0123", "Bahnschrift", 112, 40.0, bold=True)

@@ -12,6 +12,12 @@ Fonts: Bahnschrift is one variable font file. Its named styles (Bold, SemiConden
 selected with Pillow's set_variation_by_name(). Bahnschrift keeps the same letter widths at every
 weight (only the width axis changes them), so Bold text wraps exactly like Regular text.
 
+Line height: one "single" line is the font's ascent + descent + line gap, the way Windows,
+PowerPoint and DirectWrite space lines. That is 1.20 x the point size for Bahnschrift, 1.33 for
+Segoe UI and 1.17 for Consolas (from each font's OS/2 and hhea tables). Pillow's getmetrics()
+leaves the line gap out, which would under-count a Bahnschrift title by about 17%, so this module
+uses FreeType's full line height instead (see line_height_px).
+
     python design/textfit.py "Some text" --family "Segoe UI" --size 27 --width 10.125 --height 2
 """
 
@@ -99,6 +105,17 @@ def load_font(path: str, size_pt: float, variation: str | None = None):
     return font
 
 
+def line_height_px(font) -> float:
+    """Single-spaced line pitch in px: ascent + descent + the font's line gap.
+
+    FreeType's size height includes the hhea line gap; getmetrics() does not. For the poster fonts
+    this equals the Windows line height (usWinAscent + usWinDescent) to within 0.1%. The max()
+    keeps the result safe for a font whose height field is smaller than its ascent + descent.
+    """
+    ascent, descent = font.getmetrics()
+    return max(float(font.font.height), float(ascent + descent))
+
+
 def wrap(text: str, font, width_px: float) -> list[str]:
     """Greedy word wrap like PowerPoint: break at spaces; split a word only if it alone is too wide."""
     lines: list[str] = []
@@ -128,7 +145,8 @@ def measure(text: str, family: str, size_pt: float, box_w_in: float, *, bold: bo
             variation: str | None = None) -> Fit:
     """Wrap `text` (paragraphs split on newlines) into a box `box_w_in` wide; return the Fit.
 
-    line_spacing is PowerPoint's proportional spacing (1.0 = single = the font's ascent + descent).
+    line_spacing is PowerPoint's proportional spacing (1.0 = single = ascent + descent + line gap,
+    for example 1.20 x size for Bahnschrift).
     """
     if font_path is None:
         path, variation = font_for(family, bold)
@@ -138,8 +156,7 @@ def measure(text: str, family: str, size_pt: float, box_w_in: float, *, bold: bo
     width_px = (box_w_in - 2 * inset_lr_in) * 72 * PX_PER_PT
     if width_px <= 0:
         raise ValueError(f"box width {box_w_in} in leaves no room after the insets")
-    ascent, descent = font.getmetrics()
-    pitch_pt = line_spacing * (ascent + descent) / PX_PER_PT
+    pitch_pt = line_spacing * line_height_px(font) / PX_PER_PT
     lines: list[str] = []
     counts: list[int] = []
     for paragraph in text.split("\n"):
