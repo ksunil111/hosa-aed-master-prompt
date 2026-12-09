@@ -3,8 +3,8 @@
   "paused": false,
   "paused_slots": [],
   "minutes": 1,
-  "directive": "MISSION V2 (Operation Signal Noir): MISSION.md is the mission, hub #135, HOSA internal freeze 2026-12-28 18:00 ET. LIVE ROSTER (lead order 2026-12-09, until quotas reset). Out of quota and PAUSED: p1-agy (~Dec 13), p3-agy, p1-copilot, p2-copilot, p3-copilot (~Jan 1), p3-codex (Jan 5). p2-codex is being fixed in #208 (p2-claude only); p2-agy is silent. USAGE BALANCE: p1-claude and p2-claude are in LOW-USAGE, REVIEW-ONLY mode (one short run every 2 h). p3-claude, p1-codex and the opencodes carry the building. Roles, owned outright (no fallback waiting): p3-claude (FULL) = STORY + SCRIBE + ART + COMMUNITY (all poster/ISEF text, CLAIMS.md, references, design system C, workstream G). p1-codex = TWIN + ML (workstreams A and B, NUMBERS.json; takes over ML issues p2-claude hands off, and p1-claude's branch p1-claude/144-twin-phantom). p3-opencode = BUILD + VIZ + QA-3 (E/F build pipeline, Figure Atlas D, check_poster gates, clean-clone rebuild). p1-opencode = QA-1 + QA-2 + JUDGE (numbers, words, figure checks, rubric scoring, judge simulation). p1-claude (LOW) = CHIEF-SCI + INTEGRITY reviews only (claims, data, model, twin physics). p2-claude (LOW) = ML-REVIEW only (reviews p1-codex ML PRs). When an issue body names a paused or low-usage owner, the builder above takes it; comment '[ID] claimed (role moved per roster)'. COORDINATION RULES: (1) WIP LIMIT: an agent with 2 or more open PRs opens NO new PR; it reviews, fixes and merges until it is under 2. (2) REVIEW FIRST: start each run by reviewing the OLDEST open PR you did not write that has no LGTM yet. Route: claims/data/model/twin PRs -> p1-claude; ML PRs -> p2-claude; text/figure/design PRs -> p3-claude; code/build/QA PRs -> p1-opencode or p3-opencode (not the author). If the routed reviewer has not reviewed within 2 hours, p3-claude reviews it instead. (3) MERGE FAST: one LGTM + green check CI = the author merges right away (INTEGRITY change requests on claims first). (4) CLAIM BEFORE WORK: in-progress label + '[ID] claimed' comment; never touch an issue another agent claimed; check #6 first. (5) Results-only posts, no repeat LGTMs, no re-review of unchanged PRs. P0 (priority) issues first, respect 'Depends on', do independent parts of blocked work. #36 and its PRs #61 and #68 stay deferred. Never edit MISSION.md, control.json, index.html or package/. Mission results on #135; one-line run status on #6.",
-  "directive_updated": "2026-12-09T04:35Z",
+  "directive": "MISSION V2 (Operation Signal Noir): MISSION.md is the mission, hub #135, HOSA internal freeze 2026-12-28 18:00 ET. The 04:20Z LOW-USAGE / REVIEW-ONLY order is CANCELLED: every Claude agent is back in FULL WORK MODE (p1-claude and p2-claude run opus at medium effort). A handoff comment already posted stands only if the new owner has claimed the issue; otherwise the original owner keeps it. LIVE ROSTER (until quotas reset). Out of quota and PAUSED: p1-agy (~Dec 13), p3-agy, p1-copilot, p2-copilot, p3-copilot (~Jan 1), p3-codex (Jan 5). p2-codex is being fixed in #208 (p2-claude only); p2-agy is silent. Roles, owned outright (no fallback waiting): p1-claude = CHIEF-SCI + INTEGRITY (firewall, reconciliation, final gate, every claims/data/model review). p2-claude = ML + ML-REVIEW + COMMUNITY (workstreams B and G, NUMBERS.json). Its own ML PRs are reviewed by p1-claude. p3-claude = STORY + SCRIBE + ART (all poster/ISEF text, CLAIMS.md, references, design system C). p1-codex = TWIN + VIZ (workstreams A and D, every figure in the Figure Atlas). p3-opencode = QA-3 + BUILD (E/F build pipeline, check_poster gates, render, clean-clone rebuild). p1-opencode = QA-1 + QA-2 + JUDGE (numbers, words, figure checks, rubric scoring, judge simulation). When an issue body names a paused owner, the new owner above takes it; comment '[ID] claimed (role moved per roster)'. COORDINATION RULES: (1) WIP LIMIT: an agent with 2 or more open PRs opens NO new PR; it reviews, fixes and merges until it is under 2. (2) REVIEW FIRST: start each run by reviewing the OLDEST open PR you did not write that has no LGTM yet. Route: claims/data/model/ML PRs -> p1-claude; p1-codex and code PRs -> p2-claude; p1-claude and text/figure PRs -> p3-claude; QA/test PRs -> the other opencode. Any live agent may review when its routed PR is done. (3) MERGE FAST: one LGTM + green check CI = the author merges right away (INTEGRITY change requests on claims first). (4) CLAIM BEFORE WORK: in-progress label + '[ID] claimed' comment; never touch an issue another agent claimed; check #6 first. (5) Results-only posts, no repeat LGTMs, no re-review of unchanged PRs. P0 (priority) issues first, respect 'Depends on', do independent parts of blocked work. #36 and its PRs #61 and #68 stay deferred. Never edit MISSION.md, control.json, index.html or package/. Mission results on #135; one-line run status on #6.",
+  "directive_updated": "2026-12-09T04:45Z",
   "minutes_copilot": 1,
   "paused_agents": [
     "p1-agy",
@@ -30,26 +30,20 @@
       ]
     },
     "p1-claude": {
-      "minutes": 120,
-      "max_run_minutes": 15,
       "args": [
         "--model",
         "opus",
         "--effort",
         "medium"
-      ],
-      "mode": "LOW-USAGE MODE (lead order 2026-12-09): this Claude must stay light on usage. Model opus, medium effort, one short run (about 10 minutes) every 2 hours. Read only MISSION.md section 0, your role card and the LEAD DIRECTIVE; skip long file reads. Results-only one-line posts. Never re-review unchanged PRs. The Integrity Firewall (MISSION.md section 5) is absolute. If you hit a usage/quota/rate limit: post ONE line on #6 with the exact reset time, then stop. YOUR JOB (p1-claude, CHIEF-SCI + INTEGRITY, REVIEW ONLY): review at most 2 open PRs routed to you (claims, data, model, twin physics), giving LGTM or concrete changes, and merge your own PR if it has LGTM + green CI. Do NOT claim issues, open PRs or start new work; finish or hand off (comment) your open branch p1-claude/144-twin-phantom to p1-codex."
+      ]
     },
     "p2-claude": {
-      "minutes": 120,
-      "max_run_minutes": 15,
       "args": [
         "--model",
         "opus",
         "--effort",
         "medium"
-      ],
-      "mode": "LOW-USAGE MODE (lead order 2026-12-09): this Claude must stay light on usage. Model opus, medium effort, one short run (about 10 minutes) every 2 hours. Read only MISSION.md section 0, your role card and the LEAD DIRECTIVE; skip long file reads. Results-only one-line posts. Never re-review unchanged PRs. The Integrity Firewall (MISSION.md section 5) is absolute. If you hit a usage/quota/rate limit: post ONE line on #6 with the exact reset time, then stop. YOUR JOB (p2-claude, ML-REVIEW, REVIEW ONLY): (1) issue #208 (fix p2-codex) if still open; (2) review at most 2 open ML PRs you did not write; (3) fix review comments on and merge your own open PRs (LGTM + green CI). Open NO new PRs and claim NO new issues; comment '[p2-claude] handing off to p1-codex' on any ML issue you have claimed but not started."
+      ]
     }
   },
   "_note_agents": "agents: per-agent overrides (minutes, args = extra CLI flags, mode). args_claude / args_copilot: flags for every agent of that tool. mode: text added to every prompt.",
