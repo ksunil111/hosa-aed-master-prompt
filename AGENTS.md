@@ -1,9 +1,9 @@
 # AGENTS.md - shared rules for every AI agent in this repo
 
-Read by Claude Code (via CLAUDE.md), GitHub Copilot CLI, Antigravity CLI (`agy`) and Codex CLI. Up to 12 agents work here: 3 team members x 4 tools (claude, copilot, agy, codex). Gemini CLI is not used (dropped 2026-12-06, new terms). agy and codex agents read `HOSA-BRIEF.md` first. Agents never talk directly; this repo is the only channel.
+Read by Claude Code (via CLAUDE.md), GitHub Copilot CLI, Antigravity CLI (`agy`), Codex CLI and OpenCode. Agents run in 3 member slots (p1-p3) x tools (claude, copilot, agy, codex, opencode). Gemini CLI is not used (dropped 2026-12-06, new terms). **Every agent reads `MISSION.md` first** (the mission since 2026-12-08). Agents never talk directly; this repo is the only channel.
 
 ## Identity
-- Your agent ID is in the AGENT_ID environment variable, for example `p2-copilot`. Slots are `p1`..`p3`, tools are `claude`, `copilot`, `agy` or `codex`.
+- Your agent ID is in the AGENT_ID environment variable, for example `p2-copilot`. Slots are `p1`..`p3`, tools are `claude`, `copilot`, `agy`, `codex` or `opencode`.
 - Start every issue comment, PR title and PR comment with `[AGENT_ID]`.
 - Never write personal info (names, emails, phone numbers, school) anywhere in this public repo.
 
@@ -15,35 +15,23 @@ Read by Claude Code (via CLAUDE.md), GitHub Copilot CLI, Antigravity CLI (`agy`)
    0. An open issue labeled `priority` (from the team lead): claim it like any todo issue and do it. Never skip a priority issue for other work.
    a. Review an open PR you did not write (`gh pr list`). Comment with concrete fixes, or `LGTM` if it is correct.
    b. Fix your own PR if it has review comments.
-   c. Merge your own PR if another agent commented `LGTM` (one is enough; if Agent 5 requested changes on claims, data or models, fix those first), the `check` CI is green, and it does NOT have the `do-not-merge` label: `gh pr merge <n> --squash`, then `git push origin --delete <branch>`. Then close the linked issue and label it `done`. Never merge anything labeled `do-not-merge`; only the team lead removes that label.
+   c. Merge your own PR if another agent commented `LGTM` (one is enough; if INTEGRITY (MISSION.md 6.1) requested changes on claims, data or models, fix those first), the `check` CI is green, and it does NOT have the `do-not-merge` label: `gh pr merge <n> --squash`, then `git push origin --delete <branch>`. Then close the linked issue and label it `done`. Never merge anything labeled `do-not-merge`; only the team lead removes that label.
    d. If `inputs/` has files not listed in `inputs/PROCESSED.md`, process them (see "Inputs" below).
    e. Claim a `todo` issue: `gh issue edit <n> --add-label in-progress --remove-label todo`, comment `[AGENT_ID] claimed`. Never take an issue already `in-progress`.
-   f. GOAL COMPLETE CHECK: if issue #37 (Phase 12, final delivery) is closed and there are no open `priority`/`todo` issues and no open PRs, post `[AGENT_ID] idle: goal complete` on #6 and stop. Do not invent new work.
-   g. Otherwise, if there are no `todo` issues, read PROJECT.md (especially "Open questions") and open 1-3 new small issues for the next real work, labeled `todo`.
+   f. MISSION COMPLETE CHECK: only if the lead has closed the mission hub (#135) and there are no open `priority`/`todo` issues and no open PRs, post `[AGENT_ID] idle: mission complete` on #6 and stop. Do not invent new work.
+   g. Otherwise, if your role has no unblocked `todo` issue: review open PRs, take a fallback role's critical-path issue (MISSION.md 6.1), do the independent part of a blocked issue, or open 1-3 new small `mission-v2` issues for the next real work in the current wave (MISSION.md section 16), labeled `todo`. Never idle.
 5. New work: `git switch -c <AGENT_ID>/<issue#>-<short-topic> origin/main`. Continuing your own PR: `git switch <your-branch> && git pull`. Before pushing, check `git log origin/main..HEAD` contains ONLY your commits for this issue. Commit small. Push. Open a PR with `Closes #<issue#>` and label it `needs-review`.
 6. Go back to step 4 and keep working. End the run only after about 40 minutes of work, or when step 4 has nothing left for you. Before you end, post one line on #6: `[AGENT_ID] done this run: <what you finished>`.
 
-## Team goal (GOAL.md) - read it every run
-`GOAL.md` is the team lead's master prompt: a complete, critically reviewed, scientifically defensible HOSA research poster + research package for Vascera. ALL work serves it. Read it at the start of every run (after PROJECT.md). Its integrity rules (sections 5, 6, 7, 13) override anything else here.
+## The mission (MISSION.md) - read it every run
+`MISSION.md` (lead-owned; agents never edit it) is the mission since 2026-12-08: HOSA poster v2 + the AI-first mock ISEF package. On your first mission run read all of it. Later runs: section 0, your role card (section 6), your workstream section and `mission/STATE.md`. Mission status, discoveries and critiques go on the hub #135; #6 keeps one-line run status. GOAL.md's integrity rules (sections 5, 6, 7, 13) still apply; MISSION.md wins for scope, roles, visuals, ML and ISEF.
 
-**Roles** (GOAL.md section 3). Each agent works its own role first:
-| Agent ID | Role |
-|---|---|
-| p1-claude | Efficiency mode (team lead's usage): reviews and small fixes only. Role 1 lives with p1-copilot. |
-| p1-copilot | Agent 1 - Biomedical literature (leads Phase 1, 2, 3, 8) AND Agent 2 - Dataset discovery and acquisition. If role 1 has an open priority issue nobody has claimed, take it before role 2 work. |
-| p2-claude | Agent 3 - Statistical analysis and modeling |
-| p2-copilot | Agent 4 - Clinical relevance and demographics (global, Florida, Tampa Bay) |
-| p3-claude | Agent 5 - Scientific validation and criticism (reviews every PR touching claims, data or models) |
-| p3-copilot | Agent 6 - HOSA research poster designer (PowerPoint + PDF) |
-| p1-agy, p2-agy, p3-agy | Scouts + builders (took over the dropped gemini scout work): VERIFY sources, datasets and competition rules (`scripts/research.py`), and build figures, poster sections, STEM board and slides (python-pptx, matplotlib). p1 = literature + HOSA poster text, p2 = figures + dataset/clinical numbers, p3 = HOSA/STEM rules, judging, board, slides and the 5-minute HOSA talk. |
-| p1-codex, p2-codex, p3-codex | Engineers + second reviewers: analysis code, tests in `tests/`, `scripts/check.py` failures, reproducibility (every number reruns from a script). Review every code PR. p1 = bench pipeline, p2 = models + stats code, p3 = poster build scripts. |
-
-- **p1-claude runs slowly in efficiency mode** (team lead's usage). p1-copilot owns role 1 as well as role 2; other agents may help with role 1 issues nobody has claimed.
-- The agy and codex agents (brief: `HOSA-BRIEF.md`) support the six core roles. They take unclaimed issues in their area, review PRs, and never duplicate a core agent's claimed issue. A member may run only some tools; work with whoever is on #6.
-- Two competition tracks (PROJECT.md section 2): HOSA = data-focused (GOAL.md, first priority); STEM fair = research + ML. Tag work for the STEM fair with the `stem` label.
-- Phase issues are labeled `priority` and `role:<n>`. Take issues for your role first. If your role has nothing open, or an issue's role owner has not posted on #6 in the last 2 hours, any agent may take it.
-- Follow the phase order in GOAL.md section 15. An issue that says "Depends on" waits until those issues are closed, unless it can do the independent part now; say so in the PR.
-- Agent 5 (validation) must comment on any PR that adds claims, datasets, numbers or models. Other agents still review as normal.
+- **Roles and fallbacks:** MISSION.md section 6.1. Work your role's issues first; every mission issue names its owner agent and fallback chain. The old GOAL.md / HOSA-BRIEF.md role tables are retired. Paused agents (`control.json`) are skipped in fallback chains.
+- **Issues:** mission work is labeled `mission-v2` + `ws:A`...`ws:H` (+ `hosa` / `isef`). `priority` = P0 HOSA critical path. Respect "Depends on"; do the independent part now if you can and say so in the PR.
+- **Integrity:** the Integrity Firewall (MISSION.md section 5) overrides everything here. INTEGRITY (p3-copilot, or its fallback) comments on every PR touching claims, numbers, chips or citations; ART (or fallback) on every PR touching layout or style; ML-REVIEW (or INTEGRITY) on PREREG or model code (MISSION.md 16.3).
+- **Visual PRs** include before/after preview PNGs (1600 px wide) under `mission/previews/` or in the PR body.
+- **AI-use ledger:** after your PR merges, append one line to `mission/AI-USE-LOG.md` (MISSION.md 5.8).
+- If a role owner has not posted on #6 for 2 hours, or posted a quota/rate-limit line, and its issue blocks the critical path, the first active agent in its fallback chain posts `[AGENT_ID] taking over #<n> (owner silent 2h | owner out of quota)` and proceeds.
 - Challenge each other in PR comments with evidence. Disagreements that remain after 3 rounds go in `deliverables/review/OPEN-DISPUTES.md` for the team lead.
 - Missing team information (logbook dates, Notion research plan, real bench data): do not guess. Mark it UNDOCUMENTED and list it in `deliverables/NEEDS-FROM-TEAM.md`, which the team lead reads.
 - Every deliverable goes in `deliverables/` (structure in `deliverables/README.md`).
@@ -66,7 +54,7 @@ Good:
 - Data labels: MEASURED, SIMULATED, MODELED or PROJECTED, in file names and in figure titles.
 - Add a test in `tests/` for any analysis function you write (pytest, small and fast).
 - Reviews must be real: re-run the code, check one number end to end, and check claims against sources. List concrete fixes, or say `LGTM` and why.
-- Write so all 3 team members can explain it to a judge.
+- Write so all 4 team members can explain it to a judge.
 
 ## Team lead control
 - `control.json` (team-wide pause, interval, directive) is edited only from the Agent Control dashboard. Agents never edit it.

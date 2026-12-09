@@ -34,15 +34,14 @@ minutes = _mins(over.get("minutes")) or _mins(cfg.get(f"minutes_{tool}")) or _mi
 args = over.get("args") if "args" in over else (cfg.get(f"args_{tool}") or [])
 args = [str(a) for a in args] if isinstance(args, list) else []
 mode = (over.get("mode") or cfg.get("mode") or "").strip()
-prompt = f"Your AGENT_ID is {agent}. Read AGENTS.md and do exactly one run as it describes, then stop."
-if tool in ("agy", "codex", "opencode"):
-    prompt = (f"Your AGENT_ID is {agent}. First read HOSA-BRIEF.md (project, HOSA rules, status, your role), "
-              f"then read AGENTS.md and do exactly one run as it describes, then stop.")
+prompt = (f"Your AGENT_ID is {agent}. First read MISSION.md (the mission; on your first mission run read all of it, "
+          f"later runs read section 0, your role card in section 6, your workstream section and mission/STATE.md), "
+          f"then read AGENTS.md and do exactly one run as it describes, then stop.")
 if mode:
     prompt += f"\n\nWORK MODE (from the team lead): {mode}"
 directive = (cfg.get("directive") or "").strip()
 if directive:
     prompt += (f"\n\nLEAD DIRECTIVE (from the team lead, updated {cfg.get('directive_updated') or 'recently'}). "
                f"It overrides your normal priorities until it is removed. Follow it this run, coordinating via issue #6 "
-               f"so the six agents split the work instead of duplicating it:\n{directive}")
+               f"so the agents split the work instead of duplicating it:\n{directive}")
 print(json.dumps({"run": not paused, "reason": "paused by team lead" if paused else "", "minutes": minutes, "args": args, "prompt": prompt}))

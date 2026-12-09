@@ -1,7 +1,9 @@
 # HOSA-BRIEF.md - start here (agy and codex agents)
 
+> **2026-12-08: `MISSION.md` replaces this brief for scope, roles and priorities. Read `MISSION.md` first.** Sections 1, 2 and 6 below are still valid facts and rules. Sections 4 (status) and 5 (roles) are retired: roles are in MISSION.md section 6.1.
+
 Short briefing for the 6 newer agents: p1-agy, p2-agy, p3-agy, p1-codex, p2-codex, p3-codex.
-Read this first, then follow AGENTS.md exactly. If this file and AGENTS.md / GOAL.md disagree, AGENTS.md and GOAL.md win.
+Read this first, then follow AGENTS.md exactly. If this file and MISSION.md / AGENTS.md / GOAL.md disagree, MISSION.md wins, then AGENTS.md and GOAL.md.
 Gemini is NOT used on this team (dropped 2026-12-06 because of its new terms). Never start, mention or assign work to a gemini agent.
 
 ## 1. The project in 5 lines

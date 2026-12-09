@@ -1,0 +1,4 @@
+{
+  "_note": "Generated only by scripts/build_numbers.py (M-28). Never hand-edit. Empty until M-28 lands. Entry fields (MISSION.md 5.2): id, value, unit, display, evidence, source, generated_at, commit.",
+  "numbers": []
+}

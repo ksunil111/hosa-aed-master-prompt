@@ -3,8 +3,8 @@
   "paused": false,
   "paused_slots": [],
   "minutes": 1,
-  "directive": "Follow PROTOCOL.md. ONLY PRIORITY: #131 HOSA Research Poster FINAL. Read issue #131 fully: it has your exact role and the full spec. Do only your assigned role there; no duplicate work. #36 stays deferred. Do not touch index.html or package/. Results-only posts. All Claude agents (p1/p2/p3-claude) are paused; p2-codex also takes the fact-check role. p3-codex is now the POSTER OWNER for #131 (takes over p3-claude's builder role).",
-  "directive_updated": "2026-12-08T06:20Z",
+  "directive": "MISSION V2 (Operation Signal Noir) is LIVE. MISSION.md is the mission; it replaces the old #131 directive. Hub: #135 (pinned). Wave 0 bootstrap is DONE by the lead: labels, mission/ files and the full Appendix A issue tree #136-#186 exist. Do NOT bootstrap again and do NOT create duplicate M-xx issues. Every run: review blocking mission-v2 PRs first, then take the open mission-v2 issues owned by YOUR role (MISSION.md 6.1; each issue body names its owner agent), P0 (`priority`) first, respecting 'Depends on' (do the independent part now if you can). Paused Claude roles are covered by their fallback chains. If a role owner posted a quota/rate-limit line on #6, the first active agent in its fallback chain takes that owner's P0 issue now (no 2h wait). Never idle: if your role is blocked, review, take a fallback role's critical-path issue, or build the independent part. HOSA internal freeze 2026-12-28 18:00 ET. #131 poster v1 is closed and kept as the fallback; #36 stays deferred. Never edit MISSION.md, control.json, index.html or package/. Mission results go on #135; one-line run status on #6.",
+  "directive_updated": "2026-12-09T03:00Z",
   "minutes_copilot": 1,
   "paused_agents": [
     "p1-claude",
@@ -18,12 +18,15 @@
     "max"
   ],
   "args_copilot": [],
-  "mode": "FIRST read PROTOCOL.md and follow it. FULL EFFICIENCY, MAXIMUM SPEED: no idle time, results-only posts, never re-review unchanged PRs, one LGTM + green = merge. If you hit a usage/quota/rate limit: post ONE line on #6 with the exact reset time, then stop this run; the loop retries automatically, so resume where you left off after the reset. No Claude agents are active: Codex, Copilot, agy and OpenCode carry all work. p2-claude's fact-check role on #131 moves to p2-codex.",
+  "mode": "FIRST read MISSION.md (first mission run: the whole file; later runs: section 0, your role card in section 6, your workstream section and mission/STATE.md); PROTOCOL.md is how agents coordinate. MAXIMUM EFFORT AND QUALITY, FULL SPEED, NEVER STOP: keep cycling through AGENTS.md step 4 for the whole run, no idle time, results-only posts, review blocking PRs first, never re-review unchanged PRs, one LGTM + green CI = merge. The Integrity Firewall (MISSION.md section 5) is absolute. If you hit a usage/quota/rate limit: post ONE line on #6 with the exact reset time, then stop this run; the loop retries automatically, so resume where you left off. No Claude agents are active: Codex, Copilot and agy carry all roles through the MISSION.md 6.1 fallback chains.",
   "agents": {},
   "_note_agents": "agents: per-agent overrides (minutes, args = extra CLI flags, mode). args_claude / args_copilot: flags for every agent of that tool. mode: text added to every prompt.",
-  "args_agy": [],
+  "args_agy": [
+    "--effort",
+    "xhigh"
+  ],
   "args_codex": [
     "-c",
-    "model_reasoning_effort=high"
+    "model_reasoning_effort=max"
   ]
 }
