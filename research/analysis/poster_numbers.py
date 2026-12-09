@@ -124,15 +124,19 @@ def build() -> list:
     return rows
 
 
-def main():
-    rows = build()
+def render(rows: list) -> str:
+    """Turn build() rows into the Markdown document (pure; main() writes it to disk)."""
     lines = ["# Poster numbers (generated; do not edit by hand)", "",
              "Made by `python research/analysis/poster_numbers.py`. Every number in the poster's Results box must "
              "come from this table or from `research/analysis/results/` (bench pipeline). Rerun after any model or "
              "data change.", "", "| Result | Value | Label | Source |", "|---|---|---|---|"]
     lines += [f"| {a} | {b} | {c} | {d} |" for a, b, c, d in rows]
-    OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print("\n".join(lines))
+    return "\n".join(lines) + "\n"
+
+
+def main():
+    OUT.write_text(render(build()), encoding="utf-8")
+    print(OUT.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":
