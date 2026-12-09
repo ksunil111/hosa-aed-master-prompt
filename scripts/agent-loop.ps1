@@ -12,6 +12,18 @@ param(
   [switch]$Once
 )
 $env:AGENT_ID = "$Slot-$Tool"
+
+# A click inside a console window turns on QuickEdit "Select" mode, which freezes every program writing to it
+# (an agent once sat frozen for 23 hours that way). Turn QuickEdit off for this window.
+try {
+  Add-Type -Namespace AgentLoop -Name Console -MemberDefinition @'
+[DllImport("kernel32.dll")] public static extern System.IntPtr GetStdHandle(int h);
+[DllImport("kernel32.dll")] public static extern bool GetConsoleMode(System.IntPtr h, out uint m);
+[DllImport("kernel32.dll")] public static extern bool SetConsoleMode(System.IntPtr h, uint m);
+'@ -ErrorAction Stop
+  $hIn = [AgentLoop.Console]::GetStdHandle(-10); $cm = [uint32]0
+  if ([AgentLoop.Console]::GetConsoleMode($hIn, [ref]$cm)) { [void][AgentLoop.Console]::SetConsoleMode($hIn, (($cm -band (-bnot 0x40)) -bor 0x80)) }
+} catch {}
 $repo = Split-Path $PSScriptRoot -Parent
 $wt = Join-Path (Split-Path $repo -Parent) "magperf-$($env:AGENT_ID)"
 
@@ -52,6 +64,16 @@ try {
     $extra = @($ctl.args | Where-Object { $_ })   # per-agent flags from control.json (effort, model)
     Set-Location $wt
     git fetch -q origin
+    # watchdog: if the AI CLI runs longer than max_run_minutes (hung), kill it so the loop keeps going
+    $limit = if ($ctl.max_run_minutes) { [int]$ctl.max_run_minutes } else { 150 }
+    $dog = Start-Job -ArgumentList $PID, $limit -ScriptBlock {
+      param($loopPid, $limit)
+      Start-Sleep -Seconds ($limit * 60)
+      Get-CimInstance Win32_Process -Filter "ParentProcessId=$loopPid" |
+        Where-Object { $_.Name -ne 'conhost.exe' -and $_.ProcessId -ne $PID } |
+        ForEach-Object { taskkill /PID $_.ProcessId /T /F | Out-Null }
+    }
+    try {
     if ($Tool -eq 'claude') {
       claude -p $ctl.prompt --permission-mode acceptEdits --allowedTools "Bash(git *)" "Bash(gh *)" "Bash(python *)" "Bash(python3 *)" "Bash(pip *)" "Bash(mkdir *)" "Bash(ls *)" "Bash(curl *)" "Bash(node *)" "Bash(npm *)" "Bash(npx *)" "Bash(soffice *)" "Bash(cp *)" "Bash(mv *)" Read Edit Write Glob Grep WebSearch WebFetch @extra
     } elseif ($Tool -eq 'copilot') {
@@ -62,6 +84,9 @@ try {
       opencode run --auto --archived @extra $ctl.prompt
     } else {
       codex exec --dangerously-bypass-approvals-and-sandbox @extra $ctl.prompt
+    }
+    } finally {
+      Stop-Job $dog -ErrorAction SilentlyContinue; Remove-Job $dog -Force -ErrorAction SilentlyContinue
     }
     if ($Once) { break }
     Write-Host "Sleeping $wait min. Ctrl+C to stop."

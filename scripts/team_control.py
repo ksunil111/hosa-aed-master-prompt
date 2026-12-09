@@ -44,4 +44,6 @@ if directive:
     prompt += (f"\n\nLEAD DIRECTIVE (from the team lead, updated {cfg.get('directive_updated') or 'recently'}). "
                f"It overrides your normal priorities until it is removed. Follow it this run, coordinating via issue #6 "
                f"so the agents split the work instead of duplicating it:\n{directive}")
-print(json.dumps({"run": not paused, "reason": "paused by team lead" if paused else "", "minutes": minutes, "args": args, "prompt": prompt}))
+max_run = _mins(over.get("max_run_minutes")) or _mins(cfg.get("max_run_minutes")) or 150  # watchdog: kill a hung run
+print(json.dumps({"run": not paused, "reason": "paused by team lead" if paused else "", "minutes": minutes,
+                  "max_run_minutes": max_run, "args": args, "prompt": prompt}))
