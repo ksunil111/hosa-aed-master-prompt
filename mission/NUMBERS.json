@@ -123,6 +123,36 @@
       "commit": "bb78fef"
     },
     {
+      "id": "community.hillsborough.age65.count.2023",
+      "value": 221121,
+      "unit": "residents aged 65+",
+      "display": "221,121",
+      "evidence": "PUBLIC DATA",
+      "source": "research/community/acs_age65.py::county_age65",
+      "ci95": [
+        221047.1224,
+        221194.8776
+      ],
+      "note": "U.S. Census Bureau, 2023 ACS 5-year, Hillsborough County, FL: sum of the 12 age-65+ cells of B01001 (saved census-20261208-231248.json), equal to the Data Profile DP05_0024E/PE (saved census-profile-20261208-232500.json, retrieved 2026-12-08); ci95 = DP05's published 90% MOE x 1.960/1.645",
+      "generated_at": "2026-12-09T04:14:53Z",
+      "commit": "ce46582"
+    },
+    {
+      "id": "community.hillsborough.age65.share_pct.2023",
+      "value": 14.84398181,
+      "unit": "% of county residents",
+      "display": "14.8",
+      "evidence": "PUBLIC DATA",
+      "source": "research/community/acs_age65.py::county_age65",
+      "ci95": [
+        14.72482446,
+        14.96313916
+      ],
+      "note": "221,121 / 1,489,634 residents; U.S. Census Bureau, 2023 ACS 5-year, Hillsborough County, FL: sum of the 12 age-65+ cells of B01001 (saved census-20261208-231248.json), equal to the Data Profile DP05_0024E/PE (saved census-profile-20261208-232500.json, retrieved 2026-12-08); ci95 = DP05's published 90% MOE x 1.960/1.645",
+      "generated_at": "2026-12-09T04:14:53Z",
+      "commit": "ce46582"
+    },
+    {
       "id": "community.hillsborough.pop.2023",
       "value": 1489634,
       "unit": "residents",

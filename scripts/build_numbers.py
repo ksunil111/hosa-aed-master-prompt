@@ -284,6 +284,28 @@ def public_census() -> list[dict]:
               "because the estimate is controlled to official population estimates"))]
 
 
+def public_census_age65() -> list[dict]:
+    """PUBLIC DATA: Hillsborough County residents aged 65+, from research/community/acs_age65.py."""
+    community = ROOT / "research" / "community"
+    if str(community) not in sys.path:
+        sys.path.insert(0, str(community))
+    import acs_age65  # noqa: PLC0415 - path set above
+
+    c = acs_age65.county_age65()
+    src = "research/community/acs_age65.py::county_age65"
+    why = ("U.S. Census Bureau, 2023 ACS 5-year, Hillsborough County, FL: sum of the 12 age-65+ cells of "
+           f"B01001 (saved {acs_age65.COUNTY_EST.name}), equal to the Data Profile DP05_0024E/PE "
+           f"(saved {acs_age65.COUNTY_DP05.name}, retrieved {c['date']}); ci95 = DP05's published 90% MOE "
+           "x 1.960/1.645")
+    return [
+        entry("community.hillsborough.age65.count.2023", c["count"], "residents aged 65+",
+              f"{c['count']:,}", "PUBLIC DATA", src, ci95=c["count_ci95"], note=why),
+        entry("community.hillsborough.age65.share_pct.2023", c["share_pct"], "% of county residents",
+              f"{c['share_pct']:.1f}", "PUBLIC DATA", src, ci95=c["share_ci95"],
+              note=f"{c['count']:,} / {c['pop']:,} residents; {why}"),
+    ]
+
+
 def modeled_pulse_signal() -> list[dict]:
     """MODELED: per-beat Rp change of the blood balloon from the fixed-Q physics model."""
     pn = _analysis()
@@ -323,7 +345,8 @@ def modeled_shield() -> list[dict]:
 
 
 # Order does not matter (output is sorted by id). Each producer returns a list of entry() dicts.
-PRODUCERS = [bench_onboard_hand_test, modeled_pulse_signal, modeled_shield, public_table, public_census]
+PRODUCERS = [bench_onboard_hand_test, modeled_pulse_signal, modeled_shield, public_table, public_census,
+             public_census_age65]
 
 
 # ---------------------------------------------------------------- build, stamp, write
