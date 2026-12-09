@@ -35,7 +35,7 @@ args = over.get("args") if "args" in over else (cfg.get(f"args_{tool}") or [])
 args = [str(a) for a in args] if isinstance(args, list) else []
 mode = (over.get("mode") or cfg.get("mode") or "").strip()
 prompt = f"Your AGENT_ID is {agent}. Read AGENTS.md and do exactly one run as it describes, then stop."
-if tool in ("agy", "codex"):
+if tool in ("agy", "codex", "opencode"):
     prompt = (f"Your AGENT_ID is {agent}. First read HOSA-BRIEF.md (project, HOSA rules, status, your role), "
               f"then read AGENTS.md and do exactly one run as it describes, then stop.")
 if mode:
