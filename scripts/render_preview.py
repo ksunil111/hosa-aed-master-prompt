@@ -61,10 +61,30 @@ def _pixmap_to_image(pdf: Path, page_index: int = 0, width: int | None = None,
         return Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
 
 
+def _srgb_to_linear(values: np.ndarray) -> np.ndarray:
+    """Convert sRGB channel values in [0, 1] to linear light."""
+    return np.where(values <= 0.04045, values / 12.92,
+                    ((values + 0.055) / 1.055) ** 2.4)
+
+
+def _linear_to_srgb(values: np.ndarray) -> np.ndarray:
+    """Convert linear light values in [0, 1] back to sRGB."""
+    values = np.clip(values, 0.0, 1.0)
+    return np.where(values <= 0.0031308, values * 12.92,
+                    1.055 * values ** (1.0 / 2.4) - 0.055)
+
+
 def simulate_cvd(image: Image.Image, matrix: np.ndarray) -> Image.Image:
-    """Apply a 3x3 colour-vision-deficiency matrix to an RGB image."""
+    """Apply a 3x3 colour-vision-deficiency matrix in linear light.
+
+    The Machado (2009) matrices are defined on linear-light RGB, so the sRGB
+    pixels are decoded first and re-encoded afterwards. Applying them directly
+    to sRGB values shifts the simulated colours and breaks the intended
+    severity 1.0.
+    """
     pixels = np.asarray(image, dtype=np.float32) / 255.0
-    transformed = np.clip(pixels @ matrix.T, 0.0, 1.0)
+    linear = _srgb_to_linear(pixels)
+    transformed = _linear_to_srgb(linear @ matrix.T)
     return Image.fromarray((transformed * 255.0 + 0.5).astype(np.uint8), "RGB")
 
 
