@@ -11,6 +11,8 @@ Checks:
      data it is: MEASURED, SIMULATED, MODELED, PROJECTED or REAL (GOAL.md integrity rules).
   6. No leftover merge-conflict markers.
   7. No file over 25 MB.
+  8. If deliverables/poster/v2/Vascera-HOSA-v2.pdf exists, poster gates G01-G18 pass
+     (scripts/check_poster.py, MISSION.md 15.2).
 """
 import json
 import py_compile
@@ -78,6 +80,18 @@ if tests.is_dir():
     if res.returncode not in (0, 5):  # 5 = no tests collected
         tail = (res.stdout + res.stderr).strip().splitlines()[-15:]
         fails.append("tests/ failed:\n    " + "\n    ".join(tail))
+
+# 8. Poster gates G01-G18 on the v2 poster, once the v2 build exists (MISSION.md 15.2).
+poster_v2 = ROOT / "deliverables" / "poster" / "v2"
+poster_pdf = poster_v2 / "Vascera-HOSA-v2.pdf"
+if poster_pdf.is_file():
+    poster_pptx = poster_v2 / "Vascera-HOSA-v2.pptx"
+    cmd = [sys.executable, str(ROOT / "scripts" / "check_poster.py"),
+           str(poster_pptx), str(poster_pdf)]
+    res = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+    if res.returncode != 0:
+        tail = (res.stdout + res.stderr).strip().splitlines()[-18:]
+        fails.append("poster gates G01-G18 failed:\n    " + "\n    ".join(tail))
 
 if fails:
     print(f"CHECK FAILED ({len(fails)}):")
