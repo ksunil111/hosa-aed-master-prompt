@@ -48,7 +48,7 @@ a second hook statistic); those rows say "duplicate slot".
 
 | Section | Used | HOSA limit | Status |
 |---|---|---|---|
-| Title | 11 | 100 (guideline also asks < 12) | PASS |
+| Title | 11 | 100 max (team target: under 12) | PASS |
 | Abstract | 50 | 250 | PASS |
 | Methods | 147 | 200 | PASS |
 | Results body | 181 | 200 | PASS (203 with the two source lines; source lines are citations, not results prose) |
