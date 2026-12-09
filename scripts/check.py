@@ -8,7 +8,7 @@ Checks:
   3. Tests in tests/ pass (pytest), if that folder exists.
   4. No personal info: email addresses or phone numbers in text files.
   5. Every file in research/analysis/results/ and any figures/ folder says in its NAME what kind of
-     data it is: MEASURED, SIMULATED, MODELED, PROJECTED or REAL (GOAL.md integrity rules).
+     data it is: MEASURED, SIMULATED, MODELED, PROJECTED, CONCEPT or REAL (GOAL.md 5.1 / MISSION.md 5.1).
   6. No leftover merge-conflict markers.
   7. No file over 25 MB.
 """
@@ -22,7 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SKIP = {".git", "archive", "__pycache__", ".agent-control", "node_modules", ".venv", "venv"}
 TEXT = {".py", ".md", ".json", ".csv", ".txt", ".html", ".js", ".ps1", ".sh", ".yml", ".yaml", ".ino", ".tex"}
-LABELS = re.compile(r"MEASURED|SIMULATED|MODELED|MODELLED|PROJECTED|REAL", re.I)
+LABELS = re.compile(r"MEASURED|SIMULATED|MODELED|MODELLED|PROJECTED|CONCEPT|REAL", re.I)
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
 EMAIL_OK = re.compile(r"noreply|no-reply|example\.(com|org|net)|@users\.noreply\.github\.com", re.I)
 PHONE = re.compile(r"(?<![\d.])(?:\+?1[ .-]?)?\(?\d{3}\)?[ .-]\d{3}[ .-]\d{4}(?![\d.])")
@@ -58,7 +58,7 @@ for p in files():
     parts = p.relative_to(ROOT).parts
     if (r.startswith("research/analysis/results/") or "figures" in parts) and not LABELS.search(p.name) \
             and p.name.lower() not in {"readme.md", ".gitkeep"}:
-        fails.append(f"{r}: name must say MEASURED, SIMULATED, MODELED, PROJECTED or REAL")
+        fails.append(f"{r}: name must say MEASURED, SIMULATED, MODELED, PROJECTED, CONCEPT or REAL")
     if p.suffix.lower() in TEXT and p.stat().st_size < 5 * 1024 * 1024:
         t = p.read_text(encoding="utf-8", errors="ignore")
         if CONFLICT.search(t):
