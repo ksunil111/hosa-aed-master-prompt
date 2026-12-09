@@ -19,7 +19,8 @@ Outputs (in the output folder, named after the PDF):
     <stem>-preview-deut.png       deuteranopia simulation (Machado 2009, severity 1.0)
     <stem>-preview-prot.png       protanopia simulation (Machado 2009, severity 1.0)
 
-Colour-blind matrices are applied to sRGB values directly; this is a review aid, not a
+The colour-blind matrices are linear-light RGB transforms: simulate_cvd decodes sRGB to
+linear light, applies the Machado matrix, then re-encodes. This is a review aid, not a
 colorimetric simulation. The critic sign-off stays human (MISSION.md 15.2 G15).
 """
 from __future__ import annotations
@@ -31,7 +32,8 @@ import numpy as np
 import pymupdf as fitz
 from PIL import Image, ImageFilter, ImageOps
 
-# Machado, Oliveira & Fernandes (2009), severity 1.0, applied to sRGB.
+# Machado, Oliveira & Fernandes (2009), severity 1.0. Linear-light RGB matrices;
+# simulate_cvd converts sRGB in and out.
 PROTANOPIA = np.array([
     [0.152286, 1.052583, -0.204868],
     [0.114503, 0.786281, 0.099216],
