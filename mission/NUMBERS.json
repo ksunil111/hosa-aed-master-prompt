@@ -10,9 +10,9 @@
       "evidence": "MEASURED",
       "source": "research/analysis/poster_numbers.py::hand_test_stats",
       "n": 5,
-      "note": "Mean of the 'no hand' LHR readings; onboard PCB coil, 2026-10-24 hand test, raw rows in PROJECT.md s.6",
-      "generated_at": "2026-12-09T03:28:01Z",
-      "commit": "3b2e716"
+      "note": "Mean of the 'no hand' LHR readings; onboard PCB coil, 2026-10-24 hand test, raw file data/bench/onboard/2026-10-24-onboard-hand-test-MEASURED.csv (RUNS.md)",
+      "generated_at": "2026-12-09T04:03:43Z",
+      "commit": "bb78fef"
     },
     {
       "id": "bench.onboard.lhr.baseline_sd",
@@ -22,9 +22,9 @@
       "evidence": "MEASURED",
       "source": "research/analysis/poster_numbers.py::hand_test_stats",
       "n": 5,
-      "note": "Sample SD (ddof 1) of the baseline LHR readings; onboard PCB coil, 2026-10-24 hand test, raw rows in PROJECT.md s.6",
-      "generated_at": "2026-12-09T03:28:39Z",
-      "commit": "3b2e716"
+      "note": "Sample SD (ddof 1) of the baseline LHR readings; onboard PCB coil, 2026-10-24 hand test, raw file data/bench/onboard/2026-10-24-onboard-hand-test-MEASURED.csv (RUNS.md)",
+      "generated_at": "2026-12-09T04:03:43Z",
+      "commit": "bb78fef"
     },
     {
       "id": "bench.onboard.lhr.pi95_halfwidth",
@@ -34,9 +34,9 @@
       "evidence": "MEASURED",
       "source": "research/analysis/poster_numbers.py::hand_test_stats",
       "n": 5,
-      "note": "Half-width of the 95% prediction interval for one new baseline, t(0.975, n-1) x SD x sqrt(1 + 1/n); assumes independent baselines; onboard PCB coil, 2026-10-24 hand test, raw rows in PROJECT.md s.6",
-      "generated_at": "2026-12-09T03:28:39Z",
-      "commit": "3b2e716"
+      "note": "Half-width of the 95% prediction interval for one new baseline, t(0.975, n-1) x SD x sqrt(1 + 1/n); assumes independent baselines; onboard PCB coil, 2026-10-24 hand test, raw file data/bench/onboard/2026-10-24-onboard-hand-test-MEASURED.csv (RUNS.md)",
+      "generated_at": "2026-12-09T04:03:43Z",
+      "commit": "bb78fef"
     },
     {
       "id": "bench.onboard.lhr.shift_1cm",
@@ -46,9 +46,9 @@
       "evidence": "MEASURED",
       "source": "research/analysis/poster_numbers.py::hand_test_stats",
       "n": 1,
-      "note": "Hand at 1 cm minus the mean of all 5 baselines; one reading; onboard PCB coil, 2026-10-24 hand test, raw rows in PROJECT.md s.6",
-      "generated_at": "2026-12-09T03:48:02Z",
-      "commit": "3c311ad"
+      "note": "Hand at 1 cm minus the mean of all 5 baselines; one reading; onboard PCB coil, 2026-10-24 hand test, raw file data/bench/onboard/2026-10-24-onboard-hand-test-MEASURED.csv (RUNS.md)",
+      "generated_at": "2026-12-09T04:03:43Z",
+      "commit": "bb78fef"
     },
     {
       "id": "bench.onboard.lhr.shift_1cm_nearby",
@@ -58,9 +58,9 @@
       "evidence": "MEASURED",
       "source": "research/analysis/poster_numbers.py::hand_test_stats",
       "n": 1,
-      "note": "Hand at 1 cm minus the mean of the two bracketing baselines (the team spreadsheet's 'dLHR vs nearby baselines'); one reading; onboard PCB coil, 2026-10-24 hand test, raw rows in PROJECT.md s.6",
-      "generated_at": "2026-12-09T03:48:02Z",
-      "commit": "3c311ad"
+      "note": "Hand at 1 cm minus the mean of the two bracketing baselines (the team spreadsheet's 'dLHR vs nearby baselines'); one reading; onboard PCB coil, 2026-10-24 hand test, raw file data/bench/onboard/2026-10-24-onboard-hand-test-MEASURED.csv (RUNS.md)",
+      "generated_at": "2026-12-09T04:03:43Z",
+      "commit": "bb78fef"
     },
     {
       "id": "bench.onboard.lhr.shift_2cm",
@@ -70,9 +70,9 @@
       "evidence": "MEASURED",
       "source": "research/analysis/poster_numbers.py::hand_test_stats",
       "n": 1,
-      "note": "Hand at 2 cm minus the mean of all 5 baselines; one reading; onboard PCB coil, 2026-10-24 hand test, raw rows in PROJECT.md s.6",
-      "generated_at": "2026-12-09T03:48:02Z",
-      "commit": "3c311ad"
+      "note": "Hand at 2 cm minus the mean of all 5 baselines; one reading; onboard PCB coil, 2026-10-24 hand test, raw file data/bench/onboard/2026-10-24-onboard-hand-test-MEASURED.csv (RUNS.md)",
+      "generated_at": "2026-12-09T04:03:43Z",
+      "commit": "bb78fef"
     },
     {
       "id": "bench.onboard.lhr.shift_2cm_nearby",
@@ -82,9 +82,9 @@
       "evidence": "MEASURED",
       "source": "research/analysis/poster_numbers.py::hand_test_stats",
       "n": 1,
-      "note": "Hand at 2 cm minus the mean of the two bracketing baselines (the team spreadsheet's 'dLHR vs nearby baselines'); one reading; onboard PCB coil, 2026-10-24 hand test, raw rows in PROJECT.md s.6",
-      "generated_at": "2026-12-09T03:48:02Z",
-      "commit": "3c311ad"
+      "note": "Hand at 2 cm minus the mean of the two bracketing baselines (the team spreadsheet's 'dLHR vs nearby baselines'); one reading; onboard PCB coil, 2026-10-24 hand test, raw file data/bench/onboard/2026-10-24-onboard-hand-test-MEASURED.csv (RUNS.md)",
+      "generated_at": "2026-12-09T04:03:43Z",
+      "commit": "bb78fef"
     },
     {
       "id": "bench.onboard.lhr.z_1cm",
@@ -94,9 +94,9 @@
       "evidence": "MEASURED",
       "source": "research/analysis/poster_numbers.py::hand_test_stats",
       "n": 1,
-      "note": "Hand at 1 cm shift vs the mean of all 5 baselines, divided by the baseline SD; one reading; onboard PCB coil, 2026-10-24 hand test, raw rows in PROJECT.md s.6",
-      "generated_at": "2026-12-09T03:48:02Z",
-      "commit": "3c311ad"
+      "note": "Hand at 1 cm shift vs the mean of all 5 baselines, divided by the baseline SD; one reading; onboard PCB coil, 2026-10-24 hand test, raw file data/bench/onboard/2026-10-24-onboard-hand-test-MEASURED.csv (RUNS.md)",
+      "generated_at": "2026-12-09T04:03:43Z",
+      "commit": "bb78fef"
     },
     {
       "id": "bench.onboard.lhr.z_2cm",
@@ -106,9 +106,9 @@
       "evidence": "MEASURED",
       "source": "research/analysis/poster_numbers.py::hand_test_stats",
       "n": 1,
-      "note": "Hand at 2 cm shift vs the mean of all 5 baselines, divided by the baseline SD; one reading; onboard PCB coil, 2026-10-24 hand test, raw rows in PROJECT.md s.6",
-      "generated_at": "2026-12-09T03:48:02Z",
-      "commit": "3c311ad"
+      "note": "Hand at 2 cm shift vs the mean of all 5 baselines, divided by the baseline SD; one reading; onboard PCB coil, 2026-10-24 hand test, raw file data/bench/onboard/2026-10-24-onboard-hand-test-MEASURED.csv (RUNS.md)",
+      "generated_at": "2026-12-09T04:03:43Z",
+      "commit": "bb78fef"
     },
     {
       "id": "bench.onboard.rp.baseline_sd_ppm",
@@ -118,9 +118,9 @@
       "evidence": "MEASURED",
       "source": "research/analysis/poster_numbers.py::hand_test_stats",
       "n": 5,
-      "note": "Rp spread between baseline steps; this is drift between steps, NOT per-beat noise; onboard PCB coil, 2026-10-24 hand test, raw rows in PROJECT.md s.6",
-      "generated_at": "2026-12-09T03:28:39Z",
-      "commit": "3b2e716"
+      "note": "Rp spread between baseline steps; this is drift between steps, NOT per-beat noise; onboard PCB coil, 2026-10-24 hand test, raw file data/bench/onboard/2026-10-24-onboard-hand-test-MEASURED.csv (RUNS.md)",
+      "generated_at": "2026-12-09T04:03:43Z",
+      "commit": "bb78fef"
     },
     {
       "id": "community.hillsborough.pop.2023",

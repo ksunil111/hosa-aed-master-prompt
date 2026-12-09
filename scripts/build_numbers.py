@@ -182,16 +182,30 @@ def _analysis():
     return poster_numbers
 
 
+HAND_TEST_CSV = ROOT / "data" / "bench" / "onboard" / "2026-10-24-onboard-hand-test-MEASURED.csv"
+
+
 def bench_onboard_hand_test() -> list[dict]:
-    """MEASURED: the 2026-10-24 onboard-coil hand test (raw rows in PROJECT.md section 6).
+    """MEASURED: the 2026-10-24 onboard-coil hand test, read from its raw file in data/bench/
+    (MISSION.md 5.1). The same 8 rows are in PROJECT.md section 6; tests/test_bench_onboard_csv.py
+    keeps the two identical.
 
     MISSION.md 3.9: this spreadsheet session is the one we plot; the 2026-10-23 p3-report numbers have
     no raw CSV in the repo and are not included here.
     """
+    import pandas as pd  # noqa: PLC0415
+
     pn = _analysis()
-    h = pn.hand_test_stats(pn.read_hand_test(ROOT / "PROJECT.md"))
+    raw = pd.read_csv(HAND_TEST_CSV)
+    steps = {"baseline": "Baseline", "hand_2cm": "Hand 2 cm", "hand_1cm": "Hand 1 cm", "hand_touch": "Hand touch"}
+    df = pd.DataFrame({"run": raw["run"], "step": raw["condition"].map(steps), "rp": raw["rp"],
+                       "lhr": raw["lhr_reported"]})
+    if df["step"].isna().any():
+        raise ValueError(f"unknown condition in {HAND_TEST_CSV.name}")
+    h = pn.hand_test_stats(df)
     src = "research/analysis/poster_numbers.py::hand_test_stats"
-    cond = "onboard PCB coil, 2026-10-24 hand test, raw rows in PROJECT.md s.6"
+    cond = ("onboard PCB coil, 2026-10-24 hand test, raw file "
+            "data/bench/onboard/2026-10-24-onboard-hand-test-MEASURED.csv (RUNS.md)")
     n = int(h["n_baselines"])
     out = [
         entry("bench.onboard.lhr.baseline_mean", h["lhr_mean"], "counts", f"{h['lhr_mean']:,.1f}",
