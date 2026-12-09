@@ -534,14 +534,24 @@ def gate_g05_fit(ctx: Context) -> Result:
     problems: list[str] = []
     checked = 0
     for shape in ctx.pptx.shapes:
-        if not shape.paragraphs or shape.width <= 0.02 or shape.height <= 0.02:
+        if not any(part.strip() for part in shape.paragraphs):
+            continue  # decoration/panel shapes have empty text frames
+        if shape.width <= 0.02 or shape.height <= 0.02:
             continue
         needed_pt = 0.0
         usable_w_pt = (shape.width - 0.12) * 72.0
         if usable_w_pt <= 1:
             continue
-        ok = True
-        size = max([r.size for r in shape.runs if r.size] or [24.0])
+        largest = max(shape.runs, key=lambda r: r.size or 0.0) if shape.runs else None
+        size = (largest.size if largest and largest.size else 24.0)
+        font_path = _find_font_file(font_dir, largest.font if largest else None,
+                                    bool(largest.bold) if largest else False)
+        if font_path is None:
+            continue
+        try:
+            font = ImageFont.truetype(str(font_path), max(8, int(round(size))))
+        except OSError:
+            continue
         for index, paragraph in enumerate(shape.paragraphs):
             spacing, space_after = shape.para_meta[index] if index < len(shape.para_meta) else (None, None)
             line_height = size * (spacing if spacing else 1.2)
@@ -549,15 +559,6 @@ def gate_g05_fit(ctx: Context) -> Result:
             if not paragraph:
                 needed_pt += line_height
                 continue
-            font_path = _find_font_file(font_dir, "segoeui", False)
-            if font_path is None:
-                ok = False
-                break
-            try:
-                font = ImageFont.truetype(str(font_path), max(8, int(round(size))))
-            except OSError:
-                ok = False
-                break
             line = ""
             lines = 0
             for word in paragraph.split():
@@ -569,8 +570,6 @@ def gate_g05_fit(ctx: Context) -> Result:
                     line = word
             lines += 1
             needed_pt += lines * line_height
-        if not ok:
-            continue
         checked += 1
         available_pt = (shape.height - 0.10) * 72.0
         if needed_pt > available_pt + 1.0:
