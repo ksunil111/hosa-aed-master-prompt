@@ -11,6 +11,7 @@ Checks:
      data it is: MEASURED, SIMULATED, MODELED, PROJECTED or REAL (GOAL.md integrity rules).
   6. No leftover merge-conflict markers.
   7. No file over 25 MB.
+  8. mission/NUMBERS.json is valid and up to date (scripts/build_numbers.py --check).
 """
 import json
 import py_compile
@@ -78,6 +79,14 @@ if tests.is_dir():
     if res.returncode not in (0, 5):  # 5 = no tests collected
         tail = (res.stdout + res.stderr).strip().splitlines()[-15:]
         fails.append("tests/ failed:\n    " + "\n    ".join(tail))
+
+# 8. mission/NUMBERS.json is valid and up to date with the scripts that feed it (MISSION.md 5.2, M-28).
+numbers_script = ROOT / "scripts" / "build_numbers.py"
+if numbers_script.is_file():
+    res = subprocess.run([sys.executable, str(numbers_script), "--check"], cwd=ROOT, capture_output=True, text=True)
+    if res.returncode != 0:
+        tail = (res.stdout + res.stderr).strip().splitlines()[-15:]
+        fails.append("mission/NUMBERS.json stale or invalid:\n    " + "\n    ".join(tail))
 
 if fails:
     print(f"CHECK FAILED ({len(fails)}):")

@@ -1,4 +1,152 @@
 {
-  "_note": "Generated only by scripts/build_numbers.py (M-28). Never hand-edit. Empty until M-28 lands. Entry fields (MISSION.md 5.2): id, value, unit, display, evidence, source, generated_at, commit.",
-  "numbers": []
+  "_note": "Generated only by scripts/build_numbers.py (M-28). Never hand-edit. Rebuild with `python scripts/build_numbers.py`; `--check` fails CI when this file is stale. Fields per MISSION.md 5.2: id, value, unit, display, evidence, source, generated_at, commit; optional n, ci95, note. `value` is a number or [low, high].",
+  "schema_version": 1,
+  "numbers": [
+    {
+      "id": "bench.onboard.lhr.baseline_mean",
+      "value": 382554.12,
+      "unit": "counts",
+      "display": "382,554.1",
+      "evidence": "MEASURED",
+      "source": "research/analysis/poster_numbers.py::hand_test_stats",
+      "n": 5,
+      "note": "Mean of the 'no hand' LHR readings; onboard PCB coil, 2026-10-24 hand test, raw rows in PROJECT.md s.6",
+      "generated_at": "2026-12-09T03:28:01Z",
+      "commit": "3b2e716"
+    },
+    {
+      "id": "bench.onboard.lhr.baseline_sd",
+      "value": 8.74568465,
+      "unit": "counts",
+      "display": "8.75",
+      "evidence": "MEASURED",
+      "source": "research/analysis/poster_numbers.py::hand_test_stats",
+      "n": 5,
+      "note": "Sample SD (ddof 1) of the baseline LHR readings; onboard PCB coil, 2026-10-24 hand test, raw rows in PROJECT.md s.6",
+      "generated_at": "2026-12-09T03:28:39Z",
+      "commit": "3b2e716"
+    },
+    {
+      "id": "bench.onboard.lhr.pi95_halfwidth",
+      "value": 26.59950335,
+      "unit": "counts",
+      "display": "26.6",
+      "evidence": "MEASURED",
+      "source": "research/analysis/poster_numbers.py::hand_test_stats",
+      "n": 5,
+      "note": "Half-width of the 95% prediction interval for one new baseline, t(0.975, n-1) x SD x sqrt(1 + 1/n); assumes independent baselines; onboard PCB coil, 2026-10-24 hand test, raw rows in PROJECT.md s.6",
+      "generated_at": "2026-12-09T03:28:39Z",
+      "commit": "3b2e716"
+    },
+    {
+      "id": "bench.onboard.lhr.shift_1cm",
+      "value": -81.72,
+      "unit": "counts",
+      "display": "-81.7",
+      "evidence": "MEASURED",
+      "source": "research/analysis/poster_numbers.py::hand_test_stats",
+      "n": 1,
+      "note": "Hand at 1 cm minus the baseline mean; one reading; onboard PCB coil, 2026-10-24 hand test, raw rows in PROJECT.md s.6",
+      "generated_at": "2026-12-09T03:28:39Z",
+      "commit": "3b2e716"
+    },
+    {
+      "id": "bench.onboard.lhr.shift_2cm",
+      "value": -46.62,
+      "unit": "counts",
+      "display": "-46.6",
+      "evidence": "MEASURED",
+      "source": "research/analysis/poster_numbers.py::hand_test_stats",
+      "n": 1,
+      "note": "Hand at 2 cm minus the baseline mean; one reading; onboard PCB coil, 2026-10-24 hand test, raw rows in PROJECT.md s.6",
+      "generated_at": "2026-12-09T03:28:39Z",
+      "commit": "3b2e716"
+    },
+    {
+      "id": "bench.onboard.lhr.z_1cm",
+      "value": -9.34403689,
+      "unit": "baseline SDs",
+      "display": "-9.3",
+      "evidence": "MEASURED",
+      "source": "research/analysis/poster_numbers.py::hand_test_stats",
+      "n": 1,
+      "note": "Hand at 1 cm shift divided by the baseline SD; one reading; onboard PCB coil, 2026-10-24 hand test, raw rows in PROJECT.md s.6",
+      "generated_at": "2026-12-09T03:28:39Z",
+      "commit": "3b2e716"
+    },
+    {
+      "id": "bench.onboard.lhr.z_2cm",
+      "value": -5.330628975,
+      "unit": "baseline SDs",
+      "display": "-5.3",
+      "evidence": "MEASURED",
+      "source": "research/analysis/poster_numbers.py::hand_test_stats",
+      "n": 1,
+      "note": "Hand at 2 cm shift divided by the baseline SD; one reading; onboard PCB coil, 2026-10-24 hand test, raw rows in PROJECT.md s.6",
+      "generated_at": "2026-12-09T03:28:39Z",
+      "commit": "3b2e716"
+    },
+    {
+      "id": "bench.onboard.rp.baseline_sd_ppm",
+      "value": 6820.837625,
+      "unit": "ppm of Rp",
+      "display": "6,821",
+      "evidence": "MEASURED",
+      "source": "research/analysis/poster_numbers.py::hand_test_stats",
+      "n": 5,
+      "note": "Rp spread between baseline steps; this is drift between steps, NOT per-beat noise; onboard PCB coil, 2026-10-24 hand test, raw rows in PROJECT.md s.6",
+      "generated_at": "2026-12-09T03:28:39Z",
+      "commit": "3b2e716"
+    },
+    {
+      "id": "model.shield.film.kept_min_pct",
+      "value": 97.7,
+      "unit": "% of unshielded eddy signal",
+      "display": "97.7",
+      "evidence": "MODELED",
+      "source": "research/analysis/poster_numbers.py::shield_range",
+      "note": "Smallest share kept by a grounded resistive film (10-1000 ohm/sq) over 0.9-6 MHz, 3-7 cm; made by research/analysis/shield_attenuation.py",
+      "generated_at": "2026-12-09T03:28:01Z",
+      "commit": "3b2e716"
+    },
+    {
+      "id": "model.shield.metal.blocked_min_pct",
+      "value": 99.91204,
+      "unit": "% of unshielded eddy signal",
+      "display": "99.9",
+      "evidence": "MODELED",
+      "source": "research/analysis/poster_numbers.py::shield_range",
+      "note": "Smallest share blocked by a solid metal foil (Al 16-24 um, Cu 35 um) over 0.9-6 MHz, 3-7 cm; made by research/analysis/shield_attenuation.py",
+      "generated_at": "2026-12-09T03:28:01Z",
+      "commit": "3b2e716"
+    },
+    {
+      "id": "model.signal.rp_ppm_per_beat.3cm",
+      "value": [
+        4.94355,
+        14.8306
+      ],
+      "unit": "ppm of Rp",
+      "display": "4.94–14.83",
+      "evidence": "MODELED",
+      "source": "research/analysis/poster_numbers.py::signal_range",
+      "note": "Range over the 2-6 MHz scenarios, balloon in air, coil face to balloon 3 cm; made by research/analysis/signal_estimate.py (fixed-Q model)",
+      "generated_at": "2026-12-09T03:28:01Z",
+      "commit": "3b2e716"
+    },
+    {
+      "id": "model.signal.rp_ppm_per_beat.5cm",
+      "value": [
+        0.574511,
+        1.72353
+      ],
+      "unit": "ppm of Rp",
+      "display": "0.57–1.72",
+      "evidence": "MODELED",
+      "source": "research/analysis/poster_numbers.py::signal_range",
+      "note": "Range over the 2-6 MHz scenarios, balloon in air, coil face to balloon 5 cm; made by research/analysis/signal_estimate.py (fixed-Q model)",
+      "generated_at": "2026-12-09T03:28:01Z",
+      "commit": "3b2e716"
+    }
+  ]
 }
