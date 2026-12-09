@@ -59,6 +59,9 @@ def patient_bootstrap(metric, y, scores, groups, strata=None, B=2000, seed=0, le
 
     Returns (point, low, high, n_valid). Draws where the metric is undefined (for example only one
     class drawn) are skipped and counted out of n_valid; the caller should report n_valid < B.
+
+    strata = PATIENT type (perfusion-loss / normal / hard-negative), never the row label: in ML-2 one
+    patient has both a positive and a negative region, and a patient may sit in only one stratum.
     """
     y, scores = np.asarray(y), np.asarray(scores)
     index = _patient_index(groups, strata)
@@ -70,9 +73,15 @@ def patient_bootstrap(metric, y, scores, groups, strata=None, B=2000, seed=0, le
         if len(np.unique(y[rows])) < 2:
             continue
         draws.append(metric(y[rows], scores[rows]))
+    return (point, *_percentile_ci(draws, level), len(draws))
+
+
+def _percentile_ci(draws, level):
+    if not draws:
+        raise ValueError("every bootstrap draw had a single class; the metric is undefined for this data")
     tail = (1 - level) / 2 * 100
     lo, hi = np.percentile(draws, [tail, 100 - tail])
-    return point, float(lo), float(hi), len(draws)
+    return float(lo), float(hi)
 
 
 def paired_bootstrap_diff(y, scores_a, scores_b, groups, strata=None, B=2000, seed=0, level=0.95,
@@ -88,9 +97,7 @@ def paired_bootstrap_diff(y, scores_a, scores_b, groups, strata=None, B=2000, se
         if len(np.unique(y[rows])) < 2:
             continue
         draws.append(metric(y[rows], a[rows]) - metric(y[rows], b[rows]))
-    tail = (1 - level) / 2 * 100
-    lo, hi = np.percentile(draws, [tail, 100 - tail])
-    return point, float(lo), float(hi), len(draws)
+    return (point, *_percentile_ci(draws, level), len(draws))
 
 
 def hanley_mcneil_halfwidth(auc, n_pos, n_neg, z=1.959964):
@@ -123,32 +130,58 @@ def clopper_pearson(k, n, level=0.95):
     return lo, hi
 
 
-def cusum_drop(x, k):
-    """One-sided CUSUM for a DROP in x: S_t = max(0, S_(t-1) - x_t - k), S_0 = 0. Returns the path."""
+def cusum_drop(x, k, h=None):
+    """One-sided CUSUM for a DROP in x: S_t = max(0, S_(t-1) - x_t - k), S_0 = 0. Returns the path.
+
+    x must be centred and scaled so that 0 means "same as the self-baseline" (for example
+    hb_norm_change_rp); otherwise the allowance k has no fixed meaning across patients.
+    If h is given, S is reset to 0 right after it EXCEEDS h (an alarm), as in standard CUSUM, so one
+    alarm cannot carry over into the next stretch of signal.
+    """
     x = np.asarray(x, dtype=float)
     path = np.empty(len(x))
     s = 0.0
     for t, v in enumerate(x):
         s = max(0.0, s - v - k)
         path[t] = s
+        if h is not None and s > h:
+            s = 0.0
     return path
 
 
 def first_crossing(path, h, start=0):
-    """Index of the first sample at or after `start` where path >= h, or None."""
-    hits = np.flatnonzero(np.asarray(path)[start:] >= h)
+    """Index of the first sample at or after `start` where path EXCEEDS h (strict), or None.
+
+    Strict because the conformal guarantee is P(new day's max > h) <= alpha. CUSUM sits exactly at 0
+    on most quiet samples, so with '>=' a threshold of 0 would alarm on every normal day.
+    """
+    hits = np.flatnonzero(np.asarray(path)[start:] > h)
     return None if len(hits) == 0 else int(hits[0] + start)
 
 
-def time_to_alarm_min(path, h, onset_idx, step_s):
-    """Minutes from onset to the first alarm at or after onset; math.inf if never (censored)."""
-    hit = first_crossing(path, h, start=onset_idx)
-    return math.inf if hit is None else (hit - onset_idx) * step_s / 60.0
+def alarm_indices(x, k, h):
+    """Every alarm sample of a feature stream (CUSUM with reset after each alarm)."""
+    return np.flatnonzero(cusum_drop(x, k, h) > h)
+
+
+def time_to_alarm_min(x, k, h, onset_idx, step_s):
+    """(minutes from onset to the first alarm at or after onset, number of alarms before onset).
+
+    The CUSUM resets after every alarm, so a false alarm shortly before onset is counted as a false
+    alarm and can never be scored as an instant detection. math.inf = not detected (censored).
+    """
+    alarms = alarm_indices(x, k, h)
+    pre = int((alarms < onset_idx).sum())
+    after = alarms[alarms >= onset_idx]
+    minutes = math.inf if len(after) == 0 else (int(after[0]) - onset_idx) * step_s / 60.0
+    return minutes, pre
 
 
 def median_time(times):
     """Median that keeps undetected events (inf). Returns inf ('not reached') when the middle event
-    was never detected."""
+    was never detected. This equals the Kaplan-Meier median only when every event has the SAME
+    follow-up window (true for PREREG section 4: onset at 15 min of a 60-min record). If onset times
+    vary, use a Kaplan-Meier estimate instead."""
     t = np.sort(np.asarray(times, dtype=float))
     if len(t) == 0:
         raise ValueError("no events")

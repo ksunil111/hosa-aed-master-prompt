@@ -48,6 +48,11 @@ def test_patient_in_two_strata_is_rejected():
         ek.patient_bootstrap(roc_auc_score, [1, 0], [0.9, 0.1], groups=[7, 7], strata=["a", "b"], B=10)
 
 
+def test_single_class_data_gives_a_clear_error():
+    with pytest.raises(ValueError, match="single class"):
+        ek.patient_bootstrap(lambda yy, ss: 0.5, [1, 1], [0.9, 0.1], groups=[1, 2], B=10)
+
+
 def test_paired_diff_detects_a_better_model_and_not_an_identical_one():
     y, s, g = synthetic(n_patients=300, effect=1.5, seed=3)
     noisy = s + np.random.default_rng(4).normal(scale=2.0, size=len(s))
@@ -93,13 +98,46 @@ def test_cusum_ignores_noise_and_accumulates_a_drop():
     x = np.r_[np.zeros(20), -np.ones(20)]            # a drop of 1 starting at index 20
     path = ek.cusum_drop(x, k=0.5)
     assert path[19] == 0 and path[20] == 0.5 and path[23] == 2.0
-    assert ek.first_crossing(path, h=2.0) == 23
+    assert ek.first_crossing(path, h=2.0) == 24      # strict: first sample ABOVE 2.0 (2.5)
+    assert ek.first_crossing(path, h=1.9) == 23
+
+
+def test_all_quiet_day_never_alarms_at_a_zero_threshold():
+    """Review of #201: with '>=' a zero threshold alarmed on every quiet sample."""
+    h = ek.conformal_threshold(np.zeros(50), 0.5)
+    assert h == 0.0
+    assert ek.first_crossing(ek.cusum_drop(np.zeros(10), k=0.5), h) is None
+
+
+def test_conformal_guarantee_holds_with_a_point_mass_at_zero():
+    """Review of #201: most normal days have a daily max CUSUM of exactly 0 (ties)."""
+    rng = np.random.default_rng(11)
+    alpha = 0.10
+
+    def day_max(n_days):
+        return np.array([ek.cusum_drop(rng.normal(scale=0.3, size=500), k=1.0).max() for _ in range(n_days)])
+
+    cal = day_max(200)
+    assert (cal == 0).mean() >= 0.5                   # ties really are the common case
+    h = ek.conformal_threshold(cal, alpha)
+    new = day_max(1000)
+    assert (new > h).mean() <= alpha + 0.03
+
+
+def test_pre_onset_false_alarm_is_not_an_instant_detection():
+    """Review of #201: a dip just before onset used to score as a 0.0-min detection."""
+    x = np.zeros(100)
+    x[10:14] = -3.0
+    minutes, pre = ek.time_to_alarm_min(x, k=0.5, h=5.0, onset_idx=13, step_s=10)
+    assert pre == 1                                   # counted as a false alarm before onset
+    assert minutes == math.inf                        # nothing happens after onset -> censored
 
 
 def test_time_to_alarm_and_censored_median():
-    path = ek.cusum_drop(np.r_[np.zeros(30), -np.ones(30)], k=0.5)
-    assert ek.time_to_alarm_min(path, h=2.0, onset_idx=30, step_s=10) == pytest.approx(0.5)  # 3 steps x 10 s
-    assert ek.time_to_alarm_min(path, h=1e9, onset_idx=30, step_s=10) == math.inf
+    x = np.r_[np.zeros(30), -np.ones(30)]
+    minutes, pre = ek.time_to_alarm_min(x, k=0.5, h=1.9, onset_idx=30, step_s=10)
+    assert pre == 0 and minutes == pytest.approx(0.5)  # S = 0.5, 1.0, 1.5, 2.0 -> alarm at step 3 (30 s)
+    assert ek.time_to_alarm_min(x, k=0.5, h=1e9, onset_idx=30, step_s=10)[0] == math.inf
     assert ek.median_time([1, 2, math.inf]) == 2
     assert ek.median_time([1, math.inf, math.inf]) == math.inf  # "not reached"
 
