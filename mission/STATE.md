@@ -15,11 +15,11 @@ Decisions, progress, blockers and what changed, newest first. Any agent appends 
 | PREREG | not frozen (M-20; tag `ml-prereg-v1` by 2026-12-14) |
 | Bench predictions | not tagged (M-16; tag `bench-predictions-v1` before any external-coil data) |
 | External-coil bench data | none yet (M-70 activates when CSVs land in `inputs/`) |
-| Reconciliation table (MISSION.md 3.9) | open: 0 of 12 items resolved; mirrored below; questions R1-R10 asked on #52 (2026-12-09, M-06) |
+| Reconciliation table (MISSION.md 3.9) | open: 0 of 13 items resolved; mirrored below; questions R1-R10 asked on #52 (2026-12-09, M-06) |
 | HOSA poster v1 | frozen as the fallback: `deliverables/poster/Vascera-poster-v1-FALLBACK.pdf` |
 
 ## Reconciliation table (mirror of MISSION.md 3.9; INTEGRITY keeps it current)
-Rows 1-8 are the 3.9 table. Rows 9-12 are other MISSION.md section 3 facts marked (confirm) or UNDOCUMENTED. "Asked" points to the question in the 2026-12-09 comment on #52 (R1-R10). An item becomes RESOLVED only when the p3 member answers on #52 or a file in `inputs/` settles it. Then INTEGRITY updates the row and the matching `deliverables/NEEDS-FROM-TEAM.md` row in the same PR. Until then, the rule column governs every display.
+Rows 1-8 are the 3.9 table. Rows 9-12 are other MISSION.md section 3 facts marked (confirm) or UNDOCUMENTED. Row 13 is a conflict between two agent analyses. "Asked" points to the question in the 2026-12-09 comment on #52 (R1-R10). An item becomes RESOLVED only when the p3 member answers on #52 or a file in `inputs/` settles it. Then INTEGRITY updates the row and the matching `deliverables/NEEDS-FROM-TEAM.md` row in the same PR. Until then, the rule column governs every display.
 
 | # | Item | Source A | Source B | Rule until resolved | Asked | Status |
 |---|---|---|---|---|---|---|
@@ -35,6 +35,7 @@ Rows 1-8 are the 3.9 table. Rows 9-12 are other MISSION.md section 3 facts marke
 | 10 | Conclusions of the 2026-10-24 heat-recovery run and the 2026-11-11 range run | Logbook numbers (Rp about 54,956 -> 55,019; baseline +2,750 codes, labels corrected mid-run) | No conclusion recorded | UNDOCUMENTED; numbers may appear only as drift examples, never with a conclusion the team did not write | #52 R8; NEEDS #22 | OPEN |
 | 11 | Largest printable coil holder (ML-4 constraint) | MISSION.md 9.4 assumes 100-150 mm | Not stated | ML-4 uses 100-150 mm as a labeled assumption | #52 R9; NEEDS #23 | OPEN |
 | 12 | External-coil runs (Tests A-D, 3/5/7 cm) | None in the repo | - | No MEASURED external-coil result exists; never assume any SV test passed | #52 R10; NEEDS #3 | OPEN |
+| 13 | 2026-10-24 hand-test LHR shift: which baseline | Team spreadsheet ("vs nearby baselines", `inputs/2026-12-06-test-data-and-key-facts.md`), PROJECT.md s.6 and MISSION.md 3.6: about -50 (2 cm), about -91 (1 cm) | `research/analysis/poster_numbers.py` and PR #196 NUMBERS ids `bench.onboard.lhr.shift_*`: vs the mean of all 5 baselines, -46.6 (2 cm), -81.7 (1 cm) | Both are valid methods. Every display names its method ("vs the two bracketing baselines" or "vs the mean of 5 baselines"); NUMBERS carries both as separate ids | Agents (INTEGRITY review of #196); no team input needed | OPEN until NUMBERS has both ids |
 
 ## Log
 
