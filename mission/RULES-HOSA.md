@@ -1,160 +1,214 @@
 # mission/RULES-HOSA.md - HOSA Research Poster (2026-27), verified rules
 
-Purpose: answer the open rule questions in MISSION.md 12.1 with verbatim quotes, URLs, and access dates. This file is evidence for layout/text decisions. When a rule is unclear, follow the **strictest reading** until the lead/advisor confirms.
+Purpose: answer the open rule questions in MISSION.md 12.1 with verbatim quotes, URLs, and access dates. This file is evidence for layout, text and build decisions. When a rule is unclear, follow the **strictest reading** until the lead/advisor confirms.
 
 Sources (checked 2026-12-09):
-- HOSA Research Poster ILC Guidelines (September 2026), PDF: https://hosa.org/wp-content/uploads/2026/08/Research-Poster-26-27.pdf (accessed 2026-12-09; 10 pages; "Research Poster ILC Guidelines (September 2026)" footer on pages shown).
-- HOSA Competitive Event Digital Uploads page: https://hosa.org/competitive-event-digital-uploads/ (accessed 2026-12-09). Lists "Research Poster (Poster" under uploads; no file-size limit stated on page.
-- Florida HOSA 2026-2027 Calendar of Events, PDF: https://www.flhosa.org/wp-content/uploads/2026/08/2026-2027-Calendar-of-Events.pdf (accessed 2026-12-09).
-- Florida HOSA Competitive Events page/list (context only; no event-specific upload deadline found): https://www.flhosa.org/conferences/competitive-events/ and https://www.flhosa.org/wp-content/uploads/2026/09/FL-HOSA-Competitive-Events-for-2026-27.pdf (accessed 2026-12-09 via `competition/hosa.md` record).
+- **HOSA Research Poster ILC Guidelines (September 2026)**, PDF: `https://hosa.org/wp-content/uploads/2026/08/Research-Poster-26-27.pdf` (accessed 2026-12-09; 10 pages; 493,723 bytes; SHA-256 `7f680ce67ebd3b1610caf5c925996ac497d8e7d7600eb48d8ccd27469e753280`; footer "Research Poster ILC Guidelines (September 2026)").
+- HOSA Competitive Event Digital Uploads page: `https://hosa.org/competitive-event-digital-uploads/` (accessed 2026-12-09). No file-size limit found in the page text captured.
+- **Florida HOSA 2026-2027 Calendar of Events**, PDF: `https://www.flhosa.org/wp-content/uploads/2026/08/2026-2027-Calendar-of-Events.pdf` (accessed 2026-12-09; 3 pages; Rev. 8/31/26; 216,632 bytes; SHA-256 `63791a0bc9a761e10426695bf429170b7e64def3e6005a75834e7fa2ce1a2394`).
+
+How to re-check any quote (do this before editing this file):
+```
+pip install pypdf
+python scripts/check_rule_quotes.py <path-to-Research-Poster-26-27.pdf> --florida <path-to-Calendar-of-Events.pdf>
+```
+The script extracts the text of both PDFs with `pypdf`, normalizes whitespace/ligatures/quote marks, and fails if any quoted fragment in this file (40 characters or longer) is not found in a source PDF. Quotes come from `page.extract_text()`; jagged line breaks in the raw extraction are collapsed before matching. Quotes are reproduced with the source's own spelling, including its typos (`[sic]` is added only where a reader could think we typed the error).
 
 ---
 
 ## A. Non-negotiable / scored rules (verbatim)
 
-### A1. Event + team
-> "Research Poster allows HOSA members to think critically about a health-related issue in their community, pose a research question surrounding the chosen topic, and conduct their own research on that topic. Each team will consist of 2-4 members, and they will develop a poster showcasing their findings. Round One will be an upload of their research poster which will be pre-judged before ILC. Round Two is for teams who qualify in Round One; they will come to ILC, attend the required display time, and give a five-minute presentation to judges." (ILC Guidelines p.1)
+### A1. Event, team, and the two rounds
+> "Research Poster allows HOSA members to think critically about a health-related issue in their community, pose a research question surrounding the chosen topic, and conduct their own research on that topic. Each team will consist of 2-4 members, and they will develop a poster showcasing their findings. Round One will be an upload of their research poster which will be pre-judged virtually. The top teams from Round One will advance to Round Two where they will present their research to a panel of judges. Teams will be required to display their posters at ILC." (p.1, Event Summary)
+> "Team Event: 2-4 competitors per team" (p.1)
+> "Round Two: Required Display Time & Presentation (5 minutes)" (p.1)
 
-Vascera meaning: the work must be framed as a health-related issue relevant to the team's community and as the team's own research. Do not claim clinical validation. Team size/registration remain advisor-confirmed.
+Vascera meaning: the work must be framed as a health-related issue relevant to the team's community and as the team's own research. Do not claim clinical validation. Registration and team size stay advisor-confirmed.
 
-### A2. Round One upload (format, deadline)
-> "●​ ONE team member uploads the poster (as a PDF) to the HOSA Digital Upload System by May 15 for ILC." (p.1; also p.4 item 13)
-> "Research Poster- as ONE PDF File." (p.4 item 13)
-> "If the upload is not submitted as a single PDF document, the judge will NOT view it and NO points will be awarded. In addition, any links or documents that are not accessible to the judge for viewing, no points will be awarded." (p.4)
-> "14.  May 15 at midnight EST is the final deadline, and there will be NO EXCEPTIONS. We STRONGLY suggest not waiting until the last minute to upload online to avoid user challenges with the system." (p.4)
-> "17. For ILC, the digital materials uploaded by May 15 will be PRE-JUDGED. Competitors who do not upload materials are NOT eligible for the Round Two presentation portion of the competition and will NOT be given a competition appointment time at ILC. All digital content uploaded as of May 15 is what will be used for pre-judging at ILC." (p.4-5)
+### A2. Round One upload (format, deadline, pre-judging)
+> "ONE team member uploads the poster (as a PDF) to the HOSA Digital Upload System by May 15 for ILC competition (see advisor regarding SLC requirements and deadlines)" (p.1)
+> "Research Poster- as ONE PDF File." (p.4, rule 13)
+> "If the upload is not submitted as a single PDF document, the judge will NOT view it and NO points will be awarded. In addition, any links or documents that are not accessible to the judge for viewing, no points will be awarded." (p.4, rule 13)
+> "May 15 at midnight EST is the final deadline, and there will be NO EXCEPTIONS. We STRONGLY suggest not waiting until the last minute to upload online to avoid user challenges with the system." (p.4, rule 14)
+> "For ILC, the digital materials uploaded by May 15 will be PRE-JUDGED. Competitors who do not upload materials are NOT eligible for the Round Two presentation portion of the competition and will NOT be given a competition appointment time at ILC" (p.4, rule 17)
+> "Events featuring a required display time at the International Leadership Conference (ILC) are pre-judged in early June." (p.4, rule 18)
 
-Vascera meaning: deliver exactly one PDF. No links the judge must click for required content. Upload deadline is ILC (May 15 midnight EST); SLC deadline is separate (see A9).
+Vascera meaning: deliver exactly one PDF. Nothing the judge must click to get required content. ILC deadline is May 15, midnight EST; the Florida SLC process is separate (A9). Pre-judging happens in early June, so the PDF on a screen is what gets scored first.
 
-### A3. Poster size / orientation (scored)
-> "Event Summary ... Poster (48”x36” landscape orientation). Round Two:..." (p.1)
-> "printed research poster (48” x 36” landscape orientation)" (p.1 checklist)
-> "48” x 36” landscape orientation." (p.3)
-> "... as the final digital product can be saved as a PDF and the final printed product is 48” x 36” landscape orientation. Posters should be designed digitally and not hand-drawn." (p.3)
-> "9. Once the poster template is finalized as a PDF, competitors should determine the best place and method for printing the final size of 48” x 36” (landscape orientation)." (p.3)
-> Rubric (Round Two): "Poster is 48” x 36” landscape orientation.  4 points" / "Poster is not 48” x 36” and/or landscape orientation.  0 points" (p.10)
+### A3. Poster size / orientation (scored, Round Two)
+> "Presentation Materials: Printed Research Poster (48”x36” landscape orientation). Notecards (optional)." (p.1)
+> "Competitors will create the poster template (the file sent out to be professionally printed) in 48” x 36” landscape orientation." (p.3, rule 4)
+> "Any computer program the team chooses to create the poster template is acceptable, as long as the final digital product can be saved as a PDF and the final printed product is 48” x 36” landscape orientation. Posters should be designed digitally and not hand-drawn." (p.3, rule 5)
+> Rubric, Round Two, C.1 Poster Size (5 points): "Poster is 48” x 36” landscape orientation." scores 5; "Poster is not 48” x 36” and/or landscape orientation." scores 0. (p.10)
 
-Vascera meaning: 48 in wide x 36 in tall, landscape. PDF page must preserve that physical size. No portrait.
+Vascera meaning: 48 in wide x 36 in tall, landscape. The PDF page must preserve that physical size. No portrait. Print material must take a push pin (A6).
 
-### A4. Required poster content / word maximums
-> "7. Title" / "100 words maximum" (p.2)
-> "8. Abstract ... 250 words maximum (suggested)" (p.2)
-> "9. Methods ... 200 words maximum (suggested)" (p.2)
-> "10. Results ... 200 words maximum (suggested)" (p.3)
-> "11. Conclusions ... 200 words maximum (suggested)" (p.3)
-> "12. References ... 100 words maximum (suggested)" (p.3)
-> "13. Acknowledgements" (p.3; no word max stated)
-> "14. Images" (p.3)
+### A4. Required poster content: eight components, and the word maximums
+> "The research poster will contain the following eight (8) components:" (p.2, rule 3)
 
-Rubric confirms: "2-5 images (graphs, tables, illustrations, photos, logos, etc.) are included..." (p.7). Word-maximum rows: title 100 = "10 points/4 points/0 points"; abstract/methods/results/conclusions 200 max (suggested) / references 100 max (suggested) (p.6-7).
+The eight components, with their requirement lines verbatim (p.2-3, rule 3):
 
-Vascera meaning: title hard max 100 words (scored). Abstract/methods/results/conclusions/references are "maximum (suggested)" in the guideline text/rubric; treat the numbers as hard caps anyway (strictest reading, also matches MISSION.md 12.3). Acknowledgements must contain only real, documented support (and must not add personal/school identifiers to this public repo per AGENTS.md).
+| # | Component | Requirement lines (verbatim) |
+|---|---|---|
+| a | **TITLE** | "The title should highlight the research to be conducted by the team and gain the viewers' attention." / "The research poster should include the competitors’ names, HOSA Division, HOSA Chapter number, School Name, and Chartered Association." / "100 words maximum" |
+| b | **ABSTRACT** | "250 words maximum (suggested)" |
+| c | **METHODS** | "200 words maximum (suggested)"; must "Identify the target population.", "Explain how data was collected accurately.", "Explain how the data was analyzed.", "Explain possible errors and biases in the methods" |
+| d | **RESULTS** | "200 words maximum (suggested)"; must "Use supportive charts and figures." |
+| e | **CONCLUSIONS** | "200 words maximum (suggested)"; must "Explain the relevance of your findings to your community and our world." |
+| f | **REFERENCES** | "List the literature cited that gave guidance to the project." / "American Psychological Association (APA) is the preferred resource in Health Sciences." / "100 words maximum (suggested)" |
+| g | **ACKNOWLEDGEMENTS** | "Thank anyone who helped make the project possible." |
+| h | **IMAGES** | see A5 |
 
-### A5. Images (count, type, quality) - see Open Question 1
-> "e.​ Images
-> ■​ Make sure images are high quality to avoid grainy or distorted photos
-> ■​ Photos typically print best at 300 dpi or greater and in TIFF format.
-> ■​ Use italicized captions (in a minimum 18-point font) to help your readers distinguish your caption from the rest of your text. Adding captions will also help your readers understand what your image represents.
-> ■​ Avoid long numeric tables." (p.3)
-> Rubric: "2-5 images (graphs, tables, illustrations, photos, logos, etc.) are included. Images used add excellent value..." scoring 10/8/6/4/0; "0-1, or more than 5 images are included" scores 0. (p.7)
+Vascera meaning (strictest reading):
+1. The 100-word maximum sits under **a. TITLE**, whose bullets include the identity block, so we apply the cap to the **whole title component**: title text plus the names/Division/Chapter/School/Association line. Title + identity must therefore fit in 100 words.
+2. The printed poster **must** carry competitors' names, Division, Chapter number, School Name and Chartered Association (also checked in the Round One rubric, "Title" row, 5 points). This public repo must never contain personal information (CLAUDE.md, MISSION.md 5.5). **Build rule:** the repo keeps placeholders; BUILD reads a git-ignored local identity file (`mission/identity.local.json`, never committed) on the machine that renders the final PDF. See `deliverables/NEEDS-FROM-TEAM.md`.
+3. Abstract/methods/results/conclusions/references are "maximum (suggested)". Treat every suggested maximum as a hard cap anyway (strictest reading; matches MISSION.md 12.3). Acknowledgements must name only real, documented support, with no personal/school identifiers in repo files.
+4. The Round One rubric has **no word-count rows**; the maxima come from the content list above. Do not quote a rubric word-count row anywhere.
+5. Citation style: HOSA says APA is "preferred" but does not require it, and the rubric only asks that "At least one reference is included on the poster." MISSION.md 12.3 says short Vancouver with numbered refs. This is a real conflict: keep MISSION's numbered in-text refs `[n]` (the gate G11 depends on them) and format the reference list in a compact APA-style entry so it also matches HOSA's preference; SCRIBE/INTEGRITY decide the final form. Flagged on the hub.
 
-Vascera meaning: include 2-5 images total. Each needs an italicized caption (>=18 pt, suggestion by text but required by good practice / MISSION 10.6). High quality (300 dpi+ preferred for photos).
+### A5. Images (count, type, quality)
+> "Convert the data into graphs, tables, statistics, and/or quotes illustrating the findings. Include photos and illustrations that reflect the research. Use 2 to 5 images." (p.3, rule 3h)
+> "Logos from community agencies involved in the research are acceptable." (p.3, rule 3h)
+> "Photos typically print best at 300 dpi or greater and in TIFF format." (p.3, rule 8e)
+> "Use italicized captions (in a minimum 18-point font) to help your readers distinguish your caption from the rest of your text. Adding captions will also help your readers understand what your image represents." (p.3, rule 8e)
+> "Avoid long numeric tables." (p.3, rule 8e)
+> Rubric, Round One, B.8 Images (10 points): "2-5 images (graphs, tables, illustrations, photos, logos, etc.) are included." scores 10; "0-1, or more than 5 images are included" scores 0. (p.8)
 
-### A6. Readability / typography (suggestions, but design-scored)
-> "4. Poster Basics / Suggestions ... a.​ Font size ... Title font size: Minimum 65 pt. ... Heading font size: Minimum 48 pt. ... All other text sizes: Minimum 24 pt., suggested 36-42 pt. The suggested font size for captions is 18 pt. No font size should be below 18 pt." (p.3)
-> "c.​ Color ... colors with high contrast ... Use high-contrast colors on muted backgrounds." (p.3, p.4)
-> "d.​ Viewing ... The poster should be easily read from 3 feet away. ... Include visual aids like charts, graphs, pictures..." (p.3)
-> Rubric "Artistic Design" / "Appearance/Organization" scores readability, headings, neatness. (p.7)
+Vascera meaning: exactly 2-5 **counted** images, every one italic-captioned at 18 pt or larger, high resolution. A logo counts as an image under the rubric's own example list. Every counted image also carries an evidence chip (MISSION 10.6, stricter than HOSA).
 
-Vascera meaning: treat minima as mandatory for our build (MISSION 10.3/15.2 already does: title 112, section 58, body 27, caption 21, chip 20, reference 24). No text below 18 pt.
+### A6. Design, typography and printing
+> "The items listed in rule #3 must be included, but colors, fonts, and overall design are at the discretion of the team." (p.3, rule 6)
+> "Below are tips for poster design. These are suggestions only and NOT required:" (p.3, rule 8)
 
-### A7. Round Two display / presentation
-> "Round Two: The Poster Presentation ... 2.​ All competitors shall report to the site of the event at the designated time. ... 3.​ The Round Two set-up time will be posted in the conference program. ... 4.​ When instructed, the team will have five (5) minutes to attach their research poster to the provided standing bulletin board. ... HOSA will provide four (4) push pins. ... Posters should be covered by a large garbage bag during transport.  5.​ All team members must take an active role in the presentation." (p.5)
-> "6.​ Use of index card notes during the presentation is permitted. Electronic notecards ... are permitted, but may not be shown to judges.  7.​ The team will be standing next to their poster ... 8.​ The team has five (5) minutes to present ... 9.​ ... judges will have two (2) minutes to ask questions." (p.5)
-> "15. No equipment/supplies (except tables/poster stands) will be provided...  16. ... Posters must remain displayed ... and may not be removed until the published pick-up time. ... Posters not picked up within 30 minutes of the designated time... may be discarded." (p.5)
+The suggested typography and layout tips (verbatim, p.3, rule 8):
+> "Poster must be readable 3 feet away"
+> "Title font size: Minimum 65 pt."
+> "Heading font size: Minimum 48 pt."
+> "All other text sizes: Minimum 24 pt., suggested 36-42 pt."
+> "Use bold to provide emphasis, but avoid underlining and CAPITALS"
+> "Most readers read top left to bottom, top right to bottom, in that order"
+> "Use brief statements instead of complete sentences"
+> "Write in active language, avoid using passive language"
+> "Use third third-person point of view to provide readers with an objective perspective" [sic: the PDF repeats "third"]
+> "Writing should be left justified."
 
-Vascera meaning: 5-min presentation + 2-min Q&A. All 4 team members must speak (lead note, 2026-12-08). Index-card/electronic notes OK if not shown to judges. No equipment promised; bring nothing that needs power.
+Printing rules (numbered rules, not the "suggestions" list):
+> "Avoid using dark backgrounds and patterns to help with printing costs and to be more visually appealing. Instead, use high-contrast colors on muted backgrounds." (p.3, rule 10)
+> "To help costs, posters can be printed on matte/economy-style paper and do NOT need to be printed on high-glass paper. They can also be made of thin paper that is easily rolled up-"
+> "there is no need for foam boards. As long as a push pin can attach the poster to the provided standing bulletin board at ILC, any printing material of the team’s choice can be used." (p.3-4, rule 11)
 
-### A8. Research year / ethics / originality
-> "6.​ The research must be conducted within the current HOSA membership year (July 1, 2026-May 15, 2027)." (p.2)
-> "5. Competitor Responsibilities ... expected to follow ethical research practices and document content appropriately. For research involving humans or animals, it must be approved through an appropriate review process..." (p.2)
-> "REQUIRED Patron HOSA Round One Digital Upload Confirmation" (p.5) - advisor confirmation of event preparation/review.
+Vascera meaning: the 65/48/24 pt floors are **HOSA suggestions**, and design is explicitly at the team's discretion (rule 6). We still treat the floors as mandatory because the rubric scores appearance from 3 feet, and MISSION 10.3 sets higher tokens (title 112, section 58, body 27, caption 21, chip 20). **Our** stricter 18 pt caption floor comes from the italic-caption line in rule 8e plus MISSION 10.3/15.2, not from a general HOSA font rule. The Signal Noir dark canvas is allowed by rule 6 but conflicts with rule 10's "Avoid using dark backgrounds": the layout vote and the 25 % print proof must weigh this, and the print shop must confirm rich-black/ink cost. Print on matte, no foam board needed.
 
-Vascera meaning: bench/phantom work is in-window; no human/animal subjects. Do not backdate. No patient data.
+### A7. Round Two: required display time and the presentation
+> "All competitors at the International Leadership Conference are required to attend the HOSA Project Display Time for this event, as scheduled per the conference program. Team members will stand with their posters and share their research with conference delegates. Failure to attend the Project Display Time will result in a 15-point deduction from Round Two." (p.4)
+> "All teams will have five (5) minutes to attach their research poster to the provided standing bulletin board. HOSA will provide each team with four (4) push pins to attach the poster to the bulletin board. Only registered competitors will be allowed to set up the posters." (p.5)
+> "Chartered Associations and ILC event staff can use different setup methods to showcase the research posters. These could include attaching the posters to walls, laying them flat on tables, or using other appropriate methods." (p.5)
+> "Displays must be picked up by competitors as instructed. Any displays not picked up within the given timeframe will become the property of HOSA-Future Health Professionals and may be discarded." (p.5)
+> "Round Two qualifying teams will report to the scheduled room at their team's assigned appointment time to present a five (5) minute prepared oral presentation to the judges. Teams will stand next to their poster for the presentation." (p.5)
+> "During the five (5) minute prepared presentation, time cards will be shown with one (1) minute remaining, and time will be called at the end of the five (5) minutes" (p.5)
+> "Use of index card notes during the presentation is permitted. Electronic notecards (on a tablet, smartphone, laptop, etc.) are allowed, but will not be shown to judges." (p.5)
+> "All team members must take an active role in the presentation." (p.5)
+> "a short, enthusiastic introduction to the research that draws the judges in and sets the stage for why the research is essential." (p.5, elevator pitch)
+> "The presentation should be clearly connected to the poster content, but should not simply duplicate it." (p.5)
+> "Highlight the salient points of the research- focus on key findings and implications." (p.5)
+> "Scores from Round One will be added to Round Two to determine the final results." (p.5)
+> "Bonus points will be awarded for proper dress. All team members must be properly dressed to receive bonus points." (p.1)
+
+Vascera meaning: 5-minute prepared presentation, all members speak, notes allowed but never shown. **This PDF states no Q&A minutes**, so the talk kit must not promise "+ 2-minute Q&A" as a rule; plan a 5:00 script and treat questions as something that may happen outside the timed presentation. No equipment is promised; anything we bring must be self-supported and never block the poster. Dress code is scored as bonus.
+
+### A8. Research year, ethics, originality
+> "It is the team’s responsibility to obtain informed consent from any participants involved in their research. While formal IRB approval is not required for HOSA projects, competitors are expected to follow ethical research practices and document content appropriately." (p.2, rule 5)
+> "The research must be conducted within the current HOSA membership year (July 1, 2026-May 15, 2027)." (p.2, rule 6)
+
+Vascera meaning: bench/phantom work is in-window; no human or animal subjects, and no volunteer recordings (MISSION 5.6), even though HOSA does not require formal IRB approval. Do not backdate. No patient data.
 
 ### A9. State (Florida) vs ILC - SLC-specific deadlines
-> "16. State Leadership Conference (SLC) vs. HOSA’s International Leadership Conference (ILC): a.​ State Leadership Conferences. The competitor must check with their Local Advisor for all state-level processes used for competition, as digital uploads may or may not be required. b.​ International Leadership Conference ■​If a competitor uses the HOSA Digital Upload System as a requirement at the SLC, the competitor MUST upload an ADDITIONAL time for ILC by May 15.  ■​If the HOSA Digital Upload System is NOT used at the competitor’s SLC, it is still the competitor’s responsibility to upload the product for HOSA’s ILC no later than May 15. Not using the HOSA Digital Upload System at a competitor’s State Leadership Conference is not an exception to the rule." (p.4)
+> "State Leadership Conferences. The competitor must check with their Local Advisor for all state-level processes used for competition, as digital uploads may or may not be required." (p.4, rule 16a)
+> "If a competitor uses the HOSA Digital Upload System as a requirement at the SLC, the competitor MUST upload an ADDITIONAL time for ILC by May 15." (p.4, rule 16b)
+> "Not using the HOSA Digital Upload System at a competitor’s State Leadership Conference is not an exception to the rule." (p.4, rule 16b)
 
-Florida calendar (accessed 2026-12-09) gives general SLC dates, not a Research Poster upload deadline:
-> "March 5, 2027  Online Registration Deadline for the 2027 State Leadership Conference (SLC) (All online registrations must be completed by 11:59pm on this date.)" 
-> "March 15, 2027  Postmark Deadline for SLC Payment, Registration Summary, and Forms"
-> "April 15 – 18, 2027  2027 State Leadership Conference (SLC)"
+Florida HOSA calendar (separate PDF, accessed 2026-12-09) gives general SLC dates, not a Research Poster upload deadline:
+> "March 5, 2027 Online Registration Deadline for the 2027 State Leadership Conference (SLC) (All online registrations must be completed by 11:59pm on this date.)"
+> "March 15, 2027 Postmark Deadline for SLC Payment, Registration Summary, and Forms (If hand-delivering, must be received in the State Office by 5pm on this date.)"
+> "April 15 – 18, 2027 2027 State Leadership Conference (SLC) Marriott Orlando World Center – Orlando, Florida"
+> "June 22 – 26, 2027 2027 International Leadership Conference (ILC) Pennsylvania Convention Center - Philadelphia, Pennsylvania"
 
-Vascera meaning: do NOT assume SLC poster-upload deadline = ILC May 15. Advisor must confirm Florida SLC Research Poster upload/process.
+Vascera meaning: do NOT assume the Florida SLC poster-upload deadline equals ILC May 15. The advisor must confirm Florida's SLC process and deadline. ILC itself is 2027-06-22 to 06-26.
 
 ---
 
-## B. The 5 open questions (MISSION.md 12.1) - answers with strictest reading
+## B. The 5 open questions (MISSION.md 12.1) - answers with the strictest reading
 
-### Q1. What exactly counts as a "research-related image"? Do charts count? Does the hero illustration count? Safe plan under strictest reading.
-**What the rule says (verbatim):**
-- "14. Images" section requires images to "add excellent value..." and gives formatting guidance (p.3).
-- Rubric: "2-5 images (graphs, tables, illustrations, photos, logos, etc.) are included..." (p.7). Scoring 0 when "0-1, or more than 5 images are included".
+### Q1. What counts as a "research-related image"? Do charts count? Does the hero illustration count? Safe plan.
+**What the rule says:** rule 3h says "Use 2 to 5 images." and the rubric lists "graphs, tables, illustrations, photos, logos, etc." (A5).
 
-**Answer:** Charts/graphs/tables/illustrations/photos/logos are explicitly listed as images ("etc." allows similar visual items). So charts count. A hero illustration counts **only if it is research-related** (depicts the device/mechanism/method/findings) and has an italicized caption (>=18 pt) explaining what it represents. Decorative background art, icons used only as bullets, and the poster background texture are not "research-related images" and must not be counted toward the 2-5.
+**Answer:** Charts, graphs, tables, illustrations, photos and logos are explicitly listed, so they count. A hero illustration counts if it is research-related (depicts the device, mechanism, method or findings) and carries an italic caption explaining what it represents. Decorative background art, bullet icons and the background field texture are not research-related images and must not be counted.
 
 **Strictest-reading safe plan (adopt now):**
-1. Count toward the 2-5 only items that are (a) a graph/chart/table/illustration/photo/logo and (b) directly support the research story, with an italicized caption.
-2. Our planned counted set is exactly 5 research figures (all charts/diagrams with data or method meaning): F01 hero mechanism illustration (research-related, captioned), F03 signal anatomy chart, F04 detectability atlas chart, F12 measured bench chart, F13 community map chart. F15/F22 minis and stat tiles are supporting graphics; if judges count them as images, total could exceed 5 - **so keep F15/F22 embedded inside a single Methods figure panel/captioned as part of one figure block, not as separately captioned "images"**, and keep stat tiles as text/graphic elements without image captions. 
-3. Do not include logos unless advisor confirms (and no school/personal logos in public repo). Do not include photos of people.
-4. Every counted image gets an italicized caption >=18 pt and a visible evidence chip (MISSION rule, stricter than HOSA).
-5. Re-check this count against the rendered PDF before upload (G09/G15 + manual count).
+1. Count only items that are (a) a graph/chart/table/illustration/photo/logo and (b) directly support the research story, each with an italic caption of at least 18 pt.
+2. The counted set follows MISSION.md 12.4 exactly: **F01 hero (research-related, captioned), F04 Detectability Atlas, F12 measured bench, F13 community map, and exactly one of F06/F07**. That is 5. Swapping in another figure (for example F03) is a proposal for the lead, not a change we make silently.
+3. Method minis (F15/F22) stay inside one captioned Methods figure panel and stat tiles stay as text/graphic elements, so a strict judge cannot count them as extra images.
+4. **The wordmark must be text-only.** The rubric names "logos" as images, and the MISSION 10.6 wordmark includes a spiral glyph; a strict judge could count that glyph as a logo and push us to 6 images (0 points). ART/JUDGE decision: text-only wordmark on the HOSA poster, or accept the glyph as the fifth image and drop one chart. Default: text-only.
+5. No school/personal/agency logos in the public repo; agency logos only with advisor confirmation and a credit line in `design/CREDITS.md`.
+6. Re-count against the rendered PDF before upload (G09 + a manual count of captioned images).
 
-**Residual risk:** "images" is not defined beyond examples; a judge could count decorative panels. Mitigation: make only the 5 research figures look like captioned images.
+**Residual risk:** "images" is defined only by examples. Mitigation: only the 5 counted figures look like captioned images.
 
-### Q2. HOSA's policy on AI use in competitive events and any required disclosure.
-**What the rule says (verbatim):** The Research Poster ILC guideline (Sept 2026) contains **no "artificial intelligence", "AI", "ChatGPT", "generative", or "machine learning tool" disclosure rule** (searched the full PDF text; no matches). The Digital Uploads page also contains no AI policy (accessed 2026-12-09). The HOSA general rules/events index may contain a policy outside this event guideline; not found in the two sources above.
+### Q2. HOSA's policy on AI use and any required disclosure
+**What the rule says:** the September 2026 Research Poster ILC guideline contains **no AI wording**. Searched the extracted text (case-insensitive) for `artificial intelligence`, `AI` (word), `ChatGPT`, `generative`, `machine learning`, `large language`, `disclos`: **0 matches** each. The Digital Uploads page shows no AI policy in the captured text (accessed 2026-12-09). A general HOSA policy may exist outside this event guideline; it was not found in these sources.
 
-**Answer:** No Research-Poster-specific AI disclosure requirement found in the verified sources.
+**Answer:** no Research-Poster-specific AI disclosure requirement was found in the verified sources.
 
-**Strictest-reading safe plan:** (a) Do not claim "AI wrote nothing" or make false authorship claims. (b) Keep `mission/AI-USE-LOG.md` complete (MISSION 5.8) and be ready to disclose tool assistance honestly if asked by judges/advisor. (c) JUDGE/lead should confirm HOSA's current general competitive-event AI policy before SLC/ILC; if any disclosure line is required, add it to acknowledgements or the required form (outside public repo if it contains identity). (d) All displayed numbers/claims still follow the Integrity Firewall regardless of how they were produced.
+**Strictest-reading safe plan:** (a) make no false authorship claim either way; (b) keep `mission/AI-USE-LOG.md` complete (MISSION 5.8) and be ready to disclose tool assistance if asked; (c) the lead/advisor confirms HOSA's current general AI policy before SLC/ILC, and any required line goes in Acknowledgements or a form (identity-bearing parts stay out of this repo); (d) every displayed number and claim still passes the Integrity Firewall.
 
-### Q3. PDF file-size or format limits for the upload.
-**What the rule says (verbatim):** "Research Poster- as ONE PDF File." and "If the upload is not submitted as a single PDF document..." (p.4). Digital Uploads page lists Research Poster as a poster upload (accessed 2026-12-09). No MB/size limit appears in the RP guideline or on the uploads page text captured.
+### Q3. PDF file-size or format limits for the upload
+**What the rule says:** "Research Poster- as ONE PDF File." and the single-PDF penalty (A2). No MB limit appears in the guideline or the Digital Uploads page text captured.
 
-**Answer:** Format is explicitly one PDF. No file-size limit found in verified sources.
+**Answer:** format is explicitly one PDF. No file-size limit found in the verified sources.
 
-**Strictest-reading safe plan:** produce one PDF, 48x36 in, fonts embedded, no links required. Keep file comfortably small (<25 MB target; prefer <10 MB) and verify it opens on a clean machine. If Tallo/Digital Upload System shows a size limit at upload time, compress images without dropping below readable quality and keep the PPTX as source of truth.
+**Strictest-reading safe plan:** one PDF, 48 x 36 in, fonts embedded, no required links. Keep it comfortably small (MISSION target under 25 MB; prefer under 10 MB) and check it opens on a clean machine. If the upload system states a limit at upload time, compress images without dropping below readable quality and keep the PPTX as the source of truth.
 
 ### Q4. Are QR codes, props or devices allowed at the Round Two display?
-**What the rule says (verbatim):** 
-- "When instructed, the team will have five (5) minutes to attach their research poster to the provided standing bulletin board. HOSA will provide four (4) push pins. The teams may bring their own push pins if desired. Posters should be covered by a large garbage bag during transport." (p.5)
-- "15. No equipment/supplies (except tables/poster stands) will be provided for this event." (p.5)
-- "Use of index card notes during the presentation is permitted. Electronic notecards (on a tablet, smart phone, laptop, etc.) are permitted, but may not be shown to judges." (p.5)
+**What the rule says:** this PDF does not mention QR codes, props, demo devices, handouts or giveaways. It does say:
+- "HOSA Conference Staff will provide equipment and supplies listed in Appendix I." (p.1)
+- "Only registered competitors will be allowed to set up the posters." (p.5)
+- "Use of index card notes during the presentation is permitted. Electronic notecards (on a tablet, smartphone, laptop, etc.) are allowed, but will not be shown to judges." (p.5)
 
-No mention of QR codes, props, demo devices, handouts, or giveaways.
+**Answer:** the guideline neither allows nor forbids QR codes or props. Notes are allowed but not shown to judges. Only registered competitors may set up the display.
 
-**Answer:** The only explicitly provided/mentioned display items are bulletin board + 4 push pins; notes are allowed but not shown to judges. QR codes/props/devices are not mentioned as allowed.
+**Strictest-reading safe plan:** the poster PDF must stand alone. Do not rely on QR codes, props, phones shown to judges, laptops, or live demos for any required content. If a QR code or a dry device demo is wanted, confirm with the advisor/HOSA first and treat it as optional convenience only. No liquids or filled phantom at the display (MISSION 13.3, real-ISEF defaults).
 
-**Strictest-reading safe plan:** do **not** rely on QR codes, props, phones shown to judges, laptops, or demo devices. The poster PDF must stand alone. If a QR code is desired, confirm with advisor/HOSA first and only use it as optional convenience (never as required evidence). No physical prototype displayed unless event officials confirm it is allowed.
+### Q5. Florida SLC event-specific deadlines
+**What the rule says:** the competitor must check with the Local Advisor for all state-level processes (A9). The Florida calendar gives general SLC dates only (March 5 registration, March 15 postmark, April 15-18 SLC) and no Research Poster upload deadline.
 
-### Q5. Florida SLC event-specific deadlines (advisor).
-**What the rule says (verbatim):** "State Leadership Conferences. The competitor must check with their Local Advisor for all state-level processes used for competition, as digital uploads may or may not be required." (p.4). Florida calendar gives general SLC dates only (March 5 2027 online reg deadline; March 15 postmark deadline for SLC payment/registration summary/forms; SLC April 15-18 2027) - no Research Poster upload deadline.
+**Answer:** the Florida SLC Research Poster upload process and deadline are **UNCONFIRMED**.
 
-**Answer:** Florida event-specific Research Poster upload/deadline is **UNCONFIRMED**.
-
-**Strictest-reading safe plan:** treat ILC May 15 midnight EST as the hard outer deadline; be SLC-ready by March 5 2027 registration milestone and ask advisor now for the actual Florida Research Poster upload deadline/portal. Internal project freeze remains 2026-12-28/2026-12-30 per MISSION.md.
+**Strictest-reading safe plan:** treat ILC May 15 midnight EST as the outer hard deadline, be SLC-ready by the March 5, 2027 registration milestone, and ask the advisor now for the Florida portal and deadline. The internal project freeze stays 2026-12-28 / lead sign-off 2026-12-30 (MISSION.md 16.1).
 
 ---
 
 ## C. Build implications (for BUILD/SCRIBE/ART/QA)
 
-- PDF: one file, 48x36 in landscape, no required external links.
-- Counted images: exactly 2-5 research-related captioned images; safest = 5. Keep method minis/stat tiles from becoming extra captioned images.
-- Text floors: no text below 18 pt; use MISSION token sizes.
-- Word caps: title <=100; abstract <=250; methods/results/conclusions <=200; references <=100 (treat suggested maxima as caps).
-- No personal identifiers/school/chapter names in public repo files.
-- No QR/prop/device dependency at Round Two.
+- PDF: one file, 48 x 36 in landscape, no required external links.
+- Counted images: exactly 5 research-related captioned images (MISSION 12.4 set). Method minis and stat tiles must not look like extra captioned images.
+- Identity: the printed poster needs names, Division, Chapter, School, Association, and the whole title component is capped at 100 words. Repo keeps placeholders; a git-ignored local identity file supplies the real text at final render (NEEDS-FROM-TEAM row).
+- Text floors: use MISSION token sizes; never below 18 pt for captions/chips; HOSA's 65/48/24 pt suggestions are treated as floors.
+- Word caps: title component <= 100 (hard-scored content rule); abstract <= 250; methods/results/conclusions <= 200; references <= 100 (suggested maxima treated as caps).
+- Citations: at least one reference on the poster (scored); keep numbered in-text refs, APA-style list (A4.5).
+- Design: dark canvas allowed (rule 6) but rule 10 recommends avoiding dark backgrounds; record the print proof and ink cost. Matte paper, push-pin safe, no foam board required.
+- Round Two: 5:00 presentation, no Q&A minutes in this guideline, all members speak, notes allowed but never shown, no equipment reliance.
+- Privacy: no personal identifiers/school/chapter strings in public repo files.
 - AI: no RP-specific disclosure found; keep AI-USE-LOG and be ready to disclose.
 
-*Prepared by p1-opencode (QA-1/JUDGE fallback) on 2026-12-09 from the sources listed above. Not legal advice; advisor confirmation still required for SLC/registration/AI policy.*
+## D. Verification record
+
+| What | Value |
+|---|---|
+| HOSA guideline URL | `https://hosa.org/wp-content/uploads/2026/08/Research-Poster-26-27.pdf` |
+| Bytes / pages / SHA-256 | 493,723 / 10 / `7f680ce67ebd3b1610caf5c925996ac497d8e7d7600eb48d8ccd27469e753280` |
+| Florida calendar URL | `https://www.flhosa.org/wp-content/uploads/2026/08/2026-2027-Calendar-of-Events.pdf` |
+| Bytes / pages / SHA-256 | 216,632 / 3 / `63791a0bc9a761e10426695bf429170b7e64def3e6005a75834e7fa2ce1a2394` |
+| Extraction | `pypdf.PdfReader(...).pages[i].extract_text()`, whitespace collapsed |
+| Quote checker | `python scripts/check_rule_quotes.py <hosa.pdf> --florida <fl.pdf>` |
+
+*Prepared by p1-opencode (QA-1/JUDGE) on 2026-12-09; every quote re-checked against the PDFs after reviewer CHANGES on PR #213. Not legal advice; advisor confirmation still required for SLC/registration/AI policy.*
