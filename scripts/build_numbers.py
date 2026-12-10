@@ -153,6 +153,13 @@ def validate(doc) -> list[str]:
             path = source.split("::", 1)[0]
             if not (ROOT / path).is_file():
                 problems.append(f"{where}: source file {path} does not exist")
+        elif isinstance(source, str) and source:
+            # A citation (key + URL) instead of a script is allowed ONLY for third-party public data.
+            # Our own MEASURED/SIMULATED/MODELED/PROJECTED numbers must always come from a script.
+            if e.get("evidence") != "PUBLIC DATA":
+                problems.append(f"{where}: source must be 'path::function' unless evidence is PUBLIC DATA")
+            elif "http" not in source:
+                problems.append(f"{where}: a PUBLIC DATA citation source needs a URL")
         display = e.get("display")
         if isinstance(display, str) and values:
             shown = display_numbers(display)
@@ -175,16 +182,30 @@ def _analysis():
     return poster_numbers
 
 
+HAND_TEST_CSV = ROOT / "data" / "bench" / "onboard" / "2026-10-24-onboard-hand-test-MEASURED.csv"
+
+
 def bench_onboard_hand_test() -> list[dict]:
-    """MEASURED: the 2026-10-24 onboard-coil hand test (raw rows in PROJECT.md section 6).
+    """MEASURED: the 2026-10-24 onboard-coil hand test, read from its raw file in data/bench/
+    (MISSION.md 5.1). The same 8 rows are in PROJECT.md section 6; tests/test_bench_onboard_csv.py
+    keeps the two identical.
 
     MISSION.md 3.9: this spreadsheet session is the one we plot; the 2026-10-23 p3-report numbers have
     no raw CSV in the repo and are not included here.
     """
+    import pandas as pd  # noqa: PLC0415
+
     pn = _analysis()
-    h = pn.hand_test_stats(pn.read_hand_test(ROOT / "PROJECT.md"))
+    raw = pd.read_csv(HAND_TEST_CSV)
+    steps = {"baseline": "Baseline", "hand_2cm": "Hand 2 cm", "hand_1cm": "Hand 1 cm", "hand_touch": "Hand touch"}
+    df = pd.DataFrame({"run": raw["run"], "step": raw["condition"].map(steps), "rp": raw["rp"],
+                       "lhr": raw["lhr_reported"]})
+    if df["step"].isna().any():
+        raise ValueError(f"unknown condition in {HAND_TEST_CSV.name}")
+    h = pn.hand_test_stats(df)
     src = "research/analysis/poster_numbers.py::hand_test_stats"
-    cond = "onboard PCB coil, 2026-10-24 hand test, raw rows in PROJECT.md s.6"
+    cond = ("onboard PCB coil, 2026-10-24 hand test, raw file "
+            "data/bench/onboard/2026-10-24-onboard-hand-test-MEASURED.csv (RUNS.md)")
     n = int(h["n_baselines"])
     out = [
         entry("bench.onboard.lhr.baseline_mean", h["lhr_mean"], "counts", f"{h['lhr_mean']:,.1f}",
@@ -199,15 +220,68 @@ def bench_onboard_hand_test() -> list[dict]:
               "MEASURED", src, n=n,
               note=f"Rp spread between baseline steps; this is drift between steps, NOT per-beat noise; {cond}"),
     ]
+    # Two valid baselines exist for each hand reading (INTEGRITY review of #196). The team's own
+    # spreadsheet and PROJECT.md quote the "nearby" version, so every caption must say which one it uses.
     for cm in ("2cm", "1cm"):
         shift, z = h[f"lhr_shift_{cm}_vs_mean"], h[f"lhr_z_{cm}"]
+        nearby = h[f"lhr_shift_{cm}_vs_neighbors"]
         out += [
             entry(f"bench.onboard.lhr.shift_{cm}", shift, "counts", f"{shift:.1f}", "MEASURED", src, n=1,
-                  note=f"Hand at {cm[:-2]} cm minus the baseline mean; one reading; {cond}"),
+                  note=f"Hand at {cm[:-2]} cm minus the mean of all 5 baselines; one reading; {cond}"),
+            entry(f"bench.onboard.lhr.shift_{cm}_nearby", nearby, "counts", f"{nearby:.1f}", "MEASURED", src,
+                  n=1, note=(f"Hand at {cm[:-2]} cm minus the mean of the two bracketing baselines (the team "
+                             f"spreadsheet's 'dLHR vs nearby baselines'); one reading; {cond}")),
             entry(f"bench.onboard.lhr.z_{cm}", z, "baseline SDs", f"{z:.1f}", "MEASURED", src, n=1,
-                  note=f"Hand at {cm[:-2]} cm shift divided by the baseline SD; one reading; {cond}"),
+                  note=f"Hand at {cm[:-2]} cm shift vs the mean of all 5 baselines, divided by the baseline SD; "
+                       f"one reading; {cond}"),
         ]
     return out
+
+
+PUBLIC_TABLE = ROOT / "research" / "data" / "PUBLIC-NUMBERS.csv"
+CENSUS_FILE = ROOT / "research" / "sources" / "census-20261208-224659.json"
+
+
+def public_table() -> list[dict]:
+    """PUBLIC DATA: third-party numbers we quote, each with its verbatim source sentence.
+
+    research/data/PUBLIC-NUMBERS.csv holds one row per number: value, display, citation key, URL, the
+    date we checked the page, and the exact sentence it came from. The build refuses any row whose
+    displayed numbers do not appear in that sentence, so a value cannot drift away from its quote.
+    """
+    import csv  # noqa: PLC0415
+
+    out = []
+    with PUBLIC_TABLE.open(encoding="utf-8", newline="") as fh:
+        for row in csv.DictReader(fh):
+            quote = row["quote"].replace("−", "-")
+            for num, _tol in display_numbers(row["display"]):
+                written = f"{abs(num):,.0f}" if float(num).is_integer() else f"{abs(num):,}"
+                if written not in quote:
+                    raise ValueError(f"{row['id']}: {written} is not in its source quote")
+            def num(text):
+                v = float(text)
+                return int(v) if v.is_integer() else v
+            value = [num(row["value_low"]), num(row["value_high"])] if row["value_high"] else num(row["value_low"])
+            out.append(entry(
+                row["id"], value, row["unit"], row["display"], "PUBLIC DATA",
+                f"{row['source_key']} {row['url']} (accessed {row['accessed']})",
+                note=f'National estimate, not a Florida or Tampa Bay rate. Source sentence: "{row["quote"]}"'))
+    return out
+
+
+def public_census() -> list[dict]:
+    """PUBLIC DATA: Hillsborough County population, read from the saved Census API response."""
+    data = json.loads(CENSUS_FILE.read_text(encoding="utf-8"))
+    (row,) = [r for r in data["results"] if r.get("state") == "12" and r.get("county") == "057"]
+    pop = int(row["B01003_001E"])
+    rel = CENSUS_FILE.relative_to(ROOT).as_posix()
+    return [entry(
+        "community.hillsborough.pop.2023", pop, "residents", f"{pop:,}", "PUBLIC DATA",
+        f"{rel}::B01003_001E",
+        note=("U.S. Census Bureau, 2023 ACS 5-year estimate, Hillsborough County, FL (B01003_001E); "
+              f"query '{data['query']}' saved {data['date']} by scripts/research.py census; no MOE "
+              "because the estimate is controlled to official population estimates"))]
 
 
 def modeled_pulse_signal() -> list[dict]:
@@ -249,7 +323,7 @@ def modeled_shield() -> list[dict]:
 
 
 # Order does not matter (output is sorted by id). Each producer returns a list of entry() dicts.
-PRODUCERS = [bench_onboard_hand_test, modeled_pulse_signal, modeled_shield]
+PRODUCERS = [bench_onboard_hand_test, modeled_pulse_signal, modeled_shield, public_table, public_census]
 
 
 # ---------------------------------------------------------------- build, stamp, write

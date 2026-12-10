@@ -119,3 +119,26 @@ Physics notes for the next modules (M-12 sensitivity, M-14 signals, F17):
 - **Weak coupling.** Skin depth at 0.7 S/m is 60, 43, 30, 25, 21 and 19 cm at
   1, 2, 4, 6, 8 and 10 MHz. Targets at 3-7 cm sit inside 0.4 skin depths across
   the band, so the first-order model is reasonable; it degrades toward 10 MHz.
+
+## Loss-sensitivity kernel (M-12 independent portion)
+
+- **Definition:** `sensitivity.py` stores `0.5 * (2*pi*f)^2 * |A_phi|^2` per
+  unit conductivity. Multiplying by `sigma(r)` and cylindrical voxel volume
+  `2*pi*rho*drho*dz` gives modeled average loss power for the supplied peak
+  coil current. The model uses the mission's `E = -j*omega*A` approximation.
+- **Grid:** the coil is axisymmetric, so its sensitivity is cached over radial
+  distance and depth. A later anatomy grid can sample this map by
+  `rho = sqrt(x^2 + y^2)` and multiply it by the frequency-dependent `sigma_grid`.
+  This map is MODELED and is not an LDC1101 code prediction.
+- **Legacy-model consistency check:** `tests/test_twin_sensitivity.py` compares
+  the exact vector-potential integral against `research/analysis/signal_estimate.py`
+  using that script's own 25 mm single-loop geometry and 15 mm sphere. The
+  relative difference is about 12% at 3 cm, 8% at 5 cm, and 5% at 7 cm. The
+  existing estimate uses the field at the sphere centre for the whole sphere;
+  the full integral resolves the strong field gradient at 3 cm. No gain is fit
+  to force agreement. This check is limited to the legacy 25 mm single-loop
+  geometry; it does not validate the 93 mm spiral, tissue-weighted F02 map, or
+  sensor. Those remain future integration work.
+- **Still dependent on tissue-grid integration:** PR #204 adds per-material
+  tissue properties and a lung-mixture rule, but not the voxel phantom or
+  `sigma_grid(f_hz)`. Saving the tissue-weighted F02 map waits for that follow-up.
