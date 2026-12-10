@@ -118,6 +118,20 @@ def test_breathing_change_speeds_breaths_and_keeps_beats():
     assert late / early == pytest.approx(1 / 1.6, rel=0.12)
 
 
+def test_breathing_change_leaves_the_record_before_onset_untouched():
+    """Paired records (M-15): same seed with and without the event match exactly before onset."""
+    onset = 200.0
+    base = ph.simulate(duration_s=300, seed=3)
+    changed = ph.simulate(duration_s=300, seed=3, events=[ph.BreathingChange(onset_s=onset)])
+    before = base.t < onset
+    np.testing.assert_array_equal(changed.breath_volume[before], base.breath_volume[before])
+    early = base.beat_times[base.beat_times < onset - 2.0]
+    np.testing.assert_array_equal(changed.beat_times[: len(early)], early)
+    # the pulse rendered from those beats matches up to the last pre-onset beat
+    upto = base.t < early[-1]
+    np.testing.assert_array_equal(changed.lung_pulse[upto], base.lung_pulse[upto])
+
+
 def test_apneas_create_breath_free_gaps():
     p = ph.PhysiologyParams(apneas_per_hour=60, apnea_s=(15.0, 15.0), breath_cv=0.05)
     phys = ph.simulate(p, duration_s=900, seed=9)
@@ -148,3 +162,7 @@ def test_bad_inputs_raise():
         ph.PerfusionLoss("lung_left_upper", 1.5, 10.0)
     with pytest.raises(ValueError):
         ph.PhysiologyParams(hr_bpm=10)
+    with pytest.raises(ValueError):
+        ph.LowCardiacOutput(drop=1.5, onset_s=10.0)
+    with pytest.raises(ValueError):
+        ph.BreathingChange(onset_s=10.0, rr_factor=0.0)

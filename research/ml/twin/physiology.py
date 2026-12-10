@@ -95,6 +95,10 @@ class LowCardiacOutput:
     onset_s: float
     ramp_s: float = 60.0
 
+    def __post_init__(self) -> None:
+        if not 0.0 <= self.drop <= 1.0:
+            raise ValueError("drop must be in [0, 1]")
+
 
 @dataclass(frozen=True)
 class BreathingChange:
@@ -103,6 +107,10 @@ class BreathingChange:
     onset_s: float
     rr_factor: float = 1.5
     depth_factor: float = 0.7
+
+    def __post_init__(self) -> None:
+        if self.rr_factor <= 0.0 or self.depth_factor <= 0.0:
+            raise ValueError("rr_factor and depth_factor must be > 0")
 
 
 Event = PerfusionLoss | LowCardiacOutput | BreathingChange
@@ -201,10 +209,13 @@ def simulate(params: PhysiologyParams | None = None, duration_s: float = 300.0, 
              fs_hz: float = FS_HZ) -> Physiology:
     """Generate one virtual patient's physiology. Pass `beats` to use real beat times (M-13)."""
     p = params or PhysiologyParams()
-    rng = np.random.default_rng(seed)
+    # Breaths and beats get their own random streams, so an event that changes how many breaths
+    # are drawn (BreathingChange) cannot shift the heart rhythm before its onset. M-15 pairs records
+    # with and without an event on the same patient seed, so the pre-onset part must be identical.
+    rng_breath, rng_beat = (np.random.default_rng(s) for s in np.random.SeedSequence(seed).spawn(2))
     t = np.arange(int(round(duration_s * fs_hz))) / fs_hz
     change = next((e for e in events if isinstance(e, BreathingChange)), None)
-    onsets, lengths, depths = breath_cycles(p, duration_s, rng, change)
+    onsets, lengths, depths = breath_cycles(p, duration_s, rng_breath, change)
     breath = _render_cycles(t, onsets, lengths, p.inspiration_frac, depths)
 
     def breath_at(time):
@@ -214,7 +225,7 @@ def simulate(params: PhysiologyParams | None = None, duration_s: float = 300.0, 
         return float(cycle_shape(np.array([(time - onsets[i]) / lengths[i]]), p.inspiration_frac)[0] * depths[i])
 
     if beats is None:
-        beats = beat_times(p, duration_s, rng, breath_at)
+        beats = beat_times(p, duration_s, rng_beat, breath_at)
     beats = np.asarray(beats, dtype=float)
     intervals = np.diff(np.append(beats, beats[-1] + 60.0 / p.hr_bpm))
     lung_pulse = _render_cycles(t, beats + p.pulse_delay_s, intervals, p.pulse_rise_frac)

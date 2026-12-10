@@ -73,6 +73,16 @@ Model notes:
   is why the ML features use the heartbeat band.
 - Events never draw random numbers, so `s = 0` reproduces the normal record
   exactly (MISSION 8.8 item 5; `tests/test_twin_physiology.py`).
+- Breaths and beats use separate random streams (`SeedSequence(seed).spawn(2)`).
+  So with any event, everything before its onset equals the no-event record
+  for the same seed, which M-15's paired records rely on. After a breathing
+  change, the beats legitimately differ (sinus arrhythmia follows breathing).
+- **Perfusion loss removes only the pulsatile blood.** A blocked region
+  probably also loses some of its mean blood volume (a slow drop in its
+  conductivity, a "DC shift"). That is left out on purpose: it removes a cue a
+  detector could use, so ML-2 results are conservative. Any DC-shift feature or
+  ablation that compares this parametric model with a mechanism model must
+  state this assumption.
 
 Physics notes for the next modules (M-12 sensitivity, M-14 signals, F17):
 
