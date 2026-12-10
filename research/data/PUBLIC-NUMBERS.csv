@@ -1,0 +1,4 @@
+id,value_low,value_high,unit,display,source_key,url,accessed,quote
+community.us.vte_affected_per_year_max,900000,,people in the US per year (estimate),"900,000",CDC-VTE-FACTS-2025,https://www.cdc.gov/blood-clots/data-research/facts-stats/index.html,2026-12-09,"Up to 900,000 people in the United States are affected by venous thromboembolism (VTE, a blood clot), each year."
+community.us.vte_deaths_per_year,60000,100000,deaths in the US per year (estimate),"60,000–100,000",CDC-VTE-FACTS-2025,https://www.cdc.gov/blood-clots/data-research/facts-stats/index.html,2026-12-09,"An estimated 60,000–100,000 Americans die of VTE each year and many others have long-term complications from a VTE."
+community.us.pe_sudden_death_first_symptom_pct,25,,% of people who have a PE,25,CDC-VTE-FACTS-2025,https://www.cdc.gov/blood-clots/data-research/facts-stats/index.html,2026-12-09,"Sudden death is the first symptom in about one quarter (25%) of people who have a PE."
