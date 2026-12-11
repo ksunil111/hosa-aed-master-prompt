@@ -16,9 +16,13 @@ import signal_estimate  # noqa: E402
 from sensitivity import (  # noqa: E402
     added_series_resistance_ohm,
     build_spiral_sensitivity_map,
+    build_voxel_sensitivity_map,
     integrate_axisymmetric_loss_power_w,
+    integrate_voxel_loss_power_w,
+    load_voxel_sensitivity_map,
     load_sensitivity_map,
     loss_sensitivity_density,
+    save_voxel_sensitivity_map,
     save_sensitivity_map,
     spiral_loss_sensitivity_density,
 )
@@ -102,6 +106,55 @@ def test_sensitivity_map_cache_round_trip(tmp_path):
     )
     assert loaded.frequency_hz == sensitivity_map.frequency_hz
     assert loaded.total_turns == sensitivity_map.total_turns
+
+
+def test_voxel_map_samples_each_voxel_from_the_located_coil():
+    x = np.array([0.01, 0.03])
+    y = np.array([-0.01, 0.0])
+    z = np.array([0.03, 0.05])
+    coil_x, coil_y = 0.01, 0.0
+    voxel_map = build_voxel_sensitivity_map(
+        x, y, z, 4e6, coil_center_x_m=coil_x, coil_center_y_m=coil_y
+    )
+
+    assert voxel_map.density_w_per_m3_per_s_per_m.shape == (2, 2, 2)
+    assert voxel_map.density_w_per_m3_per_s_per_m[0, 1, 0] == 0.0
+    for i, x_center in enumerate(x):
+        for j, y_center in enumerate(y):
+            rho = np.hypot(x_center - coil_x, y_center - coil_y)
+            expected = spiral_loss_sensitivity_density(rho, z, 4e6)
+            np.testing.assert_allclose(
+                voxel_map.density_w_per_m3_per_s_per_m[i, j, :], expected, rtol=1e-12
+            )
+
+
+def test_voxel_power_integral_multiplies_density_conductivity_and_volume():
+    density = np.array([[[2.0, 3.0]]])
+    conductivity = np.array([[[0.5, 1.0]]])
+    assert integrate_voxel_loss_power_w(density, conductivity, 0.008) == pytest.approx(0.032)
+
+
+def test_voxel_sensitivity_cache_round_trip(tmp_path):
+    voxel_map = build_voxel_sensitivity_map(
+        np.array([-0.01, 0.01]), np.array([0.0]), np.array([0.03, 0.05]),
+        4e6, coil_center_x_m=0.01, current_peak_a=0.5,
+    )
+    cache = save_voxel_sensitivity_map(tmp_path / "F02-sensitivity-MODELED.npz", voxel_map)
+    loaded = load_voxel_sensitivity_map(cache)
+    np.testing.assert_array_equal(loaded.x_centers_m, voxel_map.x_centers_m)
+    np.testing.assert_array_equal(loaded.y_centers_m, voxel_map.y_centers_m)
+    np.testing.assert_array_equal(loaded.z_centers_m, voxel_map.z_centers_m)
+    np.testing.assert_array_equal(
+        loaded.density_w_per_m3_per_s_per_m, voxel_map.density_w_per_m3_per_s_per_m
+    )
+    assert loaded.coil_center_x_m == voxel_map.coil_center_x_m
+    assert loaded.current_peak_a == voxel_map.current_peak_a
+
+
+@pytest.mark.parametrize("volume", [0.0, -1.0, np.nan])
+def test_voxel_power_integral_rejects_invalid_volume(volume):
+    with pytest.raises(ValueError):
+        integrate_voxel_loss_power_w(1.0, 1.0, volume)
 
 
 @pytest.mark.parametrize(
