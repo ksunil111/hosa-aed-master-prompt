@@ -39,6 +39,11 @@ Rows 1-8 are the 3.9 table. Rows 9-12 are other MISSION.md section 3 facts marke
 
 ## Log
 
+### 2026-12-09 - M-12 sensitivity kernel (independent portion)
+- M-10 / #143 is merged as PR #190. M-11 tissue-property code is merged as PR #204; its PR description says the voxel phantom and spatial convergence check remain a follow-up, although #144 closed on merge.
+- M-12 / #145 now has the conductivity-independent sensitivity kernel and legacy-geometry comparison in progress. The exact integral differs most at shallow depth because the legacy model applies the sphere-centre field throughout the target; the tests preserve this model-form difference without fitting a scale.
+- The tissue-weighted F02 map remains pending: merged `tissue.py` does not yet provide a voxel phantom or `sigma_grid(f_hz)`.
+
 ### 2026-12-09 - M-06 reconciliation questions (p3-claude, INTEGRITY fallback)
 - p3-copilot (INTEGRITY) is out of monthly quota, so p3-claude, first in the INTEGRITY fallback chain, took M-06 (#142).
 - Questions R1-R10 are posted on #52. The table above mirrors MISSION.md 3.9, plus four other open section 3 facts. New rows 20-23 in `deliverables/NEEDS-FROM-TEAM.md`.
