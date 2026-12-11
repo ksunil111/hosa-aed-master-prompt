@@ -233,3 +233,90 @@ left lung; diagnostics for M-12 and M-14, not poster numbers):
 - **Still dependent on tissue-grid integration:** PR #204 adds per-material
   tissue properties and a lung-mixture rule, but not the voxel phantom or
   `sigma_grid(f_hz)`. Saving the tissue-weighted F02 map waits for that follow-up.
+
+## Signals (M-14 part 3, `signals.py`)
+
+Every value is a **team assumption** (SIMULATED or MODELED); M-15 sweeps the
+ranges.
+
+| Parameter | Default | Range | Status |
+|---|---|---|---|
+| Coil centres (x) | left lung +8.8 cm, right lung -8.8 cm, middle 0 (spine), drift reference not facing the patient | layout sweeps in ML-4 | Design assumption |
+| Coil frequencies | 4.0 / 4.8 / 5.7 / 6.8 MHz (about 19% apart, MISSION 8.2) | 0.5-10 MHz | Assumption |
+| Loaded tank Q | 30 | 15-60 (same as `signal_estimate.py`) | Assumption |
+| Wire radius (inductance only) | 0.25 mm | - | Assumption |
+| Chest-wall (skin + muscle) extra blood per beat | 0.2% of volume | 0-0.5% | Assumption; needs a source |
+| Aortic cross-section increase per beat | 10% | 5-20% | Assumption; needs a source |
+| BCG body displacement | 0.075 mm, 3 beat harmonics | 0.05-0.1 mm (MISSION 8.5) | Assumption |
+| Back motion on the pad per normal breath | 1 mm | 0.5-3 mm | Assumption |
+| Capacitive LHR term at the default lift-off | 0 (off) | swept; decay length 5 mm | Parametric (MISSION 8.2) |
+| Coil-to-coil spread of the shared temperature drift | 20% | 0-50% | Assumption |
+| LHR noise / Rp noise (ppm) | 1.0 | - | **UNCALIBRATED**: no within-run LHR data |
+
+Model notes:
+- **Readout rule.** `dZ = w^2 * sum_c(w_c * Y_c)` with compartment weights
+  `w_c = sum(|A|^2 * fraction * dV)`. Rp: `dRp/Rp = -dRs/Rs`, `Rs = w*L/Q`
+  (as in `signal_estimate.py`). L/LHR: the LDC1101 LHR code is proportional to
+  the sensor frequency, so `dLHR/LHR = -dX/(2*w*L)` (falls when more tissue
+  admittivity arrives). The second-order eddy-current inductance drop is left
+  out (about `(r/delta)^2` smaller).
+- **Coil inductance.** 15 concentric loops in series, self terms
+  `mu0*a*(ln(8a/w) - 2)` plus all Neumann mutual terms: 22.5 uH. Wheeler's
+  flat-spiral approximation agrees within 10% (test). With C4 = 330 pF alone
+  this tank would sit near 1.85 MHz (2.7 MHz with 150 pF), below the 4-6 MHz
+  defaults. The onboard coil in parallel raises the frequency; the installed C4
+  and the real frequency are UNCONFIRMED (reconciliation rows 3 and 9), so
+  frequency stays a swept parameter. The parallel onboard coil would also
+  dilute the external coil's fractional signal; Q absorbs that for now.
+- **Weak loading.** At Q = 30 the tissue adds 1.3% (left coil) to 2.2% (middle
+  coil) of the tank's series resistance, so the first-order model holds.
+- **Body motion** is applied as a body offset `d(t)` (breathing + BCG +
+  lift-off changes) with the static signal interpolated by a quadratic through
+  weights at -1, 0, +1 mm. A 4 mm lift-off change agrees with a rebuilt
+  phantom within 10% (test).
+- **Sensor events are pad-level.** Drift steps, motion bursts and reset gaps
+  hit all 4 coils at the same time (one pad, one cable, one ESP32); the LHR
+  channel gets only the reset gaps. The temperature drift is shared by all
+  coils with a 20% coil-to-coil coupling spread, which is what lets the
+  drift-reference coil (PREREG 3.2) remove it, but not perfectly.
+
+Diagnostics at the defaults (4 mm voxels, 60 s, seed 1; SIMULATED, for the
+mechanism story and M-15 checks, **not poster numbers**): peak-to-peak dRp/Rp
+in the left-lung coil is about 6.5 ppm from the lung blood pulse, 22 ppm from
+the chest-wall pulse, 7 ppm from the aortic pulse and 75 ppm from BCG; in the
+breathing band, 44 ppm from lung air against about 800 ppm from 1 mm of back
+motion. So **the lung's own heartbeat pulse is a small part of the
+beat-locked signal**: BCG and chest-wall blood dominate the heartbeat band,
+and back motion dominates the breathing band. This is the physics behind the
+PREREG choices (phasor feature 2, normalizing by the middle coil, the
+self-baseline). It also means the BCG and chest-wall assumptions above need
+sources or wide sweeps before any HOSA result leans on them. The L/LHR
+heartbeat pulse is about `Im(Y)/Re(Y)/(2Q)`, roughly 0.3%, of the Rp pulse in
+fractional terms, so the L channel is unlikely to carry the lung pulse.
+
+## Bench twin (M-16, `bench_twin.py`, PREDICTIONS-BENCH.md)
+Every value is a team assumption until the phantom geometry is documented (NEEDS-FROM-TEAM rows
+10, 12, 26); each is swept and the predictions report the range.
+- **Saline conductivity:** `signal_estimate.saline_sigma` (NaCl molar conductivity at 25 C, table
+  in that file). Permittivity 78 (water near 25 C), salt decrement ignored below 1%.
+- **Tank frequency:** 1 / (2 pi sqrt(L C)) with the twin's spiral inductance (22.5 uH, `signals.py`)
+  and C4 = 330 pF (logbook, 1.85 MHz) or 150 pF (2.74 MHz); 4.0 MHz (pad plan) as the top of the
+  sweep. Parasitic capacitance would lower the frequency. Loaded Q 15 / 30 / 60.
+- **Balloon:** a sphere on the coil axis, 2.5 / 3 / 4 cm across; 1 / 3.5 / 5 mL reaches it per
+  stroke (2-5 mL stroke; 1 mL = half of a 2 mL stroke). Distance = coil face to its near side
+  (nominal) or to its centre.
+- **Tub:** 25 x 25 cm floor as an equal-area cylinder, 8 cm of 0.1% saline, a 0-2 cm 0.35% layer on
+  the floor. Layout "in-bath" (floor 0.5-1.5 cm above the coil, balloon held up in the bath) or
+  "on-layer" (balloon resting on the layer). The layout sets the static reading and the motion
+  term only.
+- **Physics validity:** first-order weak coupling with E = -j w A, exact only for conductors that
+  are axisymmetric about the coil axis, so everything near the coil is put on the axis. The bypass
+  balloon (30-50 cm away, nominal 40 cm, in air) uses the uniform-field sphere rule instead.
+- **Clamp:** 5% of the stroke still reaches the measured balloon (0% gives the bypass-only floor).
+  Only the "measured balloon downstream of the clamp" case is predicted.
+- **Shields:** on-axis field through an infinite sheet (`shield_attenuation.field_ratio`, PR #59),
+  squared for the loss. Solid sheet materials (16 um Al, 35 um Cu) are assumptions; the team's
+  shield material is UNDOCUMENTED.
+- **Pump waveform and analysis:** 60 bpm, the balloon fills in 0.3 of a beat (`cycle_shape`);
+  300 s records at 100 Hz through `benchlib.analyze_channel` (the bench analysis itself) with the
+  `artifacts.py` noise scenarios.
