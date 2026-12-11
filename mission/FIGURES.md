@@ -10,7 +10,7 @@ Rows below were seeded by the lead from the Atlas table (MISSION.md 11.1) at Wav
 | F-id | Message (working title) | file | script / source | evidence chip | size | status | critic score | used-in | prio |
 |---|---|---|---|---|---|---|---|---|---|
 | F01 | The invisible pulse (hero) | - | twin/coil.py + render script | CONCEPT (field lines MODELED) | - | planned | - | HOSA, ISEF | P0 |
-| F02 | Where the coil can "see" | - | twin/sensitivity.py | MODELED | - | planned | - | ISEF (maybe: HOSA) | P1 |
+| F02 | Where the coil can "see" | - (data: `research/ml/twin/results/MODELED-F02-sensitivity.npz` + `.json`) | twin/f02_data.py (uses sensitivity.py + phantom.py) | MODELED | - | planned (data ready) | - | ISEF (maybe: HOSA) | P1 |
 | F03 | A region that breathes but has lost its pulse | - | twin/signals.py | SIMULATED (driven by PUBLIC DATA waveforms) | - | planned | - | HOSA, ISEF | P0 |
 | F04 | Detectability Atlas: how deep the pad can hear a missing pulse | - | ML-8 | SIMULATED | - | planned | - | HOSA (main result), ISEF | P0 |
 | F05 | Simple model vs ML vs ablation | - | ML-2 | SIMULATED | - | planned | - | ISEF | P1 |

@@ -231,7 +231,42 @@ left lung; diagnostics for M-12 and M-14, not poster numbers):
   the full integral resolves the strong field gradient at 3 cm. No gain is fit
   to force agreement. This check is limited to the legacy 25 mm single-loop
   geometry; it does not validate the 93 mm spiral, tissue-weighted F02 map, or
-  sensor. Those remain future integration work.
-- **Still dependent on tissue-grid integration:** PR #204 adds per-material
-  tissue properties and a lung-mixture rule. The voxel phantom is in PR #214;
-  saving the tissue-weighted F02 map waits for that PR to merge.
+  sensor.
+- **MISSION 8.8 item 3 (green, `tests/test_twin_f02.py`):** the legacy formula
+  `sigma w^2 B^2 2 pi a^5 / 15` is exact for a sphere in a uniform field, so
+  the twin must match it when the sphere is small next to the field's length
+  scale. It does: the gap falls with the square of the sphere radius, from
+  11.7 / 7.7 / 4.7% (15 mm sphere at 3 / 5 / 7 cm) to 3.1 / 2.0 / 1.2% (8 mm),
+  0.7 / 0.4 / 0.2% (4 mm) and 0.4 / 0.2 / 0.1% (3 mm). So the 12% at 3 cm is
+  the legacy script's centre-field approximation, not a twin error, and the
+  twin's kernel agrees with `signal_estimate.py` wherever that script's own
+  assumption holds.
+
+## F02 tissue-weighted map (M-12, `f02_data.py`)
+
+- **What is saved:** `results/MODELED-F02-sensitivity.npz` (x-z slice through
+  the left-lung coil at 4 MHz: sensitivity, conductivity, loss density, lung
+  fraction for the outline; loss per 2 mm depth slab over the whole 3D
+  phantom) and `results/MODELED-F02-sensitivity.json` (loss share per tissue,
+  depth that holds 50 / 90 / 99% of the loss). Regenerate with
+  `python research/ml/twin/f02_data.py` (about 2 s). Diagnostics, not poster
+  numbers until a producer puts them in `mission/NUMBERS.json`.
+- **Result (MODELED, default geometry):** muscle 80.9%, skin 9.9%, fat 3.0%,
+  bone 2.5%, aortic blood 1.2%, heart 0.6%, lungs 1.5% in total (left 1.1%,
+  right 0.5%). Half the coil's tissue loss comes from the first 2.2 cm below
+  the skin and 90% from the first 5.7 cm; the lungs start 4.0 cm below the
+  skin. This matches the independent `coil_weights` diagnostic above.
+- **Validity of `E = -j*omega*A`:** in this quasi-static model the tissue
+  currents follow the coil's circular vector potential. That is exact when
+  those currents never need to cross a tissue boundary: flat layers parallel
+  to the coil (skin, fat, muscle) and bodies centred on the coil axis. It is
+  an approximation for curved, off-axis boundaries (lung surface, ribs,
+  aorta): there, real currents pile up charge on the boundary and bend around
+  the lower-conductivity lung. That boundary charge can raise or lower the
+  field inside the lung edge (a low-conductivity inclusion can even carry a
+  stronger field than its surroundings), so the sign of the error is not
+  known; a charge-corrected (or full-wave) solver would be needed to size it,
+  and is not in this repo. Treat the
+  lung share as an order-of-magnitude estimate (about 1-2%), not a precise
+  number. Skin depth (19 cm at 10 MHz for 0.7 S/m, `tissue.skin_depth_m`) is
+  far larger than the 2-8 cm of interest, so the weak-coupling part holds.

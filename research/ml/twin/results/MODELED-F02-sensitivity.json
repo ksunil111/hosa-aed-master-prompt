@@ -1,0 +1,31 @@
+{
+  "label": "MODELED",
+  "source": "research/ml/twin/f02_data.py",
+  "frequency_hz": 4000000.0,
+  "coil_center_m": [
+    0.088,
+    0.0
+  ],
+  "voxel_m": 0.002,
+  "lift_off_m": 0.02,
+  "skin_to_lung_m": 0.04,
+  "loss_share_by_compartment": {
+    "muscle": 0.80889,
+    "skin": 0.09926,
+    "fat": 0.03001,
+    "bone": 0.0254,
+    "aorta_blood": 0.01234,
+    "heart": 0.00599,
+    "lung_left_upper": 0.00545,
+    "lung_left_lower": 0.00532,
+    "spinal_canal": 0.0027,
+    "lung_right_upper": 0.00231,
+    "lung_right_lower": 0.0023
+  },
+  "loss_share_lung_total": 0.01539,
+  "depth_below_skin_m_for_loss_share": {
+    "0.5": 0.02155,
+    "0.9": 0.05678,
+    "0.99": 0.13606
+  }
+}
