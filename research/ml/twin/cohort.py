@@ -1,4 +1,4 @@
-"""Virtual cohort builder for the ML program (M-15 part 1). Everything it makes is SIMULATED.
+"""Virtual cohort builder for the ML program (M-15). Everything it makes is SIMULATED.
 
 Plain words: this file invents virtual patients. For each one it draws a body (how deep the lungs sit
 behind the skin, how far the mattress lifts the back off the pad, how far the body lies off-centre),
@@ -24,8 +24,10 @@ about 0.3% for the lung and muscle (pinned by a test). A 10-minute record then t
 
 Run: python research/ml/twin/cohort.py --fast            (200 x 5 min main + 60 x 5 min stress)
      python research/ml/twin/cohort.py --full            (2,000 x 10 min main + 700 x 10 min stress)
+     python research/ml/twin/cohort.py --full --cohort stress60,monitoring   (manifests only)
 Output: research/ml/cohort/<cohort>-<fast|full>-SIMULATED/ with manifest.csv and one .npz per
-patient (gitignored; regenerate with the command above).
+patient (gitignored; regenerate with the command above). The long cohorts (stress60: 400 x 60 min;
+monitoring: 200 patient-days of 24 h) are regenerated on demand from `cohort_specs`.
 """
 
 from __future__ import annotations
@@ -73,6 +75,9 @@ class CohortConfig:
     grid_mm: float = 5.0                            # anatomy grid step (depth, lift-off, offset)
     voxel_m: float = 0.004
     splits: tuple[tuple[str, float], ...] = (("train", 0.6), ("calibration", 0.2), ("test", 0.2))
+    onset_s: float | None = None                    # fixed onset (60-min subset); None = uniform
+    severity_cycle: bool = False                    # severity = severities[index % k] (exact shares)
+    hard_negatives_per_hour: float = 0.0            # monitoring days: look-alike events per hour
 
 
 def config(name: str, fast: bool) -> CohortConfig:
@@ -89,7 +94,22 @@ def config(name: str, fast: bool) -> CohortConfig:
                             (0.15, 0.45, 0.40), depth_cm=(5.0, 8.0), severities=(0.75,),
                             noise_mult=2.0, bcg_mm=(0.10, 0.10), grid_mm=grid,
                             splits=(("stress", 1.0),))
-    raise ValueError(f"unknown cohort {name!r} (main, stress)")
+    if name == "stress60":
+        # PREREG 4 / 5: 60-min perfusion-loss records under stress conditions, onset at 15 min,
+        # 100 events per severity (exact, by cycling), for time to alarm and sensitivity at the
+        # alarm budget. Seed 5 (PREREG section 1 has no seed for it yet; logged in ASSUMPTIONS.md).
+        return CohortConfig("stress60", 8 if fast else 400, 1200.0 if fast else 3600.0, 5,
+                            (0.0, 1.0, 0.0), depth_cm=(5.0, 8.0), noise_mult=2.0,
+                            bcg_mm=(0.10, 0.10), grid_mm=grid, splits=(("stress", 1.0),),
+                            onset_s=600.0 if fast else 900.0, severity_cycle=True)
+    if name == "monitoring":
+        # PREREG 2.3: event-free monitoring days (normal + hard-negative patients) for the alarm
+        # budget. Generated on demand in 1-h chunks by `monitoring_day` (never stored at 100 Hz).
+        return CohortConfig("monitoring", 4 if fast else 200, 7200.0 if fast else 86400.0, 4,
+                            (0.5, 0.0, 0.5), grid_mm=grid,
+                            splits=(("calibration", 0.5), ("test", 0.5)),
+                            hard_negatives_per_hour=0.5)
+    raise ValueError(f"unknown cohort {name!r} (main, stress, stress60, monitoring)")
 
 
 def onset_window(duration_s: float) -> tuple[float, float]:
@@ -122,14 +142,20 @@ def sample_patient(cfg: CohortConfig, index: int) -> dict:
                 breath_motion_m=float(rng.uniform(0.5, 3.0)) * 1e-3,
                 temp_coupling_sd=float(rng.uniform(0.0, 0.5)))
     spec.update({f"phys_{k}": v for k, v in asdict(P.sample_params(rng)).items() if k != "apnea_s"})
-    lo, hi = onset_window(cfg.duration_s)
-    onset = float(rng.uniform(lo, hi))
+    u = rng.uniform()  # drawn in every cohort, so a fixed onset does not shift later draws
+    if cfg.onset_s is None:
+        lo, hi = onset_window(cfg.duration_s)
+        onset = float(lo + u * (hi - lo))
+    else:
+        onset = float(cfg.onset_s)
     ev = dict(hard_negative=None, region=None, side=None, severity=0.0, onset_s=None, ramp_s=0.0,
               redistribution=0.0, hn_size=0.0, hn_extra=0.0)
     if kind == "perfusion_loss":
         region = P.LUNG_REGIONS[int(rng.integers(4))]
         ev.update(region=region, side=region.split("_")[1], onset_s=onset,
-                  severity=float(rng.choice(cfg.severities)), ramp_s=float(rng.uniform(0, 30)),
+                  severity=float(rng.choice(cfg.severities)) if not cfg.severity_cycle
+                  else cfg.severities[index % len(cfg.severities)],
+                  ramp_s=float(rng.uniform(0, 30)),
                   redistribution=float(rng.uniform(*cfg.redistribution)))
     elif kind == "hard_negative":
         hn = HARD_NEGATIVES[int(rng.integers(len(HARD_NEGATIVES)))]
@@ -192,7 +218,7 @@ def _tuned(weights: dict, spec: dict) -> dict:
 
 def patient_events(spec: dict):
     """(physiology events, body events, sensor events) for one patient."""
-    phys, body, sensor = [], [], list(spec["_bg"])
+    phys, body, sensor = [], list(spec.get("_body", ())), list(spec["_bg"])
     t0, hn = spec["onset_s"], spec["hard_negative"]
     if spec["type"] == "perfusion_loss":
         phys.append(P.PerfusionLoss(spec["region"], spec["severity"], t0, spec["ramp_s"],
@@ -254,6 +280,73 @@ def simulate_patient(spec: dict, cache: AnatomyCache) -> S.PadRecord:
     return rec
 
 
+def monitoring_day(spec: dict, cfg: CohortConfig, cache: AnatomyCache, chunk_s: float = 3600.0):
+    """One long event-free monitoring record (PREREG 2.3), yielded as (start_s, PadRecord) chunks so
+    a 24-h day at 100 Hz never sits in memory. ML computes its 10-s feature stream chunk by chunk.
+
+    Continuity across chunks: the sensor noise, drift and drift steps carry over (each chunk's noise
+    starts where the last one ended), a posture shift keeps the body in its new place (the resting
+    level step is carried), and a lift-off change stays until the next one (kept within the tested
+    +/-4 mm). The heart and breathing rhythm restart at each chunk edge (a sub-second glitch once
+    an hour). Hard-negative patients get one look-alike event in an hour with probability
+    `cfg.hard_negatives_per_hour` (kinds as in the main cohort); every patient gets the background
+    sensor events. The first 2 minutes of the day are event-free."""
+    rng = np.random.default_rng(np.random.SeedSequence(spec["sim_seed"], spawn_key=(1,)))
+    dx0 = dx = spec["posture_dx_mm"]
+    w0 = _tuned(cache.weights(spec["depth_mm"], spec["lift_off_mm"], dx0), spec)
+    params = replace(P.PhysiologyParams(), **{k[5:]: v for k, v in spec.items() if k.startswith("phys_")})
+    lift_mm, prev_end = 0.0, {}
+    start = 0.0
+    while start < spec["duration_s"] - 1e-9:
+        dur = min(chunk_s, spec["duration_s"] - start)
+        quiet = BASELINE_S if start == 0.0 else 0.0
+        bg = [replace(e, time_s=e.time_s + quiet) for e in A.sample_events(dur - quiet, rng)]
+        chunk = dict(spec, duration_s=dur, type="normal", hard_negative=None, region=None,
+                     severity=0.0, posture_dx_mm=dx, _bg=bg,
+                     sim_seed=int(np.random.SeedSequence(spec["sim_seed"], spawn_key=(2, int(start)))
+                                  .generate_state(1)[0]),
+                     _body=[S.LiftOffChange(0.0, lift_mm * 1e-3, 0.0)] if lift_mm else [])
+        if spec["type"] == "hard_negative" and dur > 600 and rng.uniform() < cfg.hard_negatives_per_hour:
+            # Draw the look-alike (kind and size) exactly as the main cohort does.
+            probe = sample_patient(replace(cfg, type_shares=(0.0, 0.0, 1.0)), int(rng.integers(2**31)))
+            kind, size, extra = probe["hard_negative"], probe["hn_size"], probe["hn_extra"]
+            if kind == "posture_shift" and abs(dx + size) > 30.0:
+                size = -size
+            if kind == "lift_off_change":
+                size = -np.sign(lift_mm) * abs(size) if lift_mm else size  # stay within +/-4 mm
+            chunk.update(type="hard_negative", hard_negative=kind, hn_size=float(size),
+                         hn_extra=float(extra), onset_s=float(rng.uniform(300.0, dur - 300.0)))
+            if kind == "lift_off_change":
+                lift_mm += size
+        rec = simulate_patient(chunk, cache)
+        w = _tuned(cache.weights(spec["depth_mm"], spec["lift_off_mm"], dx), spec)
+        for c in S.COILS:
+            base_rp, base_lhr = S.rest_readout_shift(w0[c], w[c], params) if dx != dx0 else (0.0, 0.0)
+            for raw, clean, base in (("rp_frac", "clean_rp_frac", base_rp),
+                                     ("lhr_frac", "clean_lhr_frac", base_lhr)):
+                x, y = getattr(rec, raw)[c], getattr(rec, clean)[c]
+                noise = x - y
+                ok = np.flatnonzero(np.isfinite(noise))
+                carry = prev_end[(raw, c)] - noise[ok[0]] if (raw, c) in prev_end and len(ok) else 0.0
+                getattr(rec, clean)[c] = y + base
+                getattr(rec, raw)[c] = x + base + carry
+                if len(ok):
+                    prev_end[(raw, c)] = (x + carry - y)[ok[-1]]
+            rec.rp_frac[c] = A.quantize(rec.rp_frac[c], A.RP0_CODE)
+        if chunk["hard_negative"] == "posture_shift":
+            dx = dx + chunk["hn_size"]
+        rec.t = rec.t + start
+        yield start, rec
+        start += dur
+
+
+def cohort_specs(cfg: CohortConfig) -> list[dict]:
+    """Every patient of a cohort with its split: regenerate any record on demand from these."""
+    specs = [sample_patient(cfg, i) for i in range(cfg.n)]
+    assign_splits(specs, cfg)
+    return specs
+
+
 def assign_splits(specs: list[dict], cfg: CohortConfig) -> None:
     """Stratified by patient type, by patient (PREREG section 1)."""
     rng = np.random.default_rng(np.random.SeedSequence(cfg.seed, spawn_key=(10**9,)))
@@ -266,23 +359,25 @@ def assign_splits(specs: list[dict], cfg: CohortConfig) -> None:
             group[i]["split"] = cfg.splits[min(k, len(cfg.splits) - 1)][0]
 
 
-def write_cohort(cfg: CohortConfig, out_dir: Path, cache: AnatomyCache | None = None) -> Path:
-    """Simulate every patient, save one compressed .npz each (float32, NaN = reset gap) and a
-    manifest.csv with labels and settings. Returns the manifest path."""
+def write_cohort(cfg: CohortConfig, out_dir: Path, cache: AnatomyCache | None = None,
+                 records: bool = True) -> Path:
+    """Write manifest.csv (labels and settings) and, if `records`, one compressed .npz per patient
+    (float32, NaN = reset gap). The long cohorts (stress60, monitoring) are manifest-only: ML
+    regenerates each record on demand (`simulate_patient`, `monitoring_day`), because 60-min and
+    24-h records at 100 Hz would take gigabytes. Returns the manifest path."""
     cache = cache or AnatomyCache(cfg.voxel_m)
     out_dir.mkdir(parents=True, exist_ok=True)
-    specs = [sample_patient(cfg, i) for i in range(cfg.n)]
-    assign_splits(specs, cfg)
     rows = []
-    for spec in specs:
-        rec = simulate_patient(spec, cache)
-        arrays = {f"{ch}_{c}": getattr(rec, f"{ch}_frac")[c].astype(np.float32)
-                  for ch in ("rp", "lhr") for c in S.COILS}
-        fname = f"{spec['patient_id']}-SIMULATED.npz"
-        np.savez_compressed(out_dir / fname, fs_hz=np.float32(S.FS_HZ), **arrays)
-        w = cache.weights(spec["depth_mm"], spec["lift_off_mm"], spec["posture_dx_mm"])
+    for spec in cohort_specs(cfg):
         row = {k: v for k, v in spec.items() if not k.startswith("_")}
-        row.update(coverage(w, spec["region"]), file=fname)
+        row.update(coverage(cache.weights(spec["depth_mm"], spec["lift_off_mm"], spec["posture_dx_mm"]),
+                            spec["region"]), file="")
+        if records:
+            rec = simulate_patient(spec, cache)
+            arrays = {f"{ch}_{c}": getattr(rec, f"{ch}_frac")[c].astype(np.float32)
+                      for ch in ("rp", "lhr") for c in S.COILS}
+            row["file"] = f"{spec['patient_id']}-SIMULATED.npz"
+            np.savez_compressed(out_dir / row["file"], fs_hz=np.float32(S.FS_HZ), **arrays)
         rows.append(row)
     manifest = out_dir / "manifest.csv"
     with manifest.open("w", newline="") as fh:
@@ -314,7 +409,8 @@ def main(argv=None) -> None:
         if args.n:
             cfg = replace(cfg, n=args.n)
         t = time.time()
-        path = write_cohort(cfg, args.out / f"{name}-{tag}-SIMULATED", cache)
+        path = write_cohort(cfg, args.out / f"{name}-{tag}-SIMULATED", cache,
+                            records=name in ("main", "stress"))
         print(f"{name}: {cfg.n} patients x {cfg.duration_s / 60:.0f} min -> {path} "
               f"({time.time() - t:.0f} s, {len(cache._weights)} anatomies cached)")
 

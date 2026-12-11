@@ -15,11 +15,28 @@ behave this way (PREREG section 0, simulation circularity).
 ```
 python research/ml/twin/cohort.py --fast   # code check: main 200 x 5 min, stress 60 x 5 min
 python research/ml/twin/cohort.py --full   # reported: main 2,000 x 10 min, stress 700 x 10 min
+python research/ml/twin/cohort.py --full --cohort stress60,monitoring   # manifests only
 ```
+`--fast` took about 2 minutes on one laptop core (main 94 s, stress 19 s; 135 MB).
 Output (gitignored, rebuilt from the seed): `research/ml/cohort/<cohort>-<fast|full>-SIMULATED/`
 with `manifest.csv` (one row per patient) and one `<patient_id>-SIMULATED.npz` per patient.
-Seeds follow PREREG section 1 (main 1, stress 3). Patient i always gets the same draws, whatever the
+Seeds follow PREREG section 1 (main 1, stress 3, normal-monitoring 4); the 60-min subset uses
+seed 5 (not in PREREG yet). Patient i always gets the same draws, whatever the
 cohort size. Only `--full` results are reported (PREREG section 1).
+
+Four cohorts:
+
+| Cohort | n (full) | Record | Use (PREREG) | Stored |
+|---|---|---|---|---|
+| `main` | 2,000 | 10 min | ML-2 train / calibration / test (2.1) | .npz per patient |
+| `stress` | 700 | 10 min | held-out headline test (2.2) | .npz per patient |
+| `stress60` | 400 (100 per severity) | 60 min, onset at 15 min | time to alarm, sensitivity at the budget (4, 5) | manifest; `simulate_patient` on demand |
+| `monitoring` | 200 patient-days | 24 h in 1-h chunks | conformal alarm budget, 50% calibration / 50% test (2.3) | manifest; `monitoring_day` on demand |
+
+To regenerate any record: `specs = cohort.cohort_specs(cohort.config(name, fast=False))`, then
+`cohort.simulate_patient(spec, cache)` or `for start, rec in cohort.monitoring_day(spec, cfg, cache)`.
+A monitoring day costs about 2 s per simulated hour on one core (so about 3 h for all 200 days;
+run patients in parallel).
 
 ## 3. What one record holds
 - 100 Hz, 4 coils (`left`, `right` under each lung; `middle` over the spine and aorta, the reference
@@ -46,7 +63,12 @@ effective severity = severity x coverage of the same-side coil).
    per anatomy.
 3. Run the twin (`signals.simulate_pad`): physiology drivers, body motion (breathing, BCG, lift-off),
    lung air and blood mixing (`tissue.py`, Gabriel 1996 based), sensor noise, drift and events.
-4. A posture shift runs the same patient twice (body before and after the sideways move), blends
+4. A monitoring day is 24 one-hour chunks. The sensor noise and drift carry over between chunks
+   (to within one Rp code), and so do posture and lift-off changes. The heart and breathing rhythm
+   restart at each chunk edge: a one-sample jump the size of a normal breath (up to a few thousand
+   ppm), once an hour. Hard-negative patients get one look-alike event in an hour with
+   probability 0.5.
+5. A posture shift runs the same patient twice (body before and after the sideways move), blends
    the two over the move, and adds the step in the resting level between the two positions.
 
 Rules from PREREG 2.1: the first 2 minutes are event-free (self-baseline); onsets are uniform from
@@ -55,7 +77,7 @@ by patient, stratified by type.
 
 ## 6. Parameter distributions
 Section "Cohort (M-15)" of `ASSUMPTIONS.md` lists every range. Plots of the drawn distributions
-(small multiples for the ISEF data book) come in M-15 part 2.
+(small multiples for the ISEF data book) come next.
 
 ## 7. Known gaps (what this cohort is NOT)
 - No real lung pathology. A "perfusion loss" is the team's hypothesis written into the twin: one
@@ -73,7 +95,6 @@ Section "Cohort (M-15)" of `ASSUMPTIONS.md` lists every range. Plots of the draw
   see each lung almost equally (ASSUMPTIONS.md, "Findings from building the cohort"). Expect a hard
   detection problem, not an easy one.
 
-## 8. Still to come (M-15 part 2)
-The 60-min stress subset (onset at 15 min, at least 100 events per severity, PREREG 4), the
-normal-monitoring cohort (at least 200 patient-days of 24 h, as feature streams, PREREG 2.3), the
-distribution plots, and the measured `--full` run time and n.
+## 8. Still to come
+The distribution plots (ISEF data book), the measured `--full` run time and n, and real BIDMC
+rhythms (M-13).

@@ -1,4 +1,4 @@
-"""Checks for the virtual cohort builder (cohort.py, M-15 part 1). Everything is SIMULATED.
+"""Checks for the virtual cohort builder (cohort.py, M-15). Everything is SIMULATED.
 
 Covers the PREREG section 2 rules (event-free 2-min baseline, onset window, stress-cohort sizes,
 patient-level splits), MISSION.md 8.8 item 5 (s = 0 equals normal) and item 7 (same seed, same
@@ -179,3 +179,38 @@ def test_write_cohort_round_trip(tmp_path, cache):
     rec = C.load_record(tmp_path / "main-00000-SIMULATED.npz")
     assert rec["fs_hz"] == 100.0 and set(rec) >= {f"rp_{c}" for c in S.COILS}
     assert len(rec["rp_left"]) == 30000
+
+
+def test_stress60_subset_follows_prereg_4():
+    cfg = C.config("stress60", fast=False)
+    specs = C.cohort_specs(cfg)
+    assert cfg.duration_s == 3600.0 and all(s["type"] == "perfusion_loss" for s in specs)
+    assert all(s["onset_s"] == 900.0 for s in specs)                  # onset at 15 min
+    assert Counter(s["severity"] for s in specs) == {v: 100 for v in P.SEVERITIES}
+    assert all(s["depth_mm"] >= 50.0 and s["noise_mult"] == 2.0 for s in specs)
+
+
+def test_monitoring_cohort_is_event_free_and_split_in_half():
+    cfg = C.config("monitoring", fast=False)
+    specs = C.cohort_specs(cfg)
+    assert cfg.n * cfg.duration_s / 86400.0 >= 200                     # patient-days (PREREG 2.3)
+    assert {s["type"] for s in specs} <= {"normal", "hard_negative"}
+    assert Counter(s["split"] for s in specs) == {"calibration": 100, "test": 100}
+
+
+def test_monitoring_day_is_continuous_across_chunks(cache):
+    cfg = replace(C.config("monitoring", fast=True), duration_s=3600.0, hard_negatives_per_hour=1.0)
+    spec = next(s for s in C.cohort_specs(cfg) if s["type"] == "hard_negative")
+    code = 1.0 / C.A.RP0_CODE
+    prev, total = None, 0.0
+    for start, rec in C.monitoring_day(spec, cfg, cache, chunk_s=720.0):
+        assert rec.t[0] == pytest.approx(start)
+        noise = rec.rp_frac["left"] - rec.clean_rp_frac["left"]
+        ok = np.flatnonzero(np.isfinite(noise))
+        if prev is None:       # the first 2 minutes of the day are event-free
+            assert np.all(np.isfinite(rec.rp_frac["left"][: int(C.BASELINE_S * S.FS_HZ)]))
+        else:                  # sensor noise and drift carry over; at most one code of rounding
+            assert abs(noise[ok[0]] - prev) <= 1.01 * code
+        prev = noise[ok[-1]]
+        total += len(rec.t) / S.FS_HZ
+    assert total == pytest.approx(3600.0)
