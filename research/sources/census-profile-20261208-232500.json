@@ -1,0 +1,17 @@
+{
+  "source": "census",
+  "endpoint": "https://api.census.gov/data/2023/acs/acs5/profile",
+  "query": "DP05_0024E,DP05_0024M,DP05_0024PE,DP05_0024PM|county:057&in=state:12",
+  "date": "2026-12-08",
+  "results": [
+    {
+      "NAME": "Hillsborough County, Florida",
+      "DP05_0024E": "221121",
+      "DP05_0024M": "62",
+      "DP05_0024PE": "14.8",
+      "DP05_0024PM": "0.1",
+      "state": "12",
+      "county": "057"
+    }
+  ]
+}

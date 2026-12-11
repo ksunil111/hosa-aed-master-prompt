@@ -15,6 +15,16 @@
 - **Saved original county income response:** `research/sources/census-20261206-163015.json`
 - **Saved county population and income response:** `research/sources/census-20261206-181427.json`
 
+## Hillsborough County residents aged 65+ (ACS 2023 5-year, M-40)
+
+- **Detailed table:** https://api.census.gov/data/2023/acs/acs5, table B01001 "Sex by Age". 65+ = male cells `B01001_020E`-`B01001_025E` + female cells `B01001_044E`-`B01001_049E`; total `B01001_001E`.
+- **County query:** `B01001_001E,B01001_020E,...,B01001_049E|county:057&in=state:12`, saved `research/sources/census-20261208-231248.json`.
+- **Tract query:** the same variables `|tract:*&in=state:12+county:057` (335 tracts), saved `research/sources/census-20261208-231310.json`. Tract 65+ counts add up to the county count, and tract populations add up to 1,489,634.
+- **Cross-check (Data Profile):** https://api.census.gov/data/2023/acs/acs5/profile, `DP05_0024E,DP05_0024M,DP05_0024PE,DP05_0024PM` ("SEX AND AGE!!Total population!!65 years and over"), saved `research/sources/census-profile-20261208-232500.json` (API key not stored). DP05 = 221,121 (90% MOE 62) = 14.8% (90% MOE 0.1), the same as the B01001 sum.
+- **License:** U.S. Census Bureau public data. **Published:** 2024-12-12 (2019-2023 ACS 5-year release). **Retrieved:** 2026-12-08 (local date in the saved files; 2026-12-09 UTC).
+- **Script:** `research/community/acs_age65.py` writes `research/community/data/hillsborough-tracts-age65-PUBLIC-DATA.csv` (for the F13 map). NUMBERS ids: `community.hillsborough.age65.count.2023` and `community.hillsborough.age65.share_pct.2023`.
+- **Caveat:** tract estimates have large margins of error. Use them as map shading only, never as quoted numbers.
+
 ## Candidate datasets and screened records
 
 | Source | Type and URL | License / access | Record or publication date | Status / use |
