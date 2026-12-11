@@ -349,3 +349,45 @@ Every value is a team assumption until the phantom geometry is documented (NEEDS
 - **Pump waveform and analysis:** 60 bpm, the balloon fills in 0.3 of a beat (`cycle_shape`);
   300 s records at 100 Hz through `benchlib.analyze_channel` (the bench analysis itself) with the
   `artifacts.py` noise scenarios.
+
+## Cohort (M-15 part 1, `cohort.py`, DATASET-CARD.md)
+Every range is a **team assumption**, drawn uniformly per virtual patient unless noted. Pinned by
+`tests/test_twin_cohort.py`.
+
+| Setting | Main cohort | Stress cohort (PREREG 2.2) | Status |
+|---|---|---|---|
+| Tissue depth (skin to pleura) | 2-8 cm (MISSION 8.6) | 5-8 cm | Assumption; above 4 cm the extra depth is fat (BMI proxy), below 4 cm every layer shrinks in proportion |
+| Lift-off | 1-4 cm | same | MISSION 8.3 |
+| Body off-centre on the pad | -1 to +1 cm | same | Assumption |
+| Anatomy grid (depth, lift-off, offset) | 5 mm (full), 10 mm (fast) | same | Speed; the draw is snapped to the grid and the snapped value is recorded |
+| Voxel size | 4 mm (lung and muscle weights within 0.3% of 2 mm, aorta 1.6%) | same | Tested |
+| Coil plan | base f0 3-5 MHz, coils at f0 x 1 / 1.2 / 1.425 / 1.7 (top 8.5 MHz) | same | MISSION 8.2 |
+| Loaded Q | 15-60 | same | as `signal_estimate.py` |
+| Sensor noise | `noise_level(u)`, u uniform 0-1 (onboard-measured to external-optimistic, log scale) | the same draw x 2 | MISSION 8.5 |
+| BCG | 0.05-0.1 mm | 0.1 mm | MISSION 8.5 |
+| Chest-wall blood per beat / aortic area pulse / back motion per breath / temperature spread | 0-0.5% / 5-20% / 0.5-3 mm / 0-50% | same | `signals.py` ranges |
+| Rhythm | `physiology.sample_params` ranges | same | M-14 |
+| Patient types (normal / perfusion loss / hard negative) | 40 / 40 / 20% | 15 / 45 / 40% | PREREG 2.1, 2.2 |
+| Severity | 0.25 / 0.5 / 0.75 / 1.0, equal shares | 0.75 only (the primary class) | PREREG 2.1, 3.1 |
+| Perfusion-loss ramp / redistribution | 0-30 s / 0-30% of the lost pulse | same | Assumption (PREREG `[M-15: fraction]`) |
+| Onset | uniform from max(2:00, 30% of the record) to 2:30 before the end (3:00-7:30 in 10 min) | same | PREREG 2.1 |
+| Hard negatives (equal shares) | low cardiac output (drop 25-75%, ramp 30-120 s); posture shift (body moves 1-3 cm sideways over 1-5 s); motion burst (1,000-20,000 ppm, 5-30 s); drift step (50-400 codes); breathing change (rate x 0.6-1.6, depth x 0.5-1.5); lift-off change (2-4 mm over 1-5 s, the tested range) | same | MISSION 8.4 |
+| Background sensor events (every patient, after the 2-min baseline) | drift steps 1/h, motion bursts 4/h, reset gaps 0.5/h (`artifacts.sample_events`) | same | M-14 |
+| Splits | train 60 / calibration 20 / test 20%, stratified by type, by patient | all `stress` | Default; ML may change it before the PREREG freeze |
+
+Not modeled yet (part 2 or later): the capacitive LHR term stays off (no measured size; ablation 7
+needs a range from the bag tests first), shields (ablation 8), real BIDMC rhythms (M-13), the 60-min
+stress subset and the 24-h normal-monitoring streams (PREREG 2.2-2.3).
+
+Findings from building the cohort (SIMULATED, defaults, not for display):
+- **The lost pulse is small.** With the whole pulse of one region gone (s = 1.0), the affected
+  coil's clean signal changes by about 0.15-6 ppm RMS in the beat band, 0.5-10% of that coil's
+  beat-band RMS (under 3% in 5 of 6 sampled patients; the 10% one had 2 cm tissue + 1 cm
+  lift-off), with BCG and chest-wall blood filling the rest, and often below the in-band sensor
+  noise. (Hand check of the first 6 main-cohort patients at s = 1.0, `main-00008` to `main-00045`
+  of the fast config, paired same-seed runs with and without the event, 2026-12-11; a scripted
+  version comes with the dataset-card plots in part 2.)
+  One region covers only about 27-44% of a lung coil's lung sensitivity (PREREG "coverage").
+- **Depth erases left-right separation.** A loop's induced field is zero on its axis and peaks
+  off-axis, so the opposite-side coil's weight on a lung region is under 20% of the own-side coil's
+  at 2 cm tissue + 1 cm lift-off, but over 80% at 8 cm + 4 cm.
