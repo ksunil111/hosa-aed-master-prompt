@@ -1,0 +1,102 @@
+cohort,setting,label,value,n,min,p10,median,p90,max
+main,depth_mm,"Tissue depth, skin to pleura (mm)",,2000,20,25,50,75,80
+main,lift_off_mm,"Lift-off, pad to skin (mm)",,2000,10,15,25,35,40
+main,posture_dx_mm,Body offset on the pad (mm),,2000,-10,-10,-0,10,10
+main,f0_hz,Tank frequency (MHz),,2000,3,3.187,3.953,4.78,4.999
+main,q_loaded,Loaded Q,,2000,15,19.38,37.72,55.14,59.98
+main,noise_u,"Sensor noise level (0 = low, 1 = high)",,2000,0.0003373,0.1017,0.5127,0.9093,0.9998
+main,bcg_m,BCG body motion (mm),,2000,0.05002,0.05536,0.07541,0.0944,0.09999
+main,breath_motion_m,Breathing motion (mm),,2000,0.5002,0.7471,1.673,2.701,2.998
+main,chest_wall_blood_frac,Chest-wall pulse blood (%),,2000,0.0001687,0.05468,0.2618,0.4504,0.4993
+main,aorta_area_pulse,Aortic area pulse (%),,2000,5,6.412,12.3,18.48,19.99
+main,phys_hr_bpm,Heart rate (bpm),,2000,50.04,56.73,85.91,113,120
+main,phys_rr_bpm,Breathing rate (breaths/min),,2000,10.01,11.78,20.23,27.93,29.98
+main,phys_air_fraction,Lung air fraction,,2000,0.6001,0.6237,0.7251,0.8269,0.8499
+main,phys_pulse_blood_frac,Lung pulse blood (%),,2000,0.2004,0.3285,0.8676,1.366,1.498
+main,onset_s,Event onset (min),,1207,3.004,3.549,5.298,7.06,7.492
+main,type,Patient type,hard_negative,371,,,,,
+main,type,Patient type,normal,793,,,,,
+main,type,Patient type,perfusion_loss,836,,,,,
+main,severity,Perfusion-loss severity,0.25,207,,,,,
+main,severity,Perfusion-loss severity,0.5,195,,,,,
+main,severity,Perfusion-loss severity,0.75,209,,,,,
+main,severity,Perfusion-loss severity,1.0,225,,,,,
+main,region,Lung region,lung_left_lower,239,,,,,
+main,region,Lung region,lung_left_upper,194,,,,,
+main,region,Lung region,lung_right_lower,207,,,,,
+main,region,Lung region,lung_right_upper,196,,,,,
+main,hard_negative,Hard negative,breathing_change,51,,,,,
+main,hard_negative,Hard negative,drift_step,65,,,,,
+main,hard_negative,Hard negative,lift_off_change,67,,,,,
+main,hard_negative,Hard negative,low_cardiac_output,62,,,,,
+main,hard_negative,Hard negative,motion_burst,67,,,,,
+main,hard_negative,Hard negative,posture_shift,59,,,,,
+stress,depth_mm,"Tissue depth, skin to pleura (mm)",,700,50,55,65,80,80
+stress,lift_off_mm,"Lift-off, pad to skin (mm)",,700,10,15,25,35,40
+stress,posture_dx_mm,Body offset on the pad (mm),,700,-10,-10,0,10,10
+stress,f0_hz,Tank frequency (MHz),,700,3.001,3.179,3.937,4.786,4.999
+stress,q_loaded,Loaded Q,,700,15.2,19.55,35.8,55.86,59.97
+stress,noise_u,"Sensor noise level (0 = low, 1 = high)",,700,0.002878,0.08332,0.4794,0.8967,0.9985
+stress,bcg_m,BCG body motion (mm),,700,0.1,0.1,0.1,0.1,0.1
+stress,breath_motion_m,Breathing motion (mm),,700,0.5068,0.7592,1.778,2.788,2.998
+stress,chest_wall_blood_frac,Chest-wall pulse blood (%),,700,5.062e-05,0.05696,0.2524,0.4527,0.4994
+stress,aorta_area_pulse,Aortic area pulse (%),,700,5.028,6.558,12.39,18.38,20
+stress,phys_hr_bpm,Heart rate (bpm),,700,50.01,58.18,89.39,114.5,119.9
+stress,phys_rr_bpm,Breathing rate (breaths/min),,700,10.04,12.18,20.3,28.29,29.98
+stress,phys_air_fraction,Lung air fraction,,700,0.6002,0.6242,0.7332,0.8287,0.8498
+stress,phys_pulse_blood_frac,Lung pulse blood (%),,700,0.2021,0.3594,0.874,1.372,1.5
+stress,onset_s,Event onset (min),,606,3.035,3.495,5.239,6.971,7.489
+stress,type,Patient type,hard_negative,274,,,,,
+stress,type,Patient type,normal,94,,,,,
+stress,type,Patient type,perfusion_loss,332,,,,,
+stress,severity,Perfusion-loss severity,0.75,332,,,,,
+stress,region,Lung region,lung_left_lower,83,,,,,
+stress,region,Lung region,lung_left_upper,71,,,,,
+stress,region,Lung region,lung_right_lower,89,,,,,
+stress,region,Lung region,lung_right_upper,89,,,,,
+stress,hard_negative,Hard negative,breathing_change,38,,,,,
+stress,hard_negative,Hard negative,drift_step,43,,,,,
+stress,hard_negative,Hard negative,lift_off_change,47,,,,,
+stress,hard_negative,Hard negative,low_cardiac_output,47,,,,,
+stress,hard_negative,Hard negative,motion_burst,58,,,,,
+stress,hard_negative,Hard negative,posture_shift,41,,,,,
+stress60,depth_mm,"Tissue depth, skin to pleura (mm)",,400,50,55,65,80,80
+stress60,lift_off_mm,"Lift-off, pad to skin (mm)",,400,10,15,25,35.5,40
+stress60,posture_dx_mm,Body offset on the pad (mm),,400,-10,-10,0,10,10
+stress60,f0_hz,Tank frequency (MHz),,400,3.035,3.234,3.992,4.796,4.999
+stress60,q_loaded,Loaded Q,,400,15.01,19.01,37.51,55.3,59.86
+stress60,noise_u,"Sensor noise level (0 = low, 1 = high)",,400,0.002302,0.1191,0.5457,0.9025,0.9991
+stress60,bcg_m,BCG body motion (mm),,400,0.1,0.1,0.1,0.1,0.1
+stress60,breath_motion_m,Breathing motion (mm),,400,0.5033,0.7343,1.715,2.705,2.997
+stress60,chest_wall_blood_frac,Chest-wall pulse blood (%),,400,0.001418,0.05456,0.2605,0.445,0.4991
+stress60,aorta_area_pulse,Aortic area pulse (%),,400,5.049,6.412,12.6,18.14,19.88
+stress60,phys_hr_bpm,Heart rate (bpm),,400,50.07,57.23,83.55,114.6,120
+stress60,phys_rr_bpm,Breathing rate (breaths/min),,400,10.12,12.22,20.29,28.24,29.96
+stress60,phys_air_fraction,Lung air fraction,,400,0.601,0.63,0.7441,0.8323,0.8498
+stress60,phys_pulse_blood_frac,Lung pulse blood (%),,400,0.2027,0.3027,0.8622,1.395,1.497
+stress60,onset_s,Event onset (min),,400,15,15,15,15,15
+stress60,type,Patient type,perfusion_loss,400,,,,,
+stress60,severity,Perfusion-loss severity,0.25,100,,,,,
+stress60,severity,Perfusion-loss severity,0.5,100,,,,,
+stress60,severity,Perfusion-loss severity,0.75,100,,,,,
+stress60,severity,Perfusion-loss severity,1.0,100,,,,,
+stress60,region,Lung region,lung_left_lower,90,,,,,
+stress60,region,Lung region,lung_left_upper,97,,,,,
+stress60,region,Lung region,lung_right_lower,111,,,,,
+stress60,region,Lung region,lung_right_upper,102,,,,,
+monitoring,depth_mm,"Tissue depth, skin to pleura (mm)",,200,20,25,50,75,80
+monitoring,lift_off_mm,"Lift-off, pad to skin (mm)",,200,10,15,25,35.5,40
+monitoring,posture_dx_mm,Body offset on the pad (mm),,200,-10,-10,0,10,10
+monitoring,f0_hz,Tank frequency (MHz),,200,3.001,3.199,3.969,4.84,4.992
+monitoring,q_loaded,Loaded Q,,200,15.24,20.11,36.74,55.99,59.66
+monitoring,noise_u,"Sensor noise level (0 = low, 1 = high)",,200,0.002144,0.1241,0.4779,0.8904,0.995
+monitoring,bcg_m,BCG body motion (mm),,200,0.05007,0.05596,0.07458,0.09616,0.09932
+monitoring,breath_motion_m,Breathing motion (mm),,200,0.5143,0.6988,1.617,2.689,2.983
+monitoring,chest_wall_blood_frac,Chest-wall pulse blood (%),,200,0.001159,0.06587,0.2532,0.4479,0.4927
+monitoring,aorta_area_pulse,Aortic area pulse (%),,200,5.008,6.969,12.95,18.32,19.97
+monitoring,phys_hr_bpm,Heart rate (bpm),,200,50.73,56.89,85.04,114,119.7
+monitoring,phys_rr_bpm,Breathing rate (breaths/min),,200,10.02,12.03,19.84,27.79,29.79
+monitoring,phys_air_fraction,Lung air fraction,,200,0.603,0.6231,0.7305,0.8219,0.8495
+monitoring,phys_pulse_blood_frac,Lung pulse blood (%),,200,0.2047,0.3569,0.8576,1.348,1.498
+monitoring,type,Patient type,hard_negative,116,,,,,
+monitoring,type,Patient type,normal,84,,,,,

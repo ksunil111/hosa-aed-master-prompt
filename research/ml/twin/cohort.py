@@ -89,7 +89,7 @@ def config(name: str, fast: bool) -> CohortConfig:
     if name == "stress":
         # Held out entirely (PREREG 2.2): deeper tissue, 2x noise, BCG at the top of its range,
         # 40% hard negatives; positives all at the primary severity 0.75. Full: 315 positives,
-        # 385 negative patients (280 hard negatives).
+        # 385 negative patients (280 hard negatives) expected; drawn per patient: 332 / 368 (274).
         return CohortConfig("stress", 60 if fast else 700, 300.0 if fast else 600.0, 3,
                             (0.15, 0.45, 0.40), depth_cm=(5.0, 8.0), severities=(0.75,),
                             noise_mult=2.0, bcg_mm=(0.10, 0.10), grid_mm=grid,
