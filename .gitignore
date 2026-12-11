@@ -3,3 +3,6 @@ __pycache__/
 scripts/__pycache__/
 # SIMULATED bench CSVs are rebuilt by research/analysis/make_simulated_bench.py (seeded)
 data/bench/SIMULATED-*.csv
+
+# BIDMC public dataset cache (ODC-By 1.0); fetched by research/ml/twin/drivers_bidmc.py --download
+data/external/bidmc/

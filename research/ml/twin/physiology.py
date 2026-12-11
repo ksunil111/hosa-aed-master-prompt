@@ -179,6 +179,32 @@ def breath_cycles(p: PhysiologyParams, duration_s: float, rng: np.random.Generat
     return np.array(onsets), np.array(lengths), np.array(depths)
 
 
+def given_breath_cycles(p: PhysiologyParams, onsets, lengths, rng: np.random.Generator,
+                        duration_s: float, change: BreathingChange | None = None):
+    """(onsets, lengths, depths) from real breath timing (M-13); depth and sighs stay parametric.
+
+    A BreathingChange still works: after its onset the real breaths are sped up by rr_factor
+    (times divided by it) and made deeper by depth_factor. If that leaves the end of the record
+    empty, the sped-up pattern repeats, so a faster rate never turns into a fake apnea.
+    """
+    onsets, lengths = np.asarray(onsets, dtype=float), np.asarray(lengths, dtype=float)
+    if onsets.shape != lengths.shape or np.any(np.diff(onsets) <= 0) or np.any(lengths <= 0):
+        raise ValueError("breaths must be increasing onsets with positive lengths of the same size")
+    p_sigh = p.sighs_per_hour * (60.0 / p.rr_bpm) / 3600.0
+    depths = np.array([max(0.2, 1.0 + p.breath_cv * rng.standard_normal()) * (p.sigh_gain if rng.random() < p_sigh else 1.0)
+                       for _ in onsets])
+    if change is None or not np.any(onsets >= change.onset_s):
+        return onsets, lengths, depths
+    c, f, after = change.onset_s, change.rr_factor, onsets >= change.onset_s
+    rel, post_len, post_depth = (onsets[after] - c) / f, lengths[after] / f, depths[after] * change.depth_factor
+    period = max(rel[-1] + post_len[-1] - rel[0], 1e-6)  # copy k starts right where copy k-1 ends
+    n_copies = max(1, int(np.ceil((duration_s - c - rel[0]) / period)))
+    shifted = np.concatenate([rel + k * period for k in range(n_copies)])
+    return (np.concatenate([onsets[~after], c + shifted]),
+            np.concatenate([lengths[~after], np.tile(post_len, n_copies)]),
+            np.concatenate([depths[~after], np.tile(post_depth, n_copies)]))
+
+
 def beat_times(p: PhysiologyParams, duration_s: float, rng: np.random.Generator,
                breath_volume_at=None) -> NDArray[np.float64]:
     """Beat (R-wave) times with AR(1) interval wander and respiratory sinus arrhythmia."""
@@ -206,8 +232,12 @@ def _gain(t, onset, ramp, target):
 
 def simulate(params: PhysiologyParams | None = None, duration_s: float = 300.0, seed: int = 0,
              events: Sequence[Event] = (), beats: NDArray[np.float64] | None = None,
-             fs_hz: float = FS_HZ) -> Physiology:
-    """Generate one virtual patient's physiology. Pass `beats` to use real beat times (M-13)."""
+             fs_hz: float = FS_HZ, breaths: tuple | None = None) -> Physiology:
+    """Generate one virtual patient's physiology.
+
+    Pass `beats` (R-wave times, s) and/or `breaths` ((onsets, lengths), s) to use real timing,
+    for example from drivers_bidmc.BidmcDriver.window (M-13). Breath depth stays parametric.
+    """
     p = params or PhysiologyParams()
     # Breaths and beats get their own random streams, so an event that changes how many breaths
     # are drawn (BreathingChange) cannot shift the heart rhythm before its onset. M-15 pairs records
@@ -215,7 +245,10 @@ def simulate(params: PhysiologyParams | None = None, duration_s: float = 300.0, 
     rng_breath, rng_beat = (np.random.default_rng(s) for s in np.random.SeedSequence(seed).spawn(2))
     t = np.arange(int(round(duration_s * fs_hz))) / fs_hz
     change = next((e for e in events if isinstance(e, BreathingChange)), None)
-    onsets, lengths, depths = breath_cycles(p, duration_s, rng_breath, change)
+    if breaths is None:
+        onsets, lengths, depths = breath_cycles(p, duration_s, rng_breath, change)
+    else:
+        onsets, lengths, depths = given_breath_cycles(p, *breaths, rng_breath, duration_s, change)
     breath = _render_cycles(t, onsets, lengths, p.inspiration_frac, depths)
 
     def breath_at(time):

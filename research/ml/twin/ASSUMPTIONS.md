@@ -83,6 +83,17 @@ the cohort (M-15). Real beat times from a public dataset (M-13) can replace
 the parametric beats; the ranges then apply only to what the dataset does not
 provide.
 
+**Real timing (M-13, `drivers_bidmc.py`).** `simulate(beats=..., breaths=...)`
+takes heartbeat and breath times from the BIDMC dataset (source row in
+`research/data/SOURCES.md`). With real timing, heart rate, beat-interval wander,
+RSA, breathing rate, breath irregularity in timing and apneas come from the
+recording, so their rows below no longer apply. Breath depth, sighs and every
+pulse-shape and blood/air row still come from the ranges below: the BIDMC
+impedance signal is clipped in most recordings, so it cannot give depth. A
+BreathingChange on real timing speeds the real breaths up by `rr_factor` and
+repeats the sped-up pattern if needed, so a faster rate never ends in a fake
+pause.
+
 | Parameter | Default | Range | Status |
 |---|---|---|---|
 | Heart rate | 75 bpm | 50-120 bpm (MISSION 8.4) | Swept |
