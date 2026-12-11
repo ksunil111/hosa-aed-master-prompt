@@ -1,88 +1,150 @@
-# HOSA Round Two Five-Minute Presentation Script and Speaking Plan
+# HOSA Round Two Talk Script v2 (four members, 5:00)
 
-**Event track:** HOSA Research Poster (candidate event; team selection, division, and Florida SLC details remain **UNCONFIRMED** with the advisor per `competition/hosa.md`).  
-**Rubric alignment:** Round Two (70 points) — A1 Opening / Elevator Pitch (15), A2 Presentation of Research (15), A3 Connection to Poster (15), B1–B3 Delivery (15), B4 Team Participation (5), C1 Poster Size 48 x 36 in landscape (5).  
-**Poster baseline:** `deliverables/poster/Vascera-poster.pptx` / `Vascera-poster.pdf` (v1 public evidence-first poster; external-coil bench data still pending, `#52`).  
-**Privacy rule:** Speakers are labeled `Member A`, `Member B`, and `Member C`. Never commit personal names, emails, chapter numbers, or school names to the repository.
+**Event:** HOSA Research Poster (HOSA Round Two: display + a prepared five-minute presentation; every member takes an active role). Event choice, division and Florida SLC details remain **UNCONFIRMED** with the advisor per `competition/hosa.md`.
+**Poster:** `deliverables/poster/v2/` (v2 build, M-53). Zone names below follow the blueprint in MISSION.md 12.4; the figure ids are the stable reference, so the script survives the layout vote.
+**Rules this file obeys:** checked by `python scripts/talk_script.py` (time, words, NUMBERS.json ids, FIGURES.md ids, banned phrases, four active members). `--freeze` must pass before the HOSA freeze.
+**Privacy:** speakers are `Member A`-`Member D`. Never commit names, emails, chapter numbers or school names.
+
+**How to use the numbers.** A token like `{{model.signal.rp_ppm_per_beat.5cm}}` is read aloud as the number in `mission/NUMBERS.json` (here: 0.57-1.72 ppm). Rehearse from the generated number sheet, never from a hand-typed copy. The script never prints a number that a script does not produce.
 
 ---
 
-## 1. Speaking Split and Timing Overview (5:00 total, 596 spoken words)
+## Speaking map
 
-HOSA Round Two gives qualifying teams **5 minutes** for a prepared presentation in which **every team member** takes an active role, and rewards complementing the poster rather than reading boxes verbatim. The script has 596 spoken words (cue lines in brackets not counted). Read at a typical 130 words/minute, that is about 4:35 of speech, leaving about 25 seconds for handoffs and the pauses at each figure; each slot below needs 115–123 words/minute. These are word-count estimates only: **time one full read-through before competing** and trim further if any speaker runs over their slot.
-
-| Time | Speaker | Poster Zone & Visual Cue | Rubric Target | Spoken Words |
+| Part | Slot | Member | Poster zone (cue) | Rubric target |
 |---|---|---|---|---|
-| 0:00 – 1:30 | **Member A** | Top banner + Left column (`PUBLIC HEALTH CONTEXT`, `QUESTION + ENDPOINT`, `PLANNED METHODS`) | A1 Elevator pitch, A2 Question/methods, A3 Left column, B4 Role 1 | 184 |
-| 1:30 – 3:20 | **Member B** | Middle column (`MEASURED: ONBOARD COIL` + Figure 1, `MODELED: SIGNAL VS DEPTH` + Figure 2) | A2 Results/uncertainty, A3 Visual walk-through of Figs. 1–2, B4 Role 2 | 210 |
-| 3:20 – 5:00 | **Member C** | Right column (`MODELED: SHIELD EFFECT` + Figure 3, `WHAT THE EVIDENCE SAYS`, `NEXT STEPS + REFERENCES`) | A2 Mechanism/limits/conclusions, A3 Fig. 3 + synthesis, B4 Role 3 | 202 |
+| 1 | 0:00 - 1:05 | Member A | Title, 01 Problem, 02 Question | A1 elevator pitch, A2 question, B4 role 1 |
+| 2 | 1:05 - 2:35 | Member B | Hero F01, 03 Methods | A2 methods, A3 hero + methods, B4 role 2 |
+| 3 | 2:35 - 4:05 | Member C | F12/F18, F17, F04 | A2 results, A3 results figures, B4 role 3 |
+| 4 | 4:05 - 5:00 | Member D | 05 Conclusions, 06 Impact, 07 Limits | A2 meaning, A3 close, B4 role 4, C1 size |
+
+Read at about 140 words per minute, the text below is 4:45 of speech in a 5:00 slot: about 15 seconds for four handoffs and the pause at each figure. That is tight, so time one full read-through before competing, and if you run long use the trim list below. Trim, do not speed up.
 
 ---
 
-## 2. Full Five-Minute Team Script
+## Part 1 - The silent problem, and our question (0:00 - 1:05, Member A)
 
-### Part 1 — Opening, Motivation, and Planned Methods (0:00 – 1:30, Member A)
+> **[0:00 | Stand at the title. Gesture to 01 Problem.]**
+> "Good afternoon. Up to {{community.us.vte_affected_per_year_max}} Americans develop a venous thromboembolism each year, and {{community.us.vte_deaths_per_year}} die of one. In about {{community.us.pe_sudden_death_first_symptom_pct}} percent of pulmonary embolism deaths, sudden death is the first symptom, so there is no second chance to notice.
+>
+> **[0:22 | Point to the stat tiles and the county line.]**
+> Bed-bound patients cannot raise an alarm. Hillsborough County has {{community.hillsborough.pop.2023}} residents, and public data do not report local pulmonary embolism rates, so we say so instead of inventing one.
+>
+> **[0:45 | Point to 02 Question.]**
+> Our question: how deep, and how reliably, can a low-cost, contactless magnetic-induction pad hear one lung region lose its heartbeat-linked blood pulse? Vascera is not a diagnosis. It is a smoke detector: it flags a region that still breathes but no longer pulses, so a clinician can decide whether to image."
 
-> **[0:00 | Stand beside left column; gesture to Title + `PUBLIC HEALTH CONTEXT`]**  
-> "Good morning, judges. According to the CDC, venous thromboembolism—deep-vein thrombosis and pulmonary embolism—affects up to 900,000 Americans and kills 60,000 to 100,000 each year. For Hillsborough County, 1.49 million residents in the 2023 ACS, public data do not measure local PE rates or diagnostic delays, so we claim no local gap.
+## Part 2 - How we built it and how we model it (1:05 - 2:35, Member B)
+
+> **[1:05 | Step to the hero, F01. Trace a field line, then point to the pad.]**
+> "Picture a thin pad of coils on the mattress, under the sheet and the upper back: nothing touches the skin. Four coils watch the left lung, the right lung, the aorta as a reference, and drift. Each coil is read by a Texas Instruments LDC1101; an ESP32 streams both readings at one hundred samples a second. [FIG F01]
 >
-> **[0:30 | Point to `QUESTION + ENDPOINT`]**  
-> We first asked whether a low-cost magnetic coil could warn of pulmonary embolism, but deep chest arteries behind air-filled lung are out of reach for our prototype. Vascera is **not** a diagnostic device and does not detect clots. Our bench question: in a 0.45% saline flow phantom matching blood conductivity, can a TI LDC1101 with an external coil measure the per-beat **volume pulse**—our primary endpoint, Rp beat-frequency amplitude in ppm—and tell pulsing from clamped, non-pulsing flow at 3, 5, and 7 centimeters?
+> **[1:35 | Point to the physics callouts.]**
+> An alternating field pushes eddy currents through conductive tissue such as blood; they take energy from the coil, so its loss reading moves. The direction of the inductance reading names the mechanism: the capacitive path pushes it the other way. Our first measurements went that way, so we design around it and test it.
 >
-> **[1:05 | Point to `PLANNED METHODS`, then hand off to Member B]**  
-> Each run is one independent data point. Our pre-registered plan uses a one-sided Welch test, Holm correction on secondary checks, and three controls: distilled water for conductivity, an air-pulsed balloon for motion, and a moving metal positive control. Member B will show what we have so far."
+> **[2:05 | Point to F12, then F18.]**
+> Our onboard coil showed the sensor answers to a body: a hand at two centimeters moved the inductance reading by {{bench.onboard.lhr.shift_2cm}} counts, well outside the {{bench.onboard.lhr.pi95_halfwidth}}-count repeat-reading half-width. But a hand one centimeter to the side moved it just as much: the response is not yet selective. And between runs the loss baseline wandered by {{bench.onboard.rp.baseline_sd_ppm}} parts per million, so a saline bag did not separate from distilled water. So we built a ninety-three millimeter coil, a pulsing phantom, a reference-coil architecture, and a twin that predicts the bench before it runs. [FIG F12]
+>
+> **[2:33 | Half-turn to Member C.]**
+
+## Part 3 - What the evidence says, and where it stops (2:35 - 4:05, Member C)
+
+> **[2:35 | Point to F12.]**
+> "Thank you. Our measured evidence is one onboard-coil session, one reading per distance. It shows the sensor responds to a body, not that it hears lung blood; the firmware mapping is unresolved.
+>
+> **[3:00 | Point to F18 and say this plainly.]**
+> Our external-coil plan has pre-set pass rules: a per-beat pulse at five centimeters with a signal-to-noise ratio of at least three in four of five runs; motion under half the pulse; a clamped segment under half the open one; and half the signal surviving the shield. Today no external-coil or phantom result exists, so every criterion reads pending, not passed. [FIG F18]
+>
+> **[3:25 | Point to F04 and the shield callout.]**
+> The model says why. One heartbeat moves the loss reading by {{model.signal.rp_ppm_per_beat.3cm}} parts per million at three centimeters, and only {{model.signal.rp_ppm_per_beat.5cm}} at five. And the shield is a real trade: solid metal blocks at least {{model.shield.metal.blocked_min_pct}} percent of the magnetic signal, while a grounded resistive film keeps {{model.shield.film.kept_min_pct}} percent.
+>
+> **[3:45 | Point to the F04 contours.]**
+> Our twin maps where that leaves us: thousands of virtual patients, real coil geometry, published tissue properties, and our worst artifacts, including the body's own heartbeat jolt. A pre-registered model with ablations asks where the detector holds. The headline is the stress-cohort separation, [PENDING: stress-cohort AUC], the depth where it still holds, [PENDING: largest depth at AUC 0.80], and the false-alarm cost, [PENDING: false alarms per bed-day at the operating point]. [FIG F04]
+
+## Part 4 - What it means for Tampa Bay, and the close (4:05 - 5:00, Member D)
+
+> **[4:05 | Step to 06 Impact.]**
+> "Thank you. What could that mean here? We do not claim lives saved. We build a projected scenario from public burden data, modeled sensitivity and stated assumptions, and show the range and the assumption that matters most. It is labeled projected, because we did not measure it. [FIG F13]
+>
+> **[4:25 | Point to 07 Limits, and read the limitation first.]**
+> Our limits come before our hopes: phantom and simulation, not patients; idealized anatomy; conductivities from the literature; small bench samples; no human testing, by design and by rule.
+>
+> **[4:45 | Face the judges.]**
+> Next is the decisive test: run the phantom plan we pre-registered, then recalibrate the twin on three centimeters and predict five and seven before we look. A missing pulse is silent. Our job is to make it visible early enough to act. Thank you; we welcome your questions."
 
 ---
 
-### Part 2 — Measured Onboard Data and Modeled Depth Limit (1:30 – 3:20, Member B)
+## Trim list (if the read-through runs long, cut in this order)
 
-> **[1:30 | Step toward middle column; point to Figure 1 `MEASURED: ONBOARD COIL`]**  
-> "Thank you, Member A. No external-coil phantom data exist yet, so this poster separates **measured** onboard-coil data from **modeled** physics.
->
-> Looking at our top figure—our October 24 onboard-coil hand-proximity sanity check—five baseline LHR readings averaged 382,554.1 counts with a standard deviation of 8.75, giving a 95% prediction band of plus or minus 26.6 counts for a new baseline. One reading with a hand at 2 centimeters dropped 46.6 counts, and at 1 centimeter dropped 81.7 counts—both well outside that band—while touch shifted off-scale by roughly 2,350 counts. Crucially, this was one session with one reading per distance, and the firmware mapping from the 16-bit register to that reported LHR field is unresolved. So this is a proximity sanity check, not saline evidence or a detection limit.
->
-> **[2:30 | Point to Figure 2 `MODELED: SIGNAL VS DEPTH` and pause briefly]**  
-> Our second figure shows why depth is the hardest physical wall. Across 2-to-6-megahertz scenarios, our fixed-Q physics model estimates a per-beat Rp pulse of only 4.94 to 14.83 parts per million at 3 centimeters, dropping almost ninefold to 0.57 to 1.72 ppm at 5 centimeters. Meanwhile, separate onboard-coil Rp baselines spread by 6,821 ppm—which is step-to-step **drift**, not per-beat noise. Because external-coil per-beat noise is still unmeasured, feasibility is not yet established. Member C covers shielding and the evidence."
+Cut whole sentences, not words from everywhere, and say the cut fact only if a judge asks (each one has an answer in `deliverables/poster/JUDGE-QA.md`).
 
----
+| Order | Where | Sentence | Speech saved | Answer lives in |
+|---|---|---|---|---|
+| 1 | Part 1 | the Hillsborough population sentence | about 10 s | Q3 |
+| 2 | Part 3 | the shield trade-off sentence (F17 stays on the poster) | about 12 s | Q9 |
+| 3 | Part 2 | "on the mattress, under the sheet and the upper back" | about 4 s | Q12 |
 
-### Part 3 — Shield Risk, Evidence Limits, and Next Steps (3:20 – 5:00, Member C)
-
-> **[3:20 | Point to Figure 3 `MODELED: SHIELD EFFECT`]**  
-> "Thank you, Member B. We chose a solid, grounded shield to cut capacitive coupling; its material, thickness, and placement are still undocumented. Figure 3 models the risk: *if* solid metal foil sits between coil and phantom, it blocks the magnetic signal too, keeping only 3.3 times 10 to the minus 7 up to 8.8 times 10 to the minus 4 of it. A grounded resistive film of 10 to 1,000 ohms per square keeps 98 to 100 percent, and metal placed behind the coil stays out of the path.
->
-> **[4:00 | Point to `WHAT THE EVIDENCE SAYS`]**  
-> In an October 30 onboard-coil logbook test without raw data, saline and distilled-water bags gave similar 3-to-4 percent Rp drops, so no conductivity-specific signal was shown above drift. Older contact impedance plethysmography trailed compression ultrasound for leg clots: Wells 1995 measured 77% versus 90% sensitivity for proximal DVT, and Heijboer 1993 found ultrasound had the higher positive predictive value, 94% versus 83%. So limb-pulse monitoring, not chest PE diagnosis, is the realistic long-term direction.
->
-> **[4:35 | Point to `NEXT STEPS + REFERENCES`]**  
-> Next, we will measure tank frequency, coil Q, and shield placement; record a 5-to-10-minute external-coil noise floor; and run the pre-registered phantom and control comparisons, reporting negative results as honestly as positive ones. Thank you; we welcome your questions."
+Never cut: the mechanism sentence (Part 2), the "pending, not passed" sentence (Part 3), the limits paragraph (Part 4). Those are the three that keep the talk honest.
 
 ---
 
-## 3. Connection-to-Poster & Delivery Checklist (Round Two A3, B1–B4)
+## Poster tour path (practice)
 
-- **Complements rather than reads verbatim (A3):** Speakers explain *why* each number matters (e.g., why `6,821 ppm` is drift rather than per-beat noise; why `3.3e-7 to 8.8e-4` matters if foil sits in-path) while pointing to Figures 1, 2, and 3.
-- **No fabricated claims:** Every quantitative figure comes from `deliverables/poster/POSTER-NUMBERS.md`, `deliverables/poster/build_poster.py`, or verified sources in `deliverables/bibliography/BIBLIOGRAPHY.md`.
-- **Delivery rules (B1–B3, B4):**
-  - Rehearse standing beside the 48 x 36 in poster without blocking judges' sightlines to the middle column.
-  - Keep transitions explicit ("Member B will walk through...", "Member C will explain...") so all three speakers share ~90–110 seconds each.
-  - Pause 1–2 seconds after introducing each chart so judges can read the axes and evidence labels (`MEASURED` / `MODELED`).
-- **When external-coil data arrives (`#52`):** Replace the opening sentence of Part 2 and the first paragraph of Part 3 with the measured `Test 0` noise floor, `Test 0b` positive-control pass/fail outcome, and `Test 2` / `Test 3` one-sided Welch p-value, Hedges g, and 95% CI from `research/analysis/bench_analysis.py`.
+Walk the judges left to right, top to bottom, and stop at six places. Do not block the hero.
+
+```
++---------------------------------------------------------------+
+| TITLE  (Member A starts here)                                 |
++----------------+------------------------------+---------------+
+| 01 PROBLEM     |  HERO F01  (Member B)        | 05 CONCLUSIONS|
+| 02 QUESTION    |                              | 06 IMPACT     |
+| 03 METHODS     |  F04   |   F07               | 07 LIMITS     |
+|                |  F12 / F18 (Member C)        | REFS + ACKS   |
++----------------+------------------------------+---------------+
+```
+
+| Stop | Zone | Figure / element | Who speaks | One sentence to land |
+|---|---|---|---|---|
+| 1 | Header + 01 | title, stat tiles | A | The burden is large and silent. |
+| 2 | 02 | question box | A | We ask how deep and how reliably the pulse loss is audible. |
+| 3 | Centre top | F01 hero | B | The pad is contactless; the physics is eddy-current loss. |
+| 4 | Centre middle | F12 + F18 | C | Measured today: the sensor works; the external-coil test is pending. |
+| 5 | Centre lower | F04 + F07 | C | The twin maps where it works and at what false-alarm cost. |
+| 6 | Right column | 05-07, F13 | D | Limits first, then what it could mean for Tampa Bay. |
 
 ---
 
-## 4. Verified v1 Poster Compliance Snapshot (`Vascera-poster.pptx`)
+## Delivery and compliance checklist
 
-Checked against HOSA *Research Poster ILC Guidelines* (September 2026) on `deliverables/poster/Vascera-poster.pptx` and enforced in `tests/test_poster_numbers.py`:
+- **A1 opening:** the first twenty seconds name the problem and the stakes; no jargon before the pad is described.
+- **A2 research:** question, methods, results and conclusion each appear once, in that order, and results are labeled `measured`, `modeled` or `simulated` out loud.
+- **A3 connection to the poster:** every spoken paragraph points at a named figure; nobody reads a panel aloud.
+- **B1-B3 delivery:** one member per zone, handoffs by name ("Member C will show..."), pause one to two seconds after naming a figure.
+- **B4 team participation:** four parts, 55-90 seconds each, every member speaks and no one only introduces.
+- **C1 poster size:** 48 x 36 inches, landscape, stated once if a judge asks.
+- **If the external-coil data lands before the event:** replace the Part 3 pending slots with the measured run ids, rerun `python scripts/talk_script.py --freeze`, and do not keep any sentence that the new data contradicts.
 
-| Check | HOSA Guide Target | Measured in v1 Poster | Status |
+## Pending slots (must be zero at freeze)
+
+| Marker | What it is | Owner | Source of truth |
 |---|---|---|---|
-| Canvas size | 48 x 36 in landscape | 48 x 36 in landscape (1-page PDF verified) | Pass |
-| Title word count / font | <= 100 words / >= 65 pt | 11 words / 78 pt | Pass |
-| Abstract word count / font | <= 250 words / >= 24 pt | 49 words / 24 pt | Pass |
-| Methods word count / font | <= 200 words / >= 24 pt | 147 words / 24 pt | Pass |
-| Results word count / font | <= 200 words / >= 24 pt | 153 words (71 + 39 + 43) / 24 pt | Pass |
-| Conclusions word count / font | <= 200 words / >= 24 pt | 123 words (83 + 40) / 24 pt | Pass |
-| References word count / font | <= 100 words / >= 18 pt | 48 words / 18 pt | Pass |
-| Section headings / captions | >= 48 pt / >= 18 pt | 48 pt headings / 18–20 pt captions | Pass |
-| Research images | 2–5 images | 3 source-linked figures (300 dpi) | Pass |
+| `stress-cohort AUC` | ML-2 primary metric with 95% CI | ML (p2-codex) | M-21, `mission/NUMBERS.json` |
+| `largest depth at AUC 0.80` | Detectability Atlas headline boundary | ML | M-24 |
+| `false alarms per bed-day at the operating point` | ML-6 alarm budget | ML | M-23 |
+| `median minutes to alarm at 75% loss` | ML-3 time to alarm (used if the talk quotes it) | ML | M-22 |
+| `phantom SNR at 5 cm` | SV-T08 go/no-go once external-coil runs exist | BUILD + ML | M-70 |
+
+## Claims this talk repeats
+
+Update the ids when M-52's CLAIMS.md lands; every sentence a member speaks must have a verified row there before the freeze.
+
+| Spoken idea | Claim id | Status |
+|---|---|---|
+| CDC burden and the 25% first-symptom figure | C-HOSA-001 | pending M-52 |
+| Hillsborough population, and no local PE rate published | C-HOSA-002 | pending M-52 |
+| The pad is contactless, four coils, LDC1101, ESP32 | C-HOSA-003 | pending M-52 |
+| Onboard-coil measured baseline and hand shifts | C-HOSA-004 | pending M-52 |
+| Saline bag did not separate from distilled water | C-HOSA-005 | pending M-52 |
+| Modeled per-beat signal at 3 and 5 cm | C-HOSA-006 | pending M-52 |
+| Shield trade-off (metal vs resistive film) | C-HOSA-007 | pending M-52 |
+| Go/no-go criteria are pending, not passed | C-HOSA-008 | pending M-52 |
+| Limits: phantom and simulation, no human testing | C-HOSA-009 | pending M-52 |
