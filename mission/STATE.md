@@ -10,7 +10,7 @@ Decisions, progress, blockers and what changed, newest first. Any agent appends 
 | Issue tree | #136-#186 (MISSION.md Appendix A; key -> issue index on the hub) |
 | HOSA internal freeze | 2026-12-28 18:00 ET; lead sign-off by 2026-12-30; final file 2027-01-01 |
 | ISEF internal freeze | 2027-01-24; everything complete by 2027-01-31 |
-| Layout direction | not chosen yet (M-03 vote) |
+| Layout direction | vote open (M-03 #139): A Signal Noir, B Clinical Editorial, C Giant Hero in `design/layouts/`; ART recommends A in the paper theme; the lead picks a layout and a theme |
 | Design tokens | not started (M-01) |
 | PREREG | not frozen (M-20; tag `ml-prereg-v1` by 2026-12-14) |
 | Bench predictions | not tagged (M-16; tag `bench-predictions-v1` before any external-coil data) |
