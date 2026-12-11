@@ -374,10 +374,11 @@ Every range is a **team assumption**, drawn uniformly per virtual patient unless
 | Hard negatives (equal shares) | low cardiac output (drop 25-75%, ramp 30-120 s); posture shift (body moves 1-3 cm sideways over 1-5 s); motion burst (1,000-20,000 ppm, 5-30 s); drift step (50-400 codes); breathing change (rate x 0.6-1.6, depth x 0.5-1.5); lift-off change (2-4 mm over 1-5 s, the tested range) | same | MISSION 8.4 |
 | Background sensor events (every patient, after the 2-min baseline) | drift steps 1/h, motion bursts 4/h, reset gaps 0.5/h (`artifacts.sample_events`) | same | M-14 |
 | Splits | train 60 / calibration 20 / test 20%, stratified by type, by patient | all `stress` | Default; ML may change it before the PREREG freeze |
+| 60-min subset (`stress60`) | - | 400 x 60 min, stress conditions, all perfusion loss, onset 15:00, severities cycled (exactly 100 each), seed 5 | PREREG 4, 5 |
+| Monitoring days (`monitoring`) | 200 x 24 h, 50% normal / 50% hard-negative patients, 50/50 calibration / test, seed 4 | - | PREREG 2.3; a hard-negative patient has one look-alike in an hour with probability 0.5 (assumption) |
 
-Not modeled yet (part 2 or later): the capacitive LHR term stays off (no measured size; ablation 7
-needs a range from the bag tests first), shields (ablation 8), real BIDMC rhythms (M-13), the 60-min
-stress subset and the 24-h normal-monitoring streams (PREREG 2.2-2.3).
+Not modeled yet: the capacitive LHR term stays off (no measured size; ablation 7 needs a range
+from the bag tests first), shields (ablation 8) and real BIDMC rhythms (M-13).
 
 Findings from building the cohort (SIMULATED, defaults, not for display):
 - **The lost pulse is small.** With the whole pulse of one region gone (s = 1.0), the affected
@@ -386,7 +387,7 @@ Findings from building the cohort (SIMULATED, defaults, not for display):
   lift-off), with BCG and chest-wall blood filling the rest, and often below the in-band sensor
   noise. (Hand check of the first 6 main-cohort patients at s = 1.0, `main-00008` to `main-00045`
   of the fast config, paired same-seed runs with and without the event, 2026-12-11; a scripted
-  version comes with the dataset-card plots in part 2.)
+  version comes with the dataset-card plots.)
   One region covers only about 27-44% of a lung coil's lung sensitivity (PREREG "coverage").
 - **Depth erases left-right separation.** A loop's induced field is zero on its axis and peaks
   off-axis, so the opposite-side coil's weight on a lung region is under 20% of the own-side coil's
