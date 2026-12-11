@@ -293,3 +293,30 @@ self-baseline). It also means the BCG and chest-wall assumptions above need
 sources or wide sweeps before any HOSA result leans on them. The L/LHR
 heartbeat pulse is about `Im(Y)/Re(Y)/(2Q)`, roughly 0.3%, of the Rp pulse in
 fractional terms, so the L channel is unlikely to carry the lung pulse.
+
+## Bench twin (M-16, `bench_twin.py`, PREDICTIONS-BENCH.md)
+Every value is a team assumption until the phantom geometry is documented (NEEDS-FROM-TEAM rows
+10, 12, 26); each is swept and the predictions report the range.
+- **Saline conductivity:** `signal_estimate.saline_sigma` (NaCl molar conductivity at 25 C, table
+  in that file). Permittivity 78 (water near 25 C), salt decrement ignored below 1%.
+- **Tank frequency:** 1 / (2 pi sqrt(L C)) with the twin's spiral inductance (22.5 uH, `signals.py`)
+  and C4 = 330 pF (logbook, 1.85 MHz) or 150 pF (2.74 MHz); 4.0 MHz (pad plan) as the top of the
+  sweep. Parasitic capacitance would lower the frequency. Loaded Q 15 / 30 / 60.
+- **Balloon:** a sphere on the coil axis, 2.5 / 3 / 4 cm across; 1 / 3.5 / 5 mL reaches it per
+  stroke (2-5 mL stroke; 1 mL = half of a 2 mL stroke). Distance = coil face to its near side
+  (nominal) or to its centre.
+- **Tub:** 25 x 25 cm floor as an equal-area cylinder, 8 cm of 0.1% saline, a 0-2 cm 0.35% layer on
+  the floor. Layout "in-bath" (floor 0.5-1.5 cm above the coil, balloon held up in the bath) or
+  "on-layer" (balloon resting on the layer). The layout sets the static reading and the motion
+  term only.
+- **Physics validity:** first-order weak coupling with E = -j w A, exact only for conductors that
+  are axisymmetric about the coil axis, so everything near the coil is put on the axis. The bypass
+  balloon (30-50 cm away, nominal 40 cm, in air) uses the uniform-field sphere rule instead.
+- **Clamp:** 5% of the stroke still reaches the measured balloon (0% gives the bypass-only floor).
+  Only the "measured balloon downstream of the clamp" case is predicted.
+- **Shields:** on-axis field through an infinite sheet (`shield_attenuation.field_ratio`, PR #59),
+  squared for the loss. Solid sheet materials (16 um Al, 35 um Cu) are assumptions; the team's
+  shield material is UNDOCUMENTED.
+- **Pump waveform and analysis:** 60 bpm, the balloon fills in 0.3 of a beat (`cycle_shape`);
+  300 s records at 100 Hz through `benchlib.analyze_channel` (the bench analysis itself) with the
+  `artifacts.py` noise scenarios.
