@@ -293,3 +293,32 @@ self-baseline). It also means the BCG and chest-wall assumptions above need
 sources or wide sweeps before any HOSA result leans on them. The L/LHR
 heartbeat pulse is about `Im(Y)/Re(Y)/(2Q)`, roughly 0.3%, of the Rp pulse in
 fractional terms, so the L channel is unlikely to carry the lung pulse.
+
+## Example traces and the beat-band budget (M-14 part 4, `example_traces.py`)
+
+`python research/ml/twin/example_traces.py` regenerates
+`examples/example-traces-SIMULATED.csv`, `examples/beat-band-budget-SIMULATED.csv` and a plain
+preview `research/figures/twin-example-traces-SIMULATED.png` (data for F03, not a poster figure).
+Pinned by `tests/test_twin_example_traces.py`. All numbers below are SIMULATED, from the
+current defaults, and change whenever an assumption above changes; they are not for display.
+
+- **Footprint is as wide as the depth.** The loss weight is |A|^2, and A_phi of a small loop
+  grows with sideways distance before it falls (about rho / r^3; checked against the dipole far
+  field to 0.1%). At lung depth (6-20 cm from the coil) a 93 mm coil's footprint covers both lungs:
+  the left coil's weight on the right lung is about 40% of its weight on the left lung, and the
+  middle coil weighs both lungs about as much as each side coil weighs its own. This is a property
+  of eddy-current sensing at depth, not a code artefact; first-order model (scalar-potential
+  charges at internal tissue boundaries are left out, see the M-12 notes).
+- **Consequence for the reference coil.** A total left-lower loss lowers the left coil's
+  beat-band RMS by about 0.9% and the middle coil's by the same 0.9% (with confounds on), so a
+  feature that subtracts the middle coil's log change (PREREG feature 1, H6) cancels the loss.
+  The left-minus-right difference keeps about 0.55 percentage points. The middle coil remains a
+  valid beat clock.
+- **Per-coil frequency.** Fractional Rp sensitivity scales with f (dRp/Rp = w^2 W sigma / (w L/Q)),
+  so the right coil (4.8 MHz) reads 1.2x the left coil (4.0 MHz) for the same tissue. Left-right
+  features must compare relative changes vs self-baseline, never raw amplitudes.
+- **What fills the beat band.** At the left coil: BCG body motion about 23 ppm, chest-wall blood
+  about 8, breathing harmonics about 6, aortic pulse about 2.5 and the lung blood pulse about 2.3
+  (both lungs). So the BCG (0.05-0.1 mm, team assumption, no source yet) and chest-wall
+  (team assumption) values set the detection margin and must be swept (PREREG stress cohort and
+  Atlas slices already sweep BCG).

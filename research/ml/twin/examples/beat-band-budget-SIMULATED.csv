@@ -1,0 +1,9 @@
+quantity,case,left_coil,right_coil,middle_coil
+beat_band_rms_ppm,all sources,31.665,38.032,48.786
+beat_band_rms_ppm,lung blood pulse,2.260,2.744,4.672
+beat_band_rms_ppm,BCG body motion,22.914,27.899,34.858
+beat_band_rms_ppm,chest-wall blood,7.865,9.660,12.704
+beat_band_rms_ppm,aortic pulse,2.501,2.352,3.112
+beat_band_rms_ppm,breathing (air + motion),5.808,7.071,9.011
+beat_band_change_pct_after_lung_left_lower_loss,with confounds,-0.91,-0.36,-0.90
+beat_band_change_pct_after_lung_left_lower_loss,lung pulse only,-33.37,-13.03,-23.55
