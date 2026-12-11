@@ -46,6 +46,17 @@ external-coil scenarios are team assumptions until external-coil data exists.
   1,000-20,000 ppm, rate 0-8 per hour; ESP32 reset gaps 2-10 s of missing
   samples plus a new offset of up to +/-400 codes, rate 0-1 per hour (two
   restarts happened on 2026-10-30).
+- **Known calibration gap (slow drift may be too gentle).** The 5 MEASURED
+  2026-10-24 baselines (one value per step) have a spread of 378.5 codes
+  (sample std). The `onboard-measured` slow terms give a median spread of
+  only about 80 codes for 5 baselines 2 min apart and about 170 codes for
+  10 min apart; 378 or more happens in under 4% of draws even at 10 min
+  (`tests/test_twin_artifacts.py` pins this gap). We do not retune yet: the
+  step times are UNDOCUMENTED (NEEDS-FROM-TEAM #3), and the baselines sit
+  between hand and touch steps, so hand heating is mixed in. Until the 100 Hz
+  logs arrive, the sensor events (drift steps, resets) carry the larger
+  shifts, and any HOSA result at the onboard level must say the onboard
+  drift model may be optimistic.
 - **Not here:** BCG body motion, breathing motion on the mattress, posture and
   lift-off changes. They need the coil's depth sensitivity, so `signals.py`
   applies them with M-12's map.

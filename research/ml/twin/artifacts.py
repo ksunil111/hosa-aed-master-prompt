@@ -11,6 +11,9 @@ within-run noise about 9 codes (p3 report of 2026-10-23; raw CSV not in the repo
 as that report, STATE.md reconciliation row 1), a baseline Rp code of about 55,600 (the
 2026-10-24 MEASURED rows in data/bench/onboard/), and between-run shifts of 50-400 codes. The two
 external-coil scenarios are team assumptions until external-coil data exists.
+Cross-check: the spreadsheet's "Rp baseline std about 378" (2026-10-24) is NOT within-run noise. Its
+CSV has one value per step, so 378 is the spread between the 5 baselines taken minutes apart. That
+matches the slow terms here (random walk + temperature), not the 9-code per-sample term.
 
 Geometry-level artifacts (BCG body motion, breathing motion of the back on the mattress, posture
 and lift-off changes) need the coil's depth sensitivity, so they are applied in signals.py

@@ -107,3 +107,18 @@ def test_same_seed_same_noise():
     a = ar.sensor_noise(3000, s, np.random.default_rng(7))
     b = ar.sensor_noise(3000, s, np.random.default_rng(7))
     np.testing.assert_array_equal(a, b)
+
+
+def test_known_gap_onboard_slow_drift_is_gentler_than_the_measured_baseline_spread():
+    """Pins the ASSUMPTIONS.md calibration gap: 5 MEASURED 2026-10-24 baselines spread 378.5 codes,
+    but the onboard-measured slow terms give much less for baselines 2 min apart. If someone retunes
+    the scenario, this test tells them to update ASSUMPTIONS.md too."""
+    rows = Path(__file__).resolve().parent.parent / "data" / "bench" / "onboard"
+    csv = rows / "2026-10-24-onboard-hand-test-MEASURED.csv"
+    lines = [ln.split(",") for ln in csv.read_text().splitlines()[1:]]
+    measured = np.std([float(r[2]) for r in lines if r[1] == "baseline"], ddof=1)
+    assert measured == pytest.approx(378.5, abs=0.5)
+    s = ar.SCENARIOS["onboard-measured"]
+    spreads = [np.std(ar.sensor_noise(48_001, s, np.random.default_rng(k))[::12_000] * ar.RP0_CODE, ddof=1)
+               for k in range(40)]
+    assert 40 < np.median(spreads) < 150 < measured
