@@ -181,6 +181,20 @@
       "commit": "3b2e716"
     },
     {
+      "id": "model.shield.film.kept_range_pct",
+      "value": [
+        97.7,
+        100.0
+      ],
+      "unit": "% of unshielded eddy signal",
+      "display": "97.7–100",
+      "evidence": "MODELED",
+      "source": "research/analysis/poster_numbers.py::shield_range",
+      "note": "Share kept by a grounded resistive film (10-1000 ohm/sq) over 0.9-6 MHz, 3-7 cm; made by research/analysis/shield_attenuation.py; the low end is floored, so a caption may say 'keeps at least 97.7%'",
+      "generated_at": "2026-12-11T01:08:58Z",
+      "commit": "12d16b1"
+    },
+    {
       "id": "model.shield.metal.blocked_min_pct",
       "value": 99.91204,
       "unit": "% of unshielded eddy signal",
@@ -190,6 +204,28 @@
       "note": "Smallest share blocked by a solid metal foil (Al 16-24 um, Cu 35 um) over 0.9-6 MHz, 3-7 cm; made by research/analysis/shield_attenuation.py",
       "generated_at": "2026-12-09T03:28:01Z",
       "commit": "3b2e716"
+    },
+    {
+      "id": "model.shield.metal.kept_max_fraction",
+      "value": 0.0008796,
+      "unit": "fraction of unshielded eddy signal",
+      "display": "8.8e-4",
+      "evidence": "MODELED",
+      "source": "research/analysis/poster_numbers.py::shield_range",
+      "note": "Largest share that reaches the coil through a metal foil (Al 16 um at 0.9 MHz, 3 cm); F17's '8.8e-4' end; over 0.9-6 MHz, 3-7 cm; made by research/analysis/shield_attenuation.py",
+      "generated_at": "2026-12-11T01:09:22Z",
+      "commit": "12d16b1"
+    },
+    {
+      "id": "model.shield.metal.kept_min_fraction",
+      "value": 3.316e-07,
+      "unit": "fraction of unshielded eddy signal",
+      "display": "3.3e-7",
+      "evidence": "MODELED",
+      "source": "research/analysis/poster_numbers.py::shield_range",
+      "note": "Smallest share of the eddy signal that reaches the coil through a metal foil (Cu 35 um at 6 MHz is the worst row); F17's '3.3e-7' end; over 0.9-6 MHz, 3-7 cm; made by research/analysis/shield_attenuation.py",
+      "generated_at": "2026-12-11T01:09:22Z",
+      "commit": "12d16b1"
     },
     {
       "id": "model.signal.rp_ppm_per_beat.3cm",

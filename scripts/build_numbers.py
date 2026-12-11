@@ -309,9 +309,24 @@ def modeled_shield() -> list[dict]:
     blocked = (1.0 - hi) * 100.0
     # Floor, not round: the display is a "blocks at least" statement and must never overstate.
     blocked_shown = math.floor(blocked * 10) / 10
-    film_lo, _film_hi, *_ = pn.shield_range(csv, ("Resistive film",))
+    film_lo, film_hi, *_ = pn.shield_range(csv, ("Resistive film",))
     kept = film_lo * 100.0
     kept_shown = math.floor(kept * 10) / 10
+    # F17's caption (MISSION.md 11.1) quotes the metal range as "3.3e-7 to 8.8e-4 of the signal
+    # retained", so the same grid is also published as a fraction in that notation. Two significant
+    # digits, floored for the "at least" end and ceiled for the "at most" end, so the caption can
+    # never overstate what gets through a foil.
+    def sci(v: float, floor: bool) -> float:
+        scale = 10.0 ** (math.floor(math.log10(abs(v))) - 1)
+        return (math.floor if floor else math.ceil)(v / scale) * scale
+
+    metal_kept_min = sci(lo, floor=True)
+    metal_kept_max = sci(hi, floor=False)
+
+    def sci_text(v: float) -> str:
+        text = f"{v:.1e}"
+        return text.replace("e-0", "e-").replace("e+0", "e")
+
     return [
         entry("model.shield.metal.blocked_min_pct", blocked, "% of unshielded eddy signal",
               f"{blocked_shown:.1f}", "MODELED", src,
@@ -319,6 +334,19 @@ def modeled_shield() -> list[dict]:
         entry("model.shield.film.kept_min_pct", kept, "% of unshielded eddy signal",
               f"{kept_shown:.1f}", "MODELED", src,
               note=f"Smallest share kept by a grounded resistive film (10-1000 ohm/sq) over {cond}"),
+        entry("model.shield.film.kept_range_pct", [kept, film_hi * 100.0],
+              "% of unshielded eddy signal", f"{kept_shown:.1f}–{film_hi * 100.0:.0f}",
+              "MODELED", src,
+              note=(f"Share kept by a grounded resistive film (10-1000 ohm/sq) over {cond}; "
+                    f"the low end is floored, so a caption may say 'keeps at least {kept_shown:.1f}%'")),
+        entry("model.shield.metal.kept_min_fraction", lo,
+              "fraction of unshielded eddy signal", sci_text(metal_kept_min), "MODELED", src,
+              note=(f"Smallest share of the eddy signal that reaches the coil through a metal foil "
+                    f"(Cu 35 um at 6 MHz is the worst row); F17's '3.3e-7' end; over {cond}")),
+        entry("model.shield.metal.kept_max_fraction", hi,
+              "fraction of unshielded eddy signal", sci_text(metal_kept_max), "MODELED", src,
+              note=(f"Largest share that reaches the coil through a metal foil (Al 16 um at 0.9 MHz, "
+                    f"3 cm); F17's '8.8e-4' end; over {cond}")),
     ]
 
 
