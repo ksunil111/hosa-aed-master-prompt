@@ -127,6 +127,18 @@ def test_quadratic_lift_off_matches_a_rebuilt_phantom():
     assert quad == pytest.approx(exact, rel=0.10)
 
 
+def test_default_2mm_grid_does_not_put_a_voxel_on_the_wire():
+    """Regression: on the default 2 mm grid the -1 mm motion probe moved a voxel centre to z = 0,
+    exactly on a loop radius, and |A| is singular there. Pure-air slices are now skipped."""
+    ph = build_phantom(BackGeometry(supersample=1))
+    w = S.coil_weights(ph)
+    for name in ("left", "right", "middle"):
+        assert all(np.isfinite(v) for d in w[name].weights for v in d.values())
+        assert w[name].weights[1]["lung_left_lower"] > 0
+    with pytest.raises(ValueError, match="motion probe"):
+        S.coil_weights(ph, S.PadConfig(motion_probe_m=0.03))
+
+
 def test_null_check_s0_is_identical_and_reproducible(phantom, weights):
     """MISSION 8.8 items 5 and 7, through the full pipeline including noise and sensor events."""
     events = [artifacts.DriftStep(30.0, 150.0), artifacts.ResetGap(50.0, 3.0, -100.0),

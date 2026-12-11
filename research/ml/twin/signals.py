@@ -152,11 +152,24 @@ def coil_weights(phantom: Phantom, pad: PadConfig | None = None) -> dict[str, Co
     h = pad.motion_probe_m
     offsets = (-h, 0.0, h)
     dv = phantom.voxel_volume_m3
+    # Air has zero admittivity contrast, so pure-air slices (the mattress gap) add nothing to dZ.
+    # Skipping them also keeps the field evaluation off the coil plane, where |A| is singular on
+    # the ideal wire (a 2 mm grid moved by -h puts a voxel centre exactly at z = 0).
+    tissue = np.zeros(len(zc), dtype=bool)
+    for c, f in phantom.fractions.items():
+        if c != "air":
+            tissue |= np.any(f > 0, axis=(0, 1))
+    if not tissue.any():
+        raise ValueError("the phantom has no tissue")
+    if zc[tissue].min() - h <= 0.0:
+        raise ValueError("tissue sits within the motion probe distance of the coil plane")
+    zc = zc[tissue]
+    fractions = {c: f[:, :, tissue] for c, f in phantom.fractions.items()}
     out = {}
     for i, name in enumerate(COILS):
         cw = CoilWeights(name, pad.frequencies_hz[i], inductance, pad.q_loaded, offsets)
         if not pad.faces_patient[i]:
-            cw.weights = [{c: 0.0 for c in phantom.fractions} for _ in offsets]
+            cw.weights = [{c: 0.0 for c in fractions} for _ in offsets]
             out[name] = cw
             continue
         rho = np.hypot(xc[:, None] - pad.coil_x_m[i], yc[None, :] - pad.coil_y_m[i])
@@ -173,7 +186,7 @@ def coil_weights(phantom: Phantom, pad: PadConfig | None = None) -> dict[str, Co
             a2 = a * a
             a2_vox = (1.0 - frac) * a2[j0] + frac * a2[j0 + 1]
             cw.weights.append({c: float(np.sum(a2_vox * f, dtype=np.float64) * dv)
-                               for c, f in phantom.fractions.items()})
+                               for c, f in fractions.items()})
         out[name] = cw
     return out
 
