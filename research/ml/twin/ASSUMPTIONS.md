@@ -22,6 +22,45 @@
   to decrease. This verifies direction only; it does not estimate a real target
   signal size.
 
+## Artifacts and noise (M-14, `artifacts.py`)
+
+All noise is SIMULATED, in the PREREG noise unit: ppm of Rp (dRp/Rp x 1e6) per
+10-ms sample. Only the `onboard-measured` anchor comes from our own data. The
+external-coil scenarios are team assumptions until external-coil data exists.
+
+| Parameter | onboard-measured | external-mid | external-optimistic | Source / status |
+|---|---|---|---|---|
+| White noise per sample | 162 ppm | 50 ppm | 10 ppm | onboard = 9 codes (p3 report 2026-10-23, raw CSV not in repo; STATE.md row 1) / 55,600 codes (2026-10-24 MEASURED rows, `data/bench/onboard/`). Others: assumption |
+| 1/f component (std over the record) | 80 ppm | 25 ppm | 5 ppm | Assumption |
+| Random-walk drift | 150 ppm/sqrt(s) (about 200 codes RMS after 10 min) | 30 | 5 | onboard: chosen to sit mid-range of the 50-400-code between-run shifts (MISSION 3.5/8.5). Others: assumption |
+| Temperature term (OU, tau 600 s) | 1,000 ppm | 300 ppm | 60 ppm | Assumption |
+| Quantization | 1 code = 18 ppm | same | same | 1 / 55,600 |
+
+- **Continuous axis** (Detectability Atlas): `noise_level(u)` interpolates
+  every term geometrically from onboard-measured (u = 0) to
+  external-optimistic (u = 1). Seven equal steps of u give the 7 log-spaced
+  PREREG levels.
+- **Sensor events** (hard negatives, swept rates per hour): drift steps 50-400
+  codes (between-run range; the worst single case seen was about 4,200 codes
+  in 10 min on 2026-11-08), rate 0-2 per hour; motion bursts 3-30 s at
+  1,000-20,000 ppm, rate 0-8 per hour; ESP32 reset gaps 2-10 s of missing
+  samples plus a new offset of up to +/-400 codes, rate 0-1 per hour (two
+  restarts happened on 2026-10-30).
+- **Known calibration gap (slow drift may be too gentle).** The 5 MEASURED
+  2026-10-24 baselines (one value per step) have a spread of 378.5 codes
+  (sample std). The `onboard-measured` slow terms give a median spread of
+  only about 80 codes for 5 baselines 2 min apart and about 170 codes for
+  10 min apart; 378 or more happens in under 4% of draws even at 10 min
+  (`tests/test_twin_artifacts.py` pins this gap). We do not retune yet: the
+  step times are UNDOCUMENTED (NEEDS-FROM-TEAM #3), and the baselines sit
+  between hand and touch steps, so hand heating is mixed in. Until the 100 Hz
+  logs arrive, the sensor events (drift steps, resets) carry the larger
+  shifts, and any HOSA result at the onboard level must say the onboard
+  drift model may be optimistic.
+- **Not here:** BCG body motion, breathing motion on the mattress, posture and
+  lift-off changes. They need the coil's depth sensitivity, so `signals.py`
+  applies them with M-12's map.
+
 ## Tissue properties (M-11, `tissue.py`)
 
 Every value below is MODELED. "Cited" means taken from a verified source;
