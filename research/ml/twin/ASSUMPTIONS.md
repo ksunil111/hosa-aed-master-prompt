@@ -120,6 +120,58 @@ Physics notes for the next modules (M-12 sensitivity, M-14 signals, F17):
   1, 2, 4, 6, 8 and 10 MHz. Targets at 3-7 cm sit inside 0.4 skin depths across
   the band, so the first-order model is reasonable; it degrades toward 10 MHz.
 
+## Back geometry (M-11, `phantom.py`)
+
+An idealized adult upper back, supine, flat on the pad. Every size is a team
+assumption (no anatomical source verified yet); the cohort (M-15) sweeps the
+ones marked "swept". Depths of the spine, aorta and heart are measured from the
+lungs' back surface, so they move with the back-wall thickness.
+
+| Parameter | Default | Range / note | Status |
+|---|---|---|---|
+| Voxel size; grid | 2 mm; x 30 x y 24 x z 20 cm | 1.5 and 3 mm in the convergence test; the grid rounds up to whole voxels | Numerical |
+| Sub-samples per voxel edge (curved shapes) | 3 (27 per voxel) | Planar layers and rib bands use exact overlaps | Numerical |
+| Lift-off (sheet, mattress cover, clothing) | 2.0 cm | 1-4 cm (MISSION 8.3) | Swept |
+| Skin (Gabriel "skin wet": tangential eddy currents flow in the dermis, not the dry outer layer) | 2 mm | 1.5-3 mm; `skin_dry` selectable | Swept |
+| Subcutaneous fat (BMI proxy) | 10 mm | 0-50 mm | Swept |
+| Back muscle under the lungs | 18 mm | 10-40 mm | Swept |
+| Rib layer (bone bands + intercostal muscle) | 10 mm; ribs 12 mm tall every 27 mm | Ribs stop 2.5 cm from the midline | Assumption |
+| Skin-to-lung depth = skin + fat + muscle + rib layer | 4.0 cm | 2-8 cm (MISSION 8.6) | Swept (derived) |
+| Lungs: superellipsoids, exponent 3 (flatter than an ellipsoid at the back) | centres x = +/-8.8 cm; semi-axes 5.8 x 13 x 7.5 cm | Whole shape about 3.2 L each; split into upper / lower at y = 0 | Assumption |
+| Spine (cancellous bone): posterior arch, canal (spinal-cord tissue; CSF not modeled), vertebral body r = 1.7 cm | canal at the lung-surface depth; body centre 2.5 cm deeper | - | Assumption |
+| Descending aorta (blood; wall not modeled) | r = 1.25 cm, x = +2.5 cm, centre 4.5 cm deeper than the lung surface (8.5 cm below the skin) | - | Assumption |
+| Heart (Gabriel "heart"; chambers not modeled) | ellipsoid 6 x 6 x 4.5 cm, centre 10 cm deeper than the lung surface | - | Assumption |
+
+Checks (`tests/test_twin_phantom.py`): voxel fractions sum to 1; planar layers
+are exact at 1.5, 2 and 3 mm even for thicknesses that are not whole voxels;
+coil-weighted tissue contents (the M-10 field, coil under the left lung) change
+by under 0.4% from 2 to 1.5 mm (MISSION 8.8 item 2 asks under 5%); deeper lungs
+get less coil weight.
+
+Physics notes from the phantom (MODELED, 4 MHz, default geometry, coil under the
+left lung; diagnostics for M-12 and M-14, not poster numbers):
+
+- **The lung is a small part of what the coil feels.** Of the coil's tissue
+  loss, back muscle gives about 81%, skin 10%, fat 3%, bone 2.5% and the lung
+  only about 1.5%. The pulse the pad looks for is a change inside that 1.5%.
+- **Sensitivity is a ring, not a cone.** Eddy-current loss weights `|A|^2`,
+  which is zero on the coil axis and largest near the winding radius. So the
+  left-lung coil gets about 1.2% of its loss from aortic blood 6.3 cm off its
+  axis, nearly as much as from the lung, and the aortic pulse can leak into
+  that coil's heartbeat band.
+- **Chest-wall pulsation is a beat-locked confound.** Skin and muscle blood
+  volume also pulse with every heartbeat (the effect a finger pulse sensor
+  uses). Per +1% blood volume fraction, the muscle layer changes the coil loss
+  by 6.1e-3 of its total, against 1.9e-3 for the lung (blood displacing air).
+  The real per-beat fractions are not known to us yet, so M-14 must model a
+  chest-wall pulse (with a systemic pulse delay) as a swept assumption, and a
+  regional lung perfusion loss leaves it untouched.
+- **The middle coil is not an aorta coil.** Centred over the spine, the coil's
+  loss comes about 0.9% from aortic blood (2.5 cm off its axis, in the
+  low-sensitivity core, 10.5 cm from the coil face) and 2.0% from the medial
+  edges of both lungs. A reference coil meant to hear the aorta would sit with
+  its winding, not its centre, over the aorta.
+
 ## Loss-sensitivity kernel (M-12 independent portion)
 
 - **Definition:** `sensitivity.py` stores `0.5 * (2*pi*f)^2 * |A_phi|^2` per
