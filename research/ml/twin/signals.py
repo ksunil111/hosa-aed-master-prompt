@@ -235,15 +235,29 @@ def body_offset(phys: physiology.Physiology, coupling: CouplingParams, events=()
     return d
 
 
+def _rest_admittivity(cw: CoilWeights, p: physiology.PhysiologyParams, skin_tissue: str) -> dict:
+    """Admittivity contrast of every compartment at rest (end of breath out, between beats)."""
+    f = cw.frequency_hz
+    tissue_of = dict(COMPARTMENT_TISSUE, skin=skin_tissue)
+    return {c: (complex(lung_admittivity_contrast(f, p.air_fraction, 0.0)) if c in LUNG_REGIONS
+                else complex(admittivity_contrast(tissue_of[c], f))) for c in cw.weights[1]}
+
+
+def rest_readout_shift(cw_from: CoilWeights, cw_to: CoilWeights, p: physiology.PhysiologyParams,
+                       skin_tissue: str = "skin_wet") -> tuple[float, float]:
+    """(dRp/Rp, dLHR/LHR) step when the resting body moves from one pad position to another
+    (posture shift). Both weight sets must belong to the same coil and tank."""
+    y = _rest_admittivity(cw_from, p, skin_tissue)
+    dz = cw_from.omega ** 2 * sum((cw_to.weights[1][c] - cw_from.weights[1][c]) * y[c] for c in y)
+    return -dz.real / cw_from.series_r_ohm, -dz.imag / (2.0 * cw_from.omega * cw_from.inductance_h)
+
+
 def body_signal(cw: CoilWeights, phys: physiology.Physiology, coupling: CouplingParams,
                 offset_m: NDArray[np.float64], skin_tissue: str = "skin_wet"):
     """Clean (dRp/Rp, dLHR/LHR) of one coil vs the resting state."""
     f = cw.frequency_hz
-    tissue_of = dict(COMPARTMENT_TISSUE, skin=skin_tissue)
-    p = phys.params
     w0 = cw.weights[1]
-    y_rest = {c: (complex(lung_admittivity_contrast(f, p.air_fraction, 0.0)) if c in LUNG_REGIONS
-                  else complex(admittivity_contrast(tissue_of[c], f))) for c in w0}
+    y_rest = _rest_admittivity(cw, phys.params, skin_tissue)
     # Static part with body motion: quadratic in the offset.
     z_static = [sum(w[c] * y_rest[c] for c in w) for w in cw.weights]
     dz = _quadratic(tuple(z_static), cw.offsets_m[2], offset_m) - z_static[1]
