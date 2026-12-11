@@ -175,3 +175,34 @@ def test_nearby_baseline_shifts_match_the_team_spreadsheet():
     assert by_id["bench.onboard.lhr.shift_1cm_nearby"]["value"] == pytest.approx(-90.75)
     assert "all 5 baselines" in by_id["bench.onboard.lhr.shift_2cm"]["note"]
     assert "bracketing" in by_id["bench.onboard.lhr.shift_2cm_nearby"]["note"]
+
+
+def test_shield_kept_fractions_match_the_model_and_never_overstate():
+    """Issue #206 part B: F17 quotes '3.3e-7 to 8.8e-4 of the signal retained'.
+
+    The two ends must be the real min/max of the modeled metal-foil rows, written in the poster's
+    notation, and each end must be rounded in the safe direction: the 'at least' end down, the
+    'at most' end up. The film range must stay a percentage so it cannot be confused with the foils.
+    """
+    import pandas as pd
+
+    by_id = {e["id"]: e for e in bn.build_entries()}
+    kept = by_id["model.shield.metal.kept_min_fraction"]
+    lost = by_id["model.shield.metal.kept_max_fraction"]
+    assert kept["display"] == "3.3e-7"
+    assert lost["display"] == "8.8e-4"
+    # `value` keeps the model's full precision; the display is the 2-significant-digit text, rounded
+    # in the safe direction, so F17 can say "only 3.3e-7 to 8.8e-4" without overstating the shield.
+    assert float(kept["display"]) <= kept["value"]
+    assert float(lost["display"]) >= lost["value"]
+
+    csv = bn.ROOT / "research" / "analysis" / "results" / "MODELED-shield-attenuation.csv"
+    metal = pd.read_csv(csv).query('shield.str.startswith("Al foil") or shield.str.startswith("Cu foil")',
+                                   engine="python").signal_ratio
+    assert kept["value"] == pytest.approx(metal.min())
+    assert lost["value"] == pytest.approx(metal.max())
+
+    film = by_id["model.shield.film.kept_range_pct"]
+    assert film["display"] == "97.7–100"
+    assert film["value"] == [pytest.approx(97.7), pytest.approx(100.0)]
+
