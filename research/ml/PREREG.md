@@ -1,6 +1,6 @@
 # VasceraTwin ML pre-registration (PREREG)
 
-**Status: v0 DRAFT, NOT FROZEN.** It will be frozen with the git tag `ml-prereg-v1` once M-15 (#148) fixes the cohort parameters marked `[M-15]` below and CHIEF-SCI + INTEGRITY have reviewed it. The target is 2026-12-14 (MISSION.md 9.0). After the tag, every change goes in the Amendments log (section 9), and any result it affects is labeled EXPLORATORY.
+**Status: v0.3 DRAFT, NOT FROZEN.** It will be frozen with the git tag `ml-prereg-v1` once M-15 (#148) merges the cohort values written in below (each marked `(M-15)`) and ML-REVIEW + INTEGRITY have reviewed it (section 9). The target is 2026-12-14 (MISSION.md 9.0). What changed in v0.3 and why: section 9, "Changes before the freeze". After the tag, every change goes in the Amendments log (section 9), and any result it affects is labeled EXPLORATORY.
 
 **What this file is, in plain words.** Before we run the full experiments, we write down what we will measure, how we will measure it, and what result would count as success or failure. Then we cannot (even by accident) keep trying analyses until one looks good. Judges call this pre-registration. It is the main defense against the statistician's question: "Did you pick the analysis after seeing the results?"
 
@@ -18,13 +18,13 @@ The twin builds the team's hypothesis into the virtual patients: a perfusion-los
 
 | Rule | Setting |
 |---|---|
-| Unit of resampling | The **virtual patient**. Patients, not windows, are split, bootstrapped and permuted. A patient appears in exactly one of: train, calibration, test, stress. |
+| Unit of resampling | The **virtual patient**. Patients, not windows, are split, bootstrapped and permuted. A patient appears in exactly one of: train, calibration, test, stress. Main-cohort split (M-15): **train 60% / calibration 20% / test 20%**, by patient, stratified by patient type. |
 | Confidence intervals | Patient-level bootstrap, stratified by patient type (perfusion-loss / normal / hard-negative), percentile 95% CI. B = 2,000 for headline numbers, B = 500 for atlas cells. |
-| Seeds | Global seed `20261214`. Cohort seeds: main 1, calibration 2, stress 3, normal-monitoring 4, atlas 100 + cell index. Model seeds 0. |
+| Seeds | Global seed `20261214`. Cohort seeds: main 1, calibration 2, stress 3, normal-monitoring 4, 60-min stress subset 5, atlas 100 + cell index. (The calibration part is drawn from the main cohort with seed 1; seed 2 stays reserved.) Model seeds 0. |
 | Fitting | Scaling, feature selection, thresholds and calibration are fit inside training folds only (scikit-learn `Pipeline`). |
 | Primary model | Logistic regression, L2, `C = 1.0`, no tuning, on the 6 primary features (3.2). Simple and explainable: each weight is one physical quantity. |
 | Challengers | `HistGradientBoostingClassifier` (defaults, `random_state=0`) and `MLPClassifier` (one hidden layer of 32, `early_stopping=True`, `random_state=0`) on the extended feature set (3.2). Reported, never promoted to primary after seeing results. |
-| "Does the extra ML help?" rule | Equivalence margin fixed now: **0.02 AUC**. With the 95% paired CI of (challenger AUC minus primary AUC) on the stress cohort: entirely inside -0.02 to +0.02 -> "the extra ML adds nothing measurable (equivalent within 0.02 AUC)"; entirely above 0 -> "the challenger scores higher by X (CI)", reported, and the primary model stays primary; any other case -> "no difference was detected; the CI is compatible with differences from X to Y", with X and Y stated. A CI that merely includes 0 is never reported as "adds nothing". |
+| "Does the extra ML help?" rule | Equivalence margin fixed now: **0.02 AUC**. With the 95% paired CI of (challenger AUC minus primary AUC) on the stress cohort, the first matching case applies: entirely inside -0.02 to +0.02 -> "the extra ML adds nothing measurable (equivalent within 0.02 AUC)"; entirely above 0 -> "the challenger scores higher by X (CI)", reported, and the primary model stays primary; entirely below 0 -> "the challenger scores lower by X (CI)"; any other case -> "no difference was detected; the CI is compatible with differences from X to Y", with X and Y stated. A CI that merely includes 0 is never reported as "adds nothing". |
 | Too-good rule | Any AUC above 0.99 on the main cohort triggers a leakage and realism audit (MISSION.md 9.0) before the number is used anywhere. The stress-cohort AUC is always shown next to it. |
 | Leakage checks (must pass before any result is reported) | (a) Shuffled-label run (labels permuted between patients): AUC within 0.50 +/- 0.05. (b) Patient-ID sets of all splits are disjoint (asserted in code). (c) No feature uses the label, the severity, the onset time or any simulator-only parameter (lift-off, true depth, noise scenario, coverage). |
 | Confirmatory claims and multiplicity | Hypothesis tests: **H6 and H8** form one family. Each is judged with a **97.5%** CI (Bonferroni over 2 tests, family-wise alpha 0.05). **H7** is a deterministic decision rule over the MODELED assumption sweep, with no sampling error, so it is not in the family. The ML-2 primary AUC is an **estimate** with a 95% CI, not a test. Everything else is descriptive or EXPLORATORY and says so. |
@@ -36,23 +36,24 @@ The twin builds the team's hypothesis into the virtual patients: a perfusion-los
 
 ---
 
-## 2. Cohorts (generated by M-15; `[M-15]` = value fixed there before the freeze)
+## 2. Cohorts (generated by M-15, `research/ml/twin/cohort.py`; `(M-15)` = value fixed there, every range listed in `research/ml/twin/ASSUMPTIONS.md`, section "Cohort (M-15)", and in `DATASET-CARD.md`)
 
 ### 2.1 Main cohort (train + calibration + test)
 - n = 2,000 virtual patients x 10 min at 100 Hz, 4 coils (left, right, middle reference, drift reference), Rp and L/LHR channels. The minimum n rule (section 1) applies.
-- Patient types: 40% normal, 40% perfusion loss, 20% hard negative `[M-15]`.
-- Perfusion loss: one anatomical region (left or right lung, upper or middle-lower), severity s in {0.25, 0.50, 0.75, 1.00} with equal shares. Ventilation is unchanged. Onset time is uniform between 3:00 and 7:30 `[M-15]`. Optional redistribution of flow to the other regions (MISSION.md 8.4): `[M-15: fraction]`.
+- Patient types (drawn per patient with these probabilities): 40% normal, 40% perfusion loss, 20% hard negative (M-15).
+- Perfusion loss: one anatomical region (left or right lung, upper or middle-lower), severity s in {0.25, 0.50, 0.75, 1.00} with equal shares. Ventilation is unchanged. Onset time is uniform between 3:00 and 7:30 (M-15). The loss ramps in over 0-30 s (uniform). Redistribution of flow to the other regions (MISSION.md 8.4): 0-30% of the lost pulse, uniform per patient (M-15). Both are team assumptions.
+- Every patient also gets background sensor events after the 2-min baseline (drift steps about 1/h, motion bursts about 4/h, reset gaps about 0.5/h, M-14), so a detector must cope with them in every class.
 - **Coverage** (per event, computed by M-12 from the sensitivity maps): the share of the coil's lung pulsatile sensitivity that lies inside the affected region. The coil does not see an anatomical region exactly, so the **effective severity = s x coverage**. Coverage is recorded for analysis only and is never a feature.
 - Hard negatives (MISSION.md 8.4): global low cardiac output, posture shift, motion bursts, drift steps, breathing pattern change, coil lift-off change. Equal shares within the hard-negative group.
 - The first 2 minutes of every recording are event-free. They form the patient's **self-baseline** (policy in 3.2).
 
 ### 2.2 Stress cohort (held out completely; evaluated once, after the analysis code is tagged)
-- Same generator, shifted toward harder conditions: tissue depth in the upper part of the main range, a noise multiplier of 2x, BCG at the top of the 0.05-0.1 mm range, and a 40% hard-negative share `[M-15: exact ranges]`.
-- Size: **at least 250 positive regions at s = 0.75 and at least 250 negative patients**, of which at least 100 are hard negatives.
+- Same generator, shifted toward harder conditions (M-15): tissue depth **5-8 cm** (main: 2-8 cm), the patient's noise draw **x 2**, BCG **0.1 mm** (the top of the 0.05-0.1 mm range), patient types **15% normal / 45% perfusion loss / 40% hard negative**, and every perfusion loss at s = 0.75.
+- Size: **at least 250 positive regions at s = 0.75 and at least 250 negative patients**, of which at least 100 are hard negatives. M-15 sets **n = 700 patients** (expected 315 positives and 385 negative patients, 280 of them hard negatives). Types are drawn per patient, so realized counts scatter; with seed 3 the realized draw is 94 normal / 332 perfusion loss / 274 hard negative (DATASET-CARD.md section 6, settings only, no signals simulated), which meets every minimum.
 - **Sizing vs reporting.** The analysis unit is the patient-region, and regions are clustered within patients (a perfusion-loss patient gives one positive and one negative region; other patients give two negatives). Sizing uses Hanley-McNeil [R1], which assumes independent observations: at AUC 0.85 with 250 per class the 95% CI half-width is about 0.034; at 100 per class it is about 0.054, too wide to rank the ablations. The CI we **report** is the patient-bootstrap one, which accounts for clustering and will be somewhat wider.
 
 ### 2.3 Normal-monitoring cohort (for the alarm budget, ML-3/ML-6)
-- A false-alarm rate per bed-day cannot be estimated from 10-minute recordings: 2,000 x 10 min is only about 14 bed-days in total. So M-15 also generates **at least 200 patient-days of event-free monitoring** (normal + hard-negative patients, 24 h each). These can be produced as feature streams (one feature vector per 10 s), so the raw 100 Hz signal does not have to be stored.
+- A false-alarm rate per bed-day cannot be estimated from 10-minute recordings: 2,000 x 10 min is only about 14 bed-days in total. So M-15 also generates **200 patient-days of monitoring without perfusion loss** (normal or hard-negative patient with probability 0.5 each, realized 84 / 116 with seed 4; 24 h each, built as 24 one-hour chunks; a hard-negative patient gets one look-alike event in an hour with probability 0.5, an assumption) (M-15). These can be produced as feature streams (one feature vector per 10 s), so the raw 100 Hz signal does not have to be stored.
 - Split by patient: 50% conformal calibration, 50% test.
 
 ---
@@ -71,17 +72,22 @@ The twin builds the team's hypothesis into the virtual patients: a perfusion-los
 Beat clock: the heart rate is taken from the **middle reference coil** (the pad's own beat clock). The fallback (known beat times) is an ablation and is labeled as an assumption.
 Drift correction: each region signal is regressed on the drift-reference coil over the self-baseline, and that fit is applied to later samples.
 
+**Which coil a region is compared with (changed in v0.3, CHIEF-SCI).** A region is normalized by the **other lung coil** (left vs right), not by the middle coil. Reason, from the twin (SIMULATED, default assumptions; `research/ml/twin/example_traces.py`, pinned by `tests/test_twin_example_traces.py`, on branch `p1-claude/147-examples` at commit 0828619 until its PR merges after #224; details on hub #135): a coil's loss weight is |A|^2, and a loop's induced field is zero on its axis and largest off-axis, so at lung depth the middle coil sees each lung about as strongly as the side coil sees its own. A total left-lower loss lowers the beat-band RMS by -0.91% on the left coil and -0.90% on the middle coil (3 seeds), so "region minus middle coil" cancels the loss by construction, while "left minus right" keeps -0.55 points. The middle coil stays the beat clock (a beat clock does not need to be lung-free) and the phase reference. Expected consequence, stated now: the other lung coil also sees the affected region more as depth grows (under 20% of the own-side weight at 2 cm tissue + 1 cm lift-off, over 80% at 8 cm + 4 cm; `research/ml/twin/ASSUMPTIONS.md`, "Findings from building the cohort", branch `p1-claude/148-cohort`), so left-right separation should fall with depth. That is a physical limit the Atlas (section 6) is meant to show, not a defect to tune away.
+**Per-coil gain.** The coils run at different frequencies (f0 x 1 / 1.2 / 1.425 / 1.7), and the fractional Rp response grows with frequency, so the same tissue change reads larger on a higher-frequency coil. Every cross-coil feature therefore compares **changes vs each coil's own self-baseline** (log ratios), never raw amplitudes across coils.
+
 **Self-baseline policy (fixed now; it matters most for long records).** In the first 60 min of a record, the baseline is the fixed first 2 min. After that, it is a **rolling baseline = minutes [t - 60, t - 30]**. It lags by 30 min, so a sudden perfusion loss is not absorbed into the baseline for 30 min after onset, and is fully absorbed only after 60 min. While an alarm is active, the baseline is frozen at its pre-alarm value. For the alarm-budget guarantee (section 4), the first alarm of a patient-day is what counts. For descriptive alarm counts, the CUSUM resets after an alarm, and the baseline re-anchors 30 min later.
 
-Primary features (per region, Rp unless marked):
-1. `hb_norm_change_rp`: log of [region heartbeat-band amplitude now / at self-baseline] minus the same log ratio for the reference coil.
-2. `hb_complex_change_rp`: the heartbeat-band component as an **arrow** (amplitude and timing): the region's lock-in phasor at the heart rate divided by the reference coil's phasor (R = Z_region / Z_ref). Feature = |R_now - R_base| / |R_base|. Reason (CHIEF-SCI review): BCG is beat-locked, so it sits in the same band. If BCG dominates and the lung pulse is near quadrature, a 75% loss changes the magnitude by only about 4% but the phasor by about 22%. Plain words: "we compare the heartbeat wiggle as an arrow, size and timing, not just its size".
+Primary features (per region, Rp unless marked). "Other lung coil" = the right coil for the left region and the left coil for the right region:
+1. `hb_norm_change_rp`: log of [region heartbeat-band amplitude now / at self-baseline] minus the same log ratio for the **other lung coil**.
+2. `hb_complex_change_rp`: the heartbeat-band component as an **arrow** (amplitude and timing): the region's lock-in phasor at the heart rate (from the middle-coil beat clock) divided by the **other lung coil's** phasor (R = Z_region / Z_other). Feature = |R_now - R_base| / |R_base|. Reason (CHIEF-SCI review): BCG is beat-locked, so it sits in the same band. If BCG dominates and the lung pulse is near quadrature, a 75% loss changes the magnitude by only about 4% but the phasor by about 22%. Plain words: "we compare the heartbeat wiggle as an arrow, size and timing, not just its size".
 3. `hb_norm_change_l`: feature 1 on the L/LHR channel.
 4. `br_norm_change_rp`: feature 1 for the breathing-band amplitude. The hypothesis predicts this stays near 0.
-5. `lr_asym_rp`: feature 1 of this region minus feature 1 of the other lung region.
-6. `coh_change_rp`: heartbeat-band coherence with the reference coil, now minus at self-baseline.
+5. `hb_self_change_rp`: log of [region heartbeat-band amplitude now / at self-baseline], with **no** other-coil term. (In v0.2 feature 5 was the left-right difference, which is now feature 1. Feature 5 lets the model separate a one-sided drop from a whole-body drop such as low cardiac output.)
+6. `coh_change_rp`: heartbeat-band coherence with the **middle coil**, now minus at self-baseline.
 
-Extended set (challengers only): all of the above plus the raw band amplitudes, the heartbeat/breathing ratio, the phase lag to the reference coil, and the L/LHR versions of features 3-5.
+Extended set (challengers only): all of the above plus the raw band amplitudes, the heartbeat/breathing ratio, the phase lag to the middle coil, feature 1 computed against the middle coil instead (the v0.2 definition), and the L/LHR versions of features 3-5.
+
+Sign convention: a lost pulse makes features 1, 3 and 5 **negative** and feature 2 **positive**.
 
 ### 3.3 Models
 (a) **Threshold rule** = the team's hypothesis as written: score = minus `hb_norm_change_rp` (a bigger drop means more likely lost pulse). Nothing is fitted; its AUC is computed directly. (b) **Logistic regression (primary).** (c) HistGradientBoosting. (d) MLP.
@@ -92,12 +98,12 @@ Training: GroupKFold(5) by patient on the main cohort's train part. The final mo
 - Secondary: the same on the main-cohort test part; AUC per severity; PR AUC; sensitivity at 95% specificity; Brier score and a reliability diagram (10 bins); AUC within each hard-negative type (which look-alike fools it most).
 
 ### 3.5 Ablations (each reported as stress-cohort AUC change vs the full primary model, with a 95% paired patient-bootstrap CI; F24)
-1. No reference-coil normalization. 2. No self-baseline (absolute current amplitudes). 3. No drift-coil correction. 4. Rp only. 5. L/LHR only. 6. BCG off in the twin (how much BCG costs). 7. Parametric coil-face capacitive coupling term off (MISSION.md 8.2) only. The L channel's computed in-tissue displacement-current pulse (from Gabriel permittivity) stays on. 8. Shield type: none / solid metal / resistive film. 9. Known beat times instead of the reference-coil beat clock. 10. Magnitude features only (drop feature 2).
+1. No other-coil normalization (features 1-3 use the region's own change only; feature 2 uses the region phasor with the middle-coil beat-clock phase). 2. No self-baseline (absolute current amplitudes). 3. No drift-coil correction. 4. Rp only. 5. L/LHR only. 6. BCG off in the twin (how much BCG costs). 7. Parametric coil-face capacitive coupling term off (MISSION.md 8.2) only. The L channel's computed in-tissue displacement-current pulse (from Gabriel permittivity) stays on. 8. Shield type: none / solid metal / resistive film. 9. Known beat times instead of the reference-coil beat clock. 10. Magnitude features only (drop feature 2). 11. Middle coil as the normalizing coil for features 1-3 (the v0.2 design). Expected from the twin (section 3.2): close to ablation 1, because the middle coil loses about as much pulse as the affected-side coil.
 
 **Mechanism decomposition (descriptive).** For each coil, the share of heartbeat-band power that comes from lung perfusion, the aortic pulse, BCG and noise, computed by switching twin components off one at a time. It answers "why a reference coil over the aorta?" honestly: if the middle coil's beat band is mostly BCG, it is still a valid beat clock, and we say so when interpreting H6.
 
 ### 3.6 H6 (confirmatory)
-**H6:** normalizing by the middle reference coil **and** by the self-baseline raises stress-cohort AUC compared with raw features.
+**H6:** normalizing by the other lung coil **and** by the self-baseline raises stress-cohort AUC compared with raw features.
 Test: full primary model vs the same model on raw features (ablations 1 + 2 together). **Supported** if the paired-bootstrap **97.5%** CI (section 1, multiplicity) of (full AUC minus raw AUC) is entirely above 0. **Not supported** otherwise, and we report that just as prominently. The single ablations 1 and 2 are descriptive.
 
 ---
@@ -106,12 +112,14 @@ Test: full primary model vs the same model on raw features (ablations 1 + 2 toge
 
 **Question.** If a hospital accepts a fixed false-alarm budget, what share of perfusion losses does the pad flag?
 
-- **Alarm statistic:** one-sided CUSUM on `hb_norm_change_rp`, computed every 10 s over a sliding 60-s window, against the self-baseline policy in 3.2. Reference value `k` = 0.5 x the median within-patient SD of the feature during the self-baseline in the training cohort (fit once, then frozen). An alarm happens when CUSUM **exceeds** threshold `h` (strictly greater: CUSUM sits exactly at 0 on most quiet samples, so ties are common, and the guarantee is about exceeding). After an alarm, the statistic resets (3.2). An alarm before onset is a false alarm; it never counts as a detection.
+- **Alarm statistic:** one-sided CUSUM for a **drop** in `hb_norm_change_rp` (`evalkit.cusum_drop`), computed every 10 s over a sliding 60-s window, against the self-baseline policy in 3.2. It runs on each lung coil; a patient-day alarms when either coil's CUSUM exceeds `h`, and the "largest value of the day" below is the larger of the two coils' maxima. Reference value `k` = 0.5 x the median within-patient SD of the feature during the self-baseline in the training cohort (fit once, then frozen). An alarm happens when CUSUM **exceeds** threshold `h` (strictly greater: CUSUM sits exactly at 0 on most quiet samples, so ties are common, and the guarantee is about exceeding). After an alarm, the statistic resets (3.2). An alarm before onset is a false alarm; it never counts as a detection.
 - **Unit of the guarantee: the patient-day.** For each calibration patient-day, take the largest CUSUM value of the day (before any reset). The threshold `h` is the ceil((n + 1)(1 - alpha))-th smallest of these n values (split conformal). A new normal day alarms if its largest value exceeds `h`. Code: `research/ml/models/evalkit.py` (#201).
 - **Guarantee, in plain words:** if new patient-days are exchangeable with the calibration days, the share of normal bed-days with **any** false alarm is at most alpha. This bounds false-alarm *days*, not alarms per day. We state that, together with the exchangeability assumption, in every caption.
 - **Primary operating point: alpha = 0.10** ("at most 1 in 10 normal bed-days has a false alarm", in simulation). The curve also shows alpha = 0.02, 0.05, 0.20 and 0.50 (F07).
 - **Check:** the observed false-alarm-day rate on the test half of the normal-monitoring cohort, with a Clopper-Pearson 95% CI. **Failure rule: the guarantee counts as failed only if the CI's lower bound is above alpha.** Reason (CHIEF-SCI): even with an exactly valid threshold (100 calibration days, alpha 0.10), the observed rate on 100 test days is above 0.10 in about 40% of runs just by chance. The lower-bound rule fires in about 7% of valid runs (20,000 simulated runs, 2026-12-09). We report the observed rate and CI either way.
-- **Sensitivity at the operating point:** share of stress-cohort perfusion-loss regions flagged within 30 min of onset, per severity, with a 95% CI. This needs at least 30 min between onset and the end of the recording. So M-15 generates a 60-min perfusion-loss subset under stress-cohort conditions (onset at 15 min; at least 100 events per severity) for ML-3/ML-6 `[M-15: n]`.
+- **Sensitivity at the operating point:** share of stress-cohort perfusion-loss regions flagged within 30 min of onset, per severity, with a 95% CI. This needs at least 30 min between onset and the end of the recording. So M-15 generates a 60-min perfusion-loss subset under stress-cohort conditions for ML-3/ML-6 (M-15: `stress60`, **400 patients x 60 min, exactly 100 per severity, onset at 15:00, seed 5**).
+
+- **EXPLORATORY arm (fixed now, never promoted to primary):** the same procedure (same `k` rule, same conformal `h` from the same calibration days, same checks) with a CUSUM for a **rise** in `hb_complex_change_rp` (feature 2), i.e. `cusum_drop` applied to minus the feature after subtracting its self-baseline median. Reason (CHIEF-SCI): when beat-locked BCG dominates the beat band, the arrow can change much more than the amplitude (section 3.2, feature 2). Its false-alarm-day rate, sensitivity and time to alarm are reported next to the primary ones and labeled EXPLORATORY.
 
 ## 5. ML-3: time to alarm (HOSA-critical candidate)
 
@@ -149,15 +157,20 @@ Test: full primary model vs the same model on raw features (ablations 1 + 2 toge
 ## 9. Freeze checklist and amendments
 
 Before the tag `ml-prereg-v1`:
-- [ ] Every `[M-15]` value is filled from the merged cohort spec.
+- [ ] Every `(M-15)` value matches the merged cohort spec. v0.3 filled them from branch `p1-claude/148-cohort` (DATASET-CARD.md, ASSUMPTIONS.md "Cohort (M-15)"); re-check after #148 merges.
+- [ ] `research/ml/features.py` (#205) implements the v0.3 feature definitions (other-lung-coil normalization, feature 5 = `hb_self_change_rp`).
 - [ ] `research/ml/run_all.py --fast` runs every study end to end on the fast cohort (code check only; no fast result is reported).
 - [ ] The leakage checks (section 1) are implemented as tests.
-- [ ] Reviewed by CHIEF-SCI (p1-claude) and INTEGRITY (p3-copilot or its fallback). ML-REVIEW wrote this draft as the ML fallback, so it cannot be the reviewer.
+- [ ] Reviewed: v0.2 by CHIEF-SCI (p1-claude; written by ML-REVIEW as the ML fallback). v0.3 was written by CHIEF-SCI (taking over #150 from a silent ML owner), so it needs ML-REVIEW (p2-claude) and INTEGRITY (p3-copilot or its fallback); CHIEF-SCI cannot review its own changes.
 - [ ] Tag commit hash logged in `mission/STATE.md`.
+
+**Changes before the freeze** (review rounds, not amendments; no result existed yet):
+- v0.2 (PR #200): review rounds from CHIEF-SCI, INTEGRITY and QA-1.
+- v0.3 (2026-12-11, CHIEF-SCI): (1) `(M-15)` values filled (2.1-2.3, section 4 subset, split, seed 5); (2) normalizing coil changed from the middle coil to the other lung coil, old feature 5 merged into feature 1, new feature 5 = `hb_self_change_rp`, ablation 11 added (reason: section 3.2, the twin shows the middle coil loses about as much pulse as the affected-side coil); (3) EXPLORATORY CUSUM arm on feature 2 (section 4); (4) equivalence rule gained the "challenger scores lower" case, applied in order (section 1); (5) CUSUM direction and the two-coil day maximum written out (section 4).
 
 | # | Date | Change | Reason | Results affected (now EXPLORATORY) |
 |---|---|---|---|---|
-| - | - | none yet (changes before the tag are review rounds on PR #200, not amendments) | - | - |
+| - | - | none yet (the tag has not been made) | - | - |
 
 ---
 
